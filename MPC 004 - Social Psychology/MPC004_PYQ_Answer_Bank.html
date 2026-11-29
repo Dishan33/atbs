@@ -79,7 +79,8 @@
       ['11. Aggression & Social Conflict', [5, 8, 27]],
       ['12. Crowd & Collective Behaviour', [9, 30]]
     ];
-    const title = document.createElement('h1'); title.className = 'bank-title';
+    // Reuse the hidden masthead heading so the page keeps exactly one h1 element.
+    const title = document.querySelector('.mast h1') || document.createElement('h1'); title.className = 'bank-title';
     title.textContent = 'PYQ Answer Bank — MPC-004 (Organized by Topic)';
     const intro = document.createElement('p'); intro.className = 'bank-intro';
     intro.innerHTML = 'Answers drafted for IGNOU exam format. <b>10 marks ≈ 450 words · 6 marks ≈ 250 words · 3 marks ≈ 100 words.</b> Intro → Key Points → Conclusion.';

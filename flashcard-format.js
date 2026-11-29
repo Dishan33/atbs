@@ -6,7 +6,8 @@
   document.body.classList.add('reference-flashcards');
   const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('course-panel.css',document.currentScript.src).href;document.head.append(style);
   const header=document.createElement('header');header.className='reference-flash-header';
-  const title=document.createElement('h1');title.textContent=`${code} Flashcards`;
+  // Reuse the deck's own (now hidden) heading so the page keeps exactly one h1 element.
+  const title=document.querySelector('body>.top h1, body>.head h1')||document.createElement('h1');title.textContent=`${code} Flashcards`;
   const controls=document.createElement('div');controls.className='reference-flash-controls';
   const select=document.createElement('select');select.setAttribute('aria-label','Filter flashcards by topic');
   const buttons=[...filters.querySelectorAll('button')];

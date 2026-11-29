@@ -7,7 +7,8 @@
 :root{--bg:#0f172a;--surface:#1e293b;--accent:#3b82f6;--accent-light:#60a5fa;--text:#e2e8f0;--text-muted:#94a3b8;--text-bright:#f8fafc;--border:#334155}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-y:auto;height:100vh;padding:16px}
-h2{color:var(--accent-light);font-size:1.05rem;margin:24px 0 10px;border-bottom:1px solid var(--border);padding-bottom:5px}
+h2,h1.page-title{color:var(--accent-light);font-size:1.05rem;margin:24px 0 10px;border-bottom:1px solid var(--border);padding-bottom:5px}
+body h1.page-title{font-size:var(--text-xl,1.05rem)}
 .ans{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0}
 .ans h4{color:var(--accent-light);font-size:.88rem;margin-bottom:6px}
 .ans .meta{font-size:.7rem;color:var(--text-muted);margin-bottom:8px}
@@ -22,7 +23,7 @@ h2{color:var(--accent-light);font-size:1.05rem;margin:24px 0 10px;border-bottom:
 </head>
 <body>
 
-<h2>PYQ Answer Bank — MPC-003 (Organized by Topic)</h2>
+<h1 class="page-title">PYQ Answer Bank — MPC-003 (Organized by Topic)</h1>
 <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:16px">Answers drafted for IGNOU exam format. <b>10 marks ≈ 450 words · 6 marks ≈ 250 words · 3 marks ≈ 100 words.</b> Intro → Key Points → Conclusion.</p>
 
 <!-- ===== TOPIC 1: DETERMINANTS ===== -->

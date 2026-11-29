@@ -576,7 +576,8 @@ body{background:#0f172a;color:#e2e8f0;font-family:"Segoe UI",system-ui,sans-seri
     ['20. Discourse & Content Analysis', [16, 26]],
     ['21. Qualitative Data Analysis & Report', [17, 18]]
   ];
-  const title = document.createElement('h1'); title.className = 'bank-title';
+  // Reuse the hidden header heading so the page keeps exactly one h1 element.
+  const title = document.querySelector('.head h1') || document.createElement('h1'); title.className = 'bank-title';
   title.textContent = 'PYQ Answer Bank — MPC-005 (Highest Priority First)';
   const intro = document.createElement('p'); intro.className = 'bank-intro';
   intro.innerHTML = 'Answers are grouped by PYQ heat so you can revise the most-tested families first. <b>10 marks ≈ 450 words · 6 marks ≈ 250 words · 3 marks ≈ 100 words.</b> Intro → Key Points → Conclusion.';

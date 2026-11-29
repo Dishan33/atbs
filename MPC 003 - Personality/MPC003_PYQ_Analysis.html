@@ -7,7 +7,8 @@
 :root{--bg:#0f172a;--surface:#1e293b;--accent:#3b82f6;--accent-light:#60a5fa;--text:#e2e8f0;--text-muted:#94a3b8;--text-bright:#f8fafc;--border:#334155;--high:#ef4444;--med:#f59e0b;--low:#22c55e}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-y:auto;height:100vh;padding:16px}
-h2{color:var(--accent-light);font-size:1.05rem;margin:20px 0 10px;border-bottom:1px solid var(--border);padding-bottom:5px}
+h2,h1.page-title{color:var(--accent-light);font-size:1.05rem;margin:20px 0 10px;border-bottom:1px solid var(--border);padding-bottom:5px}
+body h1.page-title{font-size:var(--text-xl,1.05rem)}
 h3{color:var(--text-bright);font-size:.9rem;margin:14px 0 6px}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.78rem}
 th{background:var(--border);color:var(--text-bright);padding:7px 9px;text-align:left;font-weight:600;font-size:.72rem;position:sticky;top:0}
@@ -26,7 +27,7 @@ tr:hover td{background:rgba(59,130,246,.06)}
 </head>
 <body>
 
-<h2>MPC-003 PYQ Analysis (2011–2025) — 15 Years, 30 Exams</h2>
+<h1 class="page-title">MPC-003 PYQ Analysis (2011–2025) — 15 Years, 30 Exams</h1>
 
 <div class="cards">
   <div class="card"><div class="card-t">Total Exams</div><div class="card-v">30</div><div class="card-s">Jun 2011 → Dec 2025</div></div>
