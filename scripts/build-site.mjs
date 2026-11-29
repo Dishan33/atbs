@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './build-registry.mjs';
+import { courseIndex, describe, applySeo, sitemap, urlFor, ORIGIN } from './seo.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -13,7 +14,7 @@ const assets = [
   'course-registry.js',
   'favicon.svg',
   'supabase-client.js', 'app-auth.js', 'study-progress.js',
-  'positive-psychology.js', 'flashcard-format.js', 'course-reference.js', 'course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
+  'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',
 ];
@@ -105,6 +106,9 @@ function ensureSkipLink(html) {
 const files = [...new Set(assets)].sort();
 const included = new Set(files);
 const contents = new Map();
+const courses = courseIndex(registry);
+const seen = new Map();
+const indexable = [];
 for (const file of files) {
   let bytes = await readFile(path.join(root, file));
   if (file.endsWith('.html')) {
@@ -115,6 +119,16 @@ for (const file of files) {
     if (!html.includes('assets/css/tokens.css')) html = html.replace(/<\/head>/i, `${headAssets}</head>`);
     html = addSharedScripts(html, prefix);
     html = ensureSkipLink(html);
+    // SEO: unique title/description, canonical, social cards, JSON-LD, footer disclaimer.
+    const meta = describe(file, html, courses);
+    for (const key of ['title', 'description']) {
+      const id = `${key}:${meta[key]}`;
+      if (seen.has(id)) throw new Error(`SEO: duplicate ${key} "${meta[key]}" on ${file} and ${seen.get(id)}`);
+      seen.set(id, file);
+    }
+    if (meta.description.length < 70 || meta.description.length > 160) throw new Error(`SEO: description length ${meta.description.length} on ${file}`);
+    if (!meta.noindex && !meta.legacy) indexable.push(urlFor(file));
+    html = applySeo(html, meta);
     bytes = Buffer.from(html);
   }
   contents.set(file, bytes);
@@ -166,6 +180,9 @@ for (const file of files) {
   await mkdir(path.dirname(destination), { recursive: true });
   await writeFile(destination, bytes);
 }
+const buildDate = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local build date
+await writeFile(path.join(output, 'sitemap.xml'), sitemap(indexable, buildDate));
+await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 const release = {
   id: hash.digest('hex').slice(0, 16),
   files: files.length,

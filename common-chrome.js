@@ -63,14 +63,22 @@
   document.body.prepend(skip);
   const skipTarget = (() => { try { return document.querySelector(decodeURIComponent(skip.getAttribute('href') || '')); } catch { return null; } })();
   if (skipTarget && !skipTarget.hasAttribute('tabindex')) skipTarget.tabIndex = -1;
-  const footerHtml = '<p>IGNOU Study Library · Study material and progress tools are open to everyone.</p>';
+  // The build writes a static footer (data-site-footer) into every page so the
+  // disclaimer is in the HTML; reuse it rather than rendering a second one.
+  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p>';
+  const siteFooter = () => {
+    let footer = document.querySelector('footer[data-site-footer]');
+    if (!footer) { footer = document.createElement('footer'); footer.className = 'site-footer'; footer.dataset.siteFooter = ''; footer.innerHTML = footerHtml; }
+    return footer;
+  };
   if (document.body.classList.contains('course-dashboard')) {
     if (document.querySelector('.topbar')) skip.after(header);
     const desk = document.querySelector('.desk-shell');
-    if (desk) { const footer=document.createElement('footer'); footer.className='site-footer'; footer.innerHTML=footerHtml; desk.append(footer); }
+    if (desk) desk.append(siteFooter());
   } else {
     if (!embedded) skip.after(header);
-    if (!embedded) { const footer = document.createElement('footer'); footer.className = 'site-footer'; footer.innerHTML = footerHtml; document.body.append(footer); }
+    if (!embedded) document.body.append(siteFooter());
+    else document.querySelector('footer[data-site-footer]')?.remove();
   }
 
   document.addEventListener('click', event => {
