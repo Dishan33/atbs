@@ -1,0 +1,826 @@
+{
+  "MPCE-031": [
+    {
+      "title": "Organisational psychology",
+      "question": "What does organisational psychology study?",
+      "points": [
+        "Organisational psychology applies psychological evidence to people at work, including motivation, satisfaction, leadership, stress, groups and organisational culture.",
+        "An organisation coordinates activities towards purposes within a wider environment. Machine, organism, culture and political-system metaphors highlight different features and also conceal others.",
+        "Explain a workplace issue at individual, group and organisational levels. Historical development and local context matter when transferring findings between workplaces."
+      ],
+      "example": "High staff turnover could involve individual expectations, a team's management practices and organisation-wide reward systems. Compare these explanations before recommending one intervention.",
+      "pitfall": "Do not reduce every organisational problem to an employee's personality.",
+      "terms": [
+        "levels of analysis",
+        "organisational culture",
+        "open system"
+      ]
+    },
+    {
+      "title": "Organisational behaviour",
+      "question": "Explain the characteristics and goals of organisational behaviour.",
+      "points": [
+        "OB systematically studies behaviour at individual, group and organisational levels, drawing on psychology and other social sciences.",
+        "Its goals include describing, understanding and predicting behaviour and informing responsible organisational action. A contingency approach asks which practices work under which conditions.",
+        "The prescribed account emphasises human resources, multidisciplinary evidence, open systems and cross-cultural context. Separate evidence-based explanation from a manager's intuition."
+      ],
+      "example": "A reward system that helps independent sales tasks may undermine a team sharing scarce information. Use this comparison to explain contingency rather than searching for a universally best rule.",
+      "pitfall": "Prediction at a group level is not certainty about an individual.",
+      "terms": [
+        "contingency",
+        "multidisciplinary",
+        "systematic study"
+      ]
+    },
+    {
+      "title": "Fundamental concepts in OB",
+      "question": "How do assumptions about people and organisations shape OB?",
+      "points": [
+        "People differ in abilities, needs, perceptions and experience, and bring their wider lives into work. The whole-person perspective challenges treating employees as interchangeable inputs.",
+        "Organisations are social systems with formal arrangements and informal relationships. Mutual interests connect personal and organisational goals, but conflicts also arise.",
+        "Human dignity, motivated behaviour and differences in perception are starting points for analysis. Examine both intended outputs and consequences for people."
+      ],
+      "example": "Two colleagues interpret the same feedback as encouragement and criticism. Explain differences in perception, experience and expectations before attributing the responses to motivation alone.",
+      "pitfall": "An organisational chart shows formal authority, not every influential relationship.",
+      "terms": [
+        "individual differences",
+        "whole person",
+        "social system"
+      ]
+    },
+    {
+      "title": "Models of OB",
+      "question": "Compare autocratic, custodial, supportive and collegial models.",
+      "points": [
+        "The autocratic model emphasises power, authority and obedience. The custodial model emphasises economic resources, security and dependence on the organisation.",
+        "The supportive model emphasises leadership and participation; the collegial model emphasises partnership, teamwork and responsible self-discipline.",
+        "Compare the basis of each model, management orientation, employee experience and likely limitations. Real organisations can combine features; model choice is contingent rather than a simple historical ladder."
+      ],
+      "example": "A workplace offers strong benefits but little voice in decisions. Explain why security may support retention without necessarily producing participation or commitment to the work itself.",
+      "pitfall": "A supportive model does not mean absence of standards, and collegiality does not remove accountability.",
+      "terms": [
+        "authority",
+        "security",
+        "support",
+        "partnership"
+      ]
+    },
+    {
+      "title": "Job satisfaction",
+      "question": "Explain the antecedents, measurement and outcomes of job satisfaction.",
+      "points": [
+        "Job satisfaction is an evaluative attitude towards work. Global satisfaction summarises the job, while facet measures distinguish pay, supervision, colleagues or the work itself.",
+        "Personal characteristics and work conditions contribute to satisfaction. Measurement may use questionnaires or interviews, with attention to what the measure actually samples.",
+        "Possible correlates include performance, withdrawal, safety and life satisfaction. Explain pathways and alternative causes; a correlation does not prove that improving one score causes every desirable outcome."
+      ],
+      "example": "An employee enjoys the work but dislikes unpredictable scheduling. A facet measure identifies a specific concern that a single overall score may obscure.",
+      "pitfall": "Job satisfaction, motivation and commitment are related but distinct.",
+      "terms": [
+        "global satisfaction",
+        "facet satisfaction",
+        "withdrawal"
+      ]
+    },
+    {
+      "title": "Work motivation",
+      "question": "Distinguish motivation from performance and explain intrinsic and extrinsic motivation.",
+      "points": [
+        "Work motivation concerns the forces influencing the direction, intensity and persistence of effort. It is inferred from patterns of behaviour in context.",
+        "Intrinsic motivation arises from interest or satisfaction in the activity; extrinsic motivation concerns separable outcomes such as recognition or pay. Both may operate together.",
+        "Performance also depends on ability, tools, opportunity and role clarity. Analyse these before assuming a performance problem is a lack of effort."
+      ],
+      "example": "A highly committed worker misses targets because essential equipment is unavailable. Explain why increasing incentives alone may not improve output.",
+      "pitfall": "Long hours are not a sufficient measure of either motivation or effective performance.",
+      "terms": [
+        "direction",
+        "intensity",
+        "persistence",
+        "opportunity"
+      ]
+    },
+    {
+      "title": "Motivation theories",
+      "question": "Compare content and process theories of motivation.",
+      "points": [
+        "Content theories ask what needs or job features motivate: examples include Maslow, ERG, Herzberg and McClelland. Herzberg distinguishes sources of dissatisfaction from motivators associated with the work.",
+        "Process theories ask how effort is directed. Expectancy theory connects effort–performance expectancy, performance–outcome instrumentality and outcome valence; equity theory considers perceived input–outcome comparisons; goal-setting emphasises clear, challenging goals with conditions for commitment and feedback.",
+        "Reinforcement accounts examine how consequences affect behaviour. Distinguish positive reinforcement, negative reinforcement and punishment, and explain schedules in relation to a concrete response."
+      ],
+      "example": "A valued bonus may fail to motivate if employees believe good performance will not actually earn it. Identify low instrumentality rather than assuming the reward has low valence.",
+      "pitfall": "Negative reinforcement removes an aversive condition to strengthen behaviour; it is not punishment.",
+      "terms": [
+        "expectancy",
+        "instrumentality",
+        "valence",
+        "equity"
+      ]
+    },
+    {
+      "title": "Organisational commitment",
+      "question": "Explain the three components of organisational commitment.",
+      "points": [
+        "Commitment concerns the employee's relationship with and attachment to the organisation. Affective commitment reflects desire to remain, continuance commitment reflects perceived costs of leaving, and normative commitment reflects felt obligation.",
+        "Work experiences, personal characteristics and organisational conditions can contribute to these components. Fairness and meaningful involvement may influence attachment.",
+        "Compare commitment with satisfaction and consider outcomes such as retention. Staying is not necessarily evidence of enthusiasm: the reasons for remaining matter."
+      ],
+      "example": "One employee stays because the mission matters; another because alternatives are scarce. Distinguish affective from continuance commitment despite the same retention outcome.",
+      "pitfall": "High retention does not establish a healthy workplace or high affective commitment.",
+      "terms": [
+        "affective",
+        "continuance",
+        "normative"
+      ]
+    },
+    {
+      "title": "Leadership and team building",
+      "question": "Explain leadership as a relationship between leader, followers and situation.",
+      "points": [
+        "Leadership involves influencing collective activity towards purposes. Formal appointment and actual influence need not coincide.",
+        "Trait, behavioural and contingency approaches ask different questions about effectiveness. Analyse the leader, followers, communication and situation instead of assuming one style is universally effective.",
+        "Team building develops conditions for coordinated work. The source's twelve Cs include clear expectations, context, commitment, competence, charter, control, collaboration, communication, creative innovation, consequences, coordination and cultural change."
+      ],
+      "example": "An experienced team solving an unfamiliar problem may need a leader to clarify goals and remove barriers rather than prescribe every action. Relate the choice to task and follower needs.",
+      "pitfall": "Listing desirable traits is not an explanation of when or how leadership works.",
+      "terms": [
+        "influence",
+        "contingency",
+        "shared purpose",
+        "team charter"
+      ]
+    },
+    {
+      "title": "Change management",
+      "question": "Explain change management and the psychological contract.",
+      "points": [
+        "Change management coordinates the people, tasks and resources involved in moving from a current arrangement to a desired one. Planning, communication, participation, learning and feedback support implementation.",
+        "Kotter's account connects urgency, a guiding coalition and vision with communication, enabling action, short-term gains and embedding change. Explain the logic of the steps rather than reciting labels.",
+        "A psychological contract consists of perceived reciprocal expectations. Change can disrupt these even where a written employment agreement has not changed."
+      ],
+      "example": "A promised flexible schedule is withdrawn during restructuring. Analyse trust and perceived expectations alongside the practical scheduling problem.",
+      "pitfall": "Resistance can provide information about real implementation problems; it is not automatically irrational opposition.",
+      "terms": [
+        "participation",
+        "psychological contract",
+        "trust",
+        "implementation"
+      ]
+    },
+    {
+      "title": "Team management",
+      "question": "What makes a group an effective team?",
+      "points": [
+        "A team coordinates interdependent contributions towards shared purposes. Clear roles, a common mission and mutual accountability distinguish purposeful teamwork from merely placing people together.",
+        "Team management involves ground rules, communication, task allocation, conflict handling, feedback and development of relevant skills. Organisational rewards and structure must support these practices.",
+        "Evaluate both task outcomes and the process of working together. Training should address observed needs and be followed by opportunities to practise in real work."
+      ],
+      "example": "A project team agrees who owns each decision and how handoffs will be checked. Explain how a charter and role clarity can prevent duplication and omissions.",
+      "pitfall": "A pleasant social event may improve acquaintance but does not by itself resolve unclear roles or conflicting incentives.",
+      "terms": [
+        "interdependence",
+        "role clarity",
+        "coordination",
+        "accountability"
+      ]
+    },
+    {
+      "title": "Conflict resolution",
+      "question": "Explain sources of workplace conflict and approaches to resolution.",
+      "points": [
+        "Conflict involves perceived incompatibility of interests, goals or actions. Sources include scarce resources, interdependence, ambiguous roles, communication and differences in values.",
+        "Distinguish task disagreement from relationship conflict and analyse the level involved. Avoiding, accommodating, competing, compromising and collaborating serve different conditions.",
+        "Resolution may require clarifying interests, agreeing facts and procedures, generating options and reviewing implementation. Structural causes such as incompatible targets may require organisational changes."
+      ],
+      "example": "Two teams compete for the same equipment under conflicting deadlines. A shared scheduling rule addresses a structural cause that a request to be nicer does not.",
+      "pitfall": "Collaboration is not the same as splitting every difference, and suppressing disagreement does not establish resolution.",
+      "terms": [
+        "interests",
+        "interdependence",
+        "collaboration",
+        "structural cause"
+      ]
+    },
+    {
+      "title": "Learning processes and cognitive mapping",
+      "question": "How do conditioning, cognitive mapping and social learning explain learning at work?",
+      "points": [
+        "Learning is a relatively lasting change associated with experience. Classical conditioning connects stimuli; operant conditioning connects behaviour with consequences. Reinforcement increases behaviour, whereas punishment aims to reduce it.",
+        "Positive reinforcement adds a valued outcome; negative reinforcement removes an aversive condition. Negative reinforcement is not punishment. Shaping rewards progressively closer approximations to a target behaviour.",
+        "Tolman’s cognitive mapping concerns an internal representation of an environment, goals and relationships. It can support a new route to a familiar goal rather than repetition of one learned movement.",
+        "Observational learning involves attending to a model, retaining what was observed, being able to reproduce it and having a reason to perform it. Seeing a behaviour does not guarantee that it will be enacted."
+      ],
+      "example": "An employee learns where work requests go and finds another route when the usual contact is absent. The internal representation helps explain this flexibility.",
+      "pitfall": "Do not describe cognitive mapping merely as drawing a diagram, or equate learning with immediate visible performance.",
+      "terms": [
+        "classical conditioning",
+        "operant conditioning",
+        "cognitive map",
+        "observational learning"
+      ]
+    },
+    {
+      "title": "Behaviour management and implementation plans",
+      "question": "Why is a behaviour implementation plan useful, and how should it be developed?",
+      "points": [
+        "Organisational behaviour management applies learning principles to observable work practices. Define the target behaviour precisely and measure its starting frequency or quality before choosing an intervention.",
+        "Functional assessment investigates antecedents and consequences. Distinguish missing skills from conditions that discourage use of an existing skill; check task clarity, equipment and workload as well as individual action.",
+        "A plan connects the assessment to an appropriate replacement behaviour, teaching or practice, feedback and reinforcement. Allocate responsibilities, decide how progress will be measured, and review the plan with the people affected.",
+        "Evaluate changes against the baseline and revise the plan when evidence warrants it. Consider dignity, consent, privacy and fair treatment. The unit’s historical wording about legal documents is not a current legal rule."
+      ],
+      "example": "For incomplete handover records, clarify required fields, teach the routine, remove time barriers and provide specific feedback. Track completeness and workload rather than labelling workers careless.",
+      "pitfall": "A punishment schedule alone is not a functional assessment or a complete implementation plan.",
+      "terms": [
+        "OBM",
+        "functional assessment",
+        "baseline",
+        "replacement behaviour",
+        "feedback"
+      ]
+    },
+    {
+      "title": "Motivation in organisations",
+      "question": "How can different theories explain an employee’s effort and persistence?",
+      "points": [
+        "Distinguish primary motives, learned social motives, and intrinsic and extrinsic motivation. The same reward need not have equal value for every person or situation.",
+        "Content approaches examine needs and job features: Maslow, ERG and Herzberg offer different explanations. McGregor’s Theory X and Theory Y concern managerial assumptions rather than fixed types of employee.",
+        "Process accounts examine expectancy, perceived equity and feedback. Vroom distinguishes expectancy, instrumentality and valence. Porter–Lawler also connects effort, ability, role perceptions, performance, rewards and satisfaction.",
+        "Attribution examines explanations for outcomes; control approaches examine discrepancy between standards and feedback. Use the mechanism that fits the evidence rather than treating every theory as interchangeable."
+      ],
+      "example": "A worker values promotion but doubts that good performance affects selection. The problem is instrumentality; an expensive reward alone may not restore effort.",
+      "pitfall": "Motivation is not sufficient for performance when ability, resources or role clarity are missing.",
+      "terms": [
+        "expectancy",
+        "instrumentality",
+        "valence",
+        "equity",
+        "feedback"
+      ]
+    },
+    {
+      "title": "Morale, participation and productivity",
+      "question": "How can work arrangements and involvement support morale and productivity?",
+      "points": [
+        "Morale concerns confidence and shared attitudes towards working together; productivity concerns output relative to inputs. Neither is established by attendance or enthusiasm alone.",
+        "Alternative schedules include flexible hours, compressed weeks and shifts. Compare employee needs, coordination, workload and fatigue; a schedule that improves one person’s situation may inconvenience another.",
+        "Employee ownership can align interests, but a financial stake does not automatically provide meaningful influence. Quality circles bring employees together to analyse work problems and propose improvements.",
+        "Total quality management and high-involvement approaches connect participation with information, skills, decision authority and feedback. Evaluate both work outcomes and employee experience instead of assuming participation always succeeds."
+      ],
+      "example": "A quality circle studies recurring packing errors, tests a clearer checklist and reviews error rates alongside staff workload. Management must respond to the findings for participation to matter.",
+      "pitfall": "Participation without information, resources or real influence can become a symbolic exercise.",
+      "terms": [
+        "morale",
+        "flexible scheduling",
+        "quality circles",
+        "TQM",
+        "high involvement"
+      ]
+    }
+  ],
+  "MPCE-032": [
+    {
+      "title": "Human resource planning",
+      "question": "Explain the workforce planning cycle.",
+      "points": [
+        "Human resource planning relates future work requirements to the number and capabilities of people available. Begin with strategy and a current talent inventory.",
+        "Forecast demand and internal and external supply, identify gaps, develop actions and review results. Actions can include development, redeployment and recruitment.",
+        "Forecasts depend on assumptions about workload, productivity, turnover and conditions outside the organisation. Use scenarios and update evidence instead of presenting one estimate as certainty."
+      ],
+      "example": "A service adds evening hours. Estimate the required skills and coverage, examine current availability, then compare training and recruitment options.",
+      "pitfall": "Headcount alone cannot show whether the organisation has the skills needed.",
+      "terms": [
+        "demand",
+        "supply",
+        "talent inventory",
+        "gap analysis"
+      ]
+    },
+    {
+      "title": "Strategic HRM",
+      "question": "How should HR practices relate to business strategy?",
+      "points": [
+        "Strategic HRM connects staffing, development, rewards and work organisation with longer-term purposes. Internal consistency among practices matters as well as alignment with strategy.",
+        "Universalistic, strategic-fit, configurational and resource-based perspectives offer different explanations of how HR contributes. Compare their assumptions rather than treating them as synonyms.",
+        "Benchmarking can reveal alternatives, but practices must be evaluated against local needs, resources and outcomes. Strategic flexibility helps when conditions change."
+      ],
+      "example": "An innovation strategy needs time to learn and share information. Evaluate whether individual short-term output targets support or contradict that aim.",
+      "pitfall": "Copying a successful company's HR policy does not demonstrate that it will fit another organisation.",
+      "terms": [
+        "strategic fit",
+        "internal consistency",
+        "resource-based view",
+        "benchmarking"
+      ]
+    },
+    {
+      "title": "People and short-term planning",
+      "question": "How do individual differences and work arrangements affect HR planning?",
+      "points": [
+        "Personality, attitudes, perception and psychological contracts influence workplace behaviour, but behaviour also depends on the situation. Person–job fit concerns the match between job demands and relevant characteristics.",
+        "Short-term planning can involve scheduling, recruitment, job sharing, part-time arrangements and other ways of meeting immediate demand. Consider coordination and employee experience alongside coverage.",
+        "Distinguish constructive performance from dysfunctional behaviour and investigate conditions before drawing conclusions about a person. Trait frameworks describe tendencies, not destiny."
+      ],
+      "example": "Job sharing fills required hours only if handoffs preserve information and both people understand responsibilities. Connect a staffing solution to its people and coordination requirements.",
+      "pitfall": "A personality label is not a sufficient basis for predicting an individual's performance.",
+      "terms": [
+        "person–job fit",
+        "attitudes",
+        "perception",
+        "flexibility"
+      ]
+    },
+    {
+      "title": "Short-term HR programmes and evaluation",
+      "question": "How should a short-term HR programme be planned and evaluated?",
+      "points": [
+        "Specify the need, the intended participants, objectives, resources, activities and timescale. Separate what a programme delivers from the outcomes it is intended to change.",
+        "Choose indicators before implementation and establish a baseline when possible. Use feedback to adjust the programme rather than waiting until the end.",
+        "Interpret results alongside costs, participation and contextual changes. An improvement after a programme may have several causes, so explain the limits of attribution."
+      ],
+      "example": "An induction programme aims to reduce errors among new staff. Measure relevant error rates and opportunities for error, not just attendance at the session.",
+      "pitfall": "Attendance and participant satisfaction are not equivalent to learning or improved work outcomes.",
+      "terms": [
+        "objectives",
+        "baseline",
+        "process evaluation",
+        "outcome"
+      ]
+    },
+    {
+      "title": "Functions of HRM",
+      "question": "Distinguish HRM, HRD and HR planning.",
+      "points": [
+        "HRM coordinates the policies and practices through which people enter, work within and leave an organisation. Functions include staffing, development, performance processes, rewards and employee relations.",
+        "HRD focuses on developing capabilities and opportunities for growth; HR planning anticipates requirements and availability. The three overlap but answer different questions.",
+        "Evaluate HR practices against organisational purposes and the quality of working life. A coherent approach connects administrative processes with people and strategic needs."
+      ],
+      "example": "Recruiting for a role is an HRM activity; preparing existing staff for future roles illustrates HRD; estimating future skill shortages illustrates planning.",
+      "pitfall": "HRD is broader than a training calendar, and HRM is broader than payroll administration.",
+      "terms": [
+        "staffing",
+        "development",
+        "employee relations",
+        "capability"
+      ]
+    },
+    {
+      "title": "Training and development",
+      "question": "Describe the training cycle and the conditions for transfer.",
+      "points": [
+        "Training targets learning relevant to work; development may prepare people for broader or future responsibilities. Needs analysis examines organisation, task and person requirements.",
+        "Set learning objectives, choose methods, provide practice and feedback, and evaluate results. Demonstration, simulation, discussion and on-the-job practice serve different learning goals.",
+        "Transfer requires opportunity, support and alignment with real work. Distinguish reaction, learning, behaviour and organisational outcomes when evaluating a programme."
+      ],
+      "example": "A workshop teaches a new interview method, but managers lack time to use it. Explain why positive course ratings do not establish transfer to work.",
+      "pitfall": "Not every performance gap is a training need; missing resources or conflicting incentives may be the main cause.",
+      "terms": [
+        "needs analysis",
+        "practice",
+        "feedback",
+        "transfer"
+      ]
+    },
+    {
+      "title": "Diversity and multicultural factors",
+      "question": "Compare individual and organisational approaches to managing diversity.",
+      "points": [
+        "Workforce diversity includes differences in experience, background, identity and perspective. Inclusion concerns whether people can participate and contribute meaningfully.",
+        "Individual approaches can include reflection, listening and intercultural learning. Organisational approaches address recruitment, accessibility, work practices, feedback and accountability.",
+        "Assess the actual experience and outcomes of policies. Training alone may have limited effects when informal norms or organisational processes continue to exclude people."
+      ],
+      "example": "A team introduces accessible meeting materials and rotates speaking opportunities. Explain how changes to participation differ from a statement that diversity is valued.",
+      "pitfall": "Avoid treating members of a cultural group as identical or assuming numerical representation alone establishes inclusion.",
+      "terms": [
+        "diversity",
+        "inclusion",
+        "accessibility",
+        "participation"
+      ]
+    },
+    {
+      "title": "Globalisation and HRM",
+      "question": "Explain how globalisation affects HR decisions.",
+      "points": [
+        "Globalisation connects work, labour markets and organisations across borders. HR must consider changing skill demands, mobility, communication and differing institutional contexts.",
+        "International operations raise questions about standardising practices versus adapting them to local conditions. Technology can enable coordination while creating new demands for skills and support.",
+        "Evaluate flexibility, learning and employee experience alongside efficiency. The prescribed discussion provides a conceptual framework, not an assumption that every economy or workplace changes in the same way."
+      ],
+      "example": "A multinational uses one performance form across offices. Examine whether the criteria, language and feedback process remain meaningful in each work context.",
+      "pitfall": "Globalisation does not eliminate local culture, institutions or differences in employment arrangements.",
+      "terms": [
+        "global integration",
+        "local adaptation",
+        "mobility",
+        "skill demand"
+      ]
+    },
+    {
+      "title": "Intellectual property in HRD",
+      "question": "Why does intellectual property matter to organisational learning?",
+      "points": [
+        "Intellectual property concerns creations and knowledge that may be subject to specific legal protections. The prescribed unit distinguishes forms such as copyright, patents and trademarks.",
+        "For HRD, consider how knowledge is created, documented, shared and used. Employees need clarity about permitted use of material, confidentiality and ownership arrangements.",
+        "Explain the educational concepts and organisational implications separately from current legal requirements. The older block is not a current legal reference; use authoritative current sources for a real decision."
+      ],
+      "example": "A training team wants to reuse an external diagram. Identify the need to check permission or licence terms and to distinguish citation from permission to reproduce.",
+      "pitfall": "Giving credit does not automatically grant reproduction rights, and ideas and particular expressions are not interchangeable concepts.",
+      "terms": [
+        "intellectual property",
+        "licence",
+        "knowledge sharing",
+        "attribution"
+      ]
+    },
+    {
+      "title": "Labour law as an HR context",
+      "question": "Explain the role of labour standards in HRM at a conceptual level.",
+      "points": [
+        "The prescribed unit introduces rules and standards that shape employment relations, conditions of work and the responsibilities of organisations. Domestic law and international instruments operate through different mechanisms.",
+        "Study the purposes of protections, institutions and implementation rather than memorising an old provision as if it were current. Distinguish an international standard from its domestic legal effect.",
+        "For coursework, connect the framework to fair and consistent HR processes. Actual compliance requires current authoritative sources and attention to the relevant jurisdiction."
+      ],
+      "example": "A policy review asks whether working-time arrangements meet applicable requirements. Identify the need for current law and the relevant employment context before drawing a conclusion.",
+      "pitfall": "The publication date of a textbook does not establish that every legal provision it describes is still in force.",
+      "terms": [
+        "labour standards",
+        "employment relations",
+        "jurisdiction",
+        "implementation"
+      ]
+    },
+    {
+      "title": "Workplace violence and harassment",
+      "question": "Discuss workplace violence and harassment as organisational concerns.",
+      "points": [
+        "The source discusses harmful workplace conduct, its forms and its consequences for people and organisations. Physical, verbal and psychological forms can affect safety, participation and trust.",
+        "An organisational analysis examines prevention, reporting channels, responsible response and the conditions that allow harmful behaviour to continue. Do not reduce the issue to interpersonal dislike.",
+        "Distinguish a conceptual account from current legal definitions and procedures. Refer to current authoritative requirements when applying the material to an actual workplace."
+      ],
+      "example": "Repeated intimidation leads employees to avoid reporting errors. Analyse consequences for wellbeing, communication and organisational learning, and the need for a credible reporting process.",
+      "pitfall": "A policy document alone does not demonstrate effective prevention or a trustworthy response.",
+      "terms": [
+        "prevention",
+        "reporting",
+        "psychological safety",
+        "organisational response"
+      ]
+    },
+    {
+      "title": "Human rights and work",
+      "question": "How can human rights concepts inform HR practice?",
+      "points": [
+        "The unit connects dignity and rights with organisational treatment of people. Equality, respectful treatment and opportunities to raise concerns provide a conceptual basis for examining practices.",
+        "Analyse both formal policy and everyday experience. A process may appear neutral while producing barriers for particular groups, so examine access, participation and outcomes.",
+        "For a real legal question, identify current authoritative instruments and jurisdiction rather than relying on this historical study block. Educational analysis should make its evidential limits clear."
+      ],
+      "example": "An application process is available in only one inaccessible format. Explain how examining practical access can reveal a barrier overlooked by a general equality statement.",
+      "pitfall": "Do not equate every unfair experience with a proven legal violation without the relevant facts and current standards.",
+      "terms": [
+        "dignity",
+        "equality",
+        "access",
+        "accountability"
+      ]
+    },
+    {
+      "title": "HR planning and social responsibility",
+      "question": "Connect HR planning objectives with corporate social responsibility.",
+      "points": [
+        "HR planning aims to anticipate requirements and coordinate actions over a defined horizon. Clear scope, reliable information and review arrangements improve its usefulness.",
+        "Social responsibility widens attention to the effects of organisational decisions on employees, communities and other stakeholders. It can shape how staffing and development choices are evaluated.",
+        "Discuss trade-offs openly: a plan may meet immediate cost targets while weakening capability or trust. Link stated responsibilities to observable practices."
+      ],
+      "example": "An organisation introduces new technology and plans retraining alongside staffing changes. Explain how capability planning and responsibility to affected people intersect.",
+      "pitfall": "A social-responsibility statement is not evidence that a particular workforce decision achieves its stated aims.",
+      "terms": [
+        "planning horizon",
+        "stakeholders",
+        "capability",
+        "responsibility"
+      ]
+    },
+    {
+      "title": "Business and operational strategies",
+      "question": "Explain the alignment of strategy and HR practices.",
+      "points": [
+        "Business strategy sets direction; operational plans specify how resources and activities will achieve it. HR translates these choices into capability, staffing and development requirements.",
+        "Identify strategic objectives, determine required behaviours and skills, review existing practices, design aligned actions and monitor outcomes. Technology and innovation change both work and the capabilities needed.",
+        "Alignment should remain open to feedback. A coherent plan can still rest on incorrect assumptions, so distinguish consistency from effectiveness."
+      ],
+      "example": "A service promises faster response times. Examine staffing, workflow, training and measures together rather than simply asking employees to work faster.",
+      "pitfall": "A technology purchase is not itself a people-development strategy.",
+      "terms": [
+        "strategic objective",
+        "operational plan",
+        "alignment",
+        "feedback"
+      ]
+    },
+    {
+      "title": "Retention, competencies and appraisal",
+      "question": "Relate competency mapping and performance appraisal to retention.",
+      "points": [
+        "Competency mapping identifies the knowledge, skills and relevant behaviours associated with roles. It should be grounded in the work rather than vague desirable traits.",
+        "Performance appraisal compares evidence with clear criteria and supports feedback and development. Methods differ, and ratings can be affected by bias, incomplete observation and unclear standards.",
+        "Retention depends on multiple conditions, including opportunities, relationships, fairness and alternatives. Use appraisal and development as part of a coherent approach, not as guarantees that people will stay."
+      ],
+      "example": "A role requires careful client handoffs. Define observable behaviours, gather relevant evidence and agree development actions instead of giving a global 'good attitude' rating.",
+      "pitfall": "A high appraisal score is not the same as readiness for every future role.",
+      "terms": [
+        "competency",
+        "behavioural evidence",
+        "appraisal bias",
+        "retention"
+      ]
+    },
+    {
+      "title": "Investment in development",
+      "question": "Distinguish coaching, mentoring and counselling in HRD.",
+      "points": [
+        "Development investment should relate to identified needs, expected benefits, costs and opportunities to apply learning. Consider both immediate and longer-term capability.",
+        "Coaching commonly supports specific performance or development goals; mentoring draws on a developmental relationship and experience; counselling addresses concerns through an appropriate helping relationship.",
+        "Clarify purpose, competence, boundaries and confidentiality before choosing an approach. Evaluate outcomes without assuming that every concern should be handled by a line manager."
+      ],
+      "example": "A new manager needs feedback on delegation and guidance on career choices. Explain how coaching and mentoring may address different needs.",
+      "pitfall": "Do not use counselling as a label for giving unsolicited instructions or as a substitute for addressing harmful work conditions.",
+      "terms": [
+        "development investment",
+        "coaching",
+        "mentoring",
+        "boundaries"
+      ]
+    }
+  ],
+  "MPCE-033": [
+    {
+      "title": "Introduction to OD",
+      "question": "Define organisational development and explain its purpose.",
+      "points": [
+        "OD is a planned, evidence-informed process of improving organisational functioning and the capacity to manage change. It connects organisational effectiveness with how people work together.",
+        "It typically involves diagnosis, participation, action and evaluation rather than an isolated event. Culture and relationships influence whether a formal change becomes everyday practice.",
+        "Distinguish OD from any change that happens in an organisation. A new structure alone does not demonstrate a developmental process or a beneficial outcome."
+      ],
+      "example": "A service investigates repeated handoff failures with staff, pilots a new coordination process and reviews results. Explain why the diagnosis–action–learning cycle matters.",
+      "pitfall": "Calling a restructuring 'OD' does not establish that participation, diagnosis or evaluation occurred.",
+      "terms": [
+        "planned change",
+        "effectiveness",
+        "participation",
+        "learning"
+      ]
+    },
+    {
+      "title": "Foundations and values of OD",
+      "question": "Explain the values and open-system assumptions underlying OD.",
+      "points": [
+        "OD draws on behavioural science and treats organisations as open, adaptive systems. Changes in one part may affect relationships and outcomes elsewhere.",
+        "Participation, respect, inquiry and collaboration shape how problems are defined and addressed. The practitioner helps develop capacity rather than simply imposing a preferred technique.",
+        "A cycle of identifying problems, planning action, intervening and evaluating supports learning. Values should be examined in actual processes, including whose views are represented."
+      ],
+      "example": "A consultant interviews several occupational groups before choosing an intervention. Explain how this supports a system view and avoids defining the problem solely from one manager's perspective.",
+      "pitfall": "Consultation does not become participatory merely because staff receive a survey.",
+      "terms": [
+        "open system",
+        "behavioural science",
+        "participation",
+        "capacity"
+      ]
+    },
+    {
+      "title": "Historical and global framework",
+      "question": "Why does the history and context of OD matter?",
+      "points": [
+        "OD developed through traditions including group learning, survey feedback and action research. These traditions connect behavioural evidence with deliberate organisational change.",
+        "International and multinational settings raise questions about shared direction and local differences. Practices carry assumptions about authority, participation and communication.",
+        "Explain adaptation to context rather than treating one model as culturally universal. A method's origin helps identify both its contribution and its limitations."
+      ],
+      "example": "An intervention expects open disagreement with managers. Examine whether local work relationships permit this and what alternative ways of gathering views might be needed.",
+      "pitfall": "Global orientation does not mean ignoring local institutional and cultural conditions.",
+      "terms": [
+        "survey feedback",
+        "action research",
+        "global orientation",
+        "context"
+      ]
+    },
+    {
+      "title": "First- and second-order change",
+      "question": "Distinguish first-order from second-order change and relate them to action research.",
+      "points": [
+        "First-order change adjusts practices within an existing framework; second-order change alters more fundamental assumptions, relationships or ways of organising.",
+        "Action research links inquiry and action through diagnosis, feedback, planning, intervention and renewed evaluation. Participants contribute to understanding and changing their situation.",
+        "The distinction depends on the depth of change, not its publicity or budget. Team building, job design and process consultation can serve different purposes in different contexts."
+      ],
+      "example": "Changing a report template differs from moving decision authority to self-managing teams. Explain which underlying assumptions and relationships are retained or changed.",
+      "pitfall": "A large project is not automatically second-order change, and small changes can have substantial effects.",
+      "terms": [
+        "incremental change",
+        "transformational change",
+        "action research",
+        "feedback"
+      ]
+    },
+    {
+      "title": "Participation and empowerment",
+      "question": "Distinguish participation from empowerment.",
+      "points": [
+        "Participation gives people involvement in decisions affecting their work. Empowerment also concerns meaningful authority, resources, information and capacity to act.",
+        "Both require credible processes and clarity about what can be influenced. Managers may support them by sharing information, developing skills and clarifying accountability.",
+        "Evaluate actual decision rights and outcomes. Inviting suggestions without any route to influence may produce frustration rather than ownership."
+      ],
+      "example": "A team is asked for ideas but must seek permission for every minor adjustment. Explain why consultation alone does not demonstrate empowerment.",
+      "pitfall": "Empowerment is not abandoning employees without support or giving responsibility without authority.",
+      "terms": [
+        "voice",
+        "decision rights",
+        "resources",
+        "accountability"
+      ]
+    },
+    {
+      "title": "Teams and teamwork",
+      "question": "Explain team development and conditions for effective teamwork.",
+      "points": [
+        "Teams involve shared purposes and interdependent work. Common development accounts describe forming, conflict, norm development and increasingly coordinated performance.",
+        "Team types and activities vary with the task. Clear goals, relevant skills, communication and constructive handling of disagreement support effectiveness.",
+        "Development is not necessarily linear; changes in membership or task may require renewed negotiation. Assess both outcomes and the team's ability to work together over time."
+      ],
+      "example": "A team performs well until a new specialist joins and responsibilities overlap. Explain why role negotiation may need to recur rather than treating the conflict as proof of permanent failure.",
+      "pitfall": "A team-development sequence is a framework, not a timetable every team must follow.",
+      "terms": [
+        "interdependence",
+        "norms",
+        "role negotiation",
+        "team development"
+      ]
+    },
+    {
+      "title": "Parallel learning structures",
+      "question": "What are parallel learning structures and how do they support change?",
+      "points": [
+        "Parallel learning structures create spaces alongside routine hierarchy for inquiry, experimentation and shared learning. They allow people to examine issues that everyday routines may suppress.",
+        "Shared interests, community and practice connect participants, while systems thinking and reflection on mental models support learning.",
+        "The structure needs a route back into ordinary work through sponsorship, communication and implementation. Otherwise learning remains separate from decisions."
+      ],
+      "example": "A cross-functional learning group tests a better handoff process outside normal reporting routines, then brings evidence to the teams responsible for implementation.",
+      "pitfall": "A discussion group with no influence on work is not enough to establish organisational learning.",
+      "terms": [
+        "parallel structure",
+        "experimentation",
+        "mental models",
+        "systems thinking"
+      ]
+    },
+    {
+      "title": "Normative re-educative change",
+      "question": "Compare normative re-educative change with rational-empirical and power-coercive strategies.",
+      "points": [
+        "A rational-empirical strategy emphasises information and reasoned advantage. A power-coercive strategy relies on authority or pressure to secure compliance.",
+        "A normative re-educative strategy focuses on shared norms, values and relationships, using participation and learning to change accepted ways of acting.",
+        "Select and evaluate strategies in context, considering power, trust, urgency and the nature of resistance. Changes in stated beliefs need support in routines and incentives."
+      ],
+      "example": "To improve reporting of mistakes, a team jointly examines blame norms and practises constructive responses. Explain why information about a new reporting form alone may be insufficient.",
+      "pitfall": "Re-education should not be treated as a euphemism for manipulating people into accepting a predetermined decision.",
+      "terms": [
+        "norms",
+        "values",
+        "participative learning",
+        "resistance"
+      ]
+    },
+    {
+      "title": "The OD process",
+      "question": "Explain the components of an OD process.",
+      "points": [
+        "Initial diagnosis identifies a concern and establishes a basis for inquiry. Data collection and feedback develop a shared understanding of the situation.",
+        "Participants select and design interventions, plan action, implement changes and evaluate outcomes. Team and intergroup work may be part of the response when the diagnosis supports it.",
+        "Follow-up examines whether changes endure and whether new problems appear. The process is iterative: evidence can revise both the intervention and the original problem definition."
+      ],
+      "example": "A survey suggests low trust, but interviews reveal conflicting targets between teams. Show how new evidence should reshape intervention choice.",
+      "pitfall": "Do not choose a favourite intervention before understanding the problem.",
+      "terms": [
+        "diagnosis",
+        "feedback",
+        "action planning",
+        "follow-up"
+      ]
+    },
+    {
+      "title": "Organisational diagnosis",
+      "question": "Explain diagnosis and Weisbord's six-box framework.",
+      "points": [
+        "Diagnosis systematically examines organisational functioning rather than only visible symptoms. Entry, data collection and feedback establish scope, evidence and interpretation.",
+        "Weisbord's six boxes direct attention to purposes, structure, relationships, rewards, leadership and helpful mechanisms. Examine fit among them and their relation to the environment.",
+        "Use multiple sources such as interviews, observations, documents and surveys. Protect interpretation from one-sided data and distinguish an explanatory hypothesis from a demonstrated cause."
+      ],
+      "example": "Staff are rewarded for individual speed while the stated purpose requires careful collaboration. Use the purposes, rewards and relationships boxes to identify a possible mismatch.",
+      "pitfall": "The six boxes organise inquiry; filling six headings is not itself a validated diagnosis.",
+      "terms": [
+        "purposes",
+        "structure",
+        "rewards",
+        "helpful mechanisms"
+      ]
+    },
+    {
+      "title": "Models for managing change",
+      "question": "Compare Lewin's change model with diagnostic models.",
+      "points": [
+        "Lewin's unfreezing, changing and refreezing account highlights readiness, movement and stabilisation of new practices. Force-field analysis considers forces supporting and restraining change.",
+        "Kotter offers a more detailed implementation sequence, while Weisbord's six-box model organises diagnosis. They serve different purposes rather than being interchangeable step lists.",
+        "Connect the model to a real process, and evaluate its limits in continuous or uncertain change. Stabilisation can mean supporting a new practice without assuming the organisation will never change again."
+      ],
+      "example": "A team pilots a new review process and changes incentives to sustain it. Explain preparation, experimentation and institutional support using Lewin's terms.",
+      "pitfall": "Refreezing does not require permanent rigidity, and resistance may signal a valid concern.",
+      "terms": [
+        "unfreezing",
+        "change",
+        "refreezing",
+        "force field"
+      ]
+    },
+    {
+      "title": "Programme evaluation",
+      "question": "Compare evaluation frameworks used in OD.",
+      "points": [
+        "Evaluation asks how a programme is implemented and what it achieves relative to its aims. Specify stakeholders, questions, evidence and decision uses.",
+        "Kirkpatrick distinguishes reaction, learning, behaviour and results. CIPP examines context, input, process and product; CIRO examines context, input, reaction and outcome. ROI approaches add economic comparison with explicit assumptions.",
+        "Choose a framework suited to the question and available evidence. Positive reactions do not establish learning, and outcome changes require cautious causal interpretation."
+      ],
+      "example": "Participants praise a leadership workshop, but follow-up finds no change in team practices. Distinguish reaction from behaviour and investigate transfer conditions.",
+      "pitfall": "A monetary estimate of benefit is not automatically a credible causal estimate of programme impact.",
+      "terms": [
+        "Kirkpatrick",
+        "CIPP",
+        "CIRO",
+        "process evaluation"
+      ]
+    },
+    {
+      "title": "OD interventions",
+      "question": "Define an OD intervention and explain factors affecting its selection.",
+      "points": [
+        "An intervention is a planned activity intended to improve functioning in relation to a diagnosed need. Human-process, technostructural and HR-related approaches target different mechanisms.",
+        "Readiness, capability, culture, resources, the change agent's competence and the level of the problem influence suitability.",
+        "State the expected mechanism, needed participation and criteria for success. Consider how one intervention interacts with other work arrangements."
+      ],
+      "example": "A communication workshop will have limited value if employees lack access to essential information systems. Match the response to both human and structural causes.",
+      "pitfall": "An intervention's popularity is not evidence that it fits the diagnosed need.",
+      "terms": [
+        "readiness",
+        "capability",
+        "human process",
+        "technostructural"
+      ]
+    },
+    {
+      "title": "Designing and organising interventions",
+      "question": "How should an OD intervention be designed?",
+      "points": [
+        "Translate diagnosis into clear objectives and a theory of how the proposed activity will create change. Identify participants, roles, resources and dependencies.",
+        "Choose activities and sequencing, establish communication and feedback, and anticipate implementation constraints. Build evaluation into the design.",
+        "Review whether the intervention is feasible, consistent with values and capable of being sustained. Adapt when evidence contradicts initial assumptions."
+      ],
+      "example": "Before introducing peer feedback, clarify its purpose, train participants, pilot the process and specify how concerns will be addressed.",
+      "pitfall": "A detailed schedule is not a substitute for an explanation of why the activity should work.",
+      "terms": [
+        "intervention design",
+        "mechanism",
+        "feasibility",
+        "evaluation"
+      ]
+    },
+    {
+      "title": "Interventions by target level",
+      "question": "Compare individual, group, intergroup and whole-organisation interventions.",
+      "points": [
+        "Individual interventions may address skills or roles; group interventions address coordinated work; intergroup interventions address boundaries and dependencies.",
+        "Whole-organisation approaches may examine strategy, structure, culture, sociotechnical design or quality of working life. Survey feedback and appreciative inquiry use different starting points for collective learning.",
+        "Choose the target level from the diagnosis, then consider spillover to other levels. Sociotechnical approaches seek a workable relationship between social and technical arrangements."
+      ],
+      "example": "Recurring delays at departmental boundaries suggest an intergroup coordination issue rather than separate time-management training for every employee.",
+      "pitfall": "Individual development cannot by itself repair an incompatible organisational structure.",
+      "terms": [
+        "target level",
+        "sociotechnical systems",
+        "survey feedback",
+        "intergroup"
+      ]
+    },
+    {
+      "title": "Human-process interventions",
+      "question": "Explain human-process interventions and distinguish coaching, mentoring and process consultation.",
+      "points": [
+        "Human-process interventions examine communication, roles, relationships and collective problem solving. Role analysis, responsibility charting and team building can clarify how work is coordinated.",
+        "Process consultation helps a group understand and improve its own processes. Coaching focuses on development goals; mentoring offers a broader developmental relationship; training builds identified capabilities.",
+        "Select methods based on evidence and participant needs, clarify boundaries and evaluate changes in work. Intergroup approaches may be needed when the issue crosses team boundaries."
+      ],
+      "example": "A meeting repeatedly ends without decisions. A process consultant helps the group observe participation, decision rules and follow-through rather than simply delivering a motivational speech.",
+      "pitfall": "A facilitator taking every decision for the group can undermine the capacity-building purpose of the intervention.",
+      "terms": [
+        "process consultation",
+        "role analysis",
+        "responsibility charting",
+        "coaching"
+      ]
+    }
+  ]
+}

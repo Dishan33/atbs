@@ -1,0 +1,315 @@
+{
+  "MPCE-046": [
+    {
+      "title": "Foundations and scope of positive psychology",
+      "question": "Explain positive psychology and compare its first and second waves.",
+      "points": [
+        "Positive psychology studies the conditions and strengths associated with wellbeing and flourishing at individual, relationship and institutional levels. Its scientific task is to define constructs and evaluate evidence, rather than promise permanent happiness.",
+        "Seligman’s PERMA framework distinguishes positive emotion, engagement, relationships, meaning and accomplishment. These dimensions broaden the account beyond pleasure and provide questions for research and application.",
+        "The second-wave discussion associated with Wong includes suffering, meaning and the interaction of positive and negative experience. Emotions have functions in context; calling an emotion negative does not establish that it is useless.",
+        "Connect positive psychology with developmental, social and health psychology. Compare how each defines an outcome, and consider cultural meaning and material conditions when interpreting findings."
+      ],
+      "example": "A student enjoys a celebration but also finds a demanding research project meaningful. Use the two experiences to distinguish pleasant emotion from the wider dimensions of wellbeing.",
+      "pitfall": "Do not equate flourishing with constant cheerfulness or treat a strengths approach as a replacement for understanding distress.",
+      "terms": [
+        "PERMA",
+        "flourishing",
+        "meaning",
+        "second wave"
+      ]
+    },
+    {
+      "title": "Research methods and assessment",
+      "question": "How should a positive-psychology claim be investigated and measured?",
+      "points": [
+        "Begin with a question and an operational definition: specify how a construct such as gratitude or wellbeing will be observed. Choose a design to fit the question, not the result you hope to obtain.",
+        "Descriptive studies characterise a phenomenon; correlational studies examine relationships; explanatory studies investigate why a relationship occurs; exploratory studies investigate a less understood issue. Causal conclusions require more than a correlation.",
+        "Quantitative measures, interviews, observations and mixed methods answer different questions. Assess reliability, validity, sampling and cultural suitability; a consistent questionnaire is not automatically a valid measure of the intended construct.",
+        "Protect informed consent, voluntary participation, privacy and confidentiality. Explain withdrawal and foreseeable burdens. Evaluate intervention evidence using suitable comparisons and follow-up, rather than attributing every pre–post change to the intervention."
+      ],
+      "example": "To study a gratitude activity, define the outcome before collecting data, compare suitable groups and consider whether attention or expectations could explain a change.",
+      "pitfall": "A higher self-report score after an activity does not alone establish a causal effect or lasting improvement.",
+      "terms": [
+        "operational definition",
+        "validity",
+        "reliability",
+        "informed consent"
+      ]
+    },
+    {
+      "title": "Culture and perspectives on wellbeing",
+      "question": "Compare Western and Indian perspectives without treating either as uniform.",
+      "points": [
+        "The prescribed comparison examines ideas about self, knowledge, goals and wellbeing. Some Western accounts foreground individual achievement and subjective evaluation, while Indian traditions discussed in the unit emphasise interconnectedness, balance and spiritual development.",
+        "Use specific concepts instead of broad labels. The purusharthas concern dharma, artha, kama and moksha; the five-kosha account describes layers of human existence. Explain these as philosophical frameworks in their cultural setting.",
+        "Cultural assumptions affect what people value and how they interpret assessment questions. A scale developed in one setting may require translation, adaptation and fresh evidence before comparison across groups.",
+        "Compare similarities and differences in the role of strengths, ethical conduct and meaning. Distinguish a traditional account of a good life from an empirical claim about an intervention’s effects."
+      ],
+      "example": "Two participants may describe wellbeing through personal achievement and through meeting family obligations. An assessment should investigate both meanings rather than score one as inherently superior.",
+      "pitfall": "Neither “Eastern” nor “Western” describes every person or tradition; philosophical authority alone does not establish an experimental finding.",
+      "terms": [
+        "culture",
+        "interdependence",
+        "purusharthas",
+        "assessment equivalence"
+      ]
+    },
+    {
+      "title": "Interpersonal strengths and virtues",
+      "question": "Compare strengths frameworks and explain interpersonal strengths.",
+      "points": [
+        "Character strengths describe valued patterns of thinking, feeling and action. Distinguish strengths from acquired skills, talents, values and environmental resources; these concepts overlap without being identical.",
+        "The VIA framework organises 24 strengths under six virtues: wisdom, courage, humanity, justice, temperance and transcendence. CliftonStrengths groups talent themes, particularly in work, while the Search Institute’s 40 developmental assets include internal and external resources for young people.",
+        "Forgiveness, gratitude, kindness, compassion, altruism and empathy concern relationships in different ways. Empathy involves understanding another’s experience; compassionate concern can motivate helping; gratitude recognises a benefit and its source.",
+        "When comparing assessments, identify their purpose, population, method and limitations. Treat results as information to examine in context, not fixed labels or proof of moral worth."
+      ],
+      "example": "A team member understands a colleague’s frustration, offers help and later acknowledges help received. Separate empathy, kindness and gratitude within this example.",
+      "pitfall": "Forgiveness need not mean excusing harm, restoring trust or resuming an unsafe relationship.",
+      "terms": [
+        "VIA",
+        "virtues",
+        "gratitude",
+        "empathy",
+        "forgiveness"
+      ]
+    },
+    {
+      "title": "Intrapersonal strengths",
+      "question": "Explain growth mindset, grit, self-compassion and self-forgiveness.",
+      "points": [
+        "A fixed mindset treats ability as largely unchangeable; a growth mindset allows development through learning, strategies, feedback and support. A multicultural mindset includes openness to different perspectives and revising one’s assumptions.",
+        "Grit combines sustained interest and perseverance towards long-term goals. Discuss how it relates to effort and persistence while considering opportunity, resources and the value of changing an unsuitable goal.",
+        "Self-compassion combines self-kindness, recognition of common humanity and a balanced awareness of difficulty. It differs from dismissing mistakes or claiming superiority over others.",
+        "Self-forgiveness involves acknowledging responsibility while moving beyond persistent self-condemnation. Explain how accountability, repair and changed behaviour distinguish it from denial."
+      ],
+      "example": "After a failed presentation, a learner identifies a specific skill gap, requests feedback and makes a revised plan without defining their entire worth by that result.",
+      "pitfall": "Effort alone cannot remove every barrier; self-compassion and self-forgiveness do not erase responsibility.",
+      "terms": [
+        "growth mindset",
+        "grit",
+        "self-kindness",
+        "common humanity"
+      ]
+    },
+    {
+      "title": "Positive affect and emotions",
+      "question": "Explain the broaden-and-build theory and emotional regulation.",
+      "points": [
+        "Distinguish affect, emotion and mood. Emotions usually relate to an object or event, whereas a mood may be more diffuse; valence and arousal describe different aspects of affective experience.",
+        "Fredrickson’s broaden-and-build theory proposes that positive emotions can widen momentary thought–action possibilities. Repeated exploration and social interaction may help build resources that endure beyond the emotion itself.",
+        "Connect the proposed short-term broadening with later resources using an example and evidence. An association between positive affect and a resource does not by itself establish the direction of causation.",
+        "The unit considers emotion-focused coping, emotional intelligence, socioemotional selectivity and emotional storytelling. Compare their mechanisms and the contexts in which they may be useful, while allowing space for difficult emotions."
+      ],
+      "example": "Interest encourages a student to explore an unfamiliar topic and meet a study group; knowledge and relationships may remain after the initial enthusiasm fades.",
+      "pitfall": "The theory does not imply that unpleasant emotions should always be suppressed or that every positive feeling improves every task.",
+      "terms": [
+        "broaden-and-build",
+        "valence",
+        "arousal",
+        "emotion regulation"
+      ]
+    },
+    {
+      "title": "Happiness and models of wellbeing",
+      "question": "Compare major models of happiness and wellbeing.",
+      "points": [
+        "Hedonic wellbeing concerns pleasure and satisfaction; eudaimonic approaches emphasise meaning, growth and the use of capacities. Subjective wellbeing includes life satisfaction and the balance of positive and negative affect.",
+        "Ryff’s model distinguishes autonomy, environmental mastery, personal growth, positive relations, purpose in life and self-acceptance. Explain how these aspects extend beyond feeling good in a particular moment.",
+        "PERMA includes positive emotion, engagement, relationships, meaning and accomplishment. Keyes’ dual-continuum approach treats wellbeing and mental illness as distinct dimensions: absence of illness does not establish flourishing.",
+        "Consider the unit’s Indian perspectives, hedonic adaptation and interacting personal and contextual factors. Compare models by their definitions and measures rather than presenting a universal formula for happiness."
+      ],
+      "example": "A demanding voluntary role may involve tiredness alongside meaningful contribution and supportive relationships. Different wellbeing measures capture different parts of that experience.",
+      "pitfall": "Do not infer someone’s overall wellbeing or mental-health status from a cheerful appearance or one questionnaire score.",
+      "terms": [
+        "hedonic",
+        "eudaimonic",
+        "Ryff",
+        "PERMA",
+        "dual continuum"
+      ]
+    },
+    {
+      "title": "Self and related concepts",
+      "question": "Distinguish self-concept, self-esteem, self-efficacy and self-regulation.",
+      "points": [
+        "Self-concept concerns beliefs about who one is; self-esteem concerns evaluation of worth. Real and ideal self describe perceived current characteristics and desired characteristics, whose relationship can shape experience.",
+        "Self-efficacy concerns belief in one’s capability to carry out actions in a particular domain. It differs from general self-worth and from believing that an outcome will occur regardless of one’s action.",
+        "Bandura’s sources of efficacy include mastery experiences, observing others, social persuasion and interpretations of physiological and emotional states. Explain how credible feedback and achievable practice differ from unsupported reassurance.",
+        "Self-regulation involves setting goals, monitoring behaviour, comparing performance with standards and adjusting action. Culture and relationships influence self-understanding, so an entirely isolated account of the self is incomplete."
+      ],
+      "example": "A learner can value themselves while feeling unsure about statistical calculations. Successful guided practice may increase calculation-specific efficacy without changing every aspect of self-concept.",
+      "pitfall": "High self-esteem does not imply high capability or confidence for every task.",
+      "terms": [
+        "self-concept",
+        "self-esteem",
+        "self-efficacy",
+        "self-regulation"
+      ]
+    },
+    {
+      "title": "Resilience across systems",
+      "question": "Trace the four waves of resilience research and their implications.",
+      "points": [
+        "Resilience concerns positive adaptation in the context of significant adversity. Specify both the adversity and the outcome; coping with everyday inconvenience is not sufficient evidence of resilience under major threat.",
+        "The first wave identified protective characteristics and resources; the second investigated protective processes; the third studied interventions; the fourth examined interacting systems and levels. Use this sequence to explain the widening research focus.",
+        "The unit considers resilience as trait, process, skill and outcome. Distinguish these meanings when selecting a measure or interpreting findings. Risk and protective factors can accumulate and interact over time.",
+        "Assessment should attend to family, community, culture and institutions as well as the person. Longitudinal and mixed-method evidence can reveal changing adaptation that a single score misses."
+      ],
+      "example": "A worker adapting after a closure draws on skills, family support and accessible retraining. Analyse how resources and opportunities interact instead of attributing the outcome entirely to personality.",
+      "pitfall": "Resilience is not invulnerability or an obligation to recover quickly; successful adaptation in one domain may coexist with difficulty in another.",
+      "terms": [
+        "adversity",
+        "protective factors",
+        "four waves",
+        "systems"
+      ]
+    },
+    {
+      "title": "Optimism and hope",
+      "question": "Compare models of optimism with the agency and pathways account of hope.",
+      "points": [
+        "Dispositional optimism concerns general expectations of favourable outcomes. Learned optimism concerns explanatory style: how people interpret causes of setbacks across stability, scope and personal attribution.",
+        "Explain possible benefits through persistence, coping and goal pursuit, then discuss unrealistic optimism and neglect of risk. A useful expectation remains open to evidence and does not remove the need for preparation.",
+        "In Snyder’s account, hope includes valued goals, pathways for reaching them and agency to use those pathways. Alternative routes distinguish goal-directed hope from wishing that circumstances will change.",
+        "Discuss development and assessment separately from outcomes. Measures of optimism and hope capture related constructs, and their associations with wellbeing do not prove that either causes every desirable outcome."
+      ],
+      "example": "An applicant expects a workable future, identifies two training routes and revises the plan after rejection. Distinguish optimistic expectation from the pathways and agency elements of hope.",
+      "pitfall": "Optimism is not certainty of success, and adaptive explanations should not deny real responsibility or persistent barriers.",
+      "terms": [
+        "dispositional optimism",
+        "explanatory style",
+        "agency",
+        "pathways"
+      ]
+    },
+    {
+      "title": "Flow and mindfulness",
+      "question": "Compare flow, engagement and mindfulness.",
+      "points": [
+        "Flow is an absorbing experience associated with a fit between challenge and skill, clear goals and feedback. Action and awareness may merge and the sense of time may change. It is an experience during activity, rather than every form of sustained engagement.",
+        "Mindfulness involves attending to present experience with awareness and an accepting, non-judgemental orientation. Compare its attention to experience with the absorption of flow; the concepts are not interchangeable.",
+        "The unit discusses attention regulation, awareness and changes in how one relates to thoughts and emotions. When discussing benefits, specify the studied intervention, population, outcome and evidence rather than extending a finding to everyone.",
+        "Assessment examples include Flow State Scale II and work-related flow measures, alongside mindfulness measures. Distinguish everyday mindfulness from structured programmes such as MBSR and MBCT and from therapies incorporating mindfulness."
+      ],
+      "example": "A musician absorbed in rehearsal may lose track of time; someone attending openly to changing sensations is describing a different attentional process. Explain what evidence would distinguish them.",
+      "pitfall": "Being busy or distracted from a problem is not automatically flow, and mindfulness is not a guarantee of relaxation or a substitute for appropriate care.",
+      "terms": [
+        "flow",
+        "challenge–skill balance",
+        "present awareness",
+        "acceptance"
+      ]
+    },
+    {
+      "title": "Positive schooling and parenting",
+      "question": "How can positive psychology inform schooling and parenting?",
+      "points": [
+        "Positive schooling aims to support learning and wellbeing through a safe, inclusive climate and constructive relationships. The unit connects strengths, goals, motivation, hope and contribution with school practices.",
+        "Apply a model such as PERMA by specifying an activity and an intended outcome for each relevant dimension. Social and emotional learning includes recognising emotions, managing behaviour, relationships and responsible choices.",
+        "Positive parenting combines warmth, attention to strengths and consistent boundaries. Distinguish authoritative guidance from harsh authoritarian control and from an absence of limits.",
+        "Mindful parenting includes intentional attention to the child and awareness of one’s own reactions. Consider family resources and developmental needs, and evaluate actual experiences rather than relying on programme labels."
+      ],
+      "example": "A school introduces collaborative projects and regular feedback. Evaluate belonging, participation and learning alongside grades, and check whether pupils who need adaptations can take part.",
+      "pitfall": "A positive approach does not mean constant praise, ignoring difficult behaviour or treating academic performance as the only outcome.",
+      "terms": [
+        "school climate",
+        "PERMA",
+        "social-emotional learning",
+        "authoritative parenting"
+      ]
+    },
+    {
+      "title": "Relationships, family and ageing",
+      "question": "Connect relationship and family models with positive ageing.",
+      "points": [
+        "Sternberg’s triangular theory distinguishes intimacy, passion and decision/commitment. Combinations describe different forms of love. Adult attachment and friendship offer additional lenses on closeness, security and support.",
+        "The circumplex model examines family cohesion and flexibility, with communication supporting movement towards workable balance. Avoid assuming that maximum togetherness or unlimited flexibility is always beneficial.",
+        "Positive ageing concerns opportunities for wellbeing, meaning and participation across later life. Compare theories such as selective optimisation with compensation and socioemotional selectivity by explaining how goals and resources may change.",
+        "Applications include supportive relationships, meaningful activity and adapting goals or environments. Evaluate social conditions, accessibility and ageism alongside personal resources; do not define a valuable later life only by productivity or absence of illness."
+      ],
+      "example": "An older adult continues a valued activity with adapted equipment and fewer sessions. Explain selection of priorities, optimisation of resources and compensation for a constraint.",
+      "pitfall": "Ageing is diverse; neither a fixed stereotype of decline nor a demand to remain constantly active represents everyone.",
+      "terms": [
+        "intimacy",
+        "commitment",
+        "cohesion",
+        "flexibility",
+        "positive ageing"
+      ]
+    },
+    {
+      "title": "Positive psychology at work",
+      "question": "Explain psychological capital, engagement and workplace applications.",
+      "points": [
+        "Psychological capital combines hope, efficacy, resilience and optimism. The unit treats these resources as open to development. Distinguish this psychological resource from financial capital, knowledge or networks.",
+        "Meaningful work concerns the significance a person finds in work. Flow concerns absorbing experience; engagement involves energetic investment in work and is often described through vigour, dedication and absorption. The terms overlap but do not mean the same thing.",
+        "Workplace interventions can develop strengths, supportive feedback, realistic goals and constructive relationships. Specify who participates, what changes, how outcomes will be assessed and what comparison would strengthen the evaluation.",
+        "Work design, resources, fairness and support shape employee experience. Individual activities should be considered alongside these conditions. Use PCQ, work-related flow and engagement measures only with attention to their purpose, permissions and suitability."
+      ],
+      "example": "An organisation offers goal-planning sessions while also fixing unmanageable workloads. Separate the effects expected from psychological resources and from changing working conditions.",
+      "pitfall": "A wellbeing workshop is not evidence that unsafe demands or unfair practices have been addressed.",
+      "terms": [
+        "PsyCap",
+        "hope",
+        "efficacy",
+        "engagement",
+        "meaningful work"
+      ]
+    },
+    {
+      "title": "Stress management and post-traumatic growth",
+      "question": "Compare stress responses, resilience and post-traumatic growth.",
+      "points": [
+        "Stress involves demands and how they relate to perceived resources and coping. Distinguish a stressor, the appraisal of it and the response. Responses differ with context and over time.",
+        "The unit groups approaches around physical, cognitive, affective and behavioural processes and organisational conditions. Problem-focused coping addresses a demand; emotion-focused coping addresses the associated experience. Fit depends partly on what can be changed.",
+        "Post-traumatic growth refers to positive changes reported through struggling with highly challenging experiences, including relationships, possibilities, appreciation, personal strength or existential meaning. It differs from maintaining or regaining functioning, as discussed under resilience.",
+        "Growth and distress may coexist. Distinguish perceived change from independently demonstrated change and consider follow-up and comparison evidence. Present interventions as topics for academic evaluation rather than personalised treatment instructions."
+      ],
+      "example": "A fictional survivor reports changed priorities while still facing distress. Explain why the account might illustrate growth without proving complete recovery or implying that the event was beneficial.",
+      "pitfall": "Growth is neither inevitable nor required; absence of reported growth is not a personal failure.",
+      "terms": [
+        "appraisal",
+        "problem-focused coping",
+        "emotion-focused coping",
+        "post-traumatic growth"
+      ]
+    },
+    {
+      "title": "Yoga and meditation traditions",
+      "question": "Explain Ashtanga yoga and compare broad forms of meditation.",
+      "points": [
+        "The unit distinguishes yoga traditions and discusses Patanjali’s account within its philosophical setting. Avoid reducing yoga to posture alone or treating a spiritual claim as an automatically established scientific finding.",
+        "The eight limbs are yama, niyama, asana, pranayama, pratyahara, dharana, dhyana and samadhi. Explain their progression through ethical restraints, observances, posture, breath regulation, withdrawal of attention from external senses, concentration, meditation and absorption.",
+        "Compare focused-attention, open-awareness, mantra-based and compassion-oriented approaches by their attentional object and orientation. A broad term such as meditation covers practices that differ in aims and procedures.",
+        "Evaluate research by specifying the practice, training, comparison group, outcome and follow-up. The prescribed chapter discusses both benefits and cautions; do not generalise a finding into a promise of benefit or a self-treatment protocol."
+      ],
+      "example": "An essay compares focusing on one object with openly noticing changing experience. Describe their attentional differences without claiming that one is best for every person.",
+      "pitfall": "Yoga, mindfulness, relaxation and meditation are related terms with different meanings; do not use them as synonyms.",
+      "terms": [
+        "Ashtanga",
+        "yama",
+        "niyama",
+        "dharana",
+        "dhyana"
+      ]
+    },
+    {
+      "title": "Research directions and critical evaluation",
+      "question": "Evaluate the research directions described in the prescribed 2022 unit.",
+      "points": [
+        "Read “current trends” relative to the book’s 2022 publication, not as a claim about the latest research. The chapter traces movement from attention to strengths towards integrating positive and negative experience and broader social systems.",
+        "Second-wave principles include appraisal in context, co-valence, complementarity and evolution. Explain how the meaning of an experience can depend on context and contain both valued and difficult elements.",
+        "The unit proposes wider cultural inclusion, Indian psychological concepts, collective wellbeing and systemic perspectives. Discuss how these ideas would change a research question, sample or outcome rather than only naming them.",
+        "A critical agenda asks for precise constructs, appropriate measures, stronger causal designs, transparent reporting and attention to differences in outcomes. Claims about widespread benefit should be evaluated against sampling, comparison conditions and durability."
+      ],
+      "example": "A workplace study measures workload, relationships and resources alongside individual optimism. Explain how this expands a purely individual account of wellbeing.",
+      "pitfall": "A proposed future direction in a textbook is not evidence that later studies have already confirmed it.",
+      "terms": [
+        "second wave",
+        "co-valence",
+        "culture",
+        "systemic wellbeing"
+      ]
+    }
+  ]
+}

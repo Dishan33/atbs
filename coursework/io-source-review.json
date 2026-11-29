@@ -1,0 +1,34 @@
+{
+  "reviewedAt": "2026-10-16",
+  "course": "MPCE-031",
+  "block": 4,
+  "record": "https://egyankosh.ac.in/handle/123456789/78436",
+  "download": "https://egyankosh.ac.in/bitstream/123456789/78436/1/Block-4.pdf",
+  "path": "MPCE 031 - Organisational Behaviour/Blocks (PDFs)/Block-4.pdf",
+  "sha256": "b75f5bc53eb25014f619c9afdab2ed808ef544b475602ffc2a058fa93baf35bc",
+  "bytes": 101018135,
+  "pages": 82,
+  "units": [
+    {
+      "id": "b4u1",
+      "page": 7,
+      "title": "Learning processes and cognitive mapping"
+    },
+    {
+      "id": "b4u2",
+      "page": 25,
+      "title": "Behaviour management and implementation plans"
+    },
+    {
+      "id": "b4u3",
+      "page": 41,
+      "title": "Motivation in organisations"
+    },
+    {
+      "id": "b4u4",
+      "page": 60,
+      "title": "Morale, participation and productivity"
+    }
+  ],
+  "note": "Unmodified official scan; OCR contains spacing errors and the source includes repeated pages. PDF page numbers, not printed page numbers, are used for links."
+}

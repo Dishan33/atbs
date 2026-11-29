@@ -1,0 +1,144 @@
+{
+  "session": "dec-2025",
+  "reviewedAt": "2026-10-16",
+  "description": "Original question-specific revision plans to expand in your own words. These are not full-length model answers or official marking schemes. Consult the linked paper for exact wording and every subpart.",
+  "courses": {
+    "MPCE-046": [
+      {
+        "number": 1,
+        "parts": "20 marks; measurement frameworks and evaluation",
+        "steps": [
+          "Define character strengths and distinguish them from skills, talents and environmental resources. Explain why the intended purpose determines the assessment approach.",
+          "Describe the VIA classification: 24 strengths organised under six virtues. Explain signature strengths and how a profile can support reflection without assigning a fixed identity.",
+          "Compare CliftonStrengths talent themes with the Search Institute’s developmental assets. Explain their different focus and target populations; they are not interchangeable tests of the same construct.",
+          "Discuss self-report, context, reliability, validity and cultural suitability. Conclude with responsible interpretation, including response bias and the need to connect scores with behaviour."
+        ],
+        "example": "Contrast a youth-development assessment that includes external support with an adult strengths profile focused on patterns of action.",
+        "check": "A list of virtues alone does not answer a question about measurement. Do not reproduce proprietary test items or invent a score."
+      },
+      {
+        "number": 2,
+        "parts": "20 marks; concept and comparison of models",
+        "steps": [
+          "Distinguish hedonic and eudaimonic accounts. Introduce subjective wellbeing through life satisfaction and affect, and explain why momentary pleasure is only part of the question.",
+          "Explain Ryff’s six dimensions: autonomy, environmental mastery, personal growth, positive relationships, purpose in life and self-acceptance.",
+          "Present PERMA and Keyes’ dual-continuum account. Compare what each model includes and how the models separate wellbeing from absence of illness.",
+          "Use a single example to show differences among models, then discuss culture, measurement and hedonic adaptation. Develop each model rather than only expanding acronyms."
+        ],
+        "example": "A demanding community role may involve little immediate comfort but substantial purpose and connection.",
+        "check": "Compare models explicitly and keep philosophical conceptions distinct from evidence about measured outcomes."
+      },
+      {
+        "number": 3,
+        "parts": "Approaches 10 marks; benefits and risks 10 marks",
+        "steps": [
+          "Explain dispositional optimism as general favourable expectation and learned optimism through explanatory style. Discuss stability, scope and personal attribution when interpreting setbacks.",
+          "Connect plausible benefits with coping, persistence and goal pursuit. Distinguish an association with wellbeing from evidence of a causal effect.",
+          "Explain unrealistic optimism, underestimating threats and persisting with an unworkable goal. Contrast these risks with expectations that remain responsive to evidence.",
+          "Conclude by balancing preparation, responsibility and flexible goals. Give approximately equal attention to the two ten-mark parts."
+        ],
+        "example": "An applicant expects future opportunities while keeping alternative routes and revising a plan after feedback.",
+        "check": "Hope is related but does not replace the required explanation of optimism approaches."
+      },
+      {
+        "number": 4,
+        "parts": "10 marks; meaning, components and importance",
+        "steps": [
+          "Define self-compassion as a constructive response to personal difficulty or failure. Name self-kindness, common humanity and mindfulness.",
+          "Explain how each component differs from harsh self-judgement, isolation or becoming overwhelmed by a difficulty. Relate the components to a balanced response.",
+          "Discuss its proposed importance for responding to setbacks and learning, then distinguish compassion from avoidance of responsibility or complacency."
+        ],
+        "example": "A learner acknowledges a mistake, seeks feedback and revises the work without treating the mistake as their entire identity.",
+        "check": "Do not substitute a general discussion of self-esteem or self-forgiveness for the three components."
+      },
+      {
+        "number": 5,
+        "parts": "10 marks; theory, sequence and example",
+        "steps": [
+          "Name Fredrickson’s broaden-and-build account and explain the momentary widening of thought and action associated with positive emotion.",
+          "Trace how exploration and interaction can build intellectual, social or other resources over time. Distinguish the short-lived emotion from the resources that may persist.",
+          "Use an example to connect broadening and building, then note contextual limits and the role of evidence in testing the proposed sequence."
+        ],
+        "example": "Interest prompts exploration of a new subject and contact with peers, producing knowledge and relationships beyond that moment.",
+        "check": "Describing happiness in general leaves the theory’s proposed mechanism unexplained."
+      },
+      {
+        "number": 6,
+        "parts": "10 marks; four waves and four meanings",
+        "steps": [
+          "Trace the four research waves: identifying protective characteristics, investigating processes, designing interventions and examining interacting systems at multiple levels.",
+          "Distinguish resilience as a relatively enduring characteristic, a dynamic process, a capacity that can be developed and an observed adaptive outcome.",
+          "Explain why adversity, time and the chosen outcome must be specified. Include social and institutional resources alongside individual attributes."
+        ],
+        "example": "Adaptation after displacement may depend on personal skills, family relationships and access to services.",
+        "check": "The question asks for both the research waves and the trait/process/skill/outcome distinction; include both."
+      },
+      {
+        "number": 7,
+        "parts": "10 marks; benefits and evidential limits",
+        "steps": [
+          "Define mindfulness before organising the unit’s reported benefits across attention, emotional responding, relationships and wellbeing.",
+          "Explain proposed mechanisms such as attention regulation and a changed relationship to thoughts. Distinguish outcomes reported in a study from an explanation of how they arise.",
+          "Specify the programme and population when discussing evidence, and consider comparison groups, duration and variation in response."
+        ],
+        "example": "A study could test whether changes in attention help explain a change in reported stress rather than assuming that mechanism.",
+        "check": "Avoid claims that mindfulness benefits everyone, cures a condition or replaces appropriate care."
+      },
+      {
+        "number": 8,
+        "parts": "Engagement 4 marks; interventions 6 marks",
+        "steps": [
+          "Use the first part to define engagement and describe vigour, dedication and absorption. Distinguish engagement from satisfaction and from a short flow episode.",
+          "For the larger intervention part, explain strengths use, goal and pathways work, constructive feedback, supportive relationships or development of psychological capital.",
+          "Connect each chosen intervention to its intended process and outcome. Include work demands and resources, and describe how improvement would be evaluated."
+        ],
+        "example": "Pair strengths-based task discussion with a change to workload and assess engagement over time.",
+        "check": "Preserve the 4+6 split; enthusiasm should not be treated as evidence that working conditions are acceptable."
+      },
+      {
+        "number": 9,
+        "parts": "10 marks; research trends in the prescribed account",
+        "steps": [
+          "Locate the discussion in the prescribed 2022 text. Trace the move from an emphasis on positive traits to integrating difficult and positive experiences.",
+          "Explain second-wave ideas through appraisal in context, co-valence and complementarity; connect them to a broader rather than exclusively positive account of wellbeing.",
+          "Discuss cultural inclusion, Indian perspectives and attention to systems and collective wellbeing. State what these directions change in research questions, methods or outcomes."
+        ],
+        "example": "A study adds community resources and shared wellbeing to individual happiness measures.",
+        "check": "Do not present the 2022 chapter as a verified review of research published in 2026."
+      },
+      {
+        "number": 10,
+        "parts": "5 marks; concise ethical principles",
+        "steps": [
+          "Cover informed and voluntary consent, the right to withdraw, minimising harm and protecting confidentiality.",
+          "Explain responsible handling of information and honest reporting; describe an ethical issue in one brief research example.",
+          "Keep the note focused on research responsibilities rather than listing unrelated methods."
+        ],
+        "example": "A participant can decline an activity without penalty, and the report avoids identifying them.",
+        "check": "Anonymity and confidentiality are different: explain the protection the study actually provides."
+      },
+      {
+        "number": 11,
+        "parts": "5 marks; eight limbs and their meaning",
+        "steps": [
+          "Name yama, niyama, asana, pranayama, pratyahara, dharana, dhyana and samadhi in order.",
+          "Group them into ethical restraints and observances, posture and breath, withdrawal, concentration, meditation and absorption.",
+          "Explain that the eightfold account goes beyond physical postures; keep this a description of the tradition."
+        ],
+        "example": "Use dharana and dhyana to distinguish concentration from sustained meditation in the framework.",
+        "check": "A short note needs the names and brief meanings, not instructions for a physical or breathing routine."
+      },
+      {
+        "number": 12,
+        "parts": "5 marks; components and one combination",
+        "steps": [
+          "Identify intimacy, passion and decision/commitment as Sternberg’s three components.",
+          "Explain each briefly, then use a combination such as intimacy plus passion to illustrate romantic love.",
+          "Note that forms describe combinations and may change over time; avoid ranking people or relationships from one observation."
+        ],
+        "example": "Companionate love combines intimacy and commitment in the model.",
+        "check": "Do not replace the triangular theory with attachment styles or a list of relationship advice."
+      }
+    ]
+  }
+}

@@ -1,0 +1,902 @@
+{
+  "MPC-001": [
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 3,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPC-001.pdf",
+      "verifiedAt": "2026-09-28",
+      "sha256": "3c23a665967b67c3363407f38d21ad437a911b9366ef296fbc3608bbd863ce52",
+      "topics": [
+        [
+          1,
+          "Atkinson–Shiffrin processing model",
+          "b1u2"
+        ],
+        [
+          2,
+          "Areas studied in cognition",
+          "b1u1"
+        ],
+        [
+          3,
+          "Problem-solving methods and influences",
+          "b4u2"
+        ],
+        [
+          4,
+          "Triarchic account of intelligence",
+          "b2u2"
+        ],
+        [
+          5,
+          "Comparing memory stores",
+          "b1u4"
+        ],
+        [
+          6,
+          "Creative investment and confluence",
+          "b2u4"
+        ],
+        [
+          7,
+          "Disrupted speech",
+          "b3u4"
+        ],
+        [
+          8,
+          "Evaluating innate language capacity",
+          "b3u1"
+        ],
+        [
+          9,
+          "Insight and restructuring",
+          "b4u3"
+        ],
+        [
+          10,
+          "Stabilising a memory",
+          "b1u3"
+        ],
+        [
+          11,
+          "Categories of cognitive learning",
+          "b1u2"
+        ],
+        [
+          12,
+          "Intelligence in creative work",
+          "b2u4"
+        ]
+      ]
+    },
+    {
+      "topics": [
+        [
+          1,
+          "Origins and scope of cognitive psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "PASS and its evaluation",
+          "b2u1"
+        ],
+        [
+          3,
+          "Guilford's model",
+          "b2u2"
+        ],
+        [
+          4,
+          "Problem-solving techniques",
+          "b4u2"
+        ],
+        [
+          5,
+          "Memory stores",
+          "b1u4"
+        ],
+        [
+          6,
+          "IQ and Binet",
+          "b2u3"
+        ],
+        [
+          7,
+          "Production of language",
+          "b3u2"
+        ],
+        [
+          8,
+          "Bilingual language-system hypotheses",
+          "b3u3"
+        ],
+        [
+          9,
+          "Creative discovery",
+          "b2u4"
+        ],
+        [
+          10,
+          "Neural study of cognition",
+          "b1u3"
+        ],
+        [
+          11,
+          "Bloom's cognitive categories",
+          "b1u2"
+        ],
+        [
+          12,
+          "Acquired language impairment",
+          "b3u4"
+        ]
+      ],
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-001.pdf"
+    }
+  ],
+  "MPC-002": [
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPC-002.pdf",
+      "verifiedAt": "2026-09-28",
+      "sha256": "0a4e45f4b96848b41618ace2d2cd122a0cbcf8aa92c27c4c90c9cc5810388b44",
+      "topics": [
+        [
+          1,
+          "Growth, change and the lifespan perspective",
+          "b1u1"
+        ],
+        [
+          2,
+          "Adolescent adjustment challenges",
+          "b3u4"
+        ],
+        [
+          3,
+          "Psychosocial tasks in middle adulthood",
+          "b4u3"
+        ],
+        [
+          4,
+          "Family and peer influences on social development",
+          "b2u2"
+        ],
+        [
+          5,
+          "Adolescent thought in Piaget’s account",
+          "b3u2"
+        ],
+        [
+          6,
+          "Motor coordination and skill practice",
+          "b1u4"
+        ],
+        [
+          7,
+          "Recognising and supporting learning difficulties",
+          "b2u4"
+        ],
+        [
+          8,
+          "Challenges of later adulthood",
+          "b4u4"
+        ],
+        [
+          9,
+          "Infant relationships and social behaviour",
+          "b1u3"
+        ],
+        [
+          10,
+          "Children with exceptional needs",
+          "b2u4"
+        ],
+        [
+          11,
+          "Learning through action and sensation",
+          "b1u3"
+        ],
+        [
+          12,
+          "Methods for studying development",
+          "b1u1"
+        ]
+      ]
+    },
+    {
+      "topics": [
+        [
+          1,
+          "Development and infant environment",
+          "b1u1"
+        ],
+        [
+          2,
+          "Moral-development comparisons",
+          "b2u2"
+        ],
+        [
+          3,
+          "Adolescent reasoning",
+          "b3u2"
+        ],
+        [
+          4,
+          "Later-life psychosocial changes",
+          "b4u3"
+        ],
+        [
+          5,
+          "Adolescent risks and adjustment",
+          "b3u4"
+        ],
+        [
+          6,
+          "Learning needs and support",
+          "b2u4"
+        ],
+        [
+          7,
+          "Self-evaluation in adolescence",
+          "b3u3"
+        ],
+        [
+          8,
+          "Middle-adulthood tasks",
+          "b4u3"
+        ],
+        [
+          9,
+          "Adult family transitions",
+          "b4u3"
+        ],
+        [
+          10,
+          "Childhood physical growth",
+          "b1u4"
+        ],
+        [
+          11,
+          "Language rules and meaning",
+          "b1u4"
+        ],
+        [
+          12,
+          "Childhood emotions",
+          "b2u2"
+        ]
+      ],
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-002.pdf"
+    }
+  ],
+  "MPCE-031": [
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-031.pdf",
+      "verifiedAt": "2026-09-28",
+      "sha256": "4ef9b8b3c0ca7c9541a39d497424d242214e6800c1d70bcc896f4fe6e5db1210",
+      "topics": [
+        [
+          1,
+          "OB and the reach of organisational psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Expectancy, motivation and management",
+          "b2u3"
+        ],
+        [
+          3,
+          "Putting behaviour plans into practice",
+          "b4u2"
+        ],
+        [
+          4,
+          "Principles for managing workplace change",
+          "b3u2"
+        ],
+        [
+          5,
+          "Evaluating two OB models",
+          "b1u4"
+        ],
+        [
+          6,
+          "Satisfaction at work and its consequences",
+          "b2u1"
+        ],
+        [
+          7,
+          "Forms of organisational commitment",
+          "b2u4"
+        ],
+        [
+          8,
+          "Motivation, morale and output",
+          "b4u4"
+        ],
+        [
+          9,
+          "Resolving workplace conflict",
+          "b3u4"
+        ],
+        [
+          10,
+          "Why work motivation matters",
+          "b4u3"
+        ],
+        [
+          11,
+          "Representing thinking through maps",
+          "b4u1"
+        ],
+        [
+          12,
+          "Methods of team training",
+          "b3u3"
+        ]
+      ],
+      "readingReviewedAt": "2026-10-16"
+    },
+    {
+      "topics": [
+        [
+          1,
+          "Scope of the discipline",
+          "b1u1"
+        ],
+        [
+          2,
+          "Characteristics of OB",
+          "b1u2"
+        ],
+        [
+          3,
+          "Satisfaction outcomes",
+          "b2u1"
+        ],
+        [
+          4,
+          "Process motivation theories",
+          "b2u3"
+        ],
+        [
+          5,
+          "Historical development",
+          "b1u1"
+        ],
+        [
+          6,
+          "Commitment components",
+          "b2u4"
+        ],
+        [
+          7,
+          "Leadership factors",
+          "b3u1"
+        ],
+        [
+          8,
+          "Team-building conditions",
+          "b3u3"
+        ],
+        [
+          9,
+          "Reciprocal workplace expectations",
+          "b3u2"
+        ],
+        [
+          10,
+          "Workplace culture",
+          "b1u1"
+        ],
+        [
+          11,
+          "Higher-order needs",
+          "b2u3"
+        ],
+        [
+          12,
+          "Interpersonal conflict sources",
+          "b3u4"
+        ]
+      ],
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-031.pdf"
+    }
+  ],
+  "MPCE-032": [
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-032.pdf",
+      "verifiedAt": "2026-09-28",
+      "sha256": "a600809a4d6a6b2be9b7c4ef78f8dfdc480bd3fa97060defe80e535df8315740",
+      "topics": [
+        [
+          1,
+          "Forms of corporate responsibility",
+          "b4u1"
+        ],
+        [
+          2,
+          "Keeping employees in the organisation",
+          "b4u3"
+        ],
+        [
+          3,
+          "International labour instruments",
+          "b3u2"
+        ],
+        [
+          4,
+          "Management activities and principles",
+          "b2u1"
+        ],
+        [
+          5,
+          "Reducing workplace violence",
+          "b3u3"
+        ],
+        [
+          6,
+          "Consequences of discrimination",
+          "b3u3"
+        ],
+        [
+          7,
+          "The purpose of workforce planning",
+          "b1u1"
+        ],
+        [
+          8,
+          "Building an HRM approach",
+          "b1u2"
+        ],
+        [
+          9,
+          "Choices among HR practices",
+          "b1u2"
+        ],
+        [
+          10,
+          "Connecting HR with business direction",
+          "b4u2"
+        ],
+        [
+          11,
+          "Value of performance review",
+          "b4u3"
+        ],
+        [
+          12,
+          "Purposes of intellectual-property protection",
+          "b3u1"
+        ]
+      ]
+    },
+    {
+      "topics": [
+        [
+          1,
+          "HRM purposes and functions",
+          "b2u1"
+        ],
+        [
+          2,
+          "Personality at work",
+          "b1u3"
+        ],
+        [
+          3,
+          "Benefits of employee development",
+          "b2u2"
+        ],
+        [
+          4,
+          "Workplace violence and effects",
+          "b3u3"
+        ],
+        [
+          5,
+          "Management principles",
+          "b2u1"
+        ],
+        [
+          6,
+          "Approaches to diversity",
+          "b2u3"
+        ],
+        [
+          7,
+          "International labour instruments",
+          "b3u2"
+        ],
+        [
+          8,
+          "Planning significance",
+          "b1u1"
+        ],
+        [
+          9,
+          "Strategy alignment",
+          "b4u2"
+        ],
+        [
+          10,
+          "HR benchmarking",
+          "b1u2"
+        ],
+        [
+          11,
+          "Counterproductive conduct",
+          "b1u3"
+        ],
+        [
+          12,
+          "Planning limitations",
+          "b1u1"
+        ]
+      ],
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-032.pdf"
+    }
+  ],
+  "MPCE-033": [
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 3,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-033.pdf",
+      "verifiedAt": "2026-09-28",
+      "sha256": "c2360c329ddda64488e9e017d4c28a68365338442e511b8158cf944aa0871b9a",
+      "topics": [
+        [
+          1,
+          "Intervention success and design decisions",
+          "b4u2"
+        ],
+        [
+          2,
+          "Comparing programme-evaluation models",
+          "b3u4"
+        ],
+        [
+          3,
+          "Team development, forms and activities",
+          "b2u2"
+        ],
+        [
+          4,
+          "Approaches to structuring jobs",
+          "b1u4"
+        ],
+        [
+          5,
+          "Ways to support employee motivation",
+          "b4u4"
+        ],
+        [
+          6,
+          "Organisational diagnosis and its purposes",
+          "b3u2"
+        ],
+        [
+          7,
+          "Learning organisations and bureaucracy",
+          "b2u3"
+        ],
+        [
+          8,
+          "Participation and its benefits",
+          "b2u1"
+        ],
+        [
+          9,
+          "Purposes of OD",
+          "b1u1"
+        ],
+        [
+          10,
+          "Development through mentoring",
+          "b4u4"
+        ],
+        [
+          11,
+          "Understanding resistance to change",
+          "b2u4"
+        ],
+        [
+          12,
+          "Participation through agreed objectives",
+          "b2u1"
+        ]
+      ],
+      "readingReviewedAt": "2026-10-16"
+    },
+    {
+      "topics": [
+        [
+          1,
+          "OD purpose and value",
+          "b1u1"
+        ],
+        [
+          2,
+          "Team forms and activities",
+          "b2u2"
+        ],
+        [
+          3,
+          "Change and diagnostic models",
+          "b3u3"
+        ],
+        [
+          4,
+          "Whole-system interventions",
+          "b4u3"
+        ],
+        [
+          5,
+          "Inquiry linked to action",
+          "b1u4"
+        ],
+        [
+          6,
+          "Empowerment practices",
+          "b2u1"
+        ],
+        [
+          7,
+          "Parallel learning",
+          "b2u3"
+        ],
+        [
+          8,
+          "Diagnostic stages",
+          "b3u2"
+        ],
+        [
+          9,
+          "Employee motivation strategies",
+          "b4u4"
+        ],
+        [
+          10,
+          "International orientation",
+          "b1u3"
+        ],
+        [
+          11,
+          "Employee participation",
+          "b2u1"
+        ],
+        [
+          12,
+          "CIRO evaluation",
+          "b3u4"
+        ]
+      ],
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-033.pdf"
+    }
+  ],
+  "MPCE-046": [
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 3,
+      "duration": "3 hours",
+      "maximumMarks": 100,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPCE-046.pdf",
+      "localPath": "MPCE 046 - Applied Positive Psychology/Past Papers/MPCE046_December_2025.pdf",
+      "verifiedAt": "2026-10-16",
+      "sha256": "bed3ff65832c5aba02be3de3a7737bee2b4eb8afc6809b51db8bec8d78c0f2b3",
+      "instructions": "Answer two Section A questions at 20 marks each (about 600 words), five Section B questions at 10 marks each (about 250 words), and two Section C notes at 5 marks each (about 100 words). All three sections are compulsory.",
+      "questionMarks": [
+        20,
+        20,
+        20,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        5,
+        5,
+        5
+      ],
+      "topics": [
+        [
+          1,
+          "Assessing character strengths",
+          "b1u4"
+        ],
+        [
+          2,
+          "Happiness and its models",
+          "b2u7"
+        ],
+        [
+          3,
+          "Optimism: approaches, benefits and risks",
+          "b3u10"
+        ],
+        [
+          4,
+          "Self-compassion and its importance",
+          "b1u5"
+        ],
+        [
+          5,
+          "How positive emotions broaden and build",
+          "b2u6"
+        ],
+        [
+          6,
+          "Resilience research and definitions",
+          "b3u9"
+        ],
+        [
+          7,
+          "Evidence about mindfulness benefits",
+          "b3u11"
+        ],
+        [
+          8,
+          "Engagement and workplace interventions",
+          "b4u14"
+        ],
+        [
+          9,
+          "Research directions in positive psychology",
+          "b5u17"
+        ],
+        [
+          10,
+          "Research ethics",
+          "b1u2"
+        ],
+        [
+          11,
+          "Patanjali’s eight limbs",
+          "b5u16"
+        ],
+        [
+          12,
+          "Three components of love",
+          "b4u13"
+        ]
+      ]
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 3,
+      "duration": "3 hours",
+      "maximumMarks": 100,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-046.pdf",
+      "localPath": "MPCE 046 - Applied Positive Psychology/Past Papers/MPCE046_June_2025.pdf",
+      "verifiedAt": "2026-10-16",
+      "sha256": "6786a7a5ea7fc4782df17d2b373e78b93edc10a6224d787ef5aaa5fb8bf99433",
+      "instructions": "Answer two Section A questions at 20 marks each (about 600 words), five Section B questions at 10 marks each (about 250 words), and two Section C notes at 5 marks each (about 100 words). All three sections are compulsory.",
+      "questionMarks": [
+        20,
+        20,
+        20,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        5,
+        5,
+        5
+      ],
+      "topics": [
+        [
+          1,
+          "Optimism models, benefits and risks",
+          "b3u10"
+        ],
+        [
+          2,
+          "Mindfulness: meaning, dimensions and benefits",
+          "b3u11"
+        ],
+        [
+          3,
+          "Ageing and positive-psychology applications",
+          "b4u13"
+        ],
+        [
+          4,
+          "Research classified by objectives",
+          "b1u2"
+        ],
+        [
+          5,
+          "Models of happiness",
+          "b2u7"
+        ],
+        [
+          6,
+          "Self-efficacy and its development",
+          "b3u8"
+        ],
+        [
+          7,
+          "Workplace interventions",
+          "b4u14"
+        ],
+        [
+          8,
+          "Growth after trauma compared with resilience",
+          "b5u15"
+        ],
+        [
+          9,
+          "Western and Indian perspectives",
+          "b1u3"
+        ],
+        [
+          10,
+          "Developmental and positive psychology",
+          "b1u1"
+        ],
+        [
+          11,
+          "Research ethics",
+          "b1u2"
+        ],
+        [
+          12,
+          "Forgiveness and wellbeing",
+          "b1u4"
+        ]
+      ]
+    }
+  ]
+}

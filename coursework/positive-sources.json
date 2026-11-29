@@ -1,0 +1,147 @@
+{
+  "reviewedAt": "2026-10-16",
+  "edition": "2022",
+  "collection": "https://egyankosh.ac.in/handle/123456789/88302",
+  "documents": [
+    {
+      "block": 1,
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-1.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/88304",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/88304/1/Block-1.pdf",
+      "pages": 136,
+      "bytes": 23078802,
+      "sha256": "5fd932d8f9c4c12b52e3e5b2172fa45908d3cb8d4684fd120cfd3b0fbb3290f0",
+      "units": [
+        {
+          "unit": 1,
+          "page": 13,
+          "title": "INTRODUCTION TO POSITIVE PSYCHOLOGY"
+        },
+        {
+          "unit": 2,
+          "page": 35,
+          "title": "RESEARCH METHODS AND ASSESSMENT IN POSITIVE PSYCHOLOGY"
+        },
+        {
+          "unit": 3,
+          "page": 56,
+          "title": "EASTERN AND WESTERN PERSPECTIVES ON POSITIVE PSYCHOLOGY"
+        },
+        {
+          "unit": 4,
+          "page": 91,
+          "title": "CHARACTER STRENGTHS AND VIRTUES: INTERPERSONAL STRENGTHS AND WELL-BEING"
+        },
+        {
+          "unit": 5,
+          "page": 117,
+          "title": "CHARACTER STRENGTHS AND VIRTUES: INTRAPERSONAL STRENGTHS AND WELL-BEING"
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-2.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/88316",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/88316/1/Block-2.pdf",
+      "pages": 38,
+      "bytes": 6785983,
+      "sha256": "13e3c5e4cc675a8fe1855e4b0209b2afa9098b9949395d726f77bca634e553d4",
+      "units": [
+        {
+          "unit": 6,
+          "page": 3,
+          "title": "POSITIVE AFFECT AND POSITIVE EMOTIONS"
+        },
+        {
+          "unit": 7,
+          "page": 19,
+          "title": "HAPPINESS"
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-3.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/88324",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/88324/1/Block-3.pdf",
+      "pages": 90,
+      "bytes": 15615758,
+      "sha256": "b5b4a1167e5ff74d391ef02a9cecc68e8728dc2b17ec567476c1af06a9fc96f7",
+      "units": [
+        {
+          "unit": 8,
+          "page": 3,
+          "title": "SELF AND RELATED CONCEPTS"
+        },
+        {
+          "unit": 9,
+          "page": 22,
+          "title": "RESILIENCE"
+        },
+        {
+          "unit": 10,
+          "page": 45,
+          "title": "OPTIMISM AND HOPE"
+        },
+        {
+          "unit": 11,
+          "page": 64,
+          "title": "FLOW AND MINDFULNESS"
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-4.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/88333",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/88333/1/Block-4.pdf",
+      "pages": 80,
+      "bytes": 15519735,
+      "sha256": "3e73f49fdedcb771525015cb73a93a0eb9a594252f15a7ad776df3d99319cebc",
+      "units": [
+        {
+          "unit": 12,
+          "page": 3,
+          "title": "POSITIVE SCHOOLING AND POSITIVE PARENTING"
+        },
+        {
+          "unit": 13,
+          "page": 21,
+          "title": "APPLYING POSITIVE PSYCHOLOGY IN RELATIONSHIP, FAMILY AND AGING"
+        },
+        {
+          "unit": 14,
+          "page": 50,
+          "title": "POSITIVE PSYCHOLOGY IN WORKPLACE, HEALTH AND WELL-BEING"
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-5.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/88338",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/88338/1/Block-5.pdf",
+      "pages": 56,
+      "bytes": 10028681,
+      "sha256": "a6550f84a1d52f66cff1031f776b8ec5210331a9017123351f80045285571d30",
+      "units": [
+        {
+          "unit": 15,
+          "page": 3,
+          "title": "STRESS MANAGEMENT AND POST TRAUMATIC GROWTH"
+        },
+        {
+          "unit": 16,
+          "page": 24,
+          "title": "YOGA AND MEDITATION"
+        },
+        {
+          "unit": 17,
+          "page": 43,
+          "title": "CURRENT TRENDS AND FUTURE DIRECTIONS IN POSITIVE PSYCHOLOGY"
+        }
+      ]
+    }
+  ]
+}
