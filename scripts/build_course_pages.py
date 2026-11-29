@@ -7,8 +7,8 @@ script derives from data/programmes.json + coursework/*.json):
 
 Outputs (stdlib only, no PDF parsing):
 - Course page at each registered `dashboard` path for courses with
-  `dashboardGenerated: true` (same public URL as before). MPC-003 keeps its
-  hand-authored dashboard; see memory.md "Milestone 3".
+  `dashboardGenerated: true` (same public URL as before). All 10 MAPC courses
+  are generated; MPC-003's mind map now lives in MPC003_Mind_Map.html.
 - Unit pages at `<course folder>/units/block-<b>-unit-<n>.html` for every
   catalogued unit (all 10 MAPC courses, including MPC-003).
 - docs/COURSE_GAPS.md: which content-model sections have real data per course.
@@ -32,7 +32,7 @@ CATALOGUE = json.loads((ROOT / 'coursework-data.js').read_text().split('window.C
 ASSIGN_SOURCES = json.loads((ROOT / 'coursework' / 'assignment-sources.json').read_text())
 ASSIGN_PLANS = json.loads((ROOT / 'coursework' / 'assignment-plans.json').read_text())
 SITE = REG['site']['name']
-CSS_VERSION = '1'
+CSS_VERSION = '2'
 
 
 def q(value):
@@ -96,8 +96,12 @@ def course_context(reg, cat):
         tools.append(('Flashcards', f'coursework.html?course={code}&view=flashcards&embedded=1', 'Built from the unit notes', False))
     if res.get('themes'):
         tools.append(('Themes and timeline', quote(res['themes']), '', False))
-    if folder_file(folder, f'{slug}_Mind_Map.html'):
+    if res.get('mindmap'):
+        tools.append(('Mind map', quote(res['mindmap']), '', False))
+    elif folder_file(folder, f'{slug}_Mind_Map.html'):
         tools.append(('Mind map', quote(f'{folder}/{slug}_Mind_Map.html'), '', False))
+    if res.get('writingTemplates'):
+        tools.append(('Writing templates', quote(res['writingTemplates']), '', False))
     for name, label in [(f'{slug}_Unit_Index.html', 'Unit index'), (f'{slug}_Block_Library.html', 'Block library'), (f'{slug}_Blocks.html', 'Block library')]:
         if folder_file(folder, name):
             tools.append((label, quote(f'{folder}/{name}'), '', False))
@@ -161,11 +165,21 @@ def render_course(ctx, programme):
     if intro:
         head += f'<p class="ct-lede">{escape(intro)}</p>'
     head += f'<p class="ct-facts">{escape(" · ".join(facts))}</p>'
-    toc = [('overview', 'Overview'), ('blocks', 'Blocks and units')]
+    toc = [('overview', 'Overview')]
     body = ''
     # Overview / syllabus: the block-unit structure is the syllabus we hold.
     ov = '<p>The syllabus below follows the prescribed blocks and units in the official course material. Each unit links to its own page and to the exact page of the prescribed block.</p>'
     body += section('overview', 'Overview', ov)
+    # Study tools: one plain list of every existing tool page (replaces the old tabbed panels).
+    study = [t for t in ctx['tools'] if t[0] == 'Flashcards']
+    study += [t for t in ctx['pyq_pages'] if t[0] in ('PYQ analysis', 'PYQ answer bank')]
+    study += [(f'Block {n} revision sheet', ctx['sheets'][n]['path'], '', False) for n in sorted(ctx['sheets'])]
+    study += [t for t in ctx['tools'] if t[0] != 'Flashcards']
+    if study:
+        toc.append(('study-tools', 'Study tools'))
+        items = ''.join(f'<li><a href="{q(prefix + h)}">{escape(l)}</a>' + (f' <span class="ct-note">{escape(n)}</span>' if n else '') + '</li>' for l, h, n, e in study)
+        body += section('study-tools', 'Study tools', f'<ul class="ct-tools">{items}</ul>')
+    toc.append(('blocks', 'Blocks and units'))
     # Block & unit map with block anchors.
     blocks_html = ''
     for b in cat['blocks']:
@@ -199,28 +213,31 @@ def render_course(ctx, programme):
                 return f'<a href="{q(p["url"])}" target="_blank" rel="noopener">Paper <span class="ct-ext" aria-label="(opens in a new tab)">↗</span></a>' if p.get('url') else '—'
             rows = ''.join(f'<tr><th scope="row">{escape(p["session"])}</th><td>{escape(str(p.get("duration") or "—"))}</td><td>{escape(str(p.get("maximumMarks", "—")))}</td><td>{len(p.get("topics", []))}</td><td>{paper_link(p)}</td></tr>' for p in ctx['papers'])
             inner += f'<div class="ct-table-wrap"><table class="ct-table"><caption>Verified question papers mapped to units</caption><thead><tr><th scope="col">Session</th><th scope="col">Duration</th><th scope="col">Max. marks</th><th scope="col">Questions mapped</th><th scope="col">Official PDF</th></tr></thead><tbody>{rows}</tbody></table></div>'
-        if ctx['pyq_pages']:
-            inner += link_list([(l, prefix + h if not h.startswith('http') else h, n, e) for l, h, n, e in ctx['pyq_pages']])
+        others = [t for t in ctx['pyq_pages'] if t[0] not in ('PYQ analysis', 'PYQ answer bank')]
+        if len(others) < len(ctx['pyq_pages']):
+            inner += '<p>PYQ analysis and the answer bank are listed under <a href="#study-tools">Study tools</a>.</p>'
+        if others:
+            inner += link_list([(l, prefix + h if not h.startswith('http') else h, n, e) for l, h, n, e in others])
         body += section('pyqs', 'Previous year questions', inner)
     # Exam pattern: only if stated on verified papers.
     if ctx['pattern']:
         toc.append(('exam', 'Exam pattern'))
         lis = ''.join(f'<li>{escape(str(d))}, maximum {escape(str(m))} marks <span class="ct-note">({escape(", ".join(s))} paper{"s" if len(s) > 1 else ""})</span></li>' for (d, m), s in ctx['pattern'].items())
         body += section('exam', 'Exam pattern', f'<p>As stated on the verified question papers above. Check the current paper for the exact pattern.</p><ul>{lis}</ul>')
-    # Resources.
-    if ctx['tools']:
-        toc.append(('resources', 'Study tools'))
-        body += section('resources', 'Study tools', link_list([(l, prefix + h, n, e) for l, h, n, e in ctx['tools']]))
     toc_html = '<nav class="ct-toc" aria-label="On this page"><ul>' + ''.join(f'<li><a href="#{i}">{escape(t)}</a></li>' for i, t in toc) + '</ul></nav>'
     head += toc_html + '</header>'
     # Old tabbed-dashboard deep links (?view=…, used by coursework.html and saved bookmarks).
-    routes = {'units': f'{prefix}coursework.html?course={code}&view=desk&embedded=1', 'cheatsheets': '#blocks'}
+    # Includes MPC-003's former tab ids (pyq-analysis, pyq-answers, cheatsheets, home) and coursework.html mode names.
+    routes = {'units': f'{prefix}coursework.html?course={code}&view=desk&embedded=1',
+              'cheatsheets': '#study-tools' if ctx['sheets'] else '#blocks', 'resources': '#study-tools'}
+    routes['sheets'] = routes['cheatsheets']
     for key, label in [('flashcards', 'Flashcards'), ('themes', 'Themes and timeline'), ('mindmap', 'Mind map')]:
         hit = next((h for l, h, n, e in ctx['tools'] if l == label), None)
         routes[key] = prefix + hit if hit else f'{prefix}coursework.html?course={code}&view={key}&embedded=1'
     for key, label in [('analysis', 'PYQ analysis'), ('answers', 'PYQ answer bank')]:
         hit = next((h for l, h, n, e in ctx['pyq_pages'] if l == label), None)
         routes[key] = prefix + hit if hit else f'{prefix}coursework.html?course={code}&view={key}&embedded=1'
+    routes['pyq-analysis'], routes['pyq-answers'] = routes['analysis'], routes['answers']
     for x in reg.get('dashboardExtras', []):
         hit = next((h for l, h, n, e in ctx['tools'] if l == x['label']), None)
         if hit:
@@ -353,7 +370,7 @@ def main():
               '- **Unit objectives**: no course has objectives in the data. The prescribed PDFs contain them, but they have not been extracted or reviewed yet.',
               '- **eGyanKosh**: the repo only has eGyanKosh records for practical handbooks (`coursework/handbook-sources.json`), none for these ten courses.',
               '- **Exam pattern** is shown only as stated on verified paper records (duration, maximum marks). Courses without verified paper records have none.',
-              '- **MPC-003** keeps its hand-authored dashboard. Its unit pages are generated (see memory.md, Milestone 3).', '']
+              '- **MPC-003**: course page generated since Milestone 3b; its mind map was extracted to `MPC003_Mind_Map.html`.', '']
     (ROOT / 'docs' / 'COURSE_GAPS.md').write_text('\n'.join(lines))
     print(f'Built {written} course pages and {unit_count} unit pages; wrote docs/COURSE_GAPS.md ({len(contexts)} courses).')
     return 0

@@ -20,6 +20,10 @@
 .ct-unit-no { display: inline-block; min-width: 4.5em; color: var(--text-2); font-size: var(--text-sm); }
 .ct-links { padding-left: 1.1em; }
 .ct-links li { margin: var(--space-1, .25rem) 0; }
+.ct-tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--space-2, .5rem); }
+.ct-tools li { border: 1px solid var(--line); border-radius: var(--radius-md, 6px); padding: var(--space-3, .75rem); }
+.ct-tools a { font-weight: 500; }
+.ct-tools .ct-note { display: block; }
 .ct-terms { display: flex; flex-wrap: wrap; gap: var(--space-2, .5rem); list-style: none; padding: 0; }
 .ct-terms li { border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); padding: .1em .6em; font-size: var(--text-sm); }
 .ct-table-wrap { overflow-x: auto; max-width: 100%; }

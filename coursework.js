@@ -11,9 +11,7 @@
   if (course && params.get('embedded') !== '1') {
     const dashboard = new URL(course.dashboard, location.href);
     const route = {desk:'units', sheets:'cheatsheets', analysis:'analysis', answers:'answers'}[view] || view;
-    // MPC-003 retains its original tab IDs.
-    const referenceRoute = {units:'units', analysis:'pyq-analysis', answers:'pyq-answers'}[route] || route;
-    dashboard.searchParams.set('view', course.code === 'MPC-003' ? referenceRoute : route);
+    dashboard.searchParams.set('view', route);
     if (params.has('session')) dashboard.searchParams.set('session',params.get('session'));
     dashboard.hash=location.hash;
     location.replace(dashboard.href);

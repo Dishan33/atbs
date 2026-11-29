@@ -18,7 +18,27 @@
   header.innerHTML = '<a class="site-brand" href="/index.html">IGNOU Study Library</a><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu"><nav class="site-nav" aria-label="Main navigation"><a href="/index.html">Library</a><a href="/coursework.html">Coursework</a><a href="/assignments.html">Assignments</a><a href="/practical-work.html">Practical work</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>';
   const menuToggle = header.querySelector('.site-menu-toggle');
   const menu = header.querySelector('.site-menu');
-  menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menu.hidden = !open; });
+  // Course switcher: a disclosure listing the programme's courses from the registry.
+  const registry = window.IGNOU_COURSES || [];
+  let closeCourses = () => {};
+  if (registry.length) {
+    const wrap = document.createElement('div');
+    wrap.className = 'site-courses';
+    wrap.innerHTML = `<button class="site-courses-toggle" type="button" aria-expanded="false" aria-controls="site-courses-menu">Courses</button><ul class="site-courses-menu" id="site-courses-menu" hidden>${registry.map(item => `<li><a href="/${esc(item.path)}"${course && course[0] === item.code ? ' aria-current="page"' : ''}><span class="site-courses-code">${esc(item.code)}</span> ${esc(item.name)}</a></li>`).join('')}</ul>`;
+    header.querySelector('.site-brand').after(wrap);
+    const coursesToggle = wrap.querySelector('.site-courses-toggle');
+    const coursesMenu = wrap.querySelector('.site-courses-menu');
+    closeCourses = (focus = false) => { if (coursesToggle.getAttribute('aria-expanded') !== 'true') return; coursesToggle.setAttribute('aria-expanded', 'false'); coursesMenu.hidden = true; if (focus) coursesToggle.focus(); };
+    coursesToggle.addEventListener('click', () => {
+      const open = coursesToggle.getAttribute('aria-expanded') !== 'true';
+      coursesToggle.setAttribute('aria-expanded', String(open)); coursesMenu.hidden = !open;
+      if (open && menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded', 'false'); menu.hidden = true; }
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && coursesToggle.getAttribute('aria-expanded') === 'true') { event.stopImmediatePropagation(); closeCourses(true); } });
+    document.addEventListener('click', event => { if (!wrap.contains(event.target)) closeCourses(); });
+    wrap.addEventListener('focusout', event => { if (event.relatedTarget && !wrap.contains(event.relatedTarget)) closeCourses(); });
+  }
+  menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menu.hidden = !open; if (open) closeCourses(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded','false'); menu.hidden = true; menuToggle.focus(); } });
   menu.hidden = matchMedia('(max-width: 640px)').matches;
   matchMedia('(max-width: 640px)').addEventListener?.('change', event => { if (!event.matches) { menu.hidden = false; menuToggle.setAttribute('aria-expanded','false'); } else menu.hidden = menuToggle.getAttribute('aria-expanded') !== 'true'; });

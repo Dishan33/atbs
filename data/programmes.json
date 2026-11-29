@@ -91,14 +91,16 @@
           "type": "core",
           "folder": "MPC 003 - Personality",
           "dashboard": "MPC 003 - Personality/MPC003_Dashboard.html",
-          "dashboardGenerated": false,
+          "dashboardGenerated": true,
+          "dashboardCopy": { "headingHtml": "A calmer way to revise.", "intro": "Choose the kind of practice you need right now. Recall fast, connect the theories, or write answers that match the exam." },
           "blocks": { "dir": "MPC 003 - Personality/Blocks (PDFs)", "pattern": "Block*_Block-*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
           "revisionSheets": { "kind": "legacy", "dir": "MPC 003 - Personality/Cheat Sheets", "filename": "Block{}_CheatSheet.html" },
           "resources": {
             "flashcards": "MPC 003 - Personality/Flashcards & Notes/MPC003_Flashcards.html",
             "themes": "MPC 003 - Personality/Flashcards & Notes/MPC003_Themes_and_Timeline.html",
             "analysis": "MPC 003 - Personality/MPC003_PYQ_Analysis.html",
-            "answers": "MPC 003 - Personality/MPC003_PYQ_Answers.html"
+            "answers": "MPC 003 - Personality/MPC003_PYQ_Answers.html",
+            "mindmap": "MPC 003 - Personality/MPC003_Mind_Map.html"
           },
           "home": { "description": "Mind map, flashcards, theory timelines, cheat sheets, PYQ analysis, and answer bank.", "cta": "Open study desk", "progressKey": "m003" }
         },
