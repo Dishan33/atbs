@@ -30,57 +30,41 @@
     currentProfile = data || null;
   }
 
-  function formHTML(mode) {
-    const isSignup = mode === 'signup';
+  function formHTML() {
     return `<form data-auth-form novalidate>
       <p class="auth-kicker">Your study profile</p>
-      <h2>${isSignup ? 'Make this study desk yours.' : 'Welcome back.'}</h2>
-      <p class="auth-copy">${isSignup ? 'Create an account to track revision status and notes across every device.' : 'Log in to pick up your revision exactly where you left off.'}</p>
-      ${isSignup ? '<label>Name<input required name="name" autocomplete="name"></label>' : ''}
+      <h2>Welcome back.</h2>
+      <p class="auth-copy">Log in to pick up your revision exactly where you left off.</p>
       <label>Email<input required name="email" type="email" autocomplete="email"></label>
-      <label>Password<input required name="password" type="password" minlength="6" autocomplete="${isSignup ? 'new-password' : 'current-password'}"></label>
+      <label>Password<input required name="password" type="password" minlength="6" autocomplete="current-password"></label>
       <p class="auth-message" data-auth-message aria-live="polite"></p>
-      <button type="submit">${isSignup ? 'Create my account' : 'Log in'}</button>
-      <p class="auth-switch">${isSignup ? 'Already have an account? ' : 'New here? '}<button type="button" class="text-button" data-auth-switch>${isSignup ? 'Log in' : 'Create an account'}</button></p>
+      <button type="submit">Log in</button>
     </form>`;
   }
 
   function mountForm(container) {
-    let mode = 'login';
-    const render = () => {
-      container.innerHTML = formHTML(mode);
-      const form = container.querySelector('[data-auth-form]');
-      const msg = container.querySelector('[data-auth-message]');
-      container.querySelector('[data-auth-switch]').addEventListener('click', () => { mode = mode === 'signup' ? 'login' : 'signup'; render(); });
-      form.addEventListener('submit', async event => {
-        event.preventDefault();
-        const button = form.querySelector('button[type="submit"]');
-        button.disabled = true;
-        msg.textContent = '';
-        delete msg.dataset.type;
-        const values = new FormData(form);
-        const email = String(values.get('email')).trim();
-        const password = String(values.get('password'));
-        try {
-          if (mode === 'signup') {
-            const name = String(values.get('name')).trim();
-            const { error } = await window.sb.auth.signUp({ email, password, options: { data: { full_name: name } } });
-            if (error) throw error;
-            msg.textContent = 'Check your email to confirm your account, then log in.';
-            msg.dataset.type = 'success';
-          } else {
-            const { error } = await window.sb.auth.signInWithPassword({ email, password });
-            if (error) throw error;
-          }
-        } catch (err) {
-          msg.textContent = err.message || 'Something went wrong.';
-          msg.dataset.type = 'error';
-        } finally {
-          button.disabled = false;
-        }
-      });
-    };
-    render();
+    container.innerHTML = formHTML();
+    const form = container.querySelector('[data-auth-form]');
+    const msg = container.querySelector('[data-auth-message]');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      msg.textContent = '';
+      delete msg.dataset.type;
+      const values = new FormData(form);
+      const email = String(values.get('email')).trim();
+      const password = String(values.get('password'));
+      try {
+        const { error } = await window.sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      } catch (err) {
+        msg.textContent = err.message || 'Something went wrong.';
+        msg.dataset.type = 'error';
+      } finally {
+        button.disabled = false;
+      }
+    });
   }
 
   function renderSignedIn(container) {
