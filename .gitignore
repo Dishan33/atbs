@@ -11,3 +11,17 @@ node_modules/
 # Python
 __pycache__/
 *.pyc
+
+# Generated deployment packages
+dist/
+release/
+
+# Inactive local configurations from the superseded platform
+.legacy-hosting/
+.vercel
+.env*
+
+# Large official books restored and checksum-verified during the cloud build.
+# See scripts/restore-source-pdfs.mjs and .vercelignore.
+MPCE 031 - Organisational Behaviour/Blocks (PDFs)/Block-4.pdf
+MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/

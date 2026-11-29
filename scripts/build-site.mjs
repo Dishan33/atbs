@@ -1,0 +1,100 @@
+// Dependency-free static release builder. Content regeneration is a separate task.
+import { readdir, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const output = path.join(root, 'dist');
+const assets = [
+  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html',
+  'favicon.svg',
+  'positive-psychology.js', 'flashcard-format.js', 'course-reference.js', 'course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
+  'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
+  'coursework/statistics-question-map.json',
+];
+const extensions = new Set(['.html', '.css', '.js', '.pdf', '.svg', '.png']);
+
+async function collect(directory) {
+  for (const entry of await readdir(path.join(root, directory), { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    const relative = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) await collect(relative);
+    else if (entry.isFile() && extensions.has(path.extname(entry.name))) assets.push(relative);
+    else if (entry.isSymbolicLink()) throw new Error(`Release assets must be regular files: ${relative}`);
+  }
+}
+
+for (const entry of await readdir(root, { withFileTypes: true })) {
+  if (entry.isDirectory() && (/^MPC(?:E)? \d{3}(?: -.*)?$/.test(entry.name) || entry.name === 'Second Exam')) await collect(entry.name);
+}
+await collect('coursework/templates');
+await collect('coursework/handbooks');
+await collect('coursework/assignments');
+await collect('coursework/assignment-guides');
+
+const files = [...new Set(assets)].sort();
+const included = new Set(files);
+const contents = new Map();
+for (const file of files) contents.set(file, await readFile(path.join(root, file)));
+
+// Check links against the release allowlist, not the development checkout.
+// Only public study files belong in the portable output.
+function checkLink(value, from = 'index.html') {
+  const link = value.replaceAll('&amp;', '&');
+  if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return;
+  const url = new URL(link, `https://release.invalid/${from}`);
+  const target = decodeURIComponent(url.pathname).slice(1) || 'index.html';
+  if (!included.has(target)) throw new Error(`Release link missing: ${from} → ${target}`);
+}
+
+let htmlCount = 0;
+for (const [file, bytes] of contents) {
+  if (!file.endsWith('.html')) continue;
+  htmlCount++;
+  const html = bytes.toString().replace(/(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/gi, '$1');
+  for (const match of html.matchAll(/\b(?:href|src|data-sheet|data-src)\s*=\s*(["'])(.*?)\1/gi)) checkLink(match[2], file);
+}
+const raw = contents.get('coursework-data.js').toString().split('window.COURSEWORK = ')[1];
+const catalogue = JSON.parse(raw.trim().replace(/;$/, ''));
+for (const course of catalogue.courses) {
+  for (const key of ['dashboard', 'existingFlashcards', 'existingThemes', 'existingAnalysis', 'existingAnswers']) if (course[key]) checkLink(course[key]);
+  for (const unit of course.units) checkLink(unit.source);
+  for (const block of course.blocks) checkLink(block.source);
+  for (const sheet of course.sheets) checkLink(sheet.path);
+}
+
+const assignments = JSON.parse(contents.get('assignments-data.js').toString().split('window.ASSIGNMENTS = ')[1].trim().replace(/;$/, ''));
+for (const item of assignments.items) {
+  checkLink(item.path);
+  checkLink(item.dashboard);
+  checkLink(item.guide);
+}
+
+// Only the generated output directory is replaced. Source material stays intact.
+await rm(output, { recursive: true, force: true });
+await mkdir(output, { recursive: true });
+const hash = createHash('sha256');
+let totalBytes = 0;
+for (const file of files) {
+  const bytes = contents.get(file);
+  hash.update(file).update('\0').update(bytes).update('\0');
+  totalBytes += bytes.length;
+  const destination = path.join(output, file);
+  await mkdir(path.dirname(destination), { recursive: true });
+  await writeFile(destination, bytes);
+}
+const release = {
+  id: hash.digest('hex').slice(0, 16),
+  files: files.length,
+  htmlPages: htmlCount,
+  pdfFiles: files.filter(f => f.endsWith('.pdf')).length,
+  bytes: totalBytes,
+  note: 'Counts and content fingerprint exclude this manifest. Static study library; account saving is unavailable.',
+};
+await writeFile(path.join(output, 'release.json'), JSON.stringify(release, null, 2) + '\n');
+// Deployment staging follows this exact list; ignore unrelated files that a
+// cloud-synced filesystem may restore into the generated directory.
+await mkdir(path.join(root, 'release'), { recursive: true });
+await writeFile(path.join(root, 'release/public-files.json'), JSON.stringify(files, null, 2) + '\n');
+console.log(`Release ${release.id}: ${release.files} assets, ${release.htmlPages} pages, ${release.pdfFiles} PDFs, ${(release.bytes / 1e6).toFixed(1)} MB. All checked local links are included.`);

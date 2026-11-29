@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node scripts/restore-source-pdfs.mjs && node scripts/build-site.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": false
+}
