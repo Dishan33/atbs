@@ -8,14 +8,15 @@ import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './buil
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 const assets = [
-  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html',
+  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html',
+  'common-chrome.js',
   'favicon.svg',
   'supabase-client.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js', 'course-reference.js', 'course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',
 ];
-const extensions = new Set(['.html', '.css', '.js', '.pdf', '.svg', '.png']);
+const extensions = new Set(['.html', '.css', '.js', '.pdf', '.svg', '.png', '.woff2', '.txt']);
 
 async function collect(directory) {
   for (const entry of await readdir(path.join(root, directory), { withFileTypes: true })) {
@@ -45,11 +46,24 @@ await collect('coursework/templates');
 await collect('coursework/handbooks');
 await collect('coursework/assignments');
 await collect('coursework/assignment-guides');
+await collect('assets');
 
 const files = [...new Set(assets)].sort();
 const included = new Set(files);
 const contents = new Map();
-for (const file of files) contents.set(file, await readFile(path.join(root, file)));
+for (const file of files) {
+  let bytes = await readFile(path.join(root, file));
+  if (file.endsWith('.html')) {
+    let html = bytes.toString();
+    const depth = file.split('/').length - 1;
+    const prefix = '../'.repeat(depth);
+    const headAssets = `<link rel="preload" href="${prefix}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${prefix}assets/css/tokens.css"><link rel="stylesheet" href="${prefix}assets/css/components.css">`;
+    if (!html.includes('assets/css/tokens.css')) html = html.replace(/<\/head>/i, `${headAssets}</head>`);
+    if (!html.includes('common-chrome.js')) html = html.replace(/<\/body>/i, `<script src="${prefix}common-chrome.js"></script></body>`);
+    bytes = Buffer.from(html);
+  }
+  contents.set(file, bytes);
+}
 
 // Check links against the release allowlist, not the development checkout.
 // Only public study files belong in the portable output.

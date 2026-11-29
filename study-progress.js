@@ -239,10 +239,16 @@
       nodes.forEach(node => {
         const course = node.dataset.progress;
         const total = PYQ_TOPIC_TOTALS[course];
-        if (!total) { node.innerHTML = `<span>PYQ analysis coming soon</span><i aria-hidden="true"><b style="width:0%"></b></i>`; return; }
         const topics = Object.entries(byCourse[course] || {}).filter(([key]) => key.startsWith('pyq-')).map(([, row]) => row);
         const ignored = topics.filter(row => row.status === 'ignored').length;
         const done = topics.filter(row => row.status === 'done').length;
+        if (!total) {
+          const tracked = Object.values(byCourse[course] || {}).filter(row => row.status && row.status !== 'not-started' && row.status !== 'ignored');
+          const completed = tracked.filter(row => row.status === 'done').length;
+          const percent = tracked.length ? Math.round(completed / tracked.length * 100) : 0;
+          node.innerHTML = `<span>${tracked.length ? `${completed}/${tracked.length} tracked items complete` : 'No revision progress yet'}${source === 'account' ? '' : ' · on this device'}</span><i aria-hidden="true"><b style="width:${percent}%"></b></i>`;
+          return;
+        }
         const denom = Math.max(total - ignored, 0) || total;
         const percent = denom ? Math.round(done / denom * 100) : 0;
         const where = source === 'account' ? '' : ' · on this device';

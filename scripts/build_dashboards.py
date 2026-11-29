@@ -25,7 +25,7 @@ for c in DATA['courses']:
  path = ROOT / unquote(c['dashboard'])
  slug = code.replace('-', '')
  heading, intro = reg['dashboardCopy']['headingHtml'], reg['dashboardCopy']['intro']
- nav = ''.join(f'<button class="tab-btn{(" active" if mode == "home" else "")}" id="tab-{mode}" role="tab" aria-selected="{str(mode == "home").lower()}" aria-controls="panel-{mode}" tabindex="{0 if mode == "home" else -1}" data-tab="{mode}"><span class="ni" aria-hidden="true">{icon}</span>{label}</button>' for mode, icon, label in MODES)
+ nav = ''.join(f'<button class="tab-btn{(" active" if mode == "home" else "")}" id="tab-{mode}" role="tab" aria-selected="{str(mode == "home").lower()}" aria-controls="panel-{mode}" tabindex="{0 if mode == "home" else -1}" data-tab="{mode}">{label}</button>' for mode, icon, label in MODES)
  routes = [
  ('flashcards','recall','Recall it',f'{len(c["units"])*2} explanation and application cards, linked to prescribed units.' if code.startswith('MPCE') else 'Focused flashcards for active recall and quick review.','Start flashcards'),
  ('answers','exam','Write for marks','Build an explanation, apply an example and check its limitations.','Open answer bank'),
@@ -54,8 +54,6 @@ for c in DATA['courses']:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{code} · {q(c['title'])} · Study Dashboard</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../course-dashboard.css">
 
 </head><body class="course-dashboard" data-course="{code}">

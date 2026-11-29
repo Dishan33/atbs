@@ -38,7 +38,7 @@
 
   const jump = document.createElement('details');
   jump.className = 'course-jump';
-  jump.innerHTML = `<summary aria-label="Switch course"><span>${current.code}</span><span class="course-jump-label">Courses</span><span class="course-chevron" aria-hidden="true">⌄</span></summary><div class="course-menu"><a class="course-menu-home" href="../${programme.home}">${programme.label} <span>Course library →</span></a><a class="course-menu-home" href="../coursework.html">Coursework map <span>Units &amp; remaining gaps →</span></a><div class="course-menu-list">${courses.map((course) => `<a href="../${course.path}"${course.code === current.code ? ' aria-current="page"' : ''}><strong>${course.code}</strong><span>${course.name}</span></a>`).join('')}</div></div>`;
+  jump.innerHTML = `<summary aria-label="Switch course"><span>${current.code}</span><span class="course-jump-label">Courses</span></summary><div class="course-menu"><a class="course-menu-home" href="../${programme.home}">${programme.label} <span>Course library →</span></a><a class="course-menu-home" href="../coursework.html">Coursework map <span>Units &amp; remaining gaps →</span></a><div class="course-menu-list">${courses.map((course) => `<a href="../${course.path}"${course.code === current.code ? ' aria-current="page"' : ''}><strong>${course.code}</strong><span>${course.name}</span></a>`).join('')}</div></div>`;
   bar.insertBefore(jump, bar.firstChild);
 
   const modeButtons = [...bar.querySelectorAll('.tab-btn, .tab')];
