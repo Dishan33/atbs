@@ -372,10 +372,10 @@ document.getElementById("themeFilter").addEventListener("change",()=>{isShuffled
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")nextCard();else if(e.key==="ArrowLeft")prevCard();else if(e.key===" "){e.preventDefault();flipCard();}else if(e.key==="s"||e.key==="S")toggleShuffle();});
 renderCard();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../../supabase-client.js"></script>
-<script src="../../app-auth.js"></script>
-<script src="../../study-progress.js"></script>
-<script>initFlashcardProgress({course:"m003",mount:document.querySelector("#flashcard")});</script>
+
+
+
+
+<script>window.initFlashcardProgress?.({course:"m003",mount:document.querySelector("#flashcard")});</script>
 </body>
 </html>
