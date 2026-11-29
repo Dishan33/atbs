@@ -1,0 +1,26 @@
+/* Bring the older filter-chip decks into the MPC-003 flashcard layout. */
+(() => {
+  const filters=document.getElementById('filters');
+  if(!filters)return;
+  const code=document.title.match(/MPC[- ]?\d{3}/)?.[0]||'Course';
+  document.body.classList.add('reference-flashcards');
+  const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('course-panel.css',document.currentScript.src).href;document.head.append(style);
+  const header=document.createElement('header');header.className='reference-flash-header';
+  const title=document.createElement('h1');title.textContent=`${code} Flashcards`;
+  const controls=document.createElement('div');controls.className='reference-flash-controls';
+  const select=document.createElement('select');select.setAttribute('aria-label','Filter flashcards by topic');
+  const buttons=[...filters.querySelectorAll('button')];
+  buttons.forEach((button,i)=>select.add(new Option(button.textContent,i)));
+  select.addEventListener('change',()=>buttons[Number(select.value)].click());
+  controls.append(select);
+  ['shuffle','reset'].forEach(id=>{const button=document.getElementById(id);if(button)controls.append(button);});
+  header.append(title,controls);document.body.prepend(header);
+  const progress=document.createElement('progress');progress.className='reference-progress';progress.setAttribute('aria-label','Position in deck');header.after(progress);
+  const count=document.getElementById('count')||document.getElementById('counter');
+  const card=document.getElementById('card');
+  const update=()=>{const match=count.textContent.match(/Card\s+(\d+)\s+of\s+(\d+)/);if(match){progress.max=Number(match[2]);progress.value=Number(match[1]);}const active=buttons.findIndex(button=>button.classList.contains('active'));if(active>=0)select.value=String(active);card.setAttribute('aria-pressed',String(card.classList.contains('flip')));};
+  new MutationObserver(update).observe(count,{childList:true,subtree:true,characterData:true});
+  new MutationObserver(update).observe(card,{attributes:true,attributeFilter:['class']});
+  const help=document.createElement('p');help.className='reference-keyboard';help.textContent='← Previous · → Next · Space Flip · S Shuffle';card.parentElement.append(help);
+  update();
+})();
