@@ -10,6 +10,7 @@ const output = path.join(root, 'dist');
 const assets = [
   'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html',
   'common-chrome.js',
+  'course-registry.js',
   'favicon.svg',
   'supabase-client.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js', 'course-reference.js', 'course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
@@ -59,7 +60,8 @@ for (const file of files) {
     const prefix = '../'.repeat(depth);
     const headAssets = `<link rel="preload" href="${prefix}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${prefix}assets/css/tokens.css"><link rel="stylesheet" href="${prefix}assets/css/components.css">`;
     if (!html.includes('assets/css/tokens.css')) html = html.replace(/<\/head>/i, `${headAssets}</head>`);
-    if (!html.includes('common-chrome.js')) html = html.replace(/<\/body>/i, `<script src="${prefix}common-chrome.js"></script></body>`);
+    const sharedScripts = `${html.includes('supabase-client.js') ? '' : `<script src="${prefix}supabase-client.js"></script>`}${html.includes('app-auth.js') ? '' : `<script src="${prefix}app-auth.js"></script>`}${html.includes('course-registry.js') ? '' : `<script src="${prefix}course-registry.js"></script>`}${html.includes('common-chrome.js') ? '' : `<script src="${prefix}common-chrome.js"></script>`}`;
+    if (sharedScripts) html = html.replace(/<\/body>/i, `${sharedScripts}</body>`);
     bytes = Buffer.from(html);
   }
   contents.set(file, bytes);

@@ -26,3 +26,66 @@ body :is(.progress-fill,.progress i,.study-progress i,.course-progress b){backgr
 body :is(.site-header,.site-footer){background-color:var(--bg)!important}
 
 body table{display:block;overflow-x:auto}
+
+/* Milestone 2b: compact shared chrome and consistent legacy-page presentation. */
+body .site-header{min-height:56px;padding-block:.55rem}
+body,body *{-webkit-text-fill-color:currentColor!important}
+body :is(p,li,blockquote,a,button,input,select,textarea,label,small,th,td,summary,figcaption,caption,span){font-size:max(14px,1em)!important}
+.site-menu-toggle{display:none}
+.site-menu{align-items:center;display:flex;gap:.35rem}
+.site-menu[hidden]{display:none!important}
+.site-account{white-space:nowrap}
+.site-account,.site-header .theme-toggle{font-size:14px!important;padding:.4rem .55rem!important}
+.site-nav{flex-wrap:nowrap}
+.site-nav a{font-size:14px!important;white-space:nowrap}
+.start-with-course{color:var(--text-3)!important;margin:0 auto 1rem;max-width:1120px;padding-inline:1rem}
+body .continue-card{font-size:1rem}
+body :is(.course-dashboard .tab-btn,.course-dashboard .study-card__title,.course-dashboard .study-card__copy,.course-dashboard .study-card__go,.course-dashboard .desk-copy,.course-dashboard .desk-kicker,.course-dashboard .route-label,.course-dashboard .desk-footnote,.course-dashboard .study-card__number){font-size:15px!important}
+body .course-dashboard .tab-btn{background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;font-weight:500!important;min-height:52px;padding-inline:.8rem!important;white-space:nowrap}
+body .course-dashboard .tab-btn.active{border-bottom-color:var(--accent)!important;color:var(--accent)!important}
+body .course-dashboard .desk-title{font-size:clamp(1.8rem,4vw,2rem)!important;font-weight:600!important;letter-spacing:-.02em;line-height:1.2!important}
+body .course-dashboard .desk-title em{font-style:normal!important;font-weight:600!important}
+body .course-dashboard .study-card__number{font-style:normal!important;font-weight:600!important}
+body .course-dashboard .study-card__title{font-size:17px!important;font-weight:600!important;line-height:1.3!important}
+body .course-dashboard .study-card__copy{font-size:15px!important;line-height:1.5!important}
+body .course-dashboard .study-card__go{font-size:14px!important}
+body .course-dashboard .topbar .site-brand{display:inline-flex!important;font-size:14px!important}
+body .course-dashboard .topbar{height:auto!important;min-height:56px!important;overflow:visible!important}
+body.has-flashcard-controls .flashcard-main,body.has-flashcard-controls .main{padding-bottom:110px!important}
+body.has-flashcard-controls .flashcard-study-tools{align-items:center;gap:.4rem;max-width:860px}
+body.has-flashcard-controls .flash-stats{flex:1 0 100%;font-size:14px!important}
+body.has-flashcard-controls .flashcard-study-tools button{font-size:14px!important;min-height:42px}
+body .mapc-auth-dialog{background:rgb(0 0 0 / 35%)!important}
+body .mapc-auth-dialog .auth-shell{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--radius-md)!important;box-shadow:none!important;color:var(--text)!important;font-family:var(--font)!important}
+body .mapc-auth-dialog :is(h2,label,.auth-kicker,.auth-copy,.auth-switch,.auth-message,small){font-family:var(--font)!important;font-size:15px!important}
+body .mapc-auth-dialog h2{font-size:24px!important;font-weight:600!important}
+body :is(small,.hint,.kbd-hints,.card-label,.tag,.tier-badge,.eyebrow,.desk-kicker,.route-label,.source-links span,.course-progress){font-size:max(14px,1em)!important}
+body :is(.nav-row,.nav,.navigation){gap:.5rem}
+body :is(.nav-row button,.nav button,.navigation button){min-height:42px}
+@media(max-width:640px){
+  body .site-header{align-items:center!important;display:flex!important;flex-direction:row!important;gap:.5rem;justify-content:space-between!important;min-height:56px;padding:.45rem .75rem!important}
+  .site-brand{font-size:15px!important;max-width:calc(100vw - 100px);overflow:hidden;text-overflow:ellipsis}
+  .site-menu-toggle{display:block!important;flex:0 0 auto;font-size:14px!important;min-height:40px;padding:.35rem .65rem!important}
+  .site-menu{align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.25rem;left:0;padding:.5rem .75rem .75rem;position:absolute;right:0;top:100%;z-index:var(--z-header)}
+  .site-menu[hidden]{display:none!important}
+  .site-nav{align-items:stretch;display:flex;flex-direction:column;gap:0;width:100%}
+  .site-nav a,.site-menu button{min-height:42px;text-align:left;width:100%}
+  .site-header .profile-bar{width:100%}
+  body .course-dashboard .topbar{align-items:center!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;height:56px!important;min-height:56px!important;overflow:visible!important;padding:0 .5rem!important}
+  body .course-dashboard .topbar-brand{display:none!important}
+  body .course-dashboard .dashboard-tabs{display:flex!important;flex:1;min-width:0;overflow-x:auto!important;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap}
+  body .course-dashboard .tab-btn{flex:0 0 auto!important;font-size:15px!important;height:52px!important;min-width:max-content;padding-inline:.7rem!important}
+  body .course-dashboard .content-area{height:calc(100svh - 56px)!important}
+  body .course-dashboard .study-home{overflow-y:auto!important;padding:22px 16px 34px!important}
+  body.has-flashcard-controls .flashcard-study-tools{align-items:stretch;background:var(--bg)!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;left:0;margin:0;max-width:none;padding:.5rem .5rem max(.5rem,env(safe-area-inset-bottom));position:fixed;right:0;z-index:var(--z-header)}
+  body.has-flashcard-controls .flash-stats{grid-column:1/-1;text-align:center}
+  body.has-flashcard-controls .flashcard-study-tools button{min-width:0;padding:.4rem!important}
+  body.has-flashcard-controls .flashcard-study-tools [data-flash-state]{grid-row:3}
+  body.has-flashcard-controls .flashcard-original-nav{display:none!important}
+  body.has-flashcard-controls .flashcard-main,body.has-flashcard-controls .main{padding-bottom:120px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body *,body *::before,body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+body.course-dashboard{display:flex;flex-direction:column}
+body.course-dashboard .site-header,body.course-dashboard .topbar{flex:0 0 auto}
+body.course-dashboard .content-area{flex:1 1 auto;height:auto!important;min-height:0!important}
+body.course-dashboard .tab-panel.active{min-height:0}

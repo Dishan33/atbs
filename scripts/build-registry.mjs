@@ -117,13 +117,15 @@ export function renderCourseNav(registry, js) {
 export const GENERATED = [
   ['index.html', renderHome],
   ['course-nav.js', renderCourseNav],
+  ['course-registry.js', (registry) => `window.IGNOU_COURSES = ${JSON.stringify(allCourses(registry).filter(c => c.dashboard).map(c => ({ code: c.code, key: c.home?.progressKey ?? c.slug, folder: c.folder, path: encodePath(c.dashboard), name: c.shortTitle ?? c.title })), null, 2)};\n`],
 ];
 
 // Returns the files whose committed contents differ from the registry output.
 export async function staleOutputs(registry) {
   const stale = [];
   for (const [file, render] of GENERATED) {
-    const current = await readFile(path.join(root, file), 'utf8');
+    let current = '';
+    try { current = await readFile(path.join(root, file), 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (render(registry, current) !== current) stale.push(file);
   }
   return stale;
@@ -138,7 +140,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else {
     for (const [file, render] of GENERATED) {
       const target = path.join(root, file);
-      const current = await readFile(target, 'utf8');
+      let current = '';
+      try { current = await readFile(target, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
       const next = render(registry, current);
       if (next !== current) await writeFile(target, next);
       console.log(`${next === current ? 'Unchanged' : 'Updated'} ${file}`);
