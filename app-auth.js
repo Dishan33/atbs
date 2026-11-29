@@ -77,20 +77,12 @@
   }
 
   function bindHomepageMarkup() {
+    // The homepage no longer shows an inline login form or profile bar.
+    // The floating chip handles optional sign-in/out, same as course pages.
     const shell = document.querySelector('#auth-shell');
     const bar = document.querySelector('#app-profile-bar');
-    if (!shell && !bar) return;
-    const render = () => {
-      if (currentUser) {
-        if (shell) shell.hidden = true;
-        if (bar) { bar.hidden = false; renderSignedIn(bar); }
-      } else {
-        if (bar) bar.hidden = true;
-        if (shell) { shell.hidden = false; mountForm(shell); }
-      }
-    };
-    listeners.push(render);
-    render();
+    if (shell) shell.hidden = true;
+    if (bar) bar.hidden = true;
   }
 
   function injectModalStyle() {
@@ -127,7 +119,6 @@
 
   function renderAuthChip() {
     if (window.self !== window.top) return; // inside an iframe (e.g. dashboard tab); the parent shows the chip
-    if (document.querySelector('#app-profile-bar')) return; // homepage has its own profile bar
     injectChipStyle();
     let chip = document.querySelector('.mapc-auth-chip');
     if (!chip) { chip = document.createElement('div'); chip.className = 'mapc-auth-chip'; document.body.append(chip); }
