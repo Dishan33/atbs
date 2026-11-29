@@ -1,31 +1,49 @@
 # IGNOU MAPC Study Library
 
-A static, browser-based study library for IGNOU MAPC courses MPC-001 through MPC-006.
+A browser-based study library for MPC-001 through MPC-006, the MPCE-031/032/033 Industrial and Organisational Psychology theory courses, and the MPCE-046 Applied Positive Psychology elective. Ten course dashboards follow the MPC-003 layout. The source catalogue contains 41 prescribed blocks and 161 unit links.
 
-## Run locally
+Start with `coursework.html`. See [the content audit](coursework/COURSEWORK_AUDIT.md) for coverage and remaining academic checks. This is a study aid, not evidence that degree requirements have been completed.
 
-There is no build step. Serve the repository root with any static file server, for example:
+## Available study material
+
+- Shared study desk, mind map, flashcards, themes, printable sheets, paper analysis and answer routes.
+- All 48 Industrial & Organisational theory units, including the restored MPCE-031 Block 4, with 96 explain/apply flashcards.
+- Thirty-six original June 2025 question-specific answer plans across MPCE-031/032/033. These are revision plans rather than full-length model answers.
+- Source-linked unit frameworks and selected December 2023 / June 2025 paper maps for MPC-001/002 and MPCE-031/032/033.
+- Statistics question evidence (`statistics-evidence.html`) and ten original worked exercises (`statistics-worked.html`).
+- Assignment preparation (`assignments.html`): 20 course/session guides with 360 original planning prompts, suggested prescribed reading and a blank printable plan. These are outlines, not full assignment answers.
+- Practical, internship and project preparation (`practical-work.html`).
+- MPCE-046: all five official 2022 block PDFs (17 units), 17 original unit frameworks, 34 explanation/application flashcards, five revision sheets, June/December 2025 paper maps and 12 December 2025 answer plans. Its three-hour, 100-mark paper pattern is recorded separately from the 50-mark theory papers. The old `positive-psychology.html` address opens its full dashboard.
+
+## Build and preview
+
+With Node.js and Python 3 available:
 
 ```sh
-python3 -m http.server 8765
+npm run build
+python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
 ```
 
-Then open `http://127.0.0.1:8765/`.
+Open [the local coursework map](http://127.0.0.1:8766/coursework.html). The build checks local release links and writes the public files to `dist/`. `npm run release` additionally produces a checked ZIP in `release/`.
 
-## Project structure
+## Accounts and publishing
 
-- `index.html` is the course library and local profile entry point.
-- The six `MPC 00X - …` folders contain the active course dashboards.
-- `course-nav.js` supplies the shared course switcher.
-- `app-profile.js` and `study-progress.js` store the profile, revision status, and notes in browser `localStorage` under `mapc-study-profile-v1`.
-- Older source-material folders remain in place so existing URLs keep working. Their PDFs and printable sheets are surfaced from the active MPC-001, MPC-002, and MPC-006 dashboards.
+The user restored Vercel hosting on 17 October 2026. The verified target is `dishan33/ignou`, connected to `Dishan33/atbs`, with the existing production address https://ignou-seven.vercel.app/. Account saving remains unavailable; old integration scripts are inactive and no account data has been migrated.
 
-## Deployment and analytics
+`vercel.json` builds only the public release. Six large official books are fetched from eGyanKosh during the cloud build and checked against the reviewed SHA-256 hashes. `scripts/prepare-vercel.mjs` prepares a smaller upload from the public file allowlist, excluding private notes and credentials. `npm run deploy` stages the build, verifies its remote fingerprint, then promotes the exact matching release. See [DEPLOYMENT.md](DEPLOYMENT.md) for details and the current outcome.
 
-The repository is deployable directly as a static Vercel project. Web Analytics is loaded on `index.html` and the six top-level course dashboards only. Embedded flashcards, notes, and PDFs do not load a second tracker, which prevents iframe page views from inflating traffic counts.
+## Editing
 
-Enable Web Analytics in the Vercel project dashboard before deploying. Vercel provides the `/_vercel/insights/script.js` route after Analytics is enabled and the project is redeployed. See the [Vercel Web Analytics quickstart](https://vercel.com/docs/analytics/quickstart).
+- `scripts/build_dashboards.py` generates nine course dashboards; MPC-003 remains the original reference.
+- `course-dashboard.css`, `course-dashboard.js`, `course-panel.css` and `flashcard-format.js` provide the shared presentation and controls.
+- `coursework/*.json` contains authored notes, paper mappings and revision-sheet content.
+- `scripts/build_coursework.py` regenerates the catalogue and new sheets; `scripts/check_coursework.py` checks source PDF pages and local links. These require Python with `pypdf`.
+- `scripts/build_assignment_guides.py` renders 20 guides from `coursework/assignment-prompts.txt`; it preserves unusual printed numbering and binds each guide to the reviewed booklet hash.
+- `scripts/build_statistics_audit.py` generates the Statistics question evidence from the reviewed ledger.
+- `scripts/build_worked_statistics.py` checks arithmetic and regenerates the worked exercises using Python's standard library.
 
-## Data behavior
+Filters and card positions reset when a page reloads; selected paper sessions stay in the URL. No page marks coursework complete or submits an assignment. Clinical and Counselling specialisation materials are not included in this ten-course catalogue.
 
-Profiles and study progress are private to the current browser and device. Removing the local profile clears that browser's saved revision data. There is no remote account or cross-device synchronization.
+The practical guide includes the official MPCL-007 and MPCE-034 July 2022 handbooks and MPCE-035 November 2018 internship handbook, with links to the relevant PDF pages. Confirm which editions and requirements apply to your registration.
+
+This is a shared MAPC library, not a personal registration tracker. The assignment browser contains 20 checked English booklets across 2025–26 and 2026–27 for the ten covered courses. Course and session filters can be shared through the page URL; they do not choose a learner’s registration. Project and elective preparation remain separate options.

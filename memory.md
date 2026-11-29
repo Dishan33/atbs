@@ -1,4 +1,77 @@
+## Current continuation — 17 October 2026
+
+- User: “continue working on the Ignou stuff and hopefully you are deploying it on vercel”. This restores Vercel hosting and authorizes publishing the tested site to the existing `dishan33/ignou`; earlier Convex-only hosting requirements and old hold-before-deploy notes are superseded for this requested deployment. No commit/push performed.
+- Added 20 assignment planning guides with 360 original prompts for the 20 verified English MAPC booklets. All are source-bound, with suggested prescribed reading, exact printed section/number labels, marks, word guidance, original question links and print styles. These are short planning prompts, NOT full answers. Source text `coursework/assignment-prompts.txt`; generator `scripts/build_assignment_guides.py`; manifest `coursework/assignment-plans.json`.
+- Preserve numbering quirks: MPC0032026-27 resets A1–3/B1–5/C1–10; MPC0062025-26 B3/4/5/6/8. Stats data stays in original PDF, with page5/6links. Browser verified 390pxlayout, filter/reload/other-sessionstate and046A3→unit12 opening. Checker passed10courses161anchors116HTML; release2aeb0c5656e1c074,289assets150PDF,215.7MB; ZIP179.5MBintegritypassed.
+- Vercel connector lists projects but project inspect403; CLI64.5.0 authenticated and verified team team_tOzaZ10ANtzsN8wSKIsI0F1M/project prj_SyvQljk3EMMuQAhbk2WR8SARC0b3 linked toDishan33/atbs(main), existingaliasignou-seven.vercel.app. Root.vercelmetadataexistsand.env.local wascreatedbylinkandignored; neverpublishcredentials.
+- Deployment staging `scripts/prepare-vercel.mjs` copies only exact `release/public-files.json` allowlist and buildfiles into ignoredrelease/vercel-source. Sourceupload43.6MB, omits6largePDFs; buildrestoresbyte-identicaloriginalsfromeGyanKosh withSHA256andfilesizechecks. Firststagedproductiondpl_4AYzm5yTfLprWVMhaHaxuZQsSnqm FAILED beforepromotionbecauseuniversityTLSchainomitsGlobalSignintermediate. Existinglivewebsiteunchanged.
+- Fix: scripts/certificates/globalsign-rsa-ov-2018.pem downloadedfromofficialCA. ScriptvalidatesissuersignatureagainstNodebundledtrustedrootandexpiry, suppliesmissingintermediateonlytoHTTPSrequest; TLS/hostnameverificationremainsenabled. Freshdownloadtestcurrentlyrunning; completeit, restage, deploy--prod--skip-domain, verifythenpromote. Neverclaimliveuntilconfirmed.
+- Broader full-answer/history review and Clinical/Counselling coverage remain outside this ten-course release; accountsavingunavailable. Sharedlibraryforeverylearner, neveraskuserpersonalregistration/sessionagain.
+
+## IMPORTANT scope correction: shared library — 16 October 2026
+
+- User clarified: “this is for every ignou learner and not just for me”. Do not ask their personal admission or assignment session again. Treat course/session choices as visitor-controlled browsing, not saved registration.
+- MPCE046 study package remains built. Removed “selected elective/your route” wording and restored036project as separate home-page option. Current study content is six first-year courses + threeIO courses +046, not a claim to cover every IGNOU programme or every psychology specialisation.
+- Added public assignment browser with20verifiedEnglishMAPCbooklets for2025–26 and2026–27, ten courses each. Officialindex:https://www.ignou.ac.in/studentService/download/assignments . Checked eachPDFsession/coursepage; excludedMACSR rows withsamecodes. Data: coursework/assignment-sources.json and assignments-data.js; UI assignments.js; originalPDFs coursework/assignments/. Course/sessionfiltersharesviaURL, “Other session/not listed”givesofficialindex. No deadlines guessed.
+- Mobilebrowserfilter/reload/empty-statechecks passed. Release96HTML/150PDF/~215MB; no deployment. MissingConvexhosting skill/setup remains. Wideranswers/olderpapers/languages/specialisations remain separate contentgaps, not requests for this user's registration.
+
+## MPCE-046 selected and built — 16 October 2026
+
+- User confirmed MPCE-046 Applied Positive Psychology. Do not ask Project/elective choice again. Asked which assignment session is printed on their applicable booklet; no answer yet at this checkpoint.
+- Added `MPCE 046 - Applied Positive Psychology/` with all five unchanged official 2022 PDFs, ten-course standard dashboard, five sheets and two official 2025 exam PDFs. Units are numbered 1–17 continuously with 5/2/4/3/3 units per block. Manifest: `coursework/positive-sources.json`; notes: `positive-notes.json`; December2025 plans: `positive-exam-plans.json`.
+- 17 unit frameworks, 34 flashcards and 12 December2025 answer plans are original revision scaffolds, not full-length model answers. June/December2025 paper topic maps are verified. IMPORTANT: MPCE046 exam is 3h/100marks, questions 1–3=20,4–9=10,10–12=5; sections choose2/5/2 with600/250/100word guidance. Shared renderer now uses course-specific paper metadata while retaining other courses' patterns.
+- Generator supports actual unit numbers and variable block sizes; source checker confirms all161anchors across41blocks. Full release:96HTML/130PDF/about208MB. Browser tested controls, paper/session/answer links, fifth sheet and390pxlayout.
+- Root and course switcher include046; old positive-psychology.html redirects to its dashboard. Project036 retained only as alternative reference, removed from selected home route.
+- No commit/push/deployment. Convex skill/setup still missing. Assignment session remains the next required user detail. Preserve local work and source files.
+
+## Final checks and handbook recovery — 16 October 2026
+
+- GitHub CLI read access to `Dishan33/atbs` confirmed; API reports push permission. No commit, push or deployment performed.
+- Added unchanged official practical/internship PDFs to `coursework/handbooks/`, provenance in `handbook-sources.json`: MPCL007 July 2022 (27 pages), MPCE034 July 2022 (39 pages), MPCE035 November 2018 (56 pages). Linked activity lists, IO guides and report forms; page references verified from full PDFs. Included in static build.
+- Browser verified new IO answer links, HRD all-plans jump, 12 plans per IO course, MPCE033 Q7 corrected reference and 390px layout, MPCE031 Block4 flashcards/sheet. Local PDF served HTTP 200 and external PDF rendering verified source legibility, but in-app PDF viewer remained blank. Preserve this limitation.
+- Release now has 90 HTML pages, 123 PDFs, about 136 MB. All 144 unit-page anchors and local links passed. The 96 MiB MPCE031 Block4 scan is the largest asset; preserved unchanged.
+- Still pending: response to the MPCE036 Project versus MPCE046 Applied Positive Psychology registration question, applicable assignment session, wider full-answer review, and missing required Convex static-hosting skill/setup. Do not treat the whole programme as complete.
+
+# Current continuation — 16 October 2026
+
+- User confirmed Industrial & Organisational Psychology. Do not ask the specialisation again. Asked whether registered for MPCE-036 Project or MPCE-046 Applied Positive Psychology; answer still pending.
+- Found and restored the missing MPCE-031 Block 4 from the official eGyanKosh record https://egyankosh.ac.in/handle/123456789/78436. Earlier 35-block / 140-unit totals reflected missing content; current totals are 36 blocks / 144 units. IO now has 48 units and 96 flashcards, with 80 authored unit frameworks across the catalogue and 20 added revision sheets.
+- The original official Block 4 scan is 82 PDF pages, 96 MB, unchanged; unit starts are PDF pages 7, 25, 41 and 60. Source hash and provenance are in coursework/io-source-review.json. Added notes and Block 4 sheet; updated legacy Blocks page and generated dashboard.
+- Resolved MPCE-031 June 2025 Q3 -> b4u2 and Q11 -> b4u1; improved Q8 -> b4u4 and Q10 -> b4u3. Corrected MPCE-033 June 2025 Q7 -> b2u3. Earlier pending-map statements are superseded.
+- Added coursework/io-exam-plans.json: 36 original June 2025 question-specific revision plans, 12 per IO course, with mark splits, steps, examples, cautions and prescribed-unit references. Generated into coursework-data.js. Answers and Analysis connect through question anchors. Do not call these full-length solutions or an official marking scheme.
+- Missing Convex hosting skill and no active accounts/deployment remain unchanged. No commit/push/deployment performed. Inactive legacy configurations are in ignored .legacy-hosting/.
+
+---
+
+# Current project status — 15 October 2026
+
+This section supersedes all older platform and deployment instructions below.
+
+- User requires GitHub + Convex only, including Convex Auth and static hosting; publishing must be `npm run deploy` to `.convex.site`, never assumed from a Git push.
+- The required `convex-dev-static-hosting` skill is missing after searches of project and installed skill locations. No Convex configuration/account connection is available, and no deploy script was invented. Hosting and account saving remain blocked on supported setup.
+- Removed prior provider/auth/progress/analytics script tags from public HTML and excluded the inactive integration scripts from `dist`. Historical source files remain; no cloud data was touched. Root UI states that account saving is unavailable.
+- Eight generated dashboards now follow the original MPC-003 format: seven consistent tabs, source units, original PDFs, shared typography, mobile layout and accessible controls. MPC-003 retains its own content with deep-link support.
+- Fixed exam-session URLs in the parent dashboard and expansion when returning to a unit. Added compact MPC-004/005 topic filters, progress labels and corrected shuffle/reset/keyboard behaviour.
+- Added ten original Statistics worked exercises with arithmetic checks, assignment preparation and a blank plan, and a five-block MPCE-046 introductory reading guide. MPCE-046 PDF downloads failed twice; full source review remains pending. These additions do not constitute complete past-paper solutions or session-specific assignment answers.
+- The current scope is six first-year theory courses and three IO theory courses (140 unit links). Asked which second-year specialisation the user needs; no reply yet. Session and project/elective registration remain unknown. Continue IO as the existing scope pending that answer, without claiming all specialisations are complete.
+- Final local verification: release `1661b51105838904`, 222 assets / 89 HTML pages / 119 PDFs. ZIP integrity passed. All 140 source-page anchors and local links passed; 61 executable scripts, including two embedded pages and module syntax, parsed successfully. Browser checks confirmed session reload persistence, flashcard controls, answer expansion and the new guides at 390 pixels. Console history contains unattributed MutationObserver errors; do not claim a completely clean console.
+- Preview built files at http://127.0.0.1:8766/coursework.html. Build/release instructions are in README.md and DEPLOYMENT.md. Branch `coursework-completion`; changes remain local, uncommitted and not published.
+
+---
+
 # Project handoff — IGNOU MAPC study site
+
+## Local coursework update — 28 September 2026
+
+- Local branch: `coursework-completion`, based on `0a4b0b67fdbf311f887b5b8f51db6d47797efd53`. Changes are uncommitted and have not been deployed.
+- `coursework.html` now indexes all nine existing theory courses: 35 prescribed blocks and 140 units, with checked PDF-page anchors.
+- Added 32 MPC-001/002 unit frameworks, 44 IO unit frameworks, 88 IO explain/apply flashcards, and 19 printable sheets (MPC-004/006 and MPCE-031/032/033).
+- MPC-001/002 dashboards have the standard study routes; MPC-004/006 sheet tabs now open actual revision sheets and retain access to original blocks. IO dashboards link to the new study tools.
+- Five new paper maps cover the verified December 2023 session only. Do not describe them as multi-year frequency analyses or complete paper solutions.
+- Authored material is in `coursework/*.json`; regenerate with `scripts/build_coursework.py` using Python and pypdf. Check with `scripts/check_coursework.py`.
+- `coursework/COURSEWORK_AUDIT.md` records the scope, limitations and outstanding work. Admission/assignment session and the registered MPCE-036 versus MPCE-046 choice still need confirmation. Practicals, internship, elective/project material and wider PYQ verification remain pending.
+- Existing authentication/progress behaviour was not changed. The older README's local-only profile description was stale and has been corrected conservatively.
+- Earlier sections below describe the prior state and should not override this dated update.
 
 ## Site and deployment
 
@@ -44,3 +117,27 @@
 ## Suggested next-session prompt
 
 > Build a local MPC-006 (Statistics in Psychology) package with the depth and quality of the deployed MPC-005 package. First inspect MPC-003 for its dashboard/flashcard interaction patterns and MPC-005 for its complete content package. Verify the MPC-006 prescribed blocks and correct PYQ corpus before creating anything. Build a course-specific dashboard, 60+ meaningful flashcards, a concept/method atlas, visual PYQ analysis, a mark-labelled answer bank, and four printable block one-pagers. Use the standard route order: Study Desk, Flashcards, Themes, Cheat Sheets, Analysis, Answers. Add MPC-006 to the root library locally, test all routes and mobile layout, and do not commit, push or deploy until I explicitly approve the local version.
+
+
+## Coursework continuation — 28 September 2026
+
+- Local branch `coursework-completion`; no commit, push or deployment. Preview: `http://127.0.0.1:8765/coursework.html`.
+- Added June 2025 paper topic maps alongside December 2023 for MPC-001/002 and MPCE-031/032/033. `coursework/papers.json` now stores arrays with session metadata; rebuild through `scripts/build_coursework.py`. Two June 2025 MPCE-031 question-to-unit matches remain null/pending (Q3, Q11).
+- Added `practical-work.html` and three blank HTML planning sheets in `coursework/templates/`; root library now links MPCL-007, MPCE-034, MPCE-035 and MPCE-036 preparation. These are original study aids; formal handbook forms and actual supervised work remain required. Direct handbook PDFs were unreliable; catalogue records and indexed excerpts were available.
+- Added `coursework/statistics-corpus.json` with 28 source-page ranges across 97 pages. Three session labels unresolved. Corrected Statistics analysis claims and removed guaranteed-exam wording; inherited counts remain explicitly unaudited.
+- Latest content audit: `coursework/COURSEWORK_AUDIT.md`. Session, registered project/elective route and user review approval remain unconfirmed. Full programme completion must not be claimed.
+
+
+## Statistics question review — 30 September 2026
+
+- Completed manual topic classification of 322 questions in 28 paper sections. New source: `coursework/statistics-question-map.json`; new page: `statistics-evidence.html`; generator: `scripts/build_statistics_audit.py`.
+- Analysis table totals and heat-filter badges now derive from the ledger. Four family totals changed under explicit overlap rules; see the coursework audit. Parent-question mark bands include optional subparts and are labelled accordingly.
+- Source-date ambiguity remains for three paper sections; no dates were guessed. Numerical solutions and other inherited core-course content are still outside this completed topic-frequency review.
+- All changes remain local; no commit, push or deployment approval received.
+
+
+## Deployable release — 30 September 2026
+
+- User requested a deployable package. Added `vercel.json`, `.vercelignore`, a dependency-free Node build in `scripts/build-site.mjs`, and deterministic ZIP packaging in `scripts/package_release.py`.
+- `npm run build` validates packaged local links and writes only public runtime assets to ignored `dist/`. `npm run release` also creates ignored `release/ignou-coursework.zip` and checksum.
+- See `DEPLOYMENT.md` for build, preview, Git/CLI deployment steps and integration limitations. No commit, push, cloud preview or production deployment performed.
