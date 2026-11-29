@@ -168,11 +168,15 @@
     onChange: cb => listeners.push(cb),
     signOut: () => window.sb.auth.signOut(),
     requireUser(onReady) {
+      // No login gate: content stays open to everyone. Progress tracking
+      // activates only once a user is signed in (via the profile chip),
+      // now or later — we never force the login modal.
       let fired = false;
       const attempt = () => {
-        if (fired) return;
-        if (currentUser) { fired = true; hideModalGate(); onReady(currentUser); }
-        else if (ready) showModalGate();
+        if (fired || !currentUser) return;
+        fired = true;
+        hideModalGate();
+        onReady(currentUser);
       };
       listeners.push(attempt);
       attempt();
