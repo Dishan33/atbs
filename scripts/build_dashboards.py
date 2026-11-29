@@ -1,4 +1,9 @@
-"""Generate course shells using MPC-003's study-desk structure; preserve its original dashboard."""
+"""Generate course shells using MPC-003's study-desk structure; preserve its original dashboard.
+
+SUPERSEDED (Milestone 3) by scripts/build_course_pages.py, which writes the course
+page at the same dashboard paths. Kept only as a fallback: running this restores the
+legacy tabbed shells.
+"""
 from pathlib import Path
 from html import escape
 from urllib.parse import unquote

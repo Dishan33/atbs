@@ -35,7 +35,7 @@ The user restored Vercel hosting on 17 October 2026. The verified target is `dis
 ## Editing
 
 - `data/programmes.json` is the programme/course registry. It drives the home page course list, the dashboard course switcher, the build's course-folder allowlist and the course metadata used by the generators. After editing it, run `node scripts/build-registry.mjs`. See [docs/ADDING_A_PROGRAMME.md](docs/ADDING_A_PROGRAMME.md).
-- `scripts/build_dashboards.py` generates nine course dashboards; MPC-003 remains the original reference.
+- `scripts/build_course_pages.py` generates nine course pages (at the existing dashboard URLs), unit pages for all ten courses (`<course folder>/units/block-<b>-unit-<n>.html`) and `docs/COURSE_GAPS.md`. MPC-003 keeps its hand-authored dashboard. `scripts/build_dashboards.py` (legacy tabbed shells) is superseded.
 - `course-dashboard.css`, `course-dashboard.js`, `course-panel.css` and `flashcard-format.js` provide the shared presentation and controls.
 - `coursework/*.json` contains authored notes, paper mappings and revision-sheet content.
 - `scripts/build_coursework.py` regenerates the catalogue and new sheets; `scripts/check_coursework.py` checks source PDF pages and local links. These require Python with `pypdf`.

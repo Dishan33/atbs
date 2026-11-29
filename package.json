@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/restore-source-pdfs.mjs && node scripts/build-site.mjs",
+    "generate": "node scripts/build-registry.mjs && python3 scripts/build_coursework.py && python3 scripts/build_course_pages.py && python3 scripts/check_coursework.py",
     "release": "npm run build && python3 scripts/package_release.py",
     "deploy": "npm run build && node scripts/prepare-vercel.mjs && node scripts/deploy-vercel.mjs"
   }

@@ -702,7 +702,7 @@ window.COURSEWORK = {
         },
         {
           "unit": 4,
-          "sourceTitle": "EARLY CHILDHOOD ( PHYSICAL, PSYCHOSOCIAL, COGNITIVE AND LINGUISTIC)",
+          "sourceTitle": "EARLY CHILDHOOD (PHYSICAL, PSYCHOSOCIAL, COGNITIVE AND LINGUISTIC)",
           "page": 37,
           "title": "Early childhood",
           "question": "Describe development in early childhood across major domains.",
@@ -1272,12 +1272,12 @@ window.COURSEWORK = {
         },
         {
           "unit": 3,
-          "sourceTitle": "LEARNING THEORY OF PERSONALITY (PA VLOV AND SKINNER)",
+          "sourceTitle": "LEARNING THEORY OF PERSONALITY (PAVLOV AND SKINNER)",
           "page": 36,
           "id": "b2u3",
           "block": 2,
           "source": "MPC%20003%20-%20Personality/Blocks%20%28PDFs%29/Block2_Block-2.pdf#page=36",
-          "title": "Learning theory of personality (pa vlov and skinner)"
+          "title": "Learning theory of personality (pavlov and skinner)"
         },
         {
           "unit": 4,
@@ -1635,21 +1635,21 @@ window.COURSEWORK = {
         },
         {
           "unit": 2,
-          "sourceTitle": "RELIABILITY AND V ALIDITY (EXTERNAL AND INTERNAL)",
+          "sourceTitle": "RELIABILITY AND VALIDITY (EXTERNAL AND INTERNAL)",
           "page": 15,
           "id": "b1u2",
           "block": 1,
           "source": "MPC%20005%20-%20Research%20Methods/Blocks%20%28PDFs%29/Block1_Block-1.pdf#page=15",
-          "title": "Reliability and v alidity (external and internal)"
+          "title": "Reliability and validity (external and internal)"
         },
         {
           "unit": 3,
-          "sourceTitle": "V ARIABLES AND CONSTRUCTS",
+          "sourceTitle": "VARIABLES AND CONSTRUCTS",
           "page": 30,
           "id": "b1u3",
           "block": 1,
           "source": "MPC%20005%20-%20Research%20Methods/Blocks%20%28PDFs%29/Block1_Block-1.pdf#page=30",
-          "title": "V ariables and constructs"
+          "title": "Variables and constructs"
         },
         {
           "unit": 4,
@@ -1761,12 +1761,12 @@ window.COURSEWORK = {
         },
         {
           "unit": 4,
-          "sourceTitle": "REPORTING AND EV ALUATING IN QUALITATIVE RESEARCH",
+          "sourceTitle": "REPORTING AND EVALUATING IN QUALITATIVE RESEARCH",
           "page": 31,
           "id": "b4u4",
           "block": 4,
           "source": "MPC%20005%20-%20Research%20Methods/Blocks%20%28PDFs%29/Block4_Block-4.pdf#page=31",
-          "title": "Reporting and ev aluating in qualitative research"
+          "title": "Reporting and evaluating in qualitative research"
         }
       ],
       "sheets": [
@@ -2329,7 +2329,7 @@ window.COURSEWORK = {
         },
         {
           "unit": 2,
-          "sourceTitle": "ORGANISA TION BEHAVIOUR AND ,', MANAGEMENT",
+          "sourceTitle": "ORGANISATION BEHAVIOUR AND ,', MANAGEMENT",
           "page": 25,
           "title": "Behaviour management and implementation plans",
           "question": "Why is a behaviour implementation plan useful, and how should it be developed?",
@@ -2354,7 +2354,7 @@ window.COURSEWORK = {
         },
         {
           "unit": 3,
-          "sourceTitle": "MOTIVATION IN ORGA NISATIONS",
+          "sourceTitle": "MOTIVATION IN ORGANISATIONS",
           "page": 41,
           "title": "Motivation in organisations",
           "question": "How can different theories explain an employee’s effort and persistence?",
@@ -3897,7 +3897,7 @@ window.COURSEWORK = {
         },
         {
           "unit": 4,
-          "sourceTitle": "HUMAN PROCESS INTERVENTIONS: INDIVIDUAL GROUP AND INTER-GROUP, COACHING, COUNSELING, TRAINING, BEHAVIOURAL MODELING, MENTORING, MOTIV ATING ETC.",
+          "sourceTitle": "HUMAN PROCESS INTERVENTIONS: INDIVIDUAL GROUP AND INTER-GROUP, COACHING, COUNSELING, TRAINING, BEHAVIOURAL MODELING, MENTORING, MOTIVATING ETC.",
           "page": 44,
           "title": "Human-process interventions",
           "question": "Explain human-process interventions and distinguish coaching, mentoring and process consultation.",

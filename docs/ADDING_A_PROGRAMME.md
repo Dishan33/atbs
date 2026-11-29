@@ -7,7 +7,8 @@
 | `scripts/build-registry.mjs` | Writes the generated block in `index.html` (page title, eyebrow, heading, intro, links, course groups and cards) and the course list in `course-nav.js` (the dashboard course switcher). `--check` fails if either is stale. |
 | `scripts/build-site.mjs` | Gets the release allowlist of course folders (canonical + legacy aliases). Refuses to build if the generated regions are stale, a registered folder is missing, or a course-like top-level folder (`ABC 123…`) is not registered. |
 | `scripts/build_coursework.py` | Gets courses with prescribed blocks: code, title, year, folder, dashboard, block PDF location/pattern, unit numbers per block, revision-sheet source and existing resource pages. It writes `coursework-data.js`. |
-| `scripts/build_dashboards.py` | Gets the dashboard heading/intro, whether a dashboard is generated (MPC-003 is hand-authored) and any extra panels (MPC-006 test guide, worked calculations). |
+| `scripts/build_course_pages.py` | Reads the registry plus `coursework-data.js` and `coursework/assignment-*.json`. Writes the **course page** at each `dashboard` path (when `dashboardGenerated`), **unit pages** at `<folder>/units/block-<b>-unit-<n>.html`, and the gap report `docs/COURSE_GAPS.md`. Uses `dashboardCopy.intro`, `dashboardExtras` (linked as study tools) and `resources`. Old `?view=` dashboard deep links are forwarded to the matching tool. Quality bar: `docs/CONTENT_CHECKLIST.md`. |
+| `scripts/build_dashboards.py` | **Superseded** by `build_course_pages.py`. Running it restores the legacy tabbed dashboard shells at the same paths. Don't run both: whichever runs last wins. |
 | `scripts/check_coursework.py` | Checks that registry order matches the catalogue, unit counts match `blocks.units`, every registered path/folder exists, and each stated credit value appears on its cited PDF page. |
 | `scripts/prepare-vercel.mjs` | Copies the registry and its renderer into the Vercel upload so the cloud build can run. |
 
@@ -48,10 +49,12 @@ Course:
    ```sh
    node scripts/build-registry.mjs
    python3 scripts/build_coursework.py      # needs pypdf
-   python3 scripts/build_dashboards.py
+   python3 scripts/build_course_pages.py    # course + unit pages, docs/COURSE_GAPS.md
    python3 scripts/check_coursework.py
    node scripts/build-site.mjs
    ```
+
+   (`npm run generate` runs the first four.) Then read `docs/COURSE_GAPS.md` and check the course against `docs/CONTENT_CHECKLIST.md`.
 
 ## Steps: add a new programme
 
