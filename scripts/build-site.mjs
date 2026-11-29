@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './build-registry.mjs';
 import { courseIndex, describe, applySeo, sitemap, urlFor, ORIGIN } from './seo.mjs';
+import { isSearchable, searchEntry } from './search-index.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -19,11 +20,17 @@ const assets = [
   'coursework/statistics-question-map.json',
 ];
 const extensions = new Set(['.html', '.css', '.js', '.pdf', '.svg', '.png', '.woff2', '.txt']);
+// iCloud conflict copies ("name 2.html", "Block4_Unit-3 2.pdf") are never release files.
+const ICLOUD_DUPE = / \d+(\.[a-z0-9]+)$/i;
+const sourceDupes = [];
 
 async function collect(directory) {
-  for (const entry of await readdir(path.join(root, directory), { withFileTypes: true })) {
+  const entries = await readdir(path.join(root, directory), { withFileTypes: true });
+  const names = new Set(entries.map(e => e.name));
+  for (const entry of entries) {
     if (entry.name.startsWith('.')) continue;
     const relative = `${directory}/${entry.name}`;
+    if (ICLOUD_DUPE.test(entry.name) && names.has(entry.name.replace(ICLOUD_DUPE, '$1'))) { sourceDupes.push(relative); continue; }
     if (entry.isDirectory()) await collect(relative);
     else if (entry.isFile() && extensions.has(path.extname(entry.name))) assets.push(relative);
     else if (entry.isSymbolicLink()) throw new Error(`Release assets must be regular files: ${relative}`);
@@ -58,7 +65,9 @@ const SUPABASE_LIBRARY = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 function addSharedScripts(html, prefix) {
   const hasLibrary = html.includes(SUPABASE_LIBRARY);
   const ownClient = html.match(/<script\b[^>]*\bsrc="[^"]*supabase-client\.js"[^>]*><\/script>/i);
-  if (ownClient && !hasLibrary) html = html.replace(ownClient[0], `<script src="${SUPABASE_LIBRARY}"></script>${ownClient[0]}`);
+  // Match the page's own client tag: if it is deferred (coursework.html, all scripts external),
+  // defer the library too so execution order is unchanged and parsing is not blocked.
+  if (ownClient && !hasLibrary) html = html.replace(ownClient[0], `<script${/\bdefer\b/i.test(ownClient[0]) ? ' defer' : ''} src="${SUPABASE_LIBRARY}"></script>${ownClient[0]}`);
   const wanted = [];
   if (!ownClient && !hasLibrary) wanted.push(SUPABASE_LIBRARY);
   for (const name of ['supabase-client.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js']) if (!html.includes(name)) wanted.push(`${prefix}${name}`);
@@ -109,6 +118,7 @@ const contents = new Map();
 const courses = courseIndex(registry);
 const seen = new Map();
 const indexable = [];
+const searchIndex = [];
 for (const file of files) {
   let bytes = await readFile(path.join(root, file));
   if (file.endsWith('.html')) {
@@ -129,6 +139,7 @@ for (const file of files) {
     if (meta.description.length < 70 || meta.description.length > 160) throw new Error(`SEO: description length ${meta.description.length} on ${file}`);
     if (!meta.noindex && !meta.legacy) indexable.push(urlFor(file));
     html = applySeo(html, meta);
+    if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));
     bytes = Buffer.from(html);
   }
   contents.set(file, bytes);
@@ -180,8 +191,22 @@ for (const file of files) {
   await mkdir(path.dirname(destination), { recursive: true });
   await writeFile(destination, bytes);
 }
+// A cloud-synced filesystem can restore deleted copies into dist/; drop any duplicate not in the release.
+async function sweepDupes(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    if (entry.isDirectory()) await sweepDupes(full);
+    else if (ICLOUD_DUPE.test(entry.name) && !included.has(path.relative(output, full).split(path.sep).join('/'))) await rm(full, { force: true });
+  }
+}
+await sweepDupes(output);
 const buildDate = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local build date
 await writeFile(path.join(output, 'sitemap.xml'), sitemap(indexable, buildDate));
+const searchJson = JSON.stringify(searchIndex);
+if (searchJson.length > 300_000) throw new Error(`search-index.json is ${searchJson.length} bytes (limit 300000)`);
+await writeFile(path.join(output, 'search-index.json'), searchJson);
+console.log(`Search index: ${searchIndex.length} pages, ${(searchJson.length / 1024).toFixed(1)} KB raw.`);
+if (sourceDupes.length) console.warn(`Skipped ${sourceDupes.length} iCloud duplicate source file(s): ${sourceDupes.join(', ')}`);
 await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 const release = {
   id: hash.digest('hex').slice(0, 16),

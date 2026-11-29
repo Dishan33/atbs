@@ -158,7 +158,7 @@ class Links(HTMLParser):
             if key in ('href','src','data-sheet','data-src') and value:
                 check_path(value, self.path.parent)
 
-pages = [p for p in ROOT.rglob('*.html') if not any(part in ('node_modules', 'dist', 'release') for part in p.relative_to(ROOT).parts)]
+pages = [p for p in ROOT.rglob('*.html') if not any(part in ('node_modules', 'dist', 'release') for part in p.relative_to(ROOT).parts) and not __import__('re').search(r' \d+\.html$', p.name)]
 for path in pages:
     if any(part in ('node_modules', 'dist', 'release') for part in path.parts): continue
     parser = Links(); parser.path = path; parser.feed(path.read_text())

@@ -38,6 +38,7 @@
     document.addEventListener('click', event => { if (!wrap.contains(event.target)) closeCourses(); });
     wrap.addEventListener('focusout', event => { if (event.relatedTarget && !wrap.contains(event.relatedTarget)) closeCourses(); });
   }
+  setupSearch(header, menuToggle, registry, esc);
   menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menu.hidden = !open; if (open) closeCourses(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded','false'); menu.hidden = true; menuToggle.focus(); } });
   menu.hidden = matchMedia('(max-width: 640px)').matches;
@@ -205,5 +206,99 @@
     main.prepend(tools);
     const applySize=()=>{main.style.setProperty('--reader-size',`${size}%`); main.style.fontSize=`${size}%`;}; applySize();
     tools.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.size){size=Math.max(90,Math.min(130,size+Number(button.dataset.size)));try{store.setItem('ignou-reader-size',String(size))}catch{}applySize()}else{let items=[];try{items=JSON.parse(store.getItem('ignou-bookmarks')||'[]')}catch{}const on=!items.includes(pageKey);items=on?[...items,pageKey]:items.filter(x=>x!==pageKey);try{store.setItem('ignou-bookmarks',JSON.stringify(items))}catch{}button.setAttribute('aria-pressed',String(on));button.textContent=on?'Bookmarked':'Bookmark this page'}});
+  }
+
+  // Site search: header button + "/" or Ctrl/Cmd+K opens a modal combobox over
+  // /search-index.json (built by scripts/search-index.mjs, fetched on first open).
+  function setupSearch(header, before, registry, esc) {
+    if (embedded) return;
+    const names = Object.fromEntries(registry.map(item => [item.code, item.name]));
+    const trigger = document.createElement('button');
+    trigger.type = 'button'; trigger.className = 'site-search-trigger'; trigger.setAttribute('aria-label', 'Search'); trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.innerHTML = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="site-search-label">Search</span><kbd class="site-search-kbd" aria-hidden="true">/</kbd>';
+    header.insertBefore(trigger, before);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'site-search-dialog'; dialog.setAttribute('aria-labelledby', 'site-search-title');
+    dialog.innerHTML = '<div class="site-search-panel"><div class="site-search-head"><h2 id="site-search-title" class="site-search-title">Search the library</h2><button type="button" class="site-search-close">Close</button></div><input id="site-search-input" class="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search courses, units, topics" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list" aria-labelledby="site-search-title"><p class="site-search-status" id="site-search-status" aria-live="polite"></p><div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results"></div></div>';
+    document.body.append(dialog);
+    const input = dialog.querySelector('input');
+    const list = dialog.querySelector('[role="listbox"]');
+    const status = dialog.querySelector('.site-search-status');
+    let index = null, loading = null, options = [], active = -1;
+    const load = () => loading ||= fetch('/search-index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => (index = data.map(e => ({ ...e, _t: e.t.toLowerCase(), _u: `${e.u || ''} ${e.c} ${names[e.c] || ''}`.toLowerCase(), _h: (e.h || []).join(' ').toLowerCase(), _k: (e.k || []).join(' ').toLowerCase(), _s: (e.s || '').toLowerCase() })))).catch(() => { loading = null; status.textContent = 'Search is unavailable right now. Please try again.'; return null; });
+    const tokens = q => q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const score = (e, terms) => {
+      let total = 0;
+      for (const w of terms) {
+        const s = e._t.includes(w) ? 10 : e._u.includes(w) ? 6 : e._h.includes(w) ? 4 : e._k.includes(w) ? 3 : e._s.includes(w) ? 1 : 0;
+        if (!s) return 0;
+        total += s + (e._t.startsWith(w) ? 2 : 0);
+      }
+      return total;
+    };
+    const mark = (value, terms) => {
+      const safe = esc(value);
+      if (!terms.length) return safe;
+      const pattern = new RegExp(`(${terms.map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|')})`, 'gi');
+      return safe.replace(/(<[^>]*>|&[#\w]+;)|([^<&]+)/g, (m, tag, txt) => tag || txt.replace(pattern, '<mark>$1</mark>'));
+    };
+    const setActive = i => {
+      options.forEach(o => o.setAttribute('aria-selected', 'false'));
+      active = options.length ? (i + options.length) % options.length : -1;
+      if (active < 0) { input.removeAttribute('aria-activedescendant'); return; }
+      const o = options[active]; o.setAttribute('aria-selected', 'true'); input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' });
+    };
+    const render = () => {
+      const terms = tokens(input.value);
+      list.innerHTML = ''; options = []; active = -1; input.removeAttribute('aria-activedescendant');
+      if (!terms.length) { status.textContent = index ? 'Type to search course pages, units and revision tools.' : 'Loading search…'; input.setAttribute('aria-expanded', 'false'); return; }
+      if (!index) { status.textContent = 'Loading search…'; return; }
+      const hits = index.map(e => [score(e, terms), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 40).map(([, e]) => e);
+      input.setAttribute('aria-expanded', String(!!hits.length));
+      if (!hits.length) { status.textContent = `No results for “${input.value.trim()}”. Try a course code or a shorter word.`; return; }
+      status.textContent = `${hits.length}${hits.length === 40 ? '+' : ''} result${hits.length === 1 ? '' : 's'}`;
+      const groups = new Map();
+      for (const e of hits) { if (!groups.has(e.c)) groups.set(e.c, []); groups.get(e.c).push(e); }
+      let n = 0;
+      list.innerHTML = [...groups].map(([code, items], g) => `<div role="group" aria-labelledby="site-search-g${g}"><p class="site-search-group" id="site-search-g${g}" role="presentation">${esc(code ? `${code}${names[code] ? ` · ${names[code]}` : ''}` : 'Library')}</p>${items.map(e => {
+        const sub = [e.u, e.k?.find(k => terms.some(t => k.toLowerCase().includes(t))) || e.h?.find(h => terms.some(t => h.toLowerCase().includes(t)))].filter(Boolean).join(' · ');
+        return `<a role="option" id="site-search-o${n++}" aria-selected="false" tabindex="-1" class="site-search-option" href="${esc(e.url)}"><span class="site-search-option-title">${mark(e.t, terms)}</span>${sub ? `<span class="site-search-option-meta">${mark(sub, terms)}</span>` : ''}<span class="site-search-option-desc">${mark(e.s || '', terms)}</span></a>`;
+      }).join('')}</div>`).join('');
+      options = [...list.querySelectorAll('[role="option"]')];
+      setActive(0);
+    };
+    const open = () => {
+      if (dialog.open) return;
+      if (menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded', 'false'); menu.hidden = true; }
+      closeCourses();
+      dialog.showModal(); input.focus(); input.select();
+      if (!index) { status.textContent = 'Loading search…'; load().then(() => dialog.open && render()); } else render();
+    };
+    const close = () => { if (dialog.open) dialog.close(); };
+    dialog.addEventListener('close', () => trigger.focus());
+    trigger.addEventListener('click', open);
+    dialog.querySelector('.site-search-close').addEventListener('click', close);
+    dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (options.length) setActive(active + (event.key === 'ArrowDown' ? 1 : -1)); }
+      else if (event.key === 'Enter' && active >= 0) { event.preventDefault(); location.href = options[active].href; }
+      else if (event.key === 'Escape') { event.preventDefault(); close(); }
+    });
+    list.addEventListener('mousemove', event => { const o = event.target.closest('[role="option"]'); if (o) setActive(options.indexOf(o)); });
+    // Keep Tab inside the dialog (input <-> close button).
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const stops = [dialog.querySelector('.site-search-close'), input];
+      const i = stops.indexOf(document.activeElement);
+      event.preventDefault(); stops[(i + (event.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+    });
+    document.addEventListener('keydown', event => {
+      if (dialog.open || event.defaultPrevented) return;
+      const t = event.target;
+      const typing = t instanceof Element && (t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]'));
+      if ((event.key === 'k' || event.key === 'K') && (event.metaKey || event.ctrlKey) && !event.altKey) { event.preventDefault(); open(); }
+      else if (event.key === '/' && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); open(); }
+    });
   }
 })();

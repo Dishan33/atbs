@@ -121,7 +121,7 @@ def course_context(reg, cat):
     if cat.get('paperPractice'):
         pp = cat['paperPractice']
         pyq_pages.append((f'{pp["session"]} question-by-question revision plans', f'coursework.html?course={code}&view=analysis&embedded=1', 'Planning prompts, not model answers', False))
-    for pdf in sorted((ROOT / folder).glob(f'PYQ_{code}_*.pdf')) + sorted((ROOT / folder).glob(f'PYQ_{slug}_*.pdf')):
+    for pdf in [p for p in sorted((ROOT / folder).glob(f'PYQ_{code}_*.pdf')) + sorted((ROOT / folder).glob(f'PYQ_{slug}_*.pdf')) if not re.search(r' \d+\.[a-z0-9]+$', p.name, re.I)]:
         pyq_pages.append((f'Past papers compilation ({pdf.stem.split("_")[-1]})', quote(str(pdf.relative_to(ROOT))), 'PDF', False))
     ctx['pyq_pages'] = pyq_pages
     # Exam pattern: only duration/marks stated on verified paper records.

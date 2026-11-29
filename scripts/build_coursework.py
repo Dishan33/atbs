@@ -10,6 +10,8 @@ import re
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
+# iCloud conflict copies such as 'Block4_Unit-3 2.pdf' are never sources.
+ICLOUD_DUPE = re.compile(r' \d+\.[a-z0-9]+$', re.I)
 REGISTRY = json.loads((ROOT / 'data' / 'programmes.json').read_text())
 # Courses with prescribed blocks, in registry order. Edit data/programmes.json, not this file.
 COURSES = [c for p in REGISTRY['programmes'] for c in p['courses'] if c.get('blocks')]
@@ -65,7 +67,7 @@ def main():
         slug = code.replace('-', '')
         course = {'code': code, 'title': title, 'year': reg['year'],
                   'dashboard': quote(reg['dashboard']), 'blocks': [], 'units': [], 'sheets': []}
-        block_paths = sorted((ROOT / blocks['dir']).glob(blocks['pattern']))
+        block_paths = sorted(p for p in (ROOT / blocks['dir']).glob(blocks['pattern']) if not ICLOUD_DUPE.search(p.name))
         assert len(block_paths) == len(blocks['units']), f'{code}: expected {len(blocks["units"])} block PDFs, found {len(block_paths)}'
         for i, path in enumerate(block_paths, 1):
             first, last = blocks['units'][i - 1]
