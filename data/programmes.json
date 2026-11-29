@@ -1,0 +1,334 @@
+{
+  "$comment": "Source of truth for programmes and courses. See docs/ADDING_A_PROGRAMME.md. After editing run: node scripts/build-registry.mjs && python3 scripts/build_coursework.py && python3 scripts/build_dashboards.py. Never add credits, dates or titles that are not stated in an official source present in this repository; cite it in *Source fields.",
+  "schemaVersion": 1,
+  "site": {
+    "name": "IGNOU Study Library",
+    "canonicalOrigin": "https://ignou-seven.vercel.app"
+  },
+  "programmes": [
+    {
+      "code": "MAPC",
+      "slug": "mapc",
+      "title": "Master’s Degree Programme in Psychology",
+      "titleSource": { "path": "coursework/handbooks/MPCE035-Handbook-2018.pdf", "page": 1 },
+      "school": "School of Social Sciences",
+      "officialUrl": "https://www.ignou.ac.in/schools/programme/MAPC",
+      "homePage": "index.html",
+      "navLabel": "All MAPC courses",
+      "page": {
+        "title": "IGNOU MAPC Study Library",
+        "eyebrow": "IGNOU MAPC · For students, by students",
+        "headingHtml": "Study with a <em>clearer</em> next step.",
+        "introHtml": "Your study library keeps the course materials in one place, open to everyone with no account needed. <b>Year 1</b> holds the MAPC core papers with exam-ready flashcards, PYQ analysis and answer banks; <b>Year 2 (IO)</b> adds the Industrial &amp; Organisational specialisation with unit guides and practice material. Revision progress is saved on this device; <a href=\"#auth-shell\" style=\"color:var(--sun)\">log in or create a free account</a> (optional) to sync it across devices.",
+        "linksHtml": [
+          "<a href=\"coursework.html\" style=\"color:var(--sun);font-weight:700\">Explore the coursework map: every block, unit and remaining gap →</a>",
+          "<a href=\"assignments.html\" style=\"color:var(--sun)\">Prepare assignments →</a> · <a href=\"statistics-worked.html\" style=\"color:var(--sun)\">Practise Statistics calculations →</a>"
+        ]
+      },
+      "groups": [
+        { "id": "year1", "label": "Year 1 · MAPC core", "ariaLabel": "Year 1 courses" },
+        { "id": "year2-io", "label": "Year 2 · Industrial & Organisational Psychology (IO)", "ariaLabel": "Year 2 (IO) courses" }
+      ],
+      "courses": [
+        {
+          "code": "MPC-001",
+          "slug": "mpc001",
+          "title": "Cognitive Psychology, Learning and Memory",
+          "shortTitle": "Cognitive Psychology",
+          "cardTitle": "Cognitive Psychology, Learning & Memory",
+          "year": 1,
+          "group": "year1",
+          "type": "core",
+          "folder": "MPC 001 - Cognitive Psychology",
+          "legacyFolders": ["MPC 001"],
+          "dashboard": "MPC 001 - Cognitive Psychology/MPC001_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Understand how we <em>think.</em>",
+            "intro": "Connect attention, learning and memory. Recall the ideas, trace the theories, then practise explaining them."
+          },
+          "blocks": { "dir": "MPC 001/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "legacy", "dir": "MPC 001/Cheat Sheets", "filename": "Block{}_CheatSheet.html" },
+          "resources": {
+            "flashcards": "MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Flashcards.html",
+            "themes": "MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Themes_and_Timeline.html"
+          },
+          "home": { "description": "Flashcards, theory timelines, prescribed blocks, and printable revision sheets.", "cta": "Open study desk", "progressKey": "m001" }
+        },
+        {
+          "code": "MPC-002",
+          "slug": "mpc002",
+          "title": "Life Span Psychology",
+          "shortTitle": "Life Span Psychology",
+          "cardTitle": "Life Span Psychology",
+          "year": 1,
+          "group": "year1",
+          "type": "core",
+          "folder": "MPC 002 - Life Span Psychology",
+          "legacyFolders": ["Second Exam"],
+          "dashboard": "MPC 002 - Life Span Psychology/MPC002_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Follow a lifetime of <em>change.</em>",
+            "intro": "Connect development across the lifespan. Move between the theories, their evidence and the questions they help answer."
+          },
+          "blocks": { "dir": "Second Exam/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "legacy", "dir": "Second Exam/Cheat Sheets", "filename": "Block{}_LifeSpan_CheatSheet.html" },
+          "resources": {
+            "flashcards": "MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Flashcards.html",
+            "themes": "MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Themes_and_Timeline.html"
+          },
+          "home": { "description": "Flashcards, theory timelines, prescribed blocks, and printable revision sheets.", "cta": "Open study desk", "progressKey": "m002" }
+        },
+        {
+          "code": "MPC-003",
+          "slug": "mpc003",
+          "title": "Personality: Theories and Assessment",
+          "shortTitle": "Personality: Theories and Assessment",
+          "cardTitle": "Personality: Theories & Assessment",
+          "year": 1,
+          "group": "year1",
+          "type": "core",
+          "folder": "MPC 003 - Personality",
+          "dashboard": "MPC 003 - Personality/MPC003_Dashboard.html",
+          "dashboardGenerated": false,
+          "blocks": { "dir": "MPC 003 - Personality/Blocks (PDFs)", "pattern": "Block*_Block-*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "legacy", "dir": "MPC 003 - Personality/Cheat Sheets", "filename": "Block{}_CheatSheet.html" },
+          "resources": {
+            "flashcards": "MPC 003 - Personality/Flashcards & Notes/MPC003_Flashcards.html",
+            "themes": "MPC 003 - Personality/Flashcards & Notes/MPC003_Themes_and_Timeline.html",
+            "analysis": "MPC 003 - Personality/MPC003_PYQ_Analysis.html",
+            "answers": "MPC 003 - Personality/MPC003_PYQ_Answers.html"
+          },
+          "home": { "description": "Mind map, flashcards, theory timelines, cheat sheets, PYQ analysis, and answer bank.", "cta": "Open study desk", "progressKey": "m003" }
+        },
+        {
+          "code": "MPC-004",
+          "slug": "mpc004",
+          "title": "Advanced Social Psychology",
+          "shortTitle": "Advanced Social Psychology",
+          "cardTitle": "Advanced Social Psychology",
+          "year": 1,
+          "group": "year1",
+          "type": "core",
+          "folder": "MPC 004 - Social Psychology",
+          "dashboard": "MPC 004 - Social Psychology/MPC004_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "See the <em>social</em> pattern.",
+            "intro": "Move from a concept to its evidence, then practise explaining social behaviour in context."
+          },
+          "blocks": { "dir": "MPC 004 - Social Psychology/Blocks (PDFs)", "pattern": "Block*_Block-*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "authored" },
+          "resources": {
+            "flashcards": "MPC 004 - Social Psychology/Flashcards & Notes/MPC004_Flashcards.html",
+            "themes": "MPC 004 - Social Psychology/Flashcards & Notes/MPC004_Themes_and_Timeline.html",
+            "analysis": "MPC 004 - Social Psychology/MPC004_PYQ_Analysis.html",
+            "answers": "MPC 004 - Social Psychology/MPC004_PYQ_Answer_Bank.html"
+          },
+          "home": { "description": "Active recall, block sheets, PYQ-led revision routes, and an exam answer bank.", "cta": "Open study desk", "progressKey": "m004" }
+        },
+        {
+          "code": "MPC-005",
+          "slug": "mpc005",
+          "title": "Research Methods",
+          "shortTitle": "Research Methods in Psychology",
+          "cardTitle": "Research Methods in Psychology",
+          "year": 1,
+          "group": "year1",
+          "type": "core",
+          "folder": "MPC 005 - Research Methods",
+          "dashboard": "MPC 005 - Research Methods/MPC005_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Build a study you can <em>defend.</em>",
+            "intro": "Connect the research question, design decisions and evidence. Practise explaining why a method fits."
+          },
+          "blocks": { "dir": "MPC 005 - Research Methods/Blocks (PDFs)", "pattern": "Block*_Block-*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "legacy", "dir": "MPC 005 - Research Methods/Cheat Sheets", "filename": "MPC005_Block{}_One_Pager.html" },
+          "resources": {
+            "flashcards": "MPC 005 - Research Methods/Flashcards & Notes/MPC005_Flashcards.html",
+            "themes": "MPC 005 - Research Methods/Flashcards & Notes/MPC005_Themes_and_Timeline.html",
+            "analysis": "MPC 005 - Research Methods/MPC005_PYQ_Analysis.html",
+            "answers": "MPC 005 - Research Methods/MPC005_PYQ_Answer_Bank.html"
+          },
+          "home": { "description": "Method flashcards, a design atlas, PYQ priorities, block sheets, and answer frameworks.", "cta": "Open study desk", "progressKey": "m005" }
+        },
+        {
+          "code": "MPC-006",
+          "slug": "mpc006",
+          "title": "Statistics in Psychology",
+          "shortTitle": "Statistics in Psychology",
+          "cardTitle": "Statistics in Psychology",
+          "year": 1,
+          "group": "year1",
+          "type": "core",
+          "folder": "MPC 006 - Statistics in Psychology",
+          "legacyFolders": ["MPC 006 - Statistics"],
+          "dashboard": "MPC 006 - Statistics in Psychology/MPC006_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Make the numbers <em>mean</em> something.",
+            "intro": "Connect the data, the test and its assumptions. Keep each calculation tied to the conclusion it permits."
+          },
+          "dashboardExtras": [
+            { "mode": "tests", "label": "Statistical test guide", "src": "MPC006_Statistical_Tests_Comparison.html?embedded=1" },
+            { "mode": "worked", "label": "Worked calculations", "src": "../statistics-worked.html" }
+          ],
+          "blocks": { "dir": "MPC 006 - Statistics in Psychology/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "authored" },
+          "resources": {
+            "flashcards": "MPC 006 - Statistics in Psychology/Flashcards & Notes/MPC006_Flashcards.html",
+            "themes": "MPC 006 - Statistics in Psychology/Flashcards & Notes/MPC006_Themes_and_Timeline.html",
+            "analysis": "MPC 006 - Statistics in Psychology/MPC006_PYQ_Analysis.html",
+            "answers": "MPC 006 - Statistics in Psychology/MPC006_PYQ_Answer_Bank.html"
+          },
+          "home": { "description": "Flashcards, methods atlas, prescribed blocks, PYQ analysis, and an answer bank for exam practice.", "cta": "Open study desk", "progressKey": "m006" }
+        },
+        {
+          "code": "MPCL-007",
+          "slug": "mpcl007",
+          "title": "Practicum in MA First Year",
+          "titleSource": { "path": "coursework/handbooks/MPCL007-Handbook-2022.pdf", "page": 6 },
+          "cardTitle": "Practical preparation",
+          "year": 1,
+          "group": "year1",
+          "type": "practical",
+          "credits": 8,
+          "creditsSource": { "path": "coursework/handbooks/MPCL007-Handbook-2022.pdf", "page": 5, "note": "July 2022 handbook edition." },
+          "href": "practical-work.html#mpcl007",
+          "resources": { "handbook": "coursework/handbooks/MPCL007-Handbook-2022.pdf", "guide": "practical-work.html#mpcl007" },
+          "home": { "description": "Official handbook, session preparation and a blank reflection sheet.", "cta": "Open preparation guide" }
+        },
+        {
+          "code": "MPCE-031",
+          "slug": "mpce031",
+          "title": "Organisational Behaviour",
+          "shortTitle": "Organisational Behaviour",
+          "cardTitle": "Organisational Behaviour",
+          "year": 2,
+          "group": "year2-io",
+          "type": "specialisation",
+          "specialisation": "Industrial & Organisational Psychology",
+          "folder": "MPCE 031 - Organisational Behaviour",
+          "dashboard": "MPCE 031 - Organisational Behaviour/MPCE031_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Understand people <em>at work.</em>",
+            "intro": "Connect motivation, leadership and organisational life. Recall the concepts, apply them to a workplace, then build your answer."
+          },
+          "blocks": { "dir": "MPCE 031 - Organisational Behaviour/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "fromNotes" },
+          "home": { "description": "Unit guides, concept flashcards, printable sheets, and source-linked practice.", "cta": "Open study desk" }
+        },
+        {
+          "code": "MPCE-032",
+          "slug": "mpce032",
+          "title": "Human Resource Development",
+          "shortTitle": "Human Resource Development",
+          "cardTitle": "Human Resource Development",
+          "year": 2,
+          "group": "year2-io",
+          "type": "specialisation",
+          "specialisation": "Industrial & Organisational Psychology",
+          "folder": "MPCE 032 - Human Resource Development",
+          "dashboard": "MPCE 032 - Human Resource Development/MPCE032_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Help people <em>develop.</em>",
+            "intro": "Connect learning, performance and human resource development. Use the theory to explain practical choices at work."
+          },
+          "blocks": { "dir": "MPCE 032 - Human Resource Development/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "fromNotes" },
+          "home": { "description": "Unit guides, concept flashcards, printable sheets, and source-linked practice.", "cta": "Open study desk" }
+        },
+        {
+          "code": "MPCE-033",
+          "slug": "mpce033",
+          "title": "Organisational Development",
+          "shortTitle": "Organisational Development",
+          "cardTitle": "Organisational Development",
+          "year": 2,
+          "group": "year2-io",
+          "type": "specialisation",
+          "specialisation": "Industrial & Organisational Psychology",
+          "folder": "MPCE 033 - Organisational Development",
+          "dashboard": "MPCE 033 - Organisational Development/MPCE033_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Make sense of <em>change.</em>",
+            "intro": "Connect diagnosis, intervention and evaluation. Follow how organisations learn and how planned change can be assessed."
+          },
+          "blocks": { "dir": "MPCE 033 - Organisational Development/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
+          "revisionSheets": { "kind": "fromNotes" },
+          "home": { "description": "Unit guides, concept flashcards, printable sheets, and source-linked practice.", "cta": "Open study desk" }
+        },
+        {
+          "code": "MPCE-034",
+          "slug": "mpce034",
+          "title": "Practicum in Organisational Behaviour",
+          "titleSource": { "path": "coursework/handbooks/MPCE034-Handbook-2022.pdf", "page": 5 },
+          "cardTitle": "Practicum in Organisational Behaviour",
+          "year": 2,
+          "group": "year2-io",
+          "type": "practical",
+          "specialisation": "Industrial & Organisational Psychology",
+          "credits": 6,
+          "creditsSource": { "path": "coursework/handbooks/MPCE034-Handbook-2022.pdf", "page": 5, "note": "July 2022 handbook edition." },
+          "href": "practical-work.html#mpce034",
+          "resources": { "handbook": "coursework/handbooks/MPCE034-Handbook-2022.pdf", "guide": "practical-work.html#mpce034" },
+          "home": { "description": "Official handbook and preparation prompts for supervised work.", "cta": "Open preparation guide" }
+        },
+        {
+          "code": "MPCE-035",
+          "slug": "mpce035",
+          "title": "Internship",
+          "cardTitle": "Internship",
+          "year": 2,
+          "group": "year2-io",
+          "type": "internship",
+          "specialisation": "Industrial & Organisational Psychology",
+          "credits": 8,
+          "creditsSource": { "path": "coursework/handbooks/MPCE035-Handbook-2018.pdf", "page": 5, "note": "November 2018 handbook edition: minimum 240 hours (8 credits)." },
+          "href": "practical-work.html#mpce035",
+          "resources": { "handbook": "coursework/handbooks/MPCE035-Handbook-2018.pdf", "guide": "practical-work.html#mpce035" },
+          "home": { "description": "Placement preparation, official guidance and a blank activity log.", "cta": "Open preparation guide" }
+        },
+        {
+          "code": "MPCE-036",
+          "slug": "mpce036",
+          "title": "Project",
+          "cardTitle": "Project preparation",
+          "badge": "Project route",
+          "year": 2,
+          "group": "year2-io",
+          "type": "project",
+          "href": "practical-work.html#mpce036",
+          "resources": { "guide": "practical-work.html#mpce036" },
+          "home": { "description": "Handbook reference, research planning and a blank discussion sheet for learners registered for the project.", "cta": "Open preparation guide" }
+        },
+        {
+          "code": "MPCE-046",
+          "slug": "mpce046",
+          "title": "Applied Positive Psychology",
+          "shortTitle": "Applied Positive Psychology",
+          "cardTitle": "Applied Positive Psychology",
+          "badge": "Elective",
+          "year": 2,
+          "group": "year2-io",
+          "type": "elective",
+          "folder": "MPCE 046 - Applied Positive Psychology",
+          "dashboard": "MPCE 046 - Applied Positive Psychology/MPCE046_Dashboard.html",
+          "dashboardGenerated": true,
+          "dashboardCopy": {
+            "headingHtml": "Understand what helps people <em>flourish.</em>",
+            "intro": "Connect strengths, wellbeing and their applications. Compare the evidence, practise the distinctions, then build your answer."
+          },
+          "blocks": { "dir": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 5], [6, 7], [8, 11], [12, 14], [15, 17]] },
+          "revisionSheets": { "kind": "fromNotes" },
+          "home": { "description": "Five blocks, 17 unit frameworks, 34 flashcards, revision sheets and verified 2025 paper maps.", "cta": "Open study desk" }
+        }
+      ]
+    }
+  ]
+}

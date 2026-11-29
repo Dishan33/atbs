@@ -10,18 +10,9 @@ import re
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-COURSES = [
-    ('MPC-001', 'Cognitive Psychology, Learning and Memory', 'MPC 001 - Cognitive Psychology', 'MPC 001/Blocks (PDFs)', 'Block*.pdf'),
-    ('MPC-002', 'Life Span Psychology', 'MPC 002 - Life Span Psychology', 'Second Exam/Blocks (PDFs)', 'Block*.pdf'),
-    ('MPC-003', 'Personality: Theories and Assessment', 'MPC 003 - Personality', 'MPC 003 - Personality/Blocks (PDFs)', 'Block*_Block-*.pdf'),
-    ('MPC-004', 'Advanced Social Psychology', 'MPC 004 - Social Psychology', 'MPC 004 - Social Psychology/Blocks (PDFs)', 'Block*_Block-*.pdf'),
-    ('MPC-005', 'Research Methods', 'MPC 005 - Research Methods', 'MPC 005 - Research Methods/Blocks (PDFs)', 'Block*_Block-*.pdf'),
-    ('MPC-006', 'Statistics in Psychology', 'MPC 006 - Statistics in Psychology', 'MPC 006 - Statistics in Psychology/Blocks (PDFs)', 'Block*.pdf'),
-    ('MPCE-031', 'Organisational Behaviour', 'MPCE 031 - Organisational Behaviour', 'MPCE 031 - Organisational Behaviour/Blocks (PDFs)', 'Block*.pdf'),
-    ('MPCE-032', 'Human Resource Development', 'MPCE 032 - Human Resource Development', 'MPCE 032 - Human Resource Development/Blocks (PDFs)', 'Block*.pdf'),
-    ('MPCE-033', 'Organisational Development', 'MPCE 033 - Organisational Development', 'MPCE 033 - Organisational Development/Blocks (PDFs)', 'Block*.pdf'),
-    ('MPCE-046', 'Applied Positive Psychology', 'MPCE 046 - Applied Positive Psychology', 'MPCE 046 - Applied Positive Psychology/Blocks (PDFs)', 'Block*.pdf'),
-]
+REGISTRY = json.loads((ROOT / 'data' / 'programmes.json').read_text())
+# Courses with prescribed blocks, in registry order. Edit data/programmes.json, not this file.
+COURSES = [c for p in REGISTRY['programmes'] for c in p['courses'] if c.get('blocks')]
 
 def read_json(name):
     return json.loads((ROOT / 'coursework' / name).read_text())
@@ -68,21 +59,25 @@ def main():
     sheets = read_json('sheets.json')
     plan_sets = [read_json('io-exam-plans.json'), read_json('positive-exam-plans.json')]
     data = {'auditedAt': '2026-10-16', 'baseCommit': '0a4b0b67fdbf311f887b5b8f51db6d47797efd53', 'courses': []}
-    for code, title, folder, source_dir, pattern in COURSES:
+    for reg in COURSES:
+        code, title, folder = reg['code'], reg['title'], reg['folder']
+        blocks, sheet_kind = reg['blocks'], reg['revisionSheets']['kind']
         slug = code.replace('-', '')
-        course = {'code': code, 'title': title, 'year': 2 if code.startswith('MPCE') else 1,
-                  'dashboard': quote(f'{folder}/{slug}_Dashboard.html'), 'blocks': [], 'units': [], 'sheets': []}
-        for i, path in enumerate(sorted((ROOT / source_dir).glob(pattern)), 1):
-            expected = {1: range(1,6), 2: range(6,8), 3: range(8,12), 4: range(12,15), 5: range(15,18)}[i] if code == 'MPCE-046' else (1,2,3,4)
-            pages, units = source_units(path, expected)
+        course = {'code': code, 'title': title, 'year': reg['year'],
+                  'dashboard': quote(reg['dashboard']), 'blocks': [], 'units': [], 'sheets': []}
+        block_paths = sorted((ROOT / blocks['dir']).glob(blocks['pattern']))
+        assert len(block_paths) == len(blocks['units']), f'{code}: expected {len(blocks["units"])} block PDFs, found {len(block_paths)}'
+        for i, path in enumerate(block_paths, 1):
+            first, last = blocks['units'][i - 1]
+            pages, units = source_units(path, range(first, last + 1))
             source = quote(str(path.relative_to(ROOT)))
             course['blocks'].append({'number': i, 'pages': pages, 'source': source, 'bytes': path.stat().st_size})
             for unit in units:
                 index = len(course['units'])
                 entry = notes.get(code, [])[index] if code in notes else {}
                 course['units'].append(unit | entry | {'id': f'b{i}u{unit["unit"]}', 'block': i, 'source': f'{source}#page={unit["page"]}', 'title': entry.get('title', unit['sourceTitle'].capitalize())})
-            sheet = sheets.get(code, [])[i - 1] if code in sheets else None
-            if code.startswith('MPCE'):
+            sheet = sheets[code][i - 1] if sheet_kind == 'authored' else None
+            if sheet_kind == 'fromNotes':
                 block_notes = [u for u in course['units'] if u['block'] == i]
                 sheet = {'title': f'{title} · Block {i}', 'sections': [(n['title'], n['points'][0] + ' ' + n['pitfall']) for n in block_notes], 'practice': block_notes[-1]['example']}
             if sheet:
@@ -90,7 +85,7 @@ def main():
                 output.parent.mkdir(exist_ok=True)
                 output.write_text(sheet_html(code, i, sheet['title'], sheet['sections'], sheet['practice'], source))
                 course['sheets'].append({'block': i, 'title': sheet['title'], 'path': quote(str(output.relative_to(ROOT)))})
-        assert len(course['blocks']) == (5 if code == 'MPCE-046' else 4)
+        assert len(course['blocks']) == len(blocks['units'])
         if code in notes:
             assert len(notes[code]) == len(course['units'])
         if code in papers:
@@ -105,24 +100,15 @@ def main():
                 items.append(plan | {'title': row[1], 'units': plan.get('units', [row[2]])})
             course['paperPractice'] = {'session': paper['session'], 'id': paper['id'], 'url': paper['url'], 'description': exam_plans['description'], 'items': items}
         # Preserve and surface the existing resources rather than duplicating them.
-        legacy = {
-            'MPC-001': ('MPC 001/Cheat Sheets', 'Block{}_CheatSheet.html'),
-            'MPC-002': ('Second Exam/Cheat Sheets', 'Block{}_LifeSpan_CheatSheet.html'),
-            'MPC-003': ('MPC 003 - Personality/Cheat Sheets', 'Block{}_CheatSheet.html'),
-            'MPC-005': ('MPC 005 - Research Methods/Cheat Sheets', 'MPC005_Block{}_One_Pager.html'),
-        }
-        if code in legacy:
-            directory, filename = legacy[code]
-            course['sheets'] = [{'block': i, 'title': f'Block {i} revision sheet', 'path': quote(f'{directory}/{filename.format(i)}')} for i in range(1, 5)]
-        if not code.startswith('MPCE'):
-            course['existingFlashcards'] = quote(f'{folder}/Flashcards & Notes/{slug}_Flashcards.html')
-            course['existingThemes'] = quote(f'{folder}/Flashcards & Notes/{slug}_Themes_and_Timeline.html')
-        if code in ['MPC-003', 'MPC-004', 'MPC-005', 'MPC-006']:
-            course['existingAnalysis'] = quote(f'{folder}/{slug}_PYQ_Analysis.html')
-            suffix = 'PYQ_Answers' if code == 'MPC-003' else 'PYQ_Answer_Bank'
-            course['existingAnswers'] = quote(f'{folder}/{slug}_{suffix}.html')
+        if sheet_kind == 'legacy':
+            spec = reg['revisionSheets']
+            course['sheets'] = [{'block': i, 'title': f'Block {i} revision sheet', 'path': quote(f"{spec['dir']}/{spec['filename'].format(i)}")} for i in range(1, len(blocks['units']) + 1)]
+        resources = reg.get('resources', {})
+        for key, field in [('flashcards', 'existingFlashcards'), ('themes', 'existingThemes'), ('analysis', 'existingAnalysis'), ('answers', 'existingAnswers')]:
+            if key in resources:
+                course[field] = quote(resources[key])
         data['courses'].append(course)
-    (ROOT / 'coursework-data.js').write_text('/* Generated by scripts/build_coursework.py. Edit coursework/*.json. */\nwindow.COURSEWORK = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
+    (ROOT / 'coursework-data.js').write_text('/* Generated by scripts/build_coursework.py. Edit coursework/*.json and data/programmes.json. */\nwindow.COURSEWORK = ' + json.dumps(data, ensure_ascii=False, indent=2) + ';\n')
     print(f'Built {len(data["courses"])} courses, {sum(len(c["units"]) for c in data["courses"])} source-linked units, {sum(len(v) for v in notes.values())} practice frameworks.')
 
 if __name__ == '__main__':

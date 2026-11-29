@@ -7,29 +7,24 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'coursework-data.js').read_text().split('window.COURSEWORK = ', 1)[1].strip().removesuffix(';'))
 MODES = [('home', '✦', 'Study Desk'), ('mindmap', '◇', 'Mind Map'), ('flashcards', '▶', 'Flashcards'), ('themes', '☷', 'Themes'), ('cheatsheets', '☰', 'Cheat Sheets'), ('analysis', '★', 'Analysis'), ('answers', '✎', 'Answers')]
-COPY = {
- 'MPC-001': ('Understand how we <em>think.</em>', 'Connect attention, learning and memory. Recall the ideas, trace the theories, then practise explaining them.'),
- 'MPC-002': ('Follow a lifetime of <em>change.</em>', 'Connect development across the lifespan. Move between the theories, their evidence and the questions they help answer.'),
- 'MPC-004': ('See the <em>social</em> pattern.', 'Move from a concept to its evidence, then practise explaining social behaviour in context.'),
- 'MPC-005': ('Build a study you can <em>defend.</em>', 'Connect the research question, design decisions and evidence. Practise explaining why a method fits.'),
- 'MPC-006': ('Make the numbers <em>mean</em> something.', 'Connect the data, the test and its assumptions. Keep each calculation tied to the conclusion it permits.'),
- 'MPCE-031': ('Understand people <em>at work.</em>', 'Connect motivation, leadership and organisational life. Recall the concepts, apply them to a workplace, then build your answer.'),
- 'MPCE-032': ('Help people <em>develop.</em>', 'Connect learning, performance and human resource development. Use the theory to explain practical choices at work.'),
- 'MPCE-033': ('Make sense of <em>change.</em>', 'Connect diagnosis, intervention and evaluation. Follow how organisations learn and how planned change can be assessed.'),
- 'MPCE-046': ('Understand what helps people <em>flourish.</em>', 'Connect strengths, wellbeing and their applications. Compare the evidence, practise the distinctions, then build your answer.'),
-}
+# Course metadata (dashboard copy, which dashboards are generated, extra panels)
+# comes from data/programmes.json.
+REGISTRY = {c['code']: c for p in json.loads((ROOT / 'data' / 'programmes.json').read_text())['programmes'] for c in p['courses']}
 
 def q(value): return escape(str(value), quote=True)
 def workbook(code, view): return f'../coursework.html?course={code}&view={view}&embedded=1'
 def frame(mode, src, label):
  return f'<section class="tab-panel" id="panel-{mode}" role="tabpanel" aria-label="{q(label)}" hidden><iframe class="iframe-full" data-src="{q(src)}" title="{q(label)}"></iframe></section>'
 
+built = 0
 for c in DATA['courses']:
  code = c['code']
- if code == 'MPC-003': continue
+ reg = REGISTRY[code]
+ if not reg.get('dashboardGenerated'): continue
+ built += 1
  path = ROOT / unquote(c['dashboard'])
  slug = code.replace('-', '')
- heading, intro = COPY[code]
+ heading, intro = reg['dashboardCopy']['headingHtml'], reg['dashboardCopy']['intro']
  nav = ''.join(f'<button class="tab-btn{(" active" if mode == "home" else "")}" id="tab-{mode}" role="tab" aria-selected="{str(mode == "home").lower()}" aria-controls="panel-{mode}" tabindex="{0 if mode == "home" else -1}" data-tab="{mode}"><span class="ni" aria-hidden="true">{icon}</span>{label}</button>' for mode, icon, label in MODES)
  routes = [
  ('flashcards','recall','Recall it',f'{len(c["units"])*2} explanation and application cards, linked to prescribed units.' if code.startswith('MPCE') else 'Focused flashcards for active recall and quick review.','Start flashcards'),
@@ -41,7 +36,8 @@ for c in DATA['courses']:
  cards=''.join(f'<button class="study-card study-card--{kind}" data-tab="{mode}"><span class="study-card__number">{i:02}</span><span><span class="study-card__title">{title}</span><span class="study-card__copy">{q(copy)}</span></span><span class="study-card__go">{cta}</span></button>' for i,(mode,kind,title,copy,cta) in enumerate(routes,1))
  source_links = ''.join(f'<a href="../{q(b["source"])}" target="_blank" rel="noopener">Block {b["number"]} <span>{b["pages"]} pages{(' · ' + str(round(b['bytes']/1024/1024)) + ' MB') if b.get('bytes',0)>10*1024*1024 else ''} ↗</span></a>' for b in c['blocks'])
  extras='<button data-tab="units">Browse all units →</button><button data-tab="analysis">Explore past papers →</button>'
- if code == 'MPC-006': extras += '<button data-tab="tests">Statistical test guide →</button><button data-tab="worked">Worked calculations →</button>'
+ extra_panels = reg.get('dashboardExtras', [])
+ extras += ''.join(f'<button data-tab="{q(x["mode"])}">{escape(x["label"])} →</button>' for x in extra_panels)
  frames=''
  for mode,_,label in MODES[1:]:
   key={'flashcards':'existingFlashcards','themes':'existingThemes','analysis':'existingAnalysis','answers':'existingAnswers'}.get(mode)
@@ -51,8 +47,7 @@ for c in DATA['courses']:
   else: src=workbook(code, mode)
   frames += frame(mode,src,f'{code} · {label}')
  frames += frame('units',workbook(code,'desk'),f'{code} · Prescribed units')
- if code=='MPC-006': frames += frame('worked','../statistics-worked.html',f'{code} · Worked calculations')
- if code=='MPC-006': frames += frame('tests','MPC006_Statistical_Tests_Comparison.html?embedded=1',f'{code} · Statistical test guide')
+ for x in extra_panels: frames += frame(x['mode'],x['src'],f'{code} · {x["label"]}')
  sheet_buttons=''.join(f'<button class="sheet-tab{(" active" if i==0 else "")}" data-sheet="../{q(s["path"])}" aria-pressed="{str(i==0).lower()}">Block {s["block"]}</button>' for i,s in enumerate(c['sheets']))
  frames += f'<section class="tab-panel" id="panel-cheatsheets" role="tabpanel" aria-labelledby="tab-cheatsheets" hidden><div class="sheet-toolbar"><div class="sheet-tabs" aria-label="Choose revision sheet">{sheet_buttons}</div><a id="open-sheet" href="../{q(c["sheets"][0]["path"])}" target="_blank" rel="noopener">Open / print sheet ↗</a></div><iframe class="iframe-full sheet-frame" id="sheet-frame" data-src="../{q(c["sheets"][0]["path"])}" title="{code} · Printable revision sheet"></iframe></section>'
  html=f'''<!doctype html>
@@ -72,4 +67,4 @@ for c in DATA['courses']:
 
 </body></html>'''
  path.write_text(html)
-print(f'Built {len(DATA["courses"])-1} dashboards; preserved original MPC-003 dashboard.')
+print(f'Built {built} dashboards; preserved {len(DATA["courses"])-built} hand-authored dashboard(s).')

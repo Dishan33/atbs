@@ -3,6 +3,7 @@ import { readdir, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './build-registry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -26,8 +27,19 @@ async function collect(directory) {
   }
 }
 
-for (const entry of await readdir(root, { withFileTypes: true })) {
-  if (entry.isDirectory() && (/^MPC(?:E)? \d{3}(?: -.*)?$/.test(entry.name) || entry.name === 'Second Exam')) await collect(entry.name);
+// Course folders (canonical + legacy aliases) come from the programme registry.
+const registry = await loadRegistry();
+const stale = await staleOutputs(registry);
+if (stale.length) throw new Error(`Out of date with ${REGISTRY_PATH}: ${stale.join(', ')}. Run node scripts/build-registry.mjs`);
+const registeredFolders = courseFolders(registry);
+const topLevel = new Set((await readdir(root, { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name));
+for (const folder of registeredFolders) {
+  if (!topLevel.has(folder)) throw new Error(`Registered course folder is missing: ${folder}`);
+  await collect(folder);
+}
+// Guard against course material silently dropping out of the release.
+for (const name of topLevel) {
+  if (/^[A-Z]{2,5}\d? ?\d{3}\b/.test(name) && !registeredFolders.includes(name)) throw new Error(`Course-like folder is not in ${REGISTRY_PATH}: ${name}`);
 }
 await collect('coursework/templates');
 await collect('coursework/handbooks');

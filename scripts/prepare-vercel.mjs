@@ -1,4 +1,4 @@
-// Upload only the reviewed public release and its two build scripts.
+// Upload only the reviewed public release and its build scripts + course registry.
 import { readFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,8 @@ async function copy(relative, sourceRoot) {
 }
 const publicFiles = JSON.parse(await readFile(path.join(root, 'release/public-files.json')));
 for (const relative of publicFiles) if (!restored.has(relative)) await copy(relative, path.join(root, 'dist'));
-for (const file of ['scripts/build-site.mjs', 'scripts/restore-source-pdfs.mjs', 'scripts/certificates/globalsign-rsa-ov-2018.pem', 'vercel.json']) await copy(file, root);
+// build-site.mjs reads the course registry to find course folders.
+for (const file of ['scripts/build-site.mjs', 'scripts/build-registry.mjs', 'data/programmes.json', 'scripts/restore-source-pdfs.mjs', 'scripts/certificates/globalsign-rsa-ov-2018.pem', 'vercel.json']) await copy(file, root);
 if (bytes >= 100_000_000) throw new Error(`Upload exceeds 100 MB: ${bytes}`);
 const project = JSON.parse(await readFile(path.join(root, '.vercel/project.json')));
 if (project.projectId !== 'prj_SyvQljk3EMMuQAhbk2WR8SARC0b3' || project.orgId !== 'team_tOzaZ10ANtzsN8wSKIsI0F1M') throw new Error('Unexpected Vercel target');

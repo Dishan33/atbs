@@ -1,3 +1,8 @@
+## Milestone 1: programme/course registry — 29 November 2026 (branch `redesign-seo`)
+
+- Added `data/programmes.json` (MAPC + 14 courses: 10 with blocks, plus MPCL-007, MPCE-034/035/036). `scripts/build-registry.mjs` generates the marked regions of `index.html` and `course-nav.js`. `build-site.mjs` takes course folders from the registry and fails on stale output or unregistered course folders. `build_coursework.py` and `build_dashboards.py` read course metadata from the registry. Generator output is identical to before, except that two hidden MPC-006 dashboard panels swapped order. The release file list is unchanged (292).
+- Credits recorded only from handbooks: MPCL-007 8, MPCE-034 6, MPCE-035 8. Theory credits and key dates are not in the repo, so they are omitted. Legacy folders (`MPC 001`, `Second Exam`, `MPC 006 - Statistics`) were kept on purpose; the reasons are in `docs/ADDING_A_PROGRAMME.md`. No commit/push/deploy.
+
 ## Current continuation — 17 October 2026
 
 - User: “continue working on the Ignou stuff and hopefully you are deploying it on vercel”. This restores Vercel hosting and authorizes publishing the tested site to the existing `dishan33/ignou`; earlier Convex-only hosting requirements and old hold-before-deploy notes are superseded for this requested deployment. No commit/push performed.

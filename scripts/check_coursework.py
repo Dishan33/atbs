@@ -23,8 +23,27 @@ def check_path(value, parent=ROOT):
         errors.append(f'Missing path: {target}')
     return target
 
+# The programme registry must agree with the generated catalogue, and every
+# path or credit citation it records must exist in the repository.
+registry = json.loads((ROOT / 'data/programmes.json').read_text())
+registered = {c['code']: c for prog in registry['programmes'] for c in prog['courses']}
+assert [c['code'] for c in data['courses']] == [c['code'] for c in registered.values() if c.get('blocks')]
+for code, entry in registered.items():
+    for value in [entry.get('dashboard'), entry.get('href'), *entry.get('resources', {}).values()]:
+        if value: check_path(value.split('#')[0])
+    for folder in [entry.get('folder'), *entry.get('legacyFolders', [])]:
+        if folder: assert (ROOT / folder).is_dir(), (code, folder)
+    for key in ('creditsSource', 'titleSource'):
+        if key in entry:
+            source = ROOT / entry[key]['path']
+            if source not in readers: readers[source] = PdfReader(source)
+            assert 1 <= entry[key]['page'] <= len(readers[source].pages), (code, key)
+    if 'credits' in entry:
+        text = readers[ROOT / entry['creditsSource']['path']].pages[entry['creditsSource']['page'] - 1].extract_text() or ''
+        assert re.search(rf'\b{entry["credits"]}\s*credits\b', text, re.I), (code, 'credits not found on cited page')
+
 for course in data['courses']:
-    expected = 17 if course['code'] == 'MPCE-046' else 16
+    expected = sum(last - first + 1 for first, last in registered[course['code']]['blocks']['units'])
     assert len(course['units']) == expected, course['code']
     assert len({u['id'] for u in course['units']}) == expected
     for key in ['dashboard','existingFlashcards','existingThemes','existingAnalysis','existingAnswers']:
