@@ -9,6 +9,7 @@
   <style>
     :root { color-scheme: dark; --ink:#101827; --surface:#1c2d4a; --paper:#f8f2e8; --muted:#b9c5d4; --sun:#f5be55; --line:rgba(248,242,232,.16); --focus:#8ec5ff; }
     * { box-sizing:border-box; }
+    [hidden] { display:none!important; }
     body { background:radial-gradient(circle at 88% -5%,#345178 0,transparent 32rem),var(--ink); color:var(--paper); font-family:ui-sans-serif,system-ui,sans-serif; margin:0; min-height:100svh; padding:clamp(24px,6vw,84px) 20px; }
     main { margin:0 auto; max-width:1040px; }
     .profile-bar { align-items:center; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; margin-bottom:clamp(36px,6vw,70px); padding:0 0 15px; }
@@ -60,12 +61,11 @@
 </head>
 <body>
   <main>
-    <p class="auth-copy">Study materials are open. Account saving is not connected yet.</p>
     <header class="profile-bar" id="app-profile-bar" hidden></header>
 
     <p class="eyebrow">IGNOU MAPC · For students, by students</p>
     <h1>Study with a <em>clearer</em> next step.</h1>
-    <p class="intro">Your study library keeps the course materials in one place. <b>Year 1</b> holds the MAPC core papers with exam-ready flashcards, PYQ analysis and answer banks; <b>Year 2 (IO)</b> adds the Industrial &amp; Organisational specialisation with unit guides and practice material.</p>
+    <p class="intro">Your study library keeps the course materials in one place, open to everyone with no account needed. <b>Year 1</b> holds the MAPC core papers with exam-ready flashcards, PYQ analysis and answer banks; <b>Year 2 (IO)</b> adds the Industrial &amp; Organisational specialisation with unit guides and practice material. Revision progress is saved on this device; <a href="#auth-shell" style="color:var(--sun)">log in or create a free account</a> (optional) to sync it across devices.</p>
     <p><a href="coursework.html" style="color:var(--sun);font-weight:700">Explore the coursework map: every block, unit and remaining gap →</a></p>
     <p><a href="assignments.html" style="color:var(--sun)">Prepare assignments →</a> · <a href="statistics-worked.html" style="color:var(--sun)">Practise Statistics calculations →</a></p><p class="label">Year 1 · MAPC core</p>
     <section class="courses" aria-label="Year 1 courses">
@@ -87,6 +87,11 @@
       <a class="course" href="practical-work.html#mpce036"><small>MPCE-036 · Project route</small><h2>Project preparation</h2><p>Handbook reference, research planning and a blank discussion sheet for learners registered for the project.</p><span>Open preparation guide</span></a>
       <a class="course" href="MPCE%20046%20-%20Applied%20Positive%20Psychology/MPCE046_Dashboard.html"><small>MPCE-046 · Elective</small><h2>Applied Positive Psychology</h2><p>Five blocks, 17 unit frameworks, 34 flashcards, revision sheets and verified 2025 paper maps.</p><span>Open study desk</span></a>
     </section>
+
+    <p class="label">Optional · Save your progress</p>
+    <section class="auth-shell" id="auth-shell" aria-label="Optional study profile" style="margin-top:16px">
+      <p class="auth-copy">Every course above is open without an account. Log in or create one only if you want your revision status and notes synced across devices.</p>
+    </section>
   </main>
 
 
@@ -96,6 +101,10 @@
 
 
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="app-auth.js"></script>
+  <script src="study-progress.js"></script>
   <script>window.initHomeProgress?.();</script>
 </body>
 </html>

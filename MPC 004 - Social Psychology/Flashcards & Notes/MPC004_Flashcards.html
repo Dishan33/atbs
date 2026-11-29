@@ -18,6 +18,10 @@ let topic='All',i=0,flip=false;const fs=document.getElementById('filters'),theme
 
 
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../supabase-client.js"></script>
+<script src="../../app-auth.js"></script>
+<script src="../../study-progress.js"></script>
 <script>window.initFlashcardProgress?.({course:"m004",mount:document.querySelector("#card")});</script>
 <script>
 document.getElementById('shuffle').onclick=()=>{for(let n=deck.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[deck[n],deck[j]]=[deck[j],deck[n]];}i=0;draw();};

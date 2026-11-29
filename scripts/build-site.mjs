@@ -9,6 +9,7 @@ const output = path.join(root, 'dist');
 const assets = [
   'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html',
   'favicon.svg',
+  'supabase-client.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js', 'course-reference.js', 'course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',

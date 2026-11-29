@@ -6,21 +6,107 @@
     if (document.querySelector('#study-progress-style')) return;
     const s = document.createElement('style');
     s.id = 'study-progress-style';
-    s.textContent = `.study-login{position:fixed;inset:0;z-index:9999;background:#0f172aee;display:grid;place-items:center;padding:20px}.study-profile,.study-item{background:#17243a;border:1px solid #334155;border-radius:8px;color:#e2e8f0}.study-profile{align-items:center;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:0 0 16px;padding:12px 14px}.study-profile p{margin:0}.study-progress{background:#0f172a;border-radius:999px;height:7px;overflow:hidden;width:180px}.study-progress i{background:#22c55e;display:block;height:100%;transition:width .2s}.study-item{margin-top:12px;padding:10px}.study-item summary{cursor:pointer;font-weight:700}.study-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.study-controls select,.study-controls textarea{background:#0f172a;border:1px solid #475569;border-radius:5px;color:#e2e8f0;font:inherit;padding:7px}.study-controls textarea{min-height:54px;resize:vertical;width:min(100%,420px)}.study-source{color:#94a3b8;font-size:.78rem;margin:8px 0 0}.study-visual{background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;color:#0f172a;margin:12px 0;padding:11px}.study-visual b{display:block;color:#1d4ed8;font-size:.75rem;text-transform:uppercase}.study-flow{align-items:center;display:flex;flex-wrap:wrap;font-size:.78rem;font-weight:700;gap:6px;margin-top:7px}.study-flow span{background:white;border:1px solid #93c5fd;border-radius:5px;padding:5px}.study-flow em{color:#2563eb;font-style:normal}.study-flashcard-progress{background:#17243a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;margin-top:14px;padding:10px}.study-flashcard-progress .study-controls{margin-top:0}.study-item.status-not-started{border-left:4px solid #64748b}.study-item.status-in-progress{border-left:4px solid #38bdf8}.study-item.status-done{border-left:4px solid #22c55e}.study-item.status-revise{border-left:4px solid #f59e0b}.study-item.status-ignored{border-left:4px solid #94a3b8;opacity:.72}.study-item.status-done summary span{color:#86efac}.study-item.status-in-progress summary span{color:#7dd3fc}.study-item.status-revise summary span{color:#fcd34d}.study-item.status-ignored summary span{color:#cbd5e1}.line-visual svg{display:block;height:auto;margin-top:8px;width:100%}@media(max-width:600px){.study-profile{align-items:flex-start;flex-direction:column}.study-progress{width:100%}}`;
+    s.textContent = `.study-profile,.study-item{background:#17243a;border:1px solid #334155;border-radius:8px;color:#e2e8f0}.study-profile{align-items:center;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:0 0 16px;padding:12px 14px}.study-profile p{margin:0}.study-progress{background:#0f172a;border-radius:999px;height:7px;overflow:hidden;width:180px}.study-progress i{background:#22c55e;display:block;height:100%;transition:width .2s}.study-item{margin-top:12px;padding:10px}.study-item summary{cursor:pointer;font-weight:700}.study-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.study-controls select,.study-controls textarea{background:#0f172a;border:1px solid #475569;border-radius:5px;color:#e2e8f0;font:inherit;padding:7px}.study-controls textarea{min-height:54px;resize:vertical;width:min(100%,420px)}.study-source{color:#94a3b8;font-size:.78rem;margin:8px 0 0}.study-visual{background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;color:#0f172a;margin:12px 0;padding:11px}.study-visual b{display:block;color:#1d4ed8;font-size:.75rem;text-transform:uppercase}.study-flow{align-items:center;display:flex;flex-wrap:wrap;font-size:.78rem;font-weight:700;gap:6px;margin-top:7px}.study-flow span{background:white;border:1px solid #93c5fd;border-radius:5px;padding:5px}.study-flow em{color:#2563eb;font-style:normal}.study-flashcard-progress{background:#17243a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;margin-top:14px;padding:10px}.study-flashcard-progress .study-controls{margin-top:0}.study-item.status-not-started{border-left:4px solid #64748b}.study-item.status-in-progress{border-left:4px solid #38bdf8}.study-item.status-done{border-left:4px solid #22c55e}.study-item.status-revise{border-left:4px solid #f59e0b}.study-item.status-ignored{border-left:4px solid #94a3b8;opacity:.72}.study-item.status-done summary span{color:#86efac}.study-item.status-in-progress summary span{color:#7dd3fc}.study-item.status-revise summary span{color:#fcd34d}.study-item.status-ignored summary span{color:#cbd5e1}.line-visual svg{display:block;height:auto;margin-top:8px;width:100%}@media(max-width:600px){.study-profile{align-items:flex-start;flex-direction:column}.study-progress{width:100%}}`;
     document.head.append(s);
   }
 
-  async function fetchProgress(userId, course) {
-    const { data } = await window.sb.from('progress').select('item_key,status,note').eq('user_id', userId).eq('course', course);
-    return Object.fromEntries((data || []).map(row => [row.item_key, row]));
+  // ---- Progress store: this device always; the Supabase account when signed in. ----
+  const LOCAL_KEY = 'mapc-progress-local-v2'; // { [course]: { [item_key]: { status, note, updated_at } } }
+  const REMOTE_TIMEOUT_MS = 6000;
+  const withTimeout = (promise, ms = REMOTE_TIMEOUT_MS) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('Timed out')), ms))]);
+  const auth = () => window.MapcAuth || null;
+  const currentUser = () => auth()?.getUser?.() || null;
+  const remoteOK = () => !!(window.sb && typeof window.sb.from === 'function');
+
+  function readLocalAll() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}') || {}; } catch { return {}; }
+  }
+  function writeLocalAll(all) {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(all)); } catch {}
+  }
+  const readLocal = course => ({ ...(readLocalAll()[course] || {}) });
+  function writeLocal(course, itemKey, status, note) {
+    const all = readLocalAll();
+    (all[course] ||= {})[itemKey] = { status, note, updated_at: new Date().toISOString() };
+    writeLocalAll(all);
   }
 
-  async function upsertProgress(userId, course, itemKey, status, note) {
-    await window.sb.from('progress').upsert(
-      { user_id: userId, course, item_key: itemKey, status, note, updated_at: new Date().toISOString() },
-      { onConflict: 'user_id,course,item_key' }
-    );
+  async function fetchRemote(userId, course) {
+    let query = window.sb.from('progress').select('course,item_key,status,note').eq('user_id', userId);
+    if (course) query = query.eq('course', course);
+    const { data, error } = await withTimeout(query);
+    if (error) throw error;
+    return data || [];
   }
+
+  // Returns { byKey, source } where source is 'account' or 'device'.
+  async function loadProgress(course) {
+    const local = readLocal(course);
+    const user = currentUser();
+    if (!user || !remoteOK()) return { byKey: local, source: 'device' };
+    try {
+      const rows = await fetchRemote(user.id, course);
+      const remote = Object.fromEntries(rows.map(row => [row.item_key, { status: row.status, note: row.note || '' }]));
+      return { byKey: { ...local, ...remote }, source: 'account' };
+    } catch (err) {
+      console.warn('[study-progress] account load failed; using this device', err);
+      return { byKey: local, source: 'device' };
+    }
+  }
+
+  // Always saves locally; also syncs when signed in. Resolves to 'account' | 'device'.
+  async function saveProgress(course, itemKey, status, note) {
+    writeLocal(course, itemKey, status, note);
+    const user = currentUser();
+    if (!user || !remoteOK()) return 'device';
+    try {
+      const { error } = await withTimeout(window.sb.from('progress').upsert(
+        { user_id: user.id, course, item_key: itemKey, status, note, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id,course,item_key' }
+      ));
+      if (error) throw error;
+      return 'account';
+    } catch (err) {
+      console.warn('[study-progress] account save failed; kept on this device', err);
+      return 'device';
+    }
+  }
+
+  // After login: upload device-only items the account does not have yet.
+  async function pushLocalToAccount(userId) {
+    if (!remoteOK()) return;
+    const all = readLocalAll();
+    if (!Object.keys(all).length) return;
+    const existing = new Set((await fetchRemote(userId)).map(row => `${row.course}|${row.item_key}`));
+    const rows = [];
+    Object.entries(all).forEach(([course, items]) => Object.entries(items || {}).forEach(([itemKey, item]) => {
+      if (existing.has(`${course}|${itemKey}`)) return;
+      if ((item.status || 'not-started') === 'not-started' && !item.note) return;
+      rows.push({ user_id: userId, course, item_key: itemKey, status: item.status || 'not-started', note: item.note || '', updated_at: item.updated_at || new Date().toISOString() });
+    }));
+    if (!rows.length) return;
+    const { error } = await withTimeout(window.sb.from('progress').upsert(rows, { onConflict: 'user_id,course,item_key' }));
+    if (error) throw error;
+  }
+
+  window.MapcProgressStore = { load: loadProgress, save: saveProgress, readLocal, pushLocalToAccount };
+
+  // Calls cb now and again whenever the signed-in user changes (login/logout).
+  function onUserChange(cb) {
+    let lastId;
+    const fire = () => {
+      const id = currentUser()?.id || null;
+      if (id === lastId) return;
+      lastId = id;
+      cb();
+    };
+    fire();
+    auth()?.onChange?.(fire);
+  }
+
+  const sourceNote = (source, signedIn) => source === 'account'
+    ? 'synced to your account'
+    : signedIn ? 'saved on this device (account sync unavailable right now)' : 'saved on this device · log in (optional) to sync';
 
   const m005VisualData = { 'pyq-1': ['Research process', ['Problem', 'Literature', 'Hypothesis', 'Design', 'Report']], 'pyq-2': ['True experiment', ['Manipulate IV', 'Control', 'Random assign', 'Measure DV']], 'pyq-3': ['Reliability methods', ['Test–retest', 'Parallel forms', 'Split-half', 'Inter-rater']], 'pyq-4': ['Validity', ['Internal: cause', 'External: generalise', 'Threats', 'Controls']], 'pyq-5': ['Variables', ['IV: cause', 'DV: outcome', 'EV: control']], 'pyq-6': ['Hypotheses', ['H₀: no effect', 'H₁: effect', 'Test', 'Decision']], 'pyq-7': ['Sampling', ['Population', 'Frame', 'Probability / non-probability', 'Sample']], 'pyq-8': ['Survey research', ['Define', 'Questionnaire', 'Sample', 'Collect', 'Analyse', 'Report']], 'pyq-9': ['Ex-post facto', ['Existing condition', 'Compare groups', 'Consider alternatives', 'Cautious inference']], 'pyq-10': ['Field experiment', ['Natural setting', 'Manipulate IV', 'Real behaviour', 'Less control']], 'pyq-11': ['Case study', ['Bounded case', 'Multiple sources', 'Contextual analysis', 'Insight']], 'pyq-12': ['Single-factor design', ['One IV', 'Levels', 'Compare conditions', 'DV']], 'pyq-13': ['Factorial design', ['Factor A', '×', 'Factor B', 'Main effects + interaction']], 'pyq-14': ['Quasi-experiment', ['Intervention', 'No random assignment', 'Comparison / series', 'Validity caution']], 'pyq-15': ['Correlational design', ['Measure X + Y', 'Coefficient', 'Direction / degree', 'No causation']], 'pyq-16': ['Causal-comparative', ['Existing group A', 'Compare', 'Existing group B', 'Alternative causes']], 'pyq-17': ['Qualitative and quantitative', ['Meaning / context', '↔', 'Measurement / testing']], 'pyq-18': ['Ethnography', ['Enter field', 'Observe', 'Field notes', 'Interpret culture']], 'pyq-19': ['Grounded theory', ['Data', 'Codes', 'Categories', 'Theory']], 'pyq-20': ['Discourse analysis', ['Text / talk', 'Transcribe', 'Patterns', 'Context + power']], 'pyq-21': ['Qualitative analysis and report', ['Organise', 'Code', 'Themes', 'Interpret', 'Report']] };
 
@@ -45,79 +131,100 @@
     });
   }
 
+  // Controls render immediately from this device; account data is merged in when available.
   window.initStudyProgress = config => {
     addStyle();
-    window.MapcAuth.requireUser(async user => {
-      const refs = config.refs || {}, visual = config.visuals || {};
-      const byKey = await fetchProgress(user.id, config.course);
-      const paint = (node, box, status) => { node.dataset.revisionStatus = status; box.className = `study-item status-${status}`; box.querySelector('summary span').textContent = labels[status]; };
-      const targets = config.targets();
-      targets.forEach((node, index) => {
-        const key = config.keys[index] || `${config.course}-${index + 1}`;
+    const course = config.course;
+    const refs = config.refs || {}, visual = config.visuals || {};
+    let byKey = readLocal(course), source = 'device';
+    const rows = [];
+    const paint = (node, box, status) => { node.dataset.revisionStatus = status; box.className = `study-item status-${status}`; box.querySelector('summary span').textContent = labels[status] || labels['not-started']; };
+    const targets = config.targets();
+    targets.forEach((node, index) => {
+      const key = config.keys[index] || `${course}-${index + 1}`;
+      node.dataset.studyKey = key;
+      node.dataset.course = course;
+      const box = document.createElement('details');
+      box.innerHTML = `<summary><b>Revision status</b> · <span></span></summary><div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div>${refs[key] ? `<details class="study-source"><summary>Source in course material</summary><p>${refs[key]}</p></details>` : ''}${visual[key] || ''}`;
+      const select = box.querySelector('select'), note = box.querySelector('textarea');
+      const apply = () => {
         const item = byKey[key] || { status: 'not-started', note: '' };
-        node.dataset.studyKey = key;
-        node.dataset.course = config.course;
-        const box = document.createElement('details');
-        box.innerHTML = `<summary><b>Revision status</b> · <span>${labels[item.status]}</span></summary><div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}" ${x === item.status ? 'selected' : ''}>${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div>${refs[key] ? `<details class="study-source"><summary>Source in course material</summary><p>${refs[key]}</p></details>` : ''}${visual[key] || ''}`;
-        const select = box.querySelector('select'), note = box.querySelector('textarea');
-        note.value = item.note;
-        paint(node, box, item.status);
-        const sync = async () => {
-          byKey[key] = { status: select.value, note: note.value };
-          await upsertProgress(user.id, config.course, key, select.value, note.value);
-          paint(node, box, select.value);
-          renderProfile();
-        };
-        select.onchange = sync;
-        note.onchange = sync;
-        node.append(box);
-      });
-      const profile = document.createElement('section');
-      profile.className = 'study-profile';
-      const displayName = window.MapcAuth.getProfile()?.full_name || 'Student';
-      profile.innerHTML = `<p><b>${displayName}</b><br><small>${config.course} revision profile · synced to your account</small></p><div><p id="study-summary"></p><div class="study-progress"><i></i></div></div>`;
-      document.body.insertBefore(profile, document.body.firstChild);
-      function renderProfile() {
-        const all = [...new Set(config.keys)];
-        const items = all.map(k => byKey[k] || { status: 'not-started' });
-        const active = items.filter(x => x.status !== 'ignored');
-        const done = active.filter(x => x.status === 'done').length;
-        const total = active.length;
-        const pct = total ? Math.round(done / total * 100) : 100;
-        profile.querySelector('#study-summary').textContent = done === total ? 'Hurray, you are ready to give exams — all the best!' : `${done}/${total} completed · ${pct}%`;
-        profile.querySelector('i').style.width = `${pct}%`;
-      }
-      renderProfile();
+        const status = states.includes(item.status) ? item.status : 'not-started';
+        select.value = status;
+        note.value = item.note || '';
+        paint(node, box, status);
+      };
+      const sync = async () => {
+        byKey[key] = { status: select.value, note: note.value };
+        paint(node, box, select.value);
+        renderProfile();
+        source = await saveProgress(course, key, select.value, note.value);
+        renderProfile();
+      };
+      select.onchange = sync;
+      note.onchange = sync;
+      node.append(box);
+      rows.push(apply);
     });
-    if (config.course === 'm005') setTimeout(addM005Visuals, 0);
+    const profile = document.createElement('section');
+    profile.className = 'study-profile';
+    profile.innerHTML = `<p><b data-study-name></b><br><small data-study-source></small></p><div><p id="study-summary"></p><div class="study-progress"><i></i></div></div>`;
+    document.body.insertBefore(profile, document.body.firstChild);
+    function renderProfile() {
+      const user = currentUser();
+      profile.querySelector('[data-study-name]').textContent = user ? (auth()?.getProfile?.()?.full_name || 'Student') : 'Your revision';
+      profile.querySelector('[data-study-source]').textContent = `${course} revision profile · ${sourceNote(source, !!user)}`;
+      const all = [...new Set(config.keys)];
+      const items = all.map(k => byKey[k] || { status: 'not-started' });
+      const active = items.filter(x => x.status !== 'ignored');
+      const done = active.filter(x => x.status === 'done').length;
+      const total = active.length;
+      const pct = total ? Math.round(done / total * 100) : 100;
+      profile.querySelector('#study-summary').textContent = done === total ? 'Hurray, you are ready to give exams — all the best!' : `${done}/${total} completed · ${pct}%`;
+      profile.querySelector('i').style.width = `${pct}%`;
+    }
+    const refresh = () => { rows.forEach(apply => apply()); renderProfile(); };
+    refresh();
+    onUserChange(async () => {
+      const result = await loadProgress(course);
+      byKey = result.byKey; source = result.source;
+      refresh();
+    });
+    if (course === 'm005') setTimeout(addM005Visuals, 0);
   };
 
   window.initFlashcardProgress = config => {
     addStyle();
     const { course, mount } = config;
-    let currentIndex = 0, byKey = {}, widget = null;
+    if (!mount) return;
+    let currentIndex = 0, byKey = readLocal(course);
     const keyFor = index => typeof index === 'number' ? `flash-${index + 1}` : `flash-${index}`;
-    window.MapcAuth.requireUser(async user => {
-      byKey = await fetchProgress(user.id, course);
-      widget = document.createElement('div');
-      widget.className = 'study-flashcard-progress';
-      widget.innerHTML = `<div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div>`;
-      mount.after(widget);
-      const select = widget.querySelector('select'), note = widget.querySelector('textarea');
-      const paint = () => {
-        const item = byKey[keyFor(currentIndex)] || { status: 'not-started', note: '' };
-        select.value = item.status;
-        note.value = item.note;
-      };
-      const sync = async () => {
-        const key = keyFor(currentIndex);
-        byKey[key] = { status: select.value, note: note.value };
-        await upsertProgress(user.id, course, key, select.value, note.value);
-      };
-      select.onchange = sync;
-      note.onchange = sync;
+    const widget = document.createElement('div');
+    widget.className = 'study-flashcard-progress';
+    widget.innerHTML = `<div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div><p class="study-source" data-flash-source></p>`;
+    mount.after(widget);
+    const select = widget.querySelector('select'), note = widget.querySelector('textarea'), sourceEl = widget.querySelector('[data-flash-source]');
+    const showSource = source => { sourceEl.textContent = `Progress ${sourceNote(source, !!currentUser())}`; };
+    const paint = () => {
+      const item = byKey[keyFor(currentIndex)] || { status: 'not-started', note: '' };
+      select.value = states.includes(item.status) ? item.status : 'not-started';
+      note.value = item.note || '';
+    };
+    const sync = async () => {
+      const key = keyFor(currentIndex);
+      byKey[key] = { status: select.value, note: note.value };
+      showSource(await saveProgress(course, key, select.value, note.value));
+    };
+    select.onchange = sync;
+    note.onchange = sync;
+    paint();
+    showSource('device');
+    window.MapcFlashcardProgress = { notifyIndex(i) { currentIndex = i; paint(); } };
+    onUserChange(async () => {
+      const result = await loadProgress(course);
+      byKey = result.byKey;
       paint();
-      window.MapcFlashcardProgress = { notifyIndex(i) { currentIndex = i; paint(); } };
+      showSource(result.source);
     });
   };
 
@@ -128,27 +235,33 @@
   window.initHomeProgress = () => {
     const nodes = [...document.querySelectorAll('[data-progress]')];
     if (!nodes.length) return;
-    const render = async user => {
-      if (!user) {
-        nodes.forEach(node => { node.innerHTML = `<span>Sign in to track revision</span><i aria-hidden="true"><b style="width:0%"></b></i>`; });
-        return;
-      }
-      const { data } = await window.sb.from('progress').select('course,item_key,status').eq('user_id', user.id);
-      const byCourse = {};
-      (data || []).forEach(row => { (byCourse[row.course] ||= []).push(row); });
+    const paint = (byCourse, source) => {
       nodes.forEach(node => {
         const course = node.dataset.progress;
         const total = PYQ_TOPIC_TOTALS[course];
         if (!total) { node.innerHTML = `<span>PYQ analysis coming soon</span><i aria-hidden="true"><b style="width:0%"></b></i>`; return; }
-        const topics = (byCourse[course] || []).filter(row => row.item_key.startsWith('pyq-'));
+        const topics = Object.entries(byCourse[course] || {}).filter(([key]) => key.startsWith('pyq-')).map(([, row]) => row);
         const ignored = topics.filter(row => row.status === 'ignored').length;
         const done = topics.filter(row => row.status === 'done').length;
         const denom = Math.max(total - ignored, 0) || total;
         const percent = denom ? Math.round(done / denom * 100) : 0;
-        node.innerHTML = `<span>${done}/${denom} priority topics revised</span><i aria-hidden="true"><b style="width:${percent}%"></b></i>`;
+        const where = source === 'account' ? '' : ' · on this device';
+        node.innerHTML = `<span>${done}/${denom} priority topics revised${where}</span><i aria-hidden="true"><b style="width:${percent}%"></b></i>`;
       });
     };
-    window.MapcAuth.onChange(render);
-    render(window.MapcAuth.getUser());
+    const localByCourse = () => readLocalAll();
+    paint(localByCourse(), 'device');
+    onUserChange(async () => {
+      const user = currentUser();
+      if (!user || !remoteOK()) { paint(localByCourse(), 'device'); return; }
+      try {
+        const byCourse = localByCourse();
+        (await fetchRemote(user.id)).forEach(row => { (byCourse[row.course] ||= {})[row.item_key] = row; });
+        paint(byCourse, 'account');
+      } catch (err) {
+        console.warn('[study-progress] account progress unavailable; showing this device', err);
+        paint(localByCourse(), 'device');
+      }
+    });
   };
 })();
