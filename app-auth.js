@@ -13,6 +13,9 @@
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hasClient = () => !!(window.sb && window.sb.auth);
+  // The Supabase library is loaded lazily by supabase-client.js; resolve to the client or null.
+  const ensureClient = () => (hasClient() ? Promise.resolve(window.sb) : (window.MapcSupabase?.load?.() || Promise.resolve(null))).then(client => { if (client) connect(); return hasClient() ? window.sb : null; });
+  const UNAVAILABLE = 'Account saving is unavailable right now. Your progress is still saved on this device.';
   const withTimeout = (promise, ms = AUTH_TIMEOUT_MS) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('Timed out')), ms))]);
   const notify = () => listeners.slice().forEach(cb => { try { cb(currentUser); } catch (err) { console.warn('[MapcAuth] listener failed', err); } });
   const displayName = () => currentProfile?.full_name || currentUser?.user_metadata?.full_name || '';
@@ -79,10 +82,12 @@
       container.querySelector('input')?.focus();
     });
     container.querySelector('[data-auth-close]')?.addEventListener('click', () => onClose?.());
-    if (!hasClient()) say('Account saving is unavailable right now. Your progress is still saved on this device.', 'info');
+    if (!hasClient()) {
+      ensureClient().then(client => { if (!client && form.isConnected) say(UNAVAILABLE, 'info'); });
+    }
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!hasClient()) { say('Account saving is unavailable right now. Your progress is still saved on this device.', 'error'); return; }
+      if (!(await ensureClient())) { say(UNAVAILABLE, 'error'); return; }
       const values = new FormData(form);
       const name = String(values.get('name') || '').trim();
       const email = String(values.get('email') || '').trim();
@@ -158,7 +163,8 @@
     if (document.querySelector('#mapc-auth-dialog-style')) return;
     const style = document.createElement('style');
     style.id = 'mapc-auth-dialog-style';
-    style.textContent = `.mapc-auth-dialog{position:fixed;inset:0;z-index:9999;background:#0b132299;display:grid;place-items:center;padding:20px}.mapc-auth-dialog .auth-shell{background:#1c2d4a;border:1px solid rgba(248,242,232,.16);border-radius:14px;max-height:calc(100svh - 40px);max-width:430px;overflow:auto;padding:28px;position:relative;width:100%;color:#f8f2e8;font-family:ui-sans-serif,system-ui,sans-serif}.mapc-auth-dialog .auth-close{background:transparent!important;border:1px solid rgba(248,242,232,.32)!important;border-radius:50%!important;color:#f8f2e8!important;cursor:pointer;font:400 1.2rem/1 ui-sans-serif,system-ui,sans-serif!important;height:32px;margin:0!important;padding:0!important;position:absolute;right:14px;top:14px;width:32px!important}.mapc-auth-dialog .auth-kicker{color:#f5be55;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.mapc-auth-dialog h2{font-family:Georgia,serif;font-size:1.7rem;line-height:1;margin:12px 0}.mapc-auth-dialog .auth-copy{color:#b9c5d4;line-height:1.55;margin:0 0 16px}.mapc-auth-dialog label{display:block;font-size:.82rem;font-weight:700;margin-top:14px}.mapc-auth-dialog label small{color:#b9c5d4;display:block;font-weight:400;margin-top:5px}.mapc-auth-dialog input{background:#0f1a2d;border:1px solid #61738d;border-radius:7px;box-sizing:border-box;color:#f8f2e8;display:block;font:inherit;margin-top:6px;padding:11px;width:100%}.mapc-auth-dialog button[type=submit]{background:#f5be55;border:0;border-radius:7px;color:#101827;cursor:pointer;font:700 .92rem ui-sans-serif,system-ui,sans-serif;margin-top:18px;padding:11px 14px;width:100%}.mapc-auth-dialog button[disabled]{cursor:wait;opacity:.65}.mapc-auth-dialog .text-button{background:transparent;border:0;color:#f5be55;cursor:pointer;font:inherit;padding:0;text-decoration:underline}.mapc-auth-dialog .auth-switch{color:#b9c5d4;font-size:.88rem;margin:18px 0 0}.mapc-auth-dialog .auth-message{font-size:.88rem;margin:13px 0 0;min-height:1.2em}.mapc-auth-dialog .auth-message[data-type="error"]{color:#fecaca}.mapc-auth-dialog .auth-message[data-type="success"]{color:#bbf7d0}.mapc-auth-dialog .auth-message[data-type="info"]{color:#bfdbfe}`;
+    // Colours come from assets/css/tokens.css (fallbacks keep the dialog legible without it).
+    style.textContent = `.mapc-auth-dialog{position:fixed;inset:0;z-index:9999;background:rgb(0 0 0 / 35%);display:grid;place-items:center;padding:20px}.mapc-auth-dialog .auth-shell{background:var(--surface,#fafafa);border:1px solid var(--line,#e5e5e5);border-radius:var(--radius-md,6px);max-height:calc(100svh - 40px);max-width:430px;overflow:auto;padding:28px;position:relative;width:100%;color:var(--text,#111);font-family:var(--font,Arial,sans-serif)}.mapc-auth-dialog .auth-close{background:transparent;border:1px solid var(--line-strong,#c9c9c9);border-radius:50%;color:var(--text,#111);cursor:pointer;font:400 1.2rem/1 var(--font,Arial,sans-serif);height:32px;margin:0;padding:0;position:absolute;right:14px;top:14px;width:32px}.mapc-auth-dialog .auth-kicker{color:var(--text-3,#686868);font-size:14px;font-weight:500}.mapc-auth-dialog h2{font-size:24px;font-weight:600;line-height:1.2;margin:8px 0 12px}.mapc-auth-dialog .auth-copy{color:var(--text-2,#454545);line-height:1.55;margin:0 0 16px}.mapc-auth-dialog label{display:block;font-size:15px;font-weight:600;margin-top:14px}.mapc-auth-dialog label small{color:var(--text-2,#454545);display:block;font-weight:400;margin-top:5px}.mapc-auth-dialog input{background:var(--bg,#fff);border:1px solid var(--line-strong,#c9c9c9);border-radius:var(--radius-md,6px);box-sizing:border-box;color:var(--text,#111);display:block;font:inherit;margin-top:6px;padding:11px;width:100%}.mapc-auth-dialog button[type=submit]{background:var(--accent,#1746a2);border:0;border-radius:var(--radius-md,6px);color:#fff;cursor:pointer;font:600 15px var(--font,Arial,sans-serif);margin-top:18px;padding:11px 14px;width:100%}.mapc-auth-dialog button[disabled]{cursor:wait;opacity:.65}.mapc-auth-dialog .text-button{background:transparent;border:0;color:var(--accent,#1746a2);cursor:pointer;font:inherit;padding:0;text-decoration:underline}.mapc-auth-dialog .auth-switch{color:var(--text-2,#454545);font-size:15px;margin:18px 0 0}.mapc-auth-dialog .auth-message{font-size:15px;margin:13px 0 0;min-height:1.2em}.mapc-auth-dialog .auth-message[data-type="error"]{color:var(--danger,#9d2525)}.mapc-auth-dialog .auth-message[data-type="success"]{color:var(--success,#1d5c37)}.mapc-auth-dialog .auth-message[data-type="info"]{color:var(--text-2,#454545)}`;
     document.head.append(style);
   }
 
@@ -195,8 +201,11 @@
     return;
   }
 
-  async function bootstrap() {
-    if (!hasClient()) { ready = true; notify(); return; }
+  // Connects auth state once a client exists (immediately, or after lazy load).
+  let connected = false;
+  async function connect() {
+    if (connected || !hasClient()) return;
+    connected = true;
     try {
       const { data } = await withTimeout(window.sb.auth.getSession());
       currentUser = data?.session?.user || null;
@@ -224,6 +233,18 @@
     } catch (err) { console.warn('[MapcAuth] auth listener unavailable', err); }
   }
 
+  async function bootstrap() {
+    if (hasClient()) { await connect(); return; }
+    // No library on this page. Only fetch it now if this browser has a saved
+    // session to restore; everyone else gets it on demand from the login dialog.
+    if (window.MapcSupabase?.hasSavedSession?.()) {
+      const client = await ensureClient();
+      if (client) return;
+    }
+    ready = true;
+    notify();
+  }
+
   window.MapcAuth = {
     isReady: () => ready,
     isAvailable: hasClient,
@@ -231,6 +252,7 @@
     getProfile: () => currentProfile || (currentUser ? { full_name: displayName() || null } : null),
     onChange: cb => listeners.push(cb),
     signOut: () => (hasClient() ? window.sb.auth.signOut() : Promise.resolve()),
+    ensureClient,
     openAuthDialog,
     closeAuthDialog,
     // Fires once auth state is known (signed in or out). Never prompts for login.

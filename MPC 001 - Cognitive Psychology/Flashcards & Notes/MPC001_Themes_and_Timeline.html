@@ -27,9 +27,9 @@
   body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 
   /* Hero */
-  .hero { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid var(--border); padding: 40px 24px; text-align: center; }
+  .hero { background:var(--surface); border-bottom: 1px solid var(--border); padding: 40px 24px; text-align: center; }
   .hero h1 { font-size: 2rem; font-weight: 800; color: var(--text-bright); margin-bottom: 8px; }
-  .hero h1 span { background: linear-gradient(90deg, var(--accent-light), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero h1 span { background:var(--surface); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .hero p { color: var(--text-muted); font-size: 1rem; }
 
   /* Search */
@@ -79,7 +79,7 @@
 
   /* Timeline */
   .timeline { position: relative; padding-left: 40px; }
-  .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--purple), var(--green)); }
+  .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background:var(--surface); }
   .tl-item { position: relative; margin-bottom: 16px; }
   .tl-dot { position: absolute; left: -33px; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); z-index: 1; }
   .tl-dot.memory { border-color: var(--accent); }
@@ -118,10 +118,10 @@
 <body>
 
 <div class="hero">
-  <h1>🧠 MPC 001 <span>Themes & Timeline</span></h1>
+  <h1>MPC 001 <span>Themes & Timeline</span></h1>
   <p>Overarching themes, theory maps & chronological sequence</p>
   <div class="search-wrap">
-    <span class="search-icon">🔍</span>
+    <span class="search-icon"></span>
     <input type="text" id="searchInput" placeholder="Search theories, theorists, concepts..." oninput="doSearch()">
   </div>
 </div>
@@ -138,7 +138,7 @@
     <!-- THEME 1: Foundations -->
     <div class="theme-section open" data-theme="foundations">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">🏗️</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Foundations of Cognitive Psychology</span>
         <span class="theme-count">6 theories</span>
         <span class="theme-chevron">▾</span>
@@ -181,7 +181,7 @@
     <!-- THEME 2: Information Processing -->
     <div class="theme-section" data-theme="info-processing">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">⚙️</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Information Processing</span>
         <span class="theme-count">2 theories</span>
         <span class="theme-chevron">▾</span>
@@ -204,7 +204,7 @@
     <!-- THEME 3: Memory -->
     <div class="theme-section" data-theme="memory">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">🧩</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Memory</span>
         <span class="theme-count">8 theories</span>
         <span class="theme-chevron">▾</span>
@@ -256,7 +256,7 @@
     <!-- THEME 4: Intelligence -->
     <div class="theme-section" data-theme="intelligence">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">💡</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Intelligence</span>
         <span class="theme-count">8 theories</span>
         <span class="theme-chevron">▾</span>
@@ -303,7 +303,7 @@
     <!-- THEME 5: Creativity -->
     <div class="theme-section" data-theme="creativity">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">✨</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Creativity</span>
         <span class="theme-count">3 theories</span>
         <span class="theme-chevron">▾</span>
@@ -330,7 +330,7 @@
     <!-- THEME 6: Problem Solving -->
     <div class="theme-section" data-theme="problem-solving">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">🧩</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Problem Solving</span>
         <span class="theme-count">6 theories</span>
         <span class="theme-chevron">▾</span>
@@ -372,7 +372,7 @@
     <!-- THEME 7: Language -->
     <div class="theme-section" data-theme="language">
       <div class="theme-header" onclick="toggleTheme(this)">
-        <span class="theme-icon">🗣️</span>
+        <span class="theme-icon"></span>
         <span class="theme-title">Language</span>
         <span class="theme-count">7 theories</span>
         <span class="theme-chevron">▾</span>

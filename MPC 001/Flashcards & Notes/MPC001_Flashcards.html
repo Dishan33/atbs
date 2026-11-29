@@ -42,7 +42,7 @@
 
   /* Progress */
   .progress-bar { height: 3px; background: var(--border); }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a855f7); transition: width 0.3s ease; }
+  .progress-fill { height: 100%; background:var(--surface); transition: width 0.3s ease; }
 
   /* Main area */
   .main { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
@@ -694,6 +694,7 @@ let cardFlipped = false;
 function renderCard() {
   const card = filteredCards[currentIndex];
   if (!card) return;
+  window.MapcFlashcardProgress?.notifyIndex(card.title);
   document.getElementById('cardFront').innerHTML = `
     <div class="card-label">${getThemeLabel(card.theme)}</div>
     <div class="card-title">${card.title}</div>
@@ -795,5 +796,9 @@ document.addEventListener('keydown', (e) => {
 // Initial render
 renderCard();
 </script>
+<script src="../../supabase-client.js"></script>
+<script src="../../app-auth.js"></script>
+<script src="../../study-progress.js"></script>
+<script>window.initFlashcardProgress?.({course:"m001",mount:document.querySelector("#flashcard")});</script>
 </body>
 </html>

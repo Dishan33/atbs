@@ -49,6 +49,59 @@ await collect('coursework/assignments');
 await collect('coursework/assignment-guides');
 await collect('assets');
 
+const SUPABASE_LIBRARY = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+
+// Shared scripts every page needs, in dependency order. Pages that already load
+// some of them keep their own tags; the rest are appended with `defer`, which
+// keeps their relative order and runs them after the page's own scripts.
+function addSharedScripts(html, prefix) {
+  const hasLibrary = html.includes(SUPABASE_LIBRARY);
+  const ownClient = html.match(/<script\b[^>]*\bsrc="[^"]*supabase-client\.js"[^>]*><\/script>/i);
+  if (ownClient && !hasLibrary) html = html.replace(ownClient[0], `<script src="${SUPABASE_LIBRARY}"></script>${ownClient[0]}`);
+  const wanted = [];
+  if (!ownClient && !hasLibrary) wanted.push(SUPABASE_LIBRARY);
+  for (const name of ['supabase-client.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js']) if (!html.includes(name)) wanted.push(`${prefix}${name}`);
+  if (!wanted.length) return html;
+  return html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${wanted.map(src => `<script defer src="${src}"></script>`).join('')}</body>`);
+}
+
+const idOf = tag => tag.match(/\sid\s*=\s*(["'])(.*?)\1/i)?.[2];
+const withId = (tag, id) => tag.replace(/^<([a-z][\w-]*)/i, `<$1 id="${id}"`);
+
+// Every page gets a "Skip to content" link as the first element in <body>,
+// pointing at <main> (or, on older pages without one, the first content element).
+function ensureSkipLink(html) {
+  const body = html.match(/<body\b[^>]*>/i);
+  if (!body) return html;
+  const bodyEnd = body.index + body[0].length;
+  const existing = html.slice(bodyEnd, bodyEnd + 4000).match(/<a\b[^>]*\bclass\s*=\s*"[^"]*\b(?:skip-link|dashboard-skip|site-skip)\b[^"]*"[^>]*>[\s\S]*?<\/a>/i);
+  let link;
+  if (existing) {
+    const start = bodyEnd + existing.index;
+    html = html.slice(0, start) + html.slice(start + existing[0].length);
+    link = /\bskip-link\b/.test(existing[0]) ? existing[0] : existing[0].replace(/\bclass\s*=\s*"/i, 'class="skip-link ');
+  } else {
+    let targetId;
+    const main = html.slice(bodyEnd).match(/<main\b[^>]*>/i);
+    const freeId = html.match(/\sid\s*=\s*["']main["']/i) ? 'main-content' : 'main';
+    let tag = main ? { text: main[0], index: bodyEnd + main.index } : null;
+    if (!tag) {
+      // First element after <body> that is not a script, style or comment.
+      const lead = /^(?:\s+|<!--[\s\S]*?-->|<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1>)*/i.exec(html.slice(bodyEnd))[0];
+      const first = html.slice(bodyEnd + lead.length).match(/^<[a-z][\w-]*\b[^>]*>/i);
+      if (first) tag = { text: first[0], index: bodyEnd + lead.length };
+    }
+    if (!tag) return html;
+    targetId = idOf(tag.text);
+    if (!targetId) {
+      targetId = freeId;
+      html = html.slice(0, tag.index) + withId(tag.text, targetId) + html.slice(tag.index + tag.text.length);
+    }
+    link = `<a class="skip-link" href="#${targetId}">Skip to content</a>`;
+  }
+  return html.slice(0, bodyEnd) + link + html.slice(bodyEnd);
+}
+
 const files = [...new Set(assets)].sort();
 const included = new Set(files);
 const contents = new Map();
@@ -60,8 +113,8 @@ for (const file of files) {
     const prefix = '../'.repeat(depth);
     const headAssets = `<link rel="preload" href="${prefix}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${prefix}assets/css/tokens.css"><link rel="stylesheet" href="${prefix}assets/css/components.css">`;
     if (!html.includes('assets/css/tokens.css')) html = html.replace(/<\/head>/i, `${headAssets}</head>`);
-    const sharedScripts = `${html.includes('supabase-client.js') ? '' : `<script src="${prefix}supabase-client.js"></script>`}${html.includes('app-auth.js') ? '' : `<script src="${prefix}app-auth.js"></script>`}${html.includes('course-registry.js') ? '' : `<script src="${prefix}course-registry.js"></script>`}${html.includes('common-chrome.js') ? '' : `<script src="${prefix}common-chrome.js"></script>`}`;
-    if (sharedScripts) html = html.replace(/<\/body>/i, `${sharedScripts}</body>`);
+    html = addSharedScripts(html, prefix);
+    html = ensureSkipLink(html);
     bytes = Buffer.from(html);
   }
   contents.set(file, bytes);

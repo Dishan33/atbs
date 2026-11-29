@@ -100,6 +100,7 @@
       document.getElementById('next').disabled = index===deck.length-1;
       document.getElementById('reveal').textContent = 'Show answer';
       document.getElementById('reveal').setAttribute('aria-expanded','false');
+      window.MapcFlashcardProgress?.notifyIndex(cards.indexOf(c));
     };
     const flip = () => { revealed=!revealed; document.getElementById('card-answer').hidden=!revealed; const b=document.getElementById('reveal'); b.textContent=revealed?'Hide answer':'Show answer'; b.setAttribute('aria-expanded',String(revealed)); const card=document.getElementById('practice-card');card.classList.toggle('is-revealed',revealed);card.setAttribute('aria-expanded',String(revealed));document.getElementById('face-label').textContent=revealed?'Answer':'Question';document.getElementById('flip-hint').textContent=revealed?'Click card or press Space to return':'Click card or press Space to reveal'; };
     const move = direction => { const next=index+direction; if(next>=0 && next<deck.length){index=next;draw();} };
@@ -114,6 +115,9 @@
     document.getElementById('previous').addEventListener('click',()=>move(-1));
     document.getElementById('next').addEventListener('click',()=>move(1));
     document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable]'))return;if(e.key.toLowerCase()==='s'){e.preventDefault();shuffle();}if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();flip();}});
+    // Shared per-card status + note (study-progress.js); keyed by position in the full deck.
+    const progressKey = (window.IGNOU_COURSES || []).find(x => x.code === course.code)?.key;
+    if (progressKey) window.initFlashcardProgress?.({course:progressKey, mount:document.getElementById('practice-card')});
     draw();
   }
 

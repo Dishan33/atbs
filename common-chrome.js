@@ -5,7 +5,9 @@
   const embedded = new URLSearchParams(location.search).get('embedded') === '1';
   const courses = (window.IGNOU_COURSES || []).map(item => [item.code, item.key, decodeURIComponent(item.path)]);
   const findCourse = text => courses.find(([code,,path]) => String(text).includes(path.split('/')[0]) || String(text).toLowerCase().replace(/[^a-z0-9]/g,'').includes(code.toLowerCase().replace(/[^a-z0-9]/g,'')));
-  const course = findCourse(pagePath) || findCourse(document.body.dataset.course || '');
+  const queryCourse = new URLSearchParams(location.search).get('course') || '';
+  const course = findCourse(pagePath) || findCourse(document.body.dataset.course || '') || (queryCourse && findCourse(queryCourse));
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   try {
     const saved = store.getItem('ignou-theme');
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
@@ -22,26 +24,33 @@
   matchMedia('(max-width: 640px)').addEventListener?.('change', event => { if (!event.matches) { menu.hidden = false; menuToggle.setAttribute('aria-expanded','false'); } else menu.hidden = menuToggle.getAttribute('aria-expanded') !== 'true'; });
   const account = header.querySelector('.site-account');
   account.addEventListener('click', () => { const auth = window.MapcAuth; if (auth?.getUser()) auth.signOut(); else auth?.openAuthDialog('signin'); });
-  window.MapcAuth?.whenReady(user => { account.textContent = user ? 'Log out' : 'Log in'; account.setAttribute('aria-label', user ? 'Log out of study profile' : 'Optional login to sync progress'); });
+  const paintAccount = user => { account.textContent = user ? 'Log out' : 'Log in'; account.setAttribute('aria-label', user ? 'Log out of study profile' : 'Optional login to sync progress'); };
+  window.MapcAuth?.whenReady(paintAccount);
+  window.MapcAuth?.onChange?.(() => { if (window.MapcAuth.isReady()) paintAccount(window.MapcAuth.getUser()); });
   const theme = header.querySelector('.theme-toggle');
   const paintTheme = () => { const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); theme.textContent = dark ? 'Light theme' : 'Dark theme'; theme.setAttribute('aria-pressed', String(dark)); };
   theme.addEventListener('click', () => { const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); root.dataset.theme = dark ? 'light' : 'dark'; try { store.setItem('ignou-theme', root.dataset.theme); } catch {} document.querySelectorAll('iframe').forEach(frame=>{try{frame.contentDocument.documentElement.dataset.theme=root.dataset.theme}catch{}}); paintTheme(); });
   paintTheme();
 
+  // The build puts a skip link first in <body>; keep it first and make its target focusable.
+  let skip = document.querySelector('body > .skip-link') || document.querySelector('.skip-link,.dashboard-skip');
+  if (!skip) {
+    const target = document.querySelector('main,[role="main"]');
+    if (target && !target.id) target.id = 'main';
+    skip = document.createElement('a'); skip.className = 'skip-link'; skip.href = target ? `#${target.id}` : '#'; skip.textContent = 'Skip to content';
+  }
+  skip.classList.add('skip-link');
+  document.body.prepend(skip);
+  const skipTarget = (() => { try { return document.querySelector(decodeURIComponent(skip.getAttribute('href') || '')); } catch { return null; } })();
+  if (skipTarget && !skipTarget.hasAttribute('tabindex')) skipTarget.tabIndex = -1;
+  const footerHtml = '<p>IGNOU Study Library · Study material and progress tools are open to everyone.</p>';
   if (document.body.classList.contains('course-dashboard')) {
-    const bar = document.querySelector('.topbar');
-    if (bar) document.body.prepend(header);
+    if (document.querySelector('.topbar')) skip.after(header);
     const desk = document.querySelector('.desk-shell');
-    if (desk) { const footer=document.createElement('footer'); footer.className='site-footer'; footer.innerHTML='<p>IGNOU Study Library · Study material and progress tools are open to everyone.</p>'; desk.append(footer); }
+    if (desk) { const footer=document.createElement('footer'); footer.className='site-footer'; footer.innerHTML=footerHtml; desk.append(footer); }
   } else {
-    if (!embedded) document.body.prepend(header);
-    const contentTarget = document.querySelector('main,[role="main"]');
-    if (contentTarget && !contentTarget.id) contentTarget.id = 'content';
-    if (contentTarget && !contentTarget.hasAttribute('tabindex')) contentTarget.tabIndex = -1;
-    const oldSkip = document.querySelector('.skip-link,.dashboard-skip');
-    if (oldSkip) { oldSkip.classList.add('site-skip'); oldSkip.href ||= '#content'; }
-    else { const skip = document.createElement('a'); skip.className = 'site-skip'; skip.href = '#content'; skip.textContent = 'Skip to content'; document.body.prepend(skip); }
-    if (!embedded) { const footer = document.createElement('footer'); footer.className = 'site-footer'; footer.innerHTML = '<p>IGNOU Study Library · Study material and progress tools are open to everyone.</p>'; document.body.append(footer); }
+    if (!embedded) skip.after(header);
+    if (!embedded) { const footer = document.createElement('footer'); footer.className = 'site-footer'; footer.innerHTML = footerHtml; document.body.append(footer); }
   }
 
   document.addEventListener('click', event => {
@@ -53,7 +62,8 @@
     }
   });
 
-  if (course) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: document.title, time: Date.now() })); } catch {} }
+  // Embedded panels are recorded by their parent dashboard instead.
+  if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: document.title, time: Date.now() })); } catch {} }
   if (location.pathname.endsWith('/index.html') || location.pathname === '/') {
     const main = document.querySelector('main');
     const registryCards = [...document.querySelectorAll('.course[href]')];
@@ -69,48 +79,89 @@
       if (lastPage || last?.key) {
         const resume = document.createElement('section'); resume.className = 'continue-card'; resume.id = 'continue-reading';
         const resumeHref = lastPage?.href || card?.href;
-        resume.innerHTML = `<div><strong>Continue where you left off</strong><p>${lastPage?.title || card?.querySelector('h2')?.textContent || ''}</p></div><a href="${resumeHref}">Continue studying</a>`;
-        main.prepend(resume);
+        if (resumeHref) {
+          resume.innerHTML = `<div><strong>Continue where you left off</strong><p>${esc(lastPage?.title || card?.querySelector('h2')?.textContent || '')}</p></div><a href="${esc(resumeHref)}">Continue studying</a>`;
+          main.prepend(resume);
+        }
       } else {
         const start = document.createElement('p'); start.className = 'start-with-course'; start.textContent = 'Start with a course below'; main.prepend(start);
       }
     }
   }
 
-  const flashPage = /flashcard/i.test(location.pathname) || document.querySelector('#flashcard,#cardFront,.card-container');
-  if (flashPage && !document.querySelector('.flashcard-study-tools')) {
-    const mount = document.querySelector('.nav-row,.nav,.navigation') || document.querySelector('#flashcard')?.parentElement;
-    if (mount) {
-      document.body.classList.add('has-flashcard-controls');
-      document.querySelector('main,.main')?.classList.add('flashcard-main');
-      const tool = document.createElement('section'); tool.className = 'flashcard-study-tools'; tool.setAttribute('aria-label','Flashcard progress');
-      tool.innerHTML = '<span class="flash-stats" aria-live="polite"></span><button type="button" data-flash-prev>Previous</button><button type="button" data-flash-reveal>Reveal answer</button><button type="button" data-flash-next>Next</button><button type="button" data-flash-state="revise">Forgot</button><button type="button" data-flash-state="done">Recalled</button>';
-      const lastControl = document.querySelector('.kbd-hints') || mount;
-      lastControl.after(tool);
-      const code = course?.[1] || 'm003';
-      const current = () => Math.max(1, Number(document.querySelector('#currentNum')?.textContent || '1'));
-      const paintStats = () => {
-        let data={}; try { data=JSON.parse(store.getItem('mapc-progress-local-v2')||'{}'); } catch {}
-        const items=Object.entries(data[code]||{}).filter(([key])=>key.startsWith('flash-'));
-        const mastered=items.filter(([,v])=>v.status==='done').length, active=items.filter(([,v])=>v.status==='revise'||v.status==='in-progress').length;
-        tool.querySelector('.flash-stats').textContent=`Mastered ${mastered} · In progress ${active} · Not started ${Math.max(0,Number(document.querySelector('#totalNum')?.textContent||'0')-mastered-active)}`;
-      };
-      tool.addEventListener('click', async event => {
-        if (event.target.closest('[data-flash-prev]')) { findControl(/prev/i)?.click(); return; }
-        if (event.target.closest('[data-flash-next]')) { findControl(/next/i)?.click(); return; }
-        if (event.target.closest('[data-flash-reveal]')) { const card = document.querySelector('#flashcard,#card'); card?.click(); return; }
-        const button=event.target.closest('[data-flash-state]'); if(!button) return;
-        const index=current(), status=button.dataset.flashState;
-        if(window.MapcProgressStore?.save) await window.MapcProgressStore.save(code,`flash-${index}`,status,'');
-        else { try { const data=JSON.parse(store.getItem('mapc-progress-local-v2')||'{}'); (data[code] ||= {})[`flash-${index}`]={status,note:'',updated_at:new Date().toISOString()}; store.setItem('mapc-progress-local-v2',JSON.stringify(data)); } catch {} }
-        button.setAttribute('aria-pressed','true'); paintStats();
-        setTimeout(()=>button.setAttribute('aria-pressed','false'),500);
-      });
-      function findControl(pattern) { return [...document.querySelectorAll('.nav-row button,.nav button,.navigation button,#prevButton,#nextButton,#prev,#next')].find(button => pattern.test(button.textContent)); }
-      document.querySelector('.nav-row,.nav,.navigation')?.classList.add('flashcard-original-nav');
-      document.addEventListener('click',event=>{ if(event.target.closest('.nav-row,.nav,.navigation,[onclick*="nextCard"],[onclick*="prevCard"]')) setTimeout(paintStats,40); });
-      paintStats();
-    }
+  // Shared flashcard bar: stats + Previous / Reveal / Next / Forgot / Recalled.
+  // Works with every deck style (MPC-001/2/3/6 .nav-row decks, MPC-004/5 .nav decks,
+  // and the generated coursework.js decks), mounting late if the deck renders after us.
+  const isFlashPage = () => /flashcard/i.test(location.pathname) || !!document.querySelector('#flashcard,#cardFront,.card-container,#practice-card');
+  const flashPage = isFlashPage();
+  function mountFlashcardBar() {
+    if (document.querySelector('.flashcard-study-tools')) return true;
+    const cardEl = document.querySelector('#practice-card,#flashcard,#card');
+    if (!cardEl) return false;
+    const pick = (selectors, pattern) => document.querySelector(selectors) || [...document.querySelectorAll('.nav-row button,.nav button,.navigation button,.flash-actions button')].find(button => pattern.test(button.textContent));
+    const prevBtn = () => pick('#previous,#prevButton,#prev', /prev/i);
+    const nextBtn = () => pick('#next,#nextButton', /next/i);
+    const revealBtn = () => document.querySelector('#reveal');
+    const code = course?.[1] || '';
+    const deckSize = () => {
+      try { if (typeof cards !== 'undefined' && Array.isArray(cards)) return cards.length; } catch {}
+      const total = Number(document.querySelector('#totalNum')?.textContent || 0);
+      if (total) return total;
+      const match = (document.querySelector('#card-count,#count')?.textContent || '').match(/of\s+(\d+)/i);
+      return match ? Number(match[1]) : 0;
+    };
+    document.body.classList.add('has-flashcard-controls');
+    document.querySelector('main,.main')?.classList.add('flashcard-main');
+    // Hide only the page's own Previous / Reveal / Next buttons (the bar replaces them);
+    // extra deck controls such as Shuffle and Reset stay visible.
+    [prevBtn(), nextBtn(), revealBtn()].filter(Boolean).forEach(button => button.classList.add('flash-dup'));
+    const originalNav = prevBtn()?.parentElement;
+    if (originalNav) originalNav.classList.add(originalNav.querySelectorAll('button:not(.flash-dup)').length ? 'flashcard-nav-extras' : 'flashcard-original-nav');
+    const tool = document.createElement('section');
+    tool.className = 'flashcard-study-tools';
+    tool.setAttribute('aria-label', 'Flashcard controls');
+    tool.innerHTML = '<p class="flash-stats" aria-live="polite"></p><div class="flash-bar-row flash-bar-move"><button type="button" data-flash-prev>Previous</button><button type="button" data-flash-reveal>Reveal</button><button type="button" data-flash-next>Next</button></div><div class="flash-bar-row flash-bar-rate"><button type="button" data-flash-state="revise">Forgot</button><button type="button" data-flash-state="done">Recalled</button></div>';
+    document.body.append(tool);
+    const readLocalCounts = () => {
+      let data = {}; try { data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); } catch {}
+      const rows = Object.entries(data[code] || {}).filter(([key]) => key.startsWith('flash-')).map(([, v]) => v.status);
+      return { done: rows.filter(x => x === 'done').length, active: rows.filter(x => x === 'revise' || x === 'in-progress').length };
+    };
+    const paintStats = () => {
+      const counts = window.MapcFlashcardProgress?.statusCounts?.() || readLocalCounts();
+      const total = deckSize();
+      tool.querySelector('.flash-stats').textContent = `Mastered ${counts.done} · In progress ${counts.active}${total ? ` · Not started ${Math.max(0, total - counts.done - counts.active)}` : ''}`;
+    };
+    const fallbackKey = () => {
+      const text = (document.querySelector('#card-question,#q,#cardFront,.card-front')?.textContent || '').trim();
+      let hash = 0; for (const ch of text) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+      return `flash-q${hash.toString(36)}`;
+    };
+    tool.addEventListener('click', async event => {
+      if (event.target.closest('[data-flash-prev]')) { prevBtn()?.click(); setTimeout(paintStats, 40); return; }
+      if (event.target.closest('[data-flash-next]')) { nextBtn()?.click(); setTimeout(paintStats, 40); return; }
+      if (event.target.closest('[data-flash-reveal]')) { (revealBtn() || document.querySelector('#practice-card,#flashcard,#card'))?.click(); return; }
+      const button = event.target.closest('[data-flash-state]'); if (!button) return;
+      const status = button.dataset.flashState;
+      if (window.MapcFlashcardProgress?.setStatus) await window.MapcFlashcardProgress.setStatus(status);
+      else if (code) { try { const data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); (data[code] ||= {})[fallbackKey()] = { status, note: '', updated_at: new Date().toISOString() }; store.setItem('mapc-progress-local-v2', JSON.stringify(data)); } catch {} }
+      button.setAttribute('aria-pressed', 'true'); paintStats();
+      setTimeout(() => button.setAttribute('aria-pressed', 'false'), 600);
+    });
+    document.addEventListener('click', event => { if (event.target.closest('.flashcard-original-nav,.nav,.filters,#filters,.toolbar,[onclick*="Card"]')) setTimeout(paintStats, 40); });
+    document.addEventListener('change', event => { if (event.target.closest('.study-flashcard-progress')) setTimeout(paintStats, 40); });
+    document.addEventListener('keydown', () => setTimeout(paintStats, 40));
+    // Keep the page's last controls (status select, notes) clear of the fixed bar.
+    const pad = () => document.documentElement.style.setProperty('--flash-bar-h', `${Math.ceil(tool.getBoundingClientRect().height)}px`);
+    pad(); addEventListener('resize', pad);
+    if ('ResizeObserver' in window) new ResizeObserver(pad).observe(tool);
+    paintStats();
+    return true;
+  }
+  if (flashPage && !mountFlashcardBar()) {
+    const retry = () => { if (isFlashPage()) mountFlashcardBar(); };
+    document.addEventListener('DOMContentLoaded', retry);
+    addEventListener('load', retry);
   }
 
   if (!document.body.classList.contains('course-dashboard') && !flashPage && !location.pathname.endsWith('index.html')) {

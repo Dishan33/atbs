@@ -6,7 +6,8 @@
     if (document.querySelector('#study-progress-style')) return;
     const s = document.createElement('style');
     s.id = 'study-progress-style';
-    s.textContent = `.study-profile,.study-item{background:#17243a;border:1px solid #334155;border-radius:8px;color:#e2e8f0}.study-profile{align-items:center;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:0 0 16px;padding:12px 14px}.study-profile p{margin:0}.study-progress{background:#0f172a;border-radius:999px;height:7px;overflow:hidden;width:180px}.study-progress i{background:#22c55e;display:block;height:100%;transition:width .2s}.study-item{margin-top:12px;padding:10px}.study-item summary{cursor:pointer;font-weight:700}.study-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.study-controls select,.study-controls textarea{background:#0f172a;border:1px solid #475569;border-radius:5px;color:#e2e8f0;font:inherit;padding:7px}.study-controls textarea{min-height:54px;resize:vertical;width:min(100%,420px)}.study-source{color:#94a3b8;font-size:.78rem;margin:8px 0 0}.study-visual{background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;color:#0f172a;margin:12px 0;padding:11px}.study-visual b{display:block;color:#1d4ed8;font-size:.75rem;text-transform:uppercase}.study-flow{align-items:center;display:flex;flex-wrap:wrap;font-size:.78rem;font-weight:700;gap:6px;margin-top:7px}.study-flow span{background:white;border:1px solid #93c5fd;border-radius:5px;padding:5px}.study-flow em{color:#2563eb;font-style:normal}.study-flashcard-progress{background:#17243a;border:1px solid #334155;border-radius:8px;color:#e2e8f0;margin-top:14px;padding:10px}.study-flashcard-progress .study-controls{margin-top:0}.study-item.status-not-started{border-left:4px solid #64748b}.study-item.status-in-progress{border-left:4px solid #38bdf8}.study-item.status-done{border-left:4px solid #22c55e}.study-item.status-revise{border-left:4px solid #f59e0b}.study-item.status-ignored{border-left:4px solid #94a3b8;opacity:.72}.study-item.status-done summary span{color:#86efac}.study-item.status-in-progress summary span{color:#7dd3fc}.study-item.status-revise summary span{color:#fcd34d}.study-item.status-ignored summary span{color:#cbd5e1}.line-visual svg{display:block;height:auto;margin-top:8px;width:100%}@media(max-width:600px){.study-profile{align-items:flex-start;flex-direction:column}.study-progress{width:100%}}`;
+    // Neutral, token-driven styling (assets/css/tokens.css); fallbacks keep it legible without it.
+    s.textContent = `.study-profile,.study-item{background:var(--surface,#fafafa);border:1px solid var(--line,#e5e5e5);border-radius:var(--radius-md,6px);color:var(--text,#111)}.study-profile{align-items:center;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin:0 0 16px;padding:12px 14px}.study-profile p{margin:0}.study-progress{background:var(--surface-2,#f5f5f5);border-radius:0;height:6px;overflow:hidden;width:180px}.study-progress i{background:var(--accent,#1746a2);display:block;height:100%;transition:width .2s}.study-item{margin-top:12px;padding:10px}.study-item summary{cursor:pointer;font-weight:600}.study-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.study-controls select,.study-controls textarea{background:var(--bg,#fff);border:1px solid var(--line-strong,#c9c9c9);border-radius:var(--radius-md,6px);color:var(--text,#111);font:inherit;padding:7px}.study-controls textarea{min-height:54px;resize:vertical;width:min(100%,420px)}.study-source{color:var(--text-3,#686868);font-size:14px;margin:8px 0 0}.study-visual{background:var(--surface,#fafafa);border:1px solid var(--line,#e5e5e5);border-radius:var(--radius-md,6px);color:var(--text,#111);margin:12px 0;padding:11px}.study-visual b{display:block;color:var(--text-2,#454545);font-size:14px;font-weight:600}.study-flow{align-items:center;display:flex;flex-wrap:wrap;font-size:14px;font-weight:600;gap:6px;margin-top:7px}.study-flow span{background:var(--bg,#fff);border:1px solid var(--line,#e5e5e5);border-radius:var(--radius-sm,3px);padding:5px}.study-flow em{color:var(--accent,#1746a2);font-style:normal}.study-flashcard-progress{background:var(--surface,#fafafa);border:1px solid var(--line,#e5e5e5);border-radius:var(--radius-md,6px);color:var(--text,#111);margin-top:14px;padding:10px}.study-flashcard-progress .study-controls{margin-top:0}.study-item[class*=status-]{border-left:3px solid var(--line-strong,#c9c9c9)}.study-item.status-in-progress{border-left-color:var(--accent,#1746a2)}.study-item.status-done{border-left-color:var(--success,#1d5c37)}.study-item.status-revise{border-left-color:var(--danger,#9d2525)}.study-item.status-ignored{opacity:.72}.line-visual svg{display:block;height:auto;margin-top:8px;width:100%}@media(max-width:600px){.study-profile{align-items:flex-start;flex-direction:column}.study-progress{width:100%}}`;
     document.head.append(s);
   }
 
@@ -219,7 +220,24 @@
     note.onchange = sync;
     paint();
     showSource('device');
-    window.MapcFlashcardProgress = { notifyIndex(i) { currentIndex = i; paint(); } };
+    window.MapcFlashcardProgress = {
+      notifyIndex(i) { currentIndex = i; paint(); },
+      // Used by the shared flashcard bar (common-chrome.js) for Forgot / Recalled.
+      async setStatus(status) {
+        if (!states.includes(status)) return;
+        select.value = status;
+        await sync();
+      },
+      course,
+      statusCounts() {
+        const rows = Object.entries(byKey).filter(([key]) => key.startsWith('flash-')).map(([, row]) => row.status);
+        return { done: rows.filter(x => x === 'done').length, active: rows.filter(x => x === 'in-progress' || x === 'revise').length };
+      },
+    };
+    // Decks render their first card before this runs; redraw once so the
+    // first card reports its real key instead of the default index.
+    const redraw = config.redraw || (typeof window.renderCard === 'function' ? window.renderCard : typeof window.draw === 'function' ? window.draw : null);
+    try { redraw?.(); } catch {}
     onUserChange(async () => {
       const result = await loadProgress(course);
       byKey = result.byKey;

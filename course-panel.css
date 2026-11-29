@@ -1,10 +1,24 @@
-/* Consistent reading surfaces inside the MPC-003-style dashboard. */
-:root{--ink:#101827;--bg:#101827;--paper:#f6f2e9;--parchment:#f6f2e9;--text:#f6f2e9;--muted:#aab4c3;--parchment-dim:#aab4c3;--amber:#f6b84b;--gold:#f6b84b;--surface:#1e2c46;--panel:#1e2c46;--card-bg:#1e2c46;--card-front:#1e2c46;--card-back:#17233a;--slate:#17233a;--line:rgba(246,242,233,.15);--border:rgba(246,242,233,.15)}
-body.dashboard-embedded{background:#101827;color:#f6f2e9;font-family:Inter,system-ui,sans-serif}
-.dashboard-embedded h1,.dashboard-embedded h2{font-family:'Crimson Pro',Georgia,serif}
+/* Pages shown inside a course dashboard panel (added by course-dashboard.js) and
+   the MPC-004/005 reference flashcard layout (flashcard-format.js).
+   Colours and type come from assets/css/tokens.css; this file only does layout
+   and must not redefine token variables. */
 .dashboard-embedded .course-route-nav,.dashboard-embedded .study-nav,.dashboard-embedded .mode-nav,.dashboard-embedded .course-nav,.dashboard-embedded .workbook-header,.dashboard-embedded #study-modes{display:none!important}
-.dashboard-embedded .topbar,.dashboard-embedded .top{background:#17233a;border-color:rgba(246,242,233,.12)}
-.dashboard-embedded a:focus-visible,.dashboard-embedded button:focus-visible,.dashboard-embedded select:focus-visible{outline:2px solid #f6b84b;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-.reference-flashcards{margin:0!important;padding:0!important;background:#101827!important;color:#f6f2e9;font-family:Inter,system-ui,sans-serif}.reference-flashcards>.top,.reference-flashcards>.head,.reference-flashcards #filters{display:none!important}.reference-flash-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 24px;background:#17233a;border-bottom:1px solid var(--line)}.reference-flash-header h1{font:600 1.25rem/1.25 'Crimson Pro',Georgia,serif;margin:0}.reference-flash-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.reference-flash-controls select,.reference-flash-controls button{background:#101827;color:#f6f2e9;border:1px solid var(--line);border-radius:6px;font:500 .75rem Inter,system-ui,sans-serif;padding:9px 12px;max-width:100%}.reference-progress{display:block;width:100%;height:4px;accent-color:#f6b84b;border:0}.reference-flashcards main,.reference-flashcards .content{max-width:860px;margin:0 auto;padding:24px 20px 40px}.reference-flashcards .card{background:#1e2c46;border:1px solid #3c4f6d;border-radius:16px;min-height:350px;padding:30px;box-shadow:none}.reference-flashcards .card.flip{background:#17233a}.reference-flashcards .q,.reference-flashcards .question{font:600 1.7rem/1.25 'Crimson Pro',Georgia,serif;color:#f6f2e9}.reference-flashcards .tag{font:700 .67rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f6b84b}.reference-flashcards .a,.reference-flashcards .answer{font-size:.94rem;line-height:1.75;color:#dbe3ef}.reference-flashcards .count,.reference-flashcards .counter{font-size:.8rem;color:#aab4c3;text-align:center;margin:0 0 20px}.reference-flashcards .nav{display:flex;justify-content:center;gap:12px;margin-top:20px}.reference-flashcards .nav button{padding:10px 24px;border-radius:6px;background:#243654;border:1px solid var(--line);color:#f6f2e9;font-size:.8rem}.reference-keyboard{text-align:center;font-size:.73rem;color:#aab4c3;margin-top:18px}.reference-flashcards button:focus-visible,.reference-flashcards select:focus-visible,.reference-flashcards .card:focus-visible{outline:2px solid #f6b84b;outline-offset:3px}
-@media(max-width:650px){.reference-flash-header{padding:14px 18px}.reference-flash-controls{width:100%}.reference-flash-controls select{width:100%}.reference-flashcards main,.reference-flashcards .content{padding:22px 16px}.reference-flashcards .card{padding:22px;min-height:310px}.reference-flashcards .q,.reference-flashcards .question{font-size:1.4rem}}
+.dashboard-embedded :is(.topbar,.top){border-color:var(--line)}
+
+.reference-flashcards{margin:0!important;padding:0!important}
+.reference-flashcards>.top,.reference-flashcards>.head,.reference-flashcards #filters{display:none!important}
+.reference-flash-header{align-items:center;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;padding:1rem max(1rem,calc((100vw - 860px)/2))}
+.reference-flash-header h1{font-size:20px;font-weight:600;line-height:1.25;margin:0}
+.reference-flash-controls{align-items:center;display:flex;flex-wrap:wrap;gap:.5rem}
+.reference-flash-controls :is(select,button){font-size:15px;max-width:100%}
+.reference-progress{accent-color:var(--accent);border:0;display:block;height:4px;width:100%}
+.reference-flashcards :is(main,.content){margin:0 auto;max-width:860px;padding:1.5rem 1rem 2.5rem}
+.reference-flashcards .card{border:1px solid var(--line);border-radius:var(--radius-md);min-height:320px;padding:1.75rem}
+.reference-flashcards :is(.q,.question){font-size:clamp(1.35rem,3vw,1.6rem);font-style:normal;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.reference-flashcards .tag{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+.reference-flashcards :is(.a,.answer){font-size:17px;line-height:1.7}
+.reference-flashcards :is(.count,.counter){font-size:14px;margin:0 0 1rem;text-align:center}
+.reference-flashcards .nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.25rem}
+.reference-keyboard{font-size:14px;margin-top:1rem;text-align:center}
+@media(max-width:650px){.reference-flash-controls,.reference-flash-controls select{width:100%}.reference-flashcards .card{min-height:280px;padding:1.25rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}

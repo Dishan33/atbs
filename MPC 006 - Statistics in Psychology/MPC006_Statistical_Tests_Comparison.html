@@ -22,7 +22,7 @@
             background: white;
             padding: 40px 35px;
             border-radius: 12px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            
         }
         h1 {
             text-align: center;
@@ -154,7 +154,7 @@
         }
         @media print {
             body { background: white; padding: 10px; }
-            .container { box-shadow: none; padding: 20px; }
+            .container {  padding: 20px; }
             th { background: #2c3e50 !important; color: white !important; }
             td { background: #fafbfc !important; }
             tr:nth-child(even) td { background: #f2f4f8 !important; }
@@ -171,22 +171,22 @@
 
 <div class="container">
 
-    <h1>📊 COMPREHENSIVE COMPARISON OF STATISTICAL TESTS</h1>
+    <h1>COMPREHENSIVE COMPARISON OF STATISTICAL TESTS</h1>
     <p class="subtitle">Based on IGNOU Psychology – Block 4: Non-Parametric Statistics</p>
 
     <!-- ======== MAIN TABLE ======== -->
-    <h2>🔍 Comparison Table</h2>
+    <h2>Comparison Table</h2>
 
     <table>
         <thead>
             <tr>
-                <th style="width:12%;">Test</th>
-                <th style="width:17%;">What It Measures</th>
-                <th style="width:11%;">Type</th>
-                <th style="width:6%;">Symbol</th>
-                <th style="width:18%;">Formula</th>
-                <th style="width:20%;">Steps (incl. Critical Value &amp; Interpretation)</th>
-                <th style="width:16%;">Noteworthy Points</th>
+                <th style="width:12%">Test</th>
+                <th style="width:17%">What It Measures</th>
+                <th style="width:11%">Type</th>
+                <th style="width:6%">Symbol</th>
+                <th style="width:18%">Formula</th>
+                <th style="width:20%">Steps (incl. Critical Value &amp; Interpretation)</th>
+                <th style="width:16%">Noteworthy Points</th>
             </tr>
         </thead>
         <tbody>
@@ -236,7 +236,7 @@
                 <td><strong>U</strong></td>
                 <td>
                     <div class="formula-box">U = N₁N₂ + [N₁(N₁+1)/2] – ΣR₁</div>
-                    <div class="formula-box" style="margin-top:4px;">U' = N₁N₂ + [N₂(N₂+1)/2] – ΣR₂</div>
+                    <div class="formula-box" style="margin-top:4px">U' = N₁N₂ + [N₂(N₂+1)/2] – ΣR₂</div>
                 </td>
                 <td>
                     <ol class="step-list">
@@ -333,7 +333,7 @@
                 <td><strong>Strength &amp; direction</strong> of association between <strong>2 ranked variables</strong>. Measures concordant vs discordant pairs.</td>
                 <td><span class="badge badge-nonparam">Non-Parametric</span></td>
                 <td><strong>τ</strong></td>
-                <td><div class="formula-box">τ = 2S / [N(N–1)]</div><div style="font-size:11px; color:#555; margin-top:2px;">S = concordant – discordant pairs</div></td>
+                <td><div class="formula-box">τ = 2S / [N(N–1)]</div><div style="font-size:11px; color:#555; margin-top:2px">S = concordant – discordant pairs</div></td>
                 <td>
                     <ol class="step-list">
                         <li><strong>1.</strong> Rank both variables</li>
@@ -375,7 +375,7 @@
                 <td><strong>Ŷ = a + bX</strong></td>
                 <td>
                     <div class="formula-box">b = Σ[(X–X̄)(Y–Ȳ)] / Σ(X–X̄)²</div>
-                    <div class="formula-box" style="margin-top:4px;">a = Ȳ – bX̄</div>
+                    <div class="formula-box" style="margin-top:4px">a = Ȳ – bX̄</div>
                 </td>
                 <td>
                     <ol class="step-list">
@@ -393,11 +393,11 @@
     </table>
 
     <!-- ======== ANALOGUE RELATIONSHIPS ======== -->
-    <h2>🔄 Quick Reference: Analogue Relationships</h2>
+    <h2>Quick Reference: Analogue Relationships</h2>
 
-    <table class="table-mini" style="width:60%; margin:0 auto;">
+    <table class="table-mini" style="width:60%; margin:0 auto">
         <thead>
-            <tr><th style="width:50%;">Parametric Test</th><th style="width:50%;">Non-Parametric Equivalent</th></tr>
+            <tr><th style="width:50%">Parametric Test</th><th style="width:50%">Non-Parametric Equivalent</th></tr>
         </thead>
         <tbody>
             <tr><td>Independent t-test</td><td><strong>Mann-Whitney U Test</strong></td></tr>
@@ -408,11 +408,11 @@
     </table>
 
     <!-- ======== DECISION GUIDE ======== -->
-    <h2>📌 Decision Guide: When to Use Which Test</h2>
+    <h2>Decision Guide: When to Use Which Test</h2>
 
-    <table class="table-mini" style="width:70%; margin:0 auto;">
+    <table class="table-mini" style="width:70%; margin:0 auto">
         <thead>
-            <tr><th style="width:40%;">Research Question</th><th style="width:30%;">Parametric</th><th style="width:30%;">Non-Parametric</th></tr>
+            <tr><th style="width:40%">Research Question</th><th style="width:30%">Parametric</th><th style="width:30%">Non-Parametric</th></tr>
         </thead>
         <tbody>
             <tr><td>Compare 2 groups (Independent)</td><td>t-test</td><td>Mann-Whitney U</td></tr>
@@ -424,11 +424,11 @@
     </table>
 
     <!-- ======== ASSUMPTIONS COMPARISON ======== -->
-    <h2>⚙️ Key Assumptions Comparison</h2>
+    <h2>Key Assumptions Comparison</h2>
 
-    <table class="table-mini" style="width:80%; margin:0 auto;">
+    <table class="table-mini" style="width:80%; margin:0 auto">
         <thead>
-            <tr><th style="width:25%;">Aspect</th><th style="width:37.5%;">Parametric Tests</th><th style="width:37.5%;">Non-Parametric Tests</th></tr>
+            <tr><th style="width:25%">Aspect</th><th style="width:37.5%">Parametric Tests</th><th style="width:37.5%">Non-Parametric Tests</th></tr>
         </thead>
         <tbody>
             <tr><td>Assumed Distribution</td><td>Normal</td><td><strong>Any</strong></td></tr>
@@ -442,48 +442,48 @@
 
     <!-- ======== POWER EFFICIENCY ======== -->
     <div class="highlight-box green">
-        <h3 style="margin-top:0;">⚡ Power Efficiency Summary</h3>
-        <ul style="margin-left:20px; line-height:1.8;">
+        <h3 style="margin-top:0">Power Efficiency Summary</h3>
+        <ul style="margin-left:20px; line-height:1.8">
             <li>Non-parametric tests have <strong>~91–95% power efficiency</strong> compared to parametric counterparts when parametric assumptions are met.</li>
             <li>Non-parametric tests are <strong>often more powerful</strong> when parametric assumptions are violated <em>(Blair et al., 1985)</em>.</li>
         </ul>
     </div>
 
     <!-- ======== MISCONCEPTIONS ======== -->
-    <h2>❌ Five Key Misconceptions About Non-Parametric Tests</h2>
+    <h2>Five Key Misconceptions About Non-Parametric Tests</h2>
 
     <div class="highlight-box red">
-        <ol style="margin-left:20px; line-height:2;">
+        <ol style="margin-left:20px; line-height:2">
             <li><strong>Misconception:</strong> Non-parametric tests are less powerful.<br>
-                <span style="color:#1a7a3a;">✅ <strong>Fact:</strong> They are often equally or more powerful when assumptions are violated.</span></li>
+                <span style="color:#1a7a3a"><strong>Fact:</strong> They are often equally or more powerful when assumptions are violated.</span></li>
             <li><strong>Misconception:</strong> They are only for small samples.<br>
-                <span style="color:#1a7a3a;">✅ <strong>Fact:</strong> They can be used with any sample size.</span></li>
+                <span style="color:#1a7a3a"><strong>Fact:</strong> They can be used with any sample size.</span></li>
             <li><strong>Misconception:</strong> They are restricted in application.<br>
-                <span style="color:#1a7a3a;">✅ <strong>Fact:</strong> There are non-parametric equivalents for almost every parametric test.</span></li>
+                <span style="color:#1a7a3a"><strong>Fact:</strong> There are non-parametric equivalents for almost every parametric test.</span></li>
             <li><strong>Misconception:</strong> They throw away information.<br>
-                <span style="color:#1a7a3a;">✅ <strong>Fact:</strong> Ranks preserve order information and reduce outlier impact.</span></li>
+                <span style="color:#1a7a3a"><strong>Fact:</strong> Ranks preserve order information and reduce outlier impact.</span></li>
             <li><strong>Misconception:</strong> Peer reviewers may not accept them.<br>
-                <span style="color:#1a7a3a;">✅ <strong>Fact:</strong> They are widely accepted and recommended in psychological research.</span></li>
+                <span style="color:#1a7a3a"><strong>Fact:</strong> They are widely accepted and recommended in psychological research.</span></li>
         </ol>
     </div>
 
     <!-- ======== CHI-SQUARE EXAMPLE ======== -->
-    <h2>📐 Chi-Square Computation Example</h2>
+    <h2>Chi-Square Computation Example</h2>
 
     <div class="highlight-box">
         <p><strong>Research Question:</strong> Is there an association between Gender and Agreement?</p>
 
         <p><strong>Observed Frequencies (O):</strong></p>
-        <table class="table-mini" style="width:50%; margin:0 auto;">
+        <table class="table-mini" style="width:50%; margin:0 auto">
             <tr><th>Gender</th><th>Agree</th><th>Disagree</th><th><strong>Total</strong></th></tr>
             <tr><td>Males</td><td>12</td><td>13</td><td><strong>25</strong></td></tr>
             <tr><td>Females</td><td>20</td><td>25</td><td><strong>45</strong></td></tr>
             <tr><td><strong>Total</strong></td><td><strong>32</strong></td><td><strong>38</strong></td><td><strong>70</strong></td></tr>
         </table>
 
-        <p style="margin-top:15px;"><strong>Expected Frequencies (E):</strong> E = (Row Total × Column Total) ÷ Grand Total</p>
+        <p style="margin-top:15px"><strong>Expected Frequencies (E):</strong> E = (Row Total × Column Total) ÷ Grand Total</p>
 
-        <table class="table-mini" style="width:70%; margin:0 auto;">
+        <table class="table-mini" style="width:70%; margin:0 auto">
             <tr><th>Category</th><th>Observed (O)</th><th>Expected (E)</th><th>(O–E)</th><th>(O–E)²</th><th>(O–E)²/E</th></tr>
             <tr><td>Males/Agree</td><td>12</td><td>11.43</td><td>0.57</td><td>0.32</td><td><strong>0.028</strong></td></tr>
             <tr><td>Males/Disagree</td><td>13</td><td>13.57</td><td>–0.57</td><td>0.32</td><td><strong>0.024</strong></td></tr>
@@ -491,7 +491,7 @@
             <tr><td>Females/Disagree</td><td>25</td><td>24.43</td><td>0.57</td><td>0.32</td><td><strong>0.013</strong></td></tr>
         </table>
 
-        <p style="margin-top:15px;"><strong>χ² = 0.081</strong></p>
+        <p style="margin-top:15px"><strong>χ² = 0.081</strong></p>
         <p><strong>df = (2–1)(2–1) = 1</strong></p>
         <p><strong>Critical value at α = 0.05, df=1:</strong> 3.84</p>
         <p><strong>Decision:</strong> 0.081 &lt; 3.84 → <strong>Fail to reject H₀</strong> → No significant association between gender and agreement.</p>
@@ -499,8 +499,8 @@
 
     <!-- ======== FOOTER ======== -->
     <div class="footer">
-        <p>📚 Based on IGNOU Psychology – Block 4: Statistics in Psychology<br>
-        <span style="font-size:12px;">Created for exam preparation | All formulas and procedures derived from course material</span></p>
+        <p>Based on IGNOU Psychology – Block 4: Statistics in Psychology<br>
+        <span style="font-size:12px">Created for exam preparation | All formulas and procedures derived from course material</span></p>
     </div>
 
 </div>
