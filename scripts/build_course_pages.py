@@ -31,6 +31,13 @@ REG = json.loads((ROOT / 'data' / 'programmes.json').read_text())
 CATALOGUE = json.loads((ROOT / 'coursework-data.js').read_text().split('window.COURSEWORK = ', 1)[1].strip().removesuffix(';'))
 ASSIGN_SOURCES = json.loads((ROOT / 'coursework' / 'assignment-sources.json').read_text())
 ASSIGN_PLANS = json.loads((ROOT / 'coursework' / 'assignment-plans.json').read_text())
+# Verbatim unit objectives extracted from the block PDFs by scripts/extract_objectives.py.
+_OBJ_PATH = ROOT / 'data' / 'unit-objectives.json'
+OBJECTIVES = json.loads(_OBJ_PATH.read_text()) if _OBJ_PATH.exists() else {}
+
+
+def unit_objectives(code, unit):
+    return OBJECTIVES.get(code, {}).get(str(unit['block']), {}).get(str(unit['unit']))
 SITE = REG['site']['name']
 CSS_VERSION = '2'
 
@@ -260,6 +267,13 @@ def render_unit(ctx, unit, programme, course_href):
     block = next(b for b in cat['blocks'] if b['number'] == unit['block'])
     body = f'<header class="ct-head"><p class="ct-kicker">{escape(code)} · Block {unit["block"]} · Unit {unit["unit"]}</p><h1>{escape(title)}</h1></header>\n'
     has_notes = bool(unit.get('points'))
+    obj = unit_objectives(code, unit)
+    if obj:
+        inner = f'<p>{escape(obj["intro"])}</p>' if obj.get('intro') else ''
+        inner += '<ul>' + ''.join(f'<li>{escape(i)}</li>' for i in obj['items']) + '</ul>'
+        inner += (f'<p class="ct-note">Source: IGNOU Block {unit["block"]}, Unit {unit["unit"]} '
+                  f'(<a href="{prefix}{q(quote(obj["source"]))}#page={obj["page"]}" target="_blank" rel="noopener">PDF p. {obj["page"]}</a>)</p>')
+        body += section('objectives', 'Objectives', inner)
     if unit.get('points'):
         body += section('summary', 'Summary', ''.join(f'<p>{escape(p)}</p>' for p in unit['points']))
     if unit.get('terms'):
@@ -312,7 +326,7 @@ def render_unit(ctx, unit, programme, course_href):
 GAP_SECTIONS = [
     ('Overview copy', lambda c: bool(c['reg'].get('dashboardCopy'))),
     ('Block PDFs', lambda c: bool(c['cat']['blocks'])),
-    ('Unit objectives', lambda c: any(u.get('objectives') for u in c['cat']['units'])),
+    ('Unit objectives', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_objectives(c["code"], u))}/{len(c["cat"]["units"])}'),
     ('Unit summaries', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("points"))}/{len(c["cat"]["units"])}'),
     ('Key terms', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("terms"))}/{len(c["cat"]["units"])}'),
     ('Self-test question', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("question"))}/{len(c["cat"]["units"])}'),
@@ -366,8 +380,12 @@ def main():
     lines.append('|' + '---|' * len(header))
     for name, fn in GAP_SECTIONS:
         lines.append('| ' + ' | '.join([name] + [cell(fn(c)) for c in contexts]) + ' |')
+    missing = [f'{c["code"]} Block {u["block"]} Unit {u["unit"]}' for c in contexts for u in c['cat']['units'] if not unit_objectives(c['code'], u)]
+    reasons = {f'{g["course"]} Block {g["block"]} Unit {g["unit"]}': g['reason'] for g in OBJECTIVES.get('gaps', [])}
+    obj_note = ('- **Unit objectives**: extracted verbatim from the prescribed block PDFs into `data/unit-objectives.json` by `scripts/extract_objectives.py`. '
+                + ('Missing: ' + '; '.join(f'{m} ({reasons.get(m, "not extracted")})' for m in missing) + '.' if missing else 'Every catalogued unit has objectives.'))
     lines += ['', '## Notes', '',
-              '- **Unit objectives**: no course has objectives in the data. The prescribed PDFs contain them, but they have not been extracted or reviewed yet.',
+              obj_note,
               '- **eGyanKosh**: the repo only has eGyanKosh records for practical handbooks (`coursework/handbook-sources.json`), none for these ten courses.',
               '- **Exam pattern** is shown only as stated on verified paper records (duration, maximum marks). Courses without verified paper records have none.',
               '- **MPC-003**: course page generated since Milestone 3b; its mind map was extracted to `MPC003_Mind_Map.html`.', '']
