@@ -20,6 +20,7 @@
         "eyebrow": "IGNOU MAPC",
         "headingHtml": "Study your MAPC courses.",
         "introHtml": "Course materials, revision tools and progress in one place.",
+        "introNote": "Free to use. Sign in to sync your progress across devices.",
         "linksHtml": [
           "<a href=\"coursework.html\">Coursework map</a>",
           "<a href=\"assignments.html\">Assignments</a>"
@@ -185,7 +186,7 @@
             "analysis": "MPC 006 - Statistics in Psychology/MPC006_PYQ_Analysis.html",
             "answers": "MPC 006 - Statistics in Psychology/MPC006_PYQ_Answer_Bank.html"
           },
-          "home": { "description": "Flashcards, methods atlas, prescribed blocks, PYQ analysis, and an answer bank for exam practice.", "cta": "Open study desk", "progressKey": "m006" }
+          "home": { "description": "Flashcards, methods atlas, prescribed blocks, PYQ analysis, an answer bank, and worked statistics calculations for practice.", "cta": "Open study desk", "progressKey": "m006" }
         },
         {
           "code": "MPCL-007",
