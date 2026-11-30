@@ -79,6 +79,7 @@ export function renderHomeRegion(programme) {
     `    <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>`,
     `    <h1>${page.headingHtml}</h1>`,
     `    <p class="intro">${page.introHtml}</p>`,
+    ...(page.introNote ? [`    <p class="intro-note">${escapeHtml(page.introNote)}</p>`] : []),
     `    <p class="hero-links">${page.linksHtml.join(' ')}</p>`,
   ];
   for (const group of programme.groups) {
