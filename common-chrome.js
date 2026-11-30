@@ -101,7 +101,7 @@
       let last = null; try { last = JSON.parse(store.getItem('ignou-last-course') || 'null'); } catch {}
       if (!last?.key) {
         const latest = Object.entries(raw).map(([key, values]) => [key, Math.max(0,...Object.values(values || {}).map(row => Date.parse(row.updated_at || '') || 0))]).sort((a,b) => b[1]-a[1])[0];
-        if (latest?.[1]) { const card = registryCards.find(node => node.querySelector('[data-progress]')?.dataset.progress === latest[0]); if (card) last = {key:latest[0],href:card.href,title:card.querySelector('h2')?.textContent || document.title}; }
+        if (latest?.[1]) { const card = registryCards.find(node => node.querySelector('[data-progress]')?.dataset.progress === latest[0]); if (card) last = {key:latest[0],href:card.href,title:card.querySelector('h3,h2')?.textContent || document.title}; }
       }
       let lastPage = null; try { lastPage = JSON.parse(store.getItem('ignou-last-page') || 'null'); } catch {}
       const card = registryCards.find(node => node.querySelector('[data-progress]')?.dataset.progress === (lastPage?.key || last?.key));
@@ -109,11 +109,9 @@
         const resume = document.createElement('section'); resume.className = 'continue-card'; resume.id = 'continue-reading';
         const resumeHref = lastPage?.href || card?.href;
         if (resumeHref) {
-          resume.innerHTML = `<div><strong>Continue where you left off</strong><p>${esc(lastPage?.title || card?.querySelector('h2')?.textContent || '')}</p></div><a href="${esc(resumeHref)}">Continue studying</a>`;
-          main.prepend(resume);
+          resume.innerHTML = `<div><strong>Continue where you left off</strong><p>${esc(lastPage?.title || card?.querySelector('h3,h2')?.textContent || '')}</p></div><a href="${esc(resumeHref)}">Continue studying</a>`;
+          const firstGroup = main.querySelector('.label'); if (firstGroup) firstGroup.before(resume); else main.prepend(resume);
         }
-      } else {
-        const start = document.createElement('p'); start.className = 'start-with-course'; start.textContent = 'Start with a course below'; main.prepend(start);
       }
     }
   }
@@ -193,19 +191,32 @@
     addEventListener('load', retry);
   }
 
-  if (!document.body.classList.contains('course-dashboard') && !flashPage && !location.pathname.endsWith('index.html')) {
+  if (!document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
     const main=document.querySelector('main') || document.body;
     const progress=document.createElement('div'); progress.className='site-reading-progress'; progress.setAttribute('aria-hidden','true'); document.body.append(progress);
     const update=()=>{ const max=document.documentElement.scrollHeight-innerHeight; progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):1})`; };
     addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
-    const tools=document.createElement('div'); tools.className='site-reader-tools'; tools.setAttribute('aria-label','Reading controls');
+    // Reading controls: compact icon row — "Aa" popover (A− / A+) and a bookmark toggle.
+    // Storage keys unchanged: ignou-reader-size, ignou-bookmarks.
+    const tools=document.createElement('div'); tools.className='site-reader-tools'; tools.setAttribute('role','group'); tools.setAttribute('aria-label','Reading controls');
     const pageKey=`ignou-reader:${location.pathname}`;
     let size=100; try { size=Number(store.getItem('ignou-reader-size')||100); } catch {}
     const isMarked=()=>{try{return JSON.parse(store.getItem('ignou-bookmarks')||'[]').includes(pageKey)}catch{return false}};
-    tools.innerHTML=`<span>Text size</span><button type="button" data-size="-10" aria-label="Decrease text size">A−</button><button type="button" data-size="10" aria-label="Increase text size">A+</button><button type="button" class="site-bookmark" aria-pressed="${isMarked()}">${isMarked()?'Bookmarked':'Bookmark this page'}</button>`;
-    main.prepend(tools);
+    const bookmarkIcon=on=>`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+    const markLabel=on=>on?'Remove bookmark':'Bookmark this page';
+    tools.innerHTML=`<div class="site-textsize"><button type="button" class="site-tool site-textsize-toggle" aria-expanded="false" aria-controls="site-textsize-pop" aria-label="Text size" title="Text size"><span aria-hidden="true">Aa</span></button><div class="site-textsize-pop" id="site-textsize-pop" role="group" aria-label="Text size" hidden><button type="button" data-size="-10" aria-label="Decrease text size" title="Decrease text size">A−</button><button type="button" data-size="10" aria-label="Increase text size" title="Increase text size">A+</button></div></div><button type="button" class="site-tool site-bookmark" aria-pressed="${isMarked()}" aria-label="${markLabel(isMarked())}" title="${markLabel(isMarked())}">${bookmarkIcon(isMarked())}</button>`;
+    // Course/unit templates: sit on the breadcrumb line. Elsewhere: first row of <main>.
+    const crumbs=main.querySelector(':scope > .ct-crumbs');
+    if (crumbs) { const bar=document.createElement('div'); bar.className='site-crumb-bar'; crumbs.before(bar); bar.append(crumbs, tools); }
+    else main.prepend(tools);
     const applySize=()=>{main.style.setProperty('--reader-size',`${size}%`); main.style.fontSize=`${size}%`;}; applySize();
-    tools.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;if(button.dataset.size){size=Math.max(90,Math.min(130,size+Number(button.dataset.size)));try{store.setItem('ignou-reader-size',String(size))}catch{}applySize()}else{let items=[];try{items=JSON.parse(store.getItem('ignou-bookmarks')||'[]')}catch{}const on=!items.includes(pageKey);items=on?[...items,pageKey]:items.filter(x=>x!==pageKey);try{store.setItem('ignou-bookmarks',JSON.stringify(items))}catch{}button.setAttribute('aria-pressed',String(on));button.textContent=on?'Bookmarked':'Bookmark this page'}});
+    const sizeToggle=tools.querySelector('.site-textsize-toggle'), sizePop=tools.querySelector('.site-textsize-pop'), sizeWrap=tools.querySelector('.site-textsize');
+    const closeSize=(focus=false)=>{ if(sizeToggle.getAttribute('aria-expanded')!=='true')return; sizeToggle.setAttribute('aria-expanded','false'); sizePop.hidden=true; if(focus)sizeToggle.focus(); };
+    sizeToggle.addEventListener('click',()=>{ const open=sizeToggle.getAttribute('aria-expanded')!=='true'; sizeToggle.setAttribute('aria-expanded',String(open)); sizePop.hidden=!open; if(open) sizePop.querySelector('button').focus(); });
+    document.addEventListener('keydown',event=>{ if(event.key==='Escape'&&sizeToggle.getAttribute('aria-expanded')==='true'){ event.stopImmediatePropagation(); closeSize(true); } });
+    document.addEventListener('click',event=>{ if(!sizeWrap.contains(event.target)) closeSize(); });
+    sizeWrap.addEventListener('focusout',event=>{ if(event.relatedTarget&&!sizeWrap.contains(event.relatedTarget)) closeSize(); });
+    tools.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button===sizeToggle)return;if(button.dataset.size){size=Math.max(90,Math.min(130,size+Number(button.dataset.size)));try{store.setItem('ignou-reader-size',String(size))}catch{}applySize()}else if(button.classList.contains('site-bookmark')){let items=[];try{items=JSON.parse(store.getItem('ignou-bookmarks')||'[]')}catch{}const on=!items.includes(pageKey);items=on?[...items,pageKey]:items.filter(x=>x!==pageKey);try{store.setItem('ignou-bookmarks',JSON.stringify(items))}catch{}button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',markLabel(on));button.title=markLabel(on);button.innerHTML=bookmarkIcon(on)}});
   }
 
   // Site search: header button + "/" or Ctrl/Cmd+K opens a modal combobox over

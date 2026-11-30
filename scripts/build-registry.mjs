@@ -70,7 +70,7 @@ function courseCard(course) {
   const href = encodePath(course.dashboard ?? course.href);
   const label = course.badge ? `${course.code} · ${course.badge}` : course.code;
   const progress = course.home.progressKey ? `<div class="course-progress" data-progress="${escapeHtml(course.home.progressKey)}" aria-live="polite"></div>` : '';
-  return `      <a class="course" href="${escapeHtml(href)}"><small>${escapeHtml(label)}</small><h2>${escapeHtml(course.cardTitle)}</h2><p>${escapeHtml(course.home.description)}</p>${progress}<span>${escapeHtml(course.home.cta)}</span></a>`;
+  return `      <a class="course" href="${escapeHtml(href)}"><small>${escapeHtml(label)}</small><h3>${escapeHtml(course.cardTitle)}</h3><p>${escapeHtml(course.home.description)}</p>${progress}<span>${escapeHtml(course.home.cta)}</span></a>`;
 }
 
 export function renderHomeRegion(programme) {
@@ -79,12 +79,12 @@ export function renderHomeRegion(programme) {
     `    <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>`,
     `    <h1>${page.headingHtml}</h1>`,
     `    <p class="intro">${page.introHtml}</p>`,
-    ...page.linksHtml.map(link => `    <p>${link}</p>`),
+    `    <p class="hero-links">${page.linksHtml.join(' ')}</p>`,
   ];
   for (const group of programme.groups) {
     const courses = programme.courses.filter(c => c.group === group.id);
     if (!courses.length) continue;
-    lines.push(`    <p class="label">${escapeHtml(group.label)}</p>`);
+    lines.push(`    <h2 class="label">${escapeHtml(group.label)}</h2>`);
     lines.push(`    <section class="courses" aria-label="${escapeHtml(group.ariaLabel ?? group.label)}">`);
     lines.push(...courses.map(courseCard));
     lines.push('    </section>');

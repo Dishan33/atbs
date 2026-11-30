@@ -2,7 +2,7 @@
 @media(max-width:640px){body{font-size:1rem!important}.site-header{align-items:flex-start!important;flex-direction:column;padding:.65rem 1rem!important}.site-nav{gap:.15rem}.site-nav a{padding:.35rem .4rem!important}.site-header .profile-bar{margin:0;width:100%}.continue-card{align-items:flex-start;flex-direction:column}.site-reader-tools{margin:.5rem;padding:.5rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-@media(max-width:700px){.home-page .courses{grid-template-columns:1fr}.home-page main{padding:1rem}}
+@media(max-width:700px){.home-page .courses{grid-template-columns:minmax(0,1fr)}.home-page main{padding:1rem}}
 main:has(>.site-reader-tools){margin-left:auto!important;margin-right:auto!important;max-width:min(var(--measure),100%)!important;padding:clamp(1rem,4vw,3rem)!important}
 main:has(>.site-reader-tools) .site-reader-tools{margin:0 0 1.5rem;max-width:none}
 
@@ -130,3 +130,83 @@ body .site-search-option mark{background:var(--accent-soft)!important;border-rad
   .site-search-panel{max-height:calc(100vh - 1.5rem)}
 }
 html body dialog.site-search-dialog,html body .site-search-panel{background:var(--bg)!important;background-color:var(--bg)!important;opacity:1}
+
+/* Milestone 6: visual polish — spacing rhythm, link underlines, reading controls, home and course templates. */
+/* Links: underline only inside running text; chrome, cards, chips and buttons stay clean. */
+body a{text-decoration:none}
+body :is(p,li,dd,td,blockquote,figcaption) a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+body :is(nav,header,footer,.ct-tools,.ct-toc,.ct-units,.ct-pager,.course,.hero-links,.continue-card,.site-search-results,.site-courses-menu,.site-reader-tools) a{text-decoration:none}
+body :is(.ct-crumbs,.ct-units,.ct-pager) a:hover{text-decoration:underline}
+
+/* Reading controls: unboxed row of small icon buttons, right-aligned. */
+body div.site-reader-tools{align-items:center;background:transparent!important;background-color:transparent!important;border:0!important;display:flex;flex-wrap:nowrap;gap:var(--space-1);justify-content:flex-end;margin:0 0 var(--space-4);max-width:none;padding:0}
+body .site-reader-tools .site-tool{align-items:center;background-color:transparent!important;border:1px solid transparent!important;border-radius:var(--radius-md)!important;color:var(--text-2)!important;display:inline-flex;font-size:14px!important;font-weight:500;height:var(--control-size);justify-content:center;line-height:1;padding:0!important;width:var(--control-size)}
+body .site-reader-tools .site-tool *{color:inherit!important}
+body .site-reader-tools .site-tool:hover,body .site-reader-tools .site-tool[aria-expanded=true]{border-color:var(--line-strong)!important;color:var(--accent)!important}
+body .site-reader-tools .site-bookmark[aria-pressed=true]{color:var(--accent)!important}
+.site-textsize{position:relative}
+body .site-textsize-pop{background:var(--popover-bg)!important;background-color:var(--popover-bg)!important;border:1px solid var(--line);border-radius:var(--radius-md);display:flex;gap:var(--space-1);padding:var(--space-1);position:absolute;right:0;top:calc(100% + var(--space-1));z-index:calc(var(--z-header) - 1)}
+.site-textsize-pop[hidden]{display:none!important}
+body .site-textsize-pop button{font-size:14px!important;min-height:var(--control-size);min-width:2.75rem;padding:0 var(--space-2)!important}
+.site-crumb-bar{align-items:center;display:flex;gap:var(--space-3);justify-content:space-between;margin-bottom:var(--space-6)}
+.site-crumb-bar .ct-crumbs{margin:0;min-width:0}
+.site-crumb-bar .site-reader-tools{flex:0 0 auto;margin:0!important}
+@media(max-width:640px){
+  .site-crumb-bar{align-items:stretch;flex-direction:column-reverse;gap:var(--space-2)}
+  .site-crumb-bar .site-reader-tools{align-self:flex-end}
+  main:has(>.site-reader-tools){padding-top:var(--space-2)!important}
+}
+
+/* Home: hero, year groups, course cards, continue card. */
+.home-page main{padding-top:var(--space-10)}
+.home-page .eyebrow{margin:0 0 var(--space-2)}
+.home-page h1{margin:0 0 var(--space-3)}
+.home-page .intro{margin:0 0 var(--space-6)}
+.hero-links{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0 0 var(--space-10)}
+body .hero-links a{border:1px solid var(--line-strong);border-radius:var(--radius-md);color:var(--text)!important;font-size:var(--text-sm)!important;font-weight:500;padding:var(--space-2) var(--space-4)}
+body .hero-links a:hover{border-color:var(--accent);color:var(--accent)!important}
+body.home-page h2.label{border-top:0;font-size:var(--text-sm)!important;font-weight:600;letter-spacing:0;margin:var(--section-gap) 0 var(--space-3);padding-top:0}
+.home-page .courses{gap:var(--space-4);margin:0}
+body.home-page .course{background-color:var(--bg)!important;gap:var(--space-1);padding:var(--space-5)}
+body.home-page .course:hover{border-color:var(--accent)!important}
+body.home-page .course>small{color:var(--text-3)!important;font-size:12px!important;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+body.home-page .course h3{font-size:var(--text-md);font-weight:600;margin:0}
+body.home-page .course{min-width:0}
+body.home-page .course p{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.home-page .course>span{color:var(--accent)!important;font-size:var(--text-sm)!important;padding-top:var(--space-2)}
+body.home-page .course-progress{color:var(--text-2)!important;font-size:13px!important;margin-top:var(--space-2)}
+body.home-page .course-progress span{color:var(--text-2)!important}
+body.home-page .course-progress i{background-color:var(--track)!important;height:2px;margin-top:var(--space-1)}
+body.home-page .course-progress b{display:block;height:100%}
+.course-progress[hidden]{display:none!important}
+body.home-page .continue-card{background-color:var(--bg)!important;gap:var(--space-4);margin:0 0 var(--space-4);max-width:none;padding:var(--space-5)}
+body.home-page .continue-card strong{font-size:var(--text-sm);font-weight:600}
+body.home-page .continue-card p{color:var(--text-2)!important;font-size:var(--text-sm)}
+body.home-page .continue-card a{border:1px solid var(--line-strong);border-radius:var(--radius-md);font-size:var(--text-sm)!important;font-weight:500;padding:var(--space-2) var(--space-4);white-space:nowrap}
+body.home-page .continue-card a:hover{border-color:var(--accent)}
+.home-page main>.continue-card+h2.label{margin-top:var(--space-6)}
+
+/* Course and unit templates. */
+.ct-main.ct-wide{max-width:var(--measure-wide)}
+.ct-wide :is(.ct-lede,.ct-section>p,.ct-facts){max-width:70ch}
+.ct-section{margin-bottom:var(--section-gap)}
+.ct-section h2{margin-bottom:var(--space-4)}
+.ct-toc ul{gap:var(--space-2);margin-top:var(--space-5)}
+body .ct-toc a{background-color:var(--chip-bg)!important;border:1px solid var(--chip-border);border-radius:999px;color:var(--text-2)!important;display:inline-block;font-size:13px!important;line-height:1.4;padding:var(--space-1) var(--space-3);white-space:nowrap}
+body .ct-toc a:hover{border-color:var(--accent);color:var(--accent)!important}
+@media(max-width:640px){
+  body .ct-toc{margin-inline:calc(-1 * var(--space-4))}
+  body .ct-toc ul{flex-wrap:nowrap;overflow-x:auto;padding:0 var(--space-4) var(--space-1);scrollbar-width:thin}
+  .ct-toc li{flex:0 0 auto}
+}
+.ct-tools{gap:var(--space-3)}
+body .ct-tools li{display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-4);position:relative;transition:border-color var(--motion-fast)}
+body .ct-tools a{color:var(--text)!important;font-weight:500}
+body .ct-tools a::after{content:"";inset:0;position:absolute}
+body .ct-tools .ct-note{color:var(--text-3)!important}
+body .ct-tools li:hover{border-color:var(--accent)}
+body .ct-tools li:hover a{color:var(--accent)!important}
+@supports selector(:has(a)){
+  body .ct-tools li:has(a:focus-visible){border-color:var(--accent);outline:3px solid var(--focus);outline-offset:2px}
+  body .ct-tools a:focus-visible{outline:none!important}
+}

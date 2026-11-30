@@ -39,7 +39,7 @@ OBJECTIVES = json.loads(_OBJ_PATH.read_text()) if _OBJ_PATH.exists() else {}
 def unit_objectives(code, unit):
     return OBJECTIVES.get(code, {}).get(str(unit['block']), {}).get(str(unit['unit']))
 SITE = REG['site']['name']
-CSS_VERSION = '2'
+CSS_VERSION = '3'
 
 
 def q(value):
@@ -50,7 +50,7 @@ def unit_href(unit):
     return f'units/block-{unit["block"]}-unit-{unit["unit"]}.html'
 
 
-def page(prefix, title, description, body, crumbs, extra_head=''):
+def page(prefix, title, description, body, crumbs, extra_head='', main_class='ct-main'):
     crumb_html = ' <span aria-hidden="true">/</span> '.join(
         f'<a href="{q(h)}">{escape(t)}</a>' if h else f'<span aria-current="page">{escape(t)}</span>' for t, h in crumbs)
     return f'''<!doctype html>
@@ -62,7 +62,7 @@ def page(prefix, title, description, body, crumbs, extra_head=''):
 <link rel="stylesheet" href="{prefix}assets/css/tokens.css"><link rel="stylesheet" href="{prefix}assets/css/components.css">
 <link rel="stylesheet" href="{prefix}assets/css/course-template.css?v={CSS_VERSION}">{extra_head}
 </head><body class="course-template">
-<main id="content" class="ct-main">
+<main id="content" class="{main_class}">
 <nav class="ct-crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
 {body}
 </main>
@@ -256,7 +256,7 @@ def render_course(ctx, programme):
               'if(t[0]==="#"){location.hash=t;return}location.replace(t+(h&&!u[h]?"#"+h:""))})();</script>')
     desc = f'{code} {title}: blocks and units, assignment, past papers and study tools.'
     return page(prefix, f'{code} · {title} · {SITE}', desc, head + body + script,
-                [(programme['code'], home), (code, None)])
+                [(programme['code'], home), (code, None)], main_class='ct-main ct-wide')
 
 
 def render_unit(ctx, unit, programme, course_href):

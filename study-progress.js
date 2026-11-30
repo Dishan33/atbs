@@ -260,11 +260,14 @@
         const topics = Object.entries(byCourse[course] || {}).filter(([key]) => key.startsWith('pyq-')).map(([, row]) => row);
         const ignored = topics.filter(row => row.status === 'ignored').length;
         const done = topics.filter(row => row.status === 'done').length;
+        const tracked = Object.values(byCourse[course] || {}).filter(row => row.status && row.status !== 'not-started' && row.status !== 'ignored');
+        // Show the bar only once there is progress; an empty card stays clean.
+        node.hidden = total ? !done : !tracked.length;
+        if (node.hidden) { node.innerHTML = ''; return; }
         if (!total) {
-          const tracked = Object.values(byCourse[course] || {}).filter(row => row.status && row.status !== 'not-started' && row.status !== 'ignored');
           const completed = tracked.filter(row => row.status === 'done').length;
-          const percent = tracked.length ? Math.round(completed / tracked.length * 100) : 0;
-          node.innerHTML = `<span>${tracked.length ? `${completed}/${tracked.length} tracked items complete` : 'No revision progress yet'}${source === 'account' ? '' : ' · on this device'}</span><i aria-hidden="true"><b style="width:${percent}%"></b></i>`;
+          const percent = Math.round(completed / tracked.length * 100);
+          node.innerHTML = `<span>${completed}/${tracked.length} tracked items complete${source === 'account' ? '' : ' · on this device'}</span><i aria-hidden="true"><b style="width:${percent}%"></b></i>`;
           return;
         }
         const denom = Math.max(total - ignored, 0) || total;
