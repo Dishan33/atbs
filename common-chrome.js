@@ -82,9 +82,18 @@
     else document.querySelector('footer[data-site-footer]')?.remove();
   }
 
+  // Page titles end in " | <site name>" (scripts/seo.mjs); drop that suffix for display/storage.
+  // The site name comes from the page's og:site_name, so nothing is hardcoded here.
+  const siteName = document.querySelector('meta[property="og:site_name"]')?.content?.trim() || '';
+  const pageTitle = title => {
+    const t = String(title || '').trim();
+    if (siteName && t.endsWith(` | ${siteName}`)) return t.slice(0, -(siteName.length + 3)).trim();
+    return t;
+  };
+
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
-    if (link && course) { try { store.setItem('ignou-last-course', JSON.stringify({ key:course[1], href:link.href, title:document.title, time:Date.now() })); } catch {} }
+    if (link && course) { try { store.setItem('ignou-last-course', JSON.stringify({ key:course[1], href:link.href, title:pageTitle(document.title), time:Date.now() })); } catch {} }
     if (link && !course) {
       const target = courses.find(([, , path]) => decodeURIComponent(link.href).includes(path));
       if (target) { try { store.setItem('ignou-last-course', JSON.stringify({ key:target[1], href:link.href, title:link.textContent.trim() || target[0], time:Date.now() })); } catch {} }
@@ -92,7 +101,7 @@
   });
 
   // Embedded panels are recorded by their parent dashboard instead.
-  if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: document.title, time: Date.now() })); } catch {} }
+  if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: pageTitle(document.title), time: Date.now() })); } catch {} }
   if (location.pathname.endsWith('/index.html') || location.pathname === '/') {
     const main = document.querySelector('main');
     const registryCards = [...document.querySelectorAll('.course[href]')];
@@ -109,7 +118,7 @@
         const resume = document.createElement('section'); resume.className = 'continue-card'; resume.id = 'continue-reading';
         const resumeHref = lastPage?.href || card?.href;
         if (resumeHref) {
-          resume.innerHTML = `<div><strong>Continue where you left off</strong><p>${esc(lastPage?.title || card?.querySelector('h3,h2')?.textContent || '')}</p></div><a href="${esc(resumeHref)}">Continue studying</a>`;
+          resume.innerHTML = `<div><strong>Continue where you left off</strong><p>${esc(pageTitle(lastPage?.title) || card?.querySelector('h3,h2')?.textContent || '')}</p></div><a href="${esc(resumeHref)}">Continue studying</a>`;
           const firstGroup = main.querySelector('.label'); if (firstGroup) firstGroup.before(resume); else main.prepend(resume);
         }
       }

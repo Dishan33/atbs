@@ -255,8 +255,25 @@ def strip_bullet(s):
     return (s.lstrip()[1:].lstrip(), True) if g else (s, False)
 
 
-def parse_paragraphs(body):
+PARA_END = re.compile(r'[.?!][”"’)\]]*$')
+PARA_START = re.compile(r'[A-Z“"‘(\d]')
+
+
+def parse_paragraphs(body, layout_breaks=False):
+    """Group body lines into paragraphs. Text is never changed, only where breaks fall.
+
+    Default cues: a blank line, a bullet, a page turn after a complete sentence.
+    layout_breaks=True (unit summaries) adds layout cues, because the printed summaries are
+    justified prose that often has no blank line between paragraphs:
+      * a line ending a sentence that is clearly shorter than the column (< 85% of the median line
+        width: the unjustified last line of a paragraph), followed by a line starting with a capital;
+      * a first-line indent (a line indented 2-12 columns past the body margin after a sentence end)."""
     paras, cur, state = [], [], {'page': None, 'hanging': False}
+    widths = sorted(i + len(t.rstrip()) for _, i, t in body if len(t.strip()) >= 30)
+    column = widths[len(widths) // 2] if widths else 0
+    indents = Counter(i for _, i, t in body if len(t.strip()) >= 30)
+    margin = indents.most_common(1)[0][0] if indents else 0
+    prev_len = [0]
 
     def flush():
         if cur:
@@ -271,15 +288,25 @@ def parse_paragraphs(body):
             pending = True
             continue
         s, is_bullet = strip_bullet(t.strip())
-        if pending and cur:
+        turned = state['page'] is not None and p != state['page']
+        runs_on = not (TERMINAL.search(cur[-1]) or not s[:1].islower()) if cur else True
+        if cur and layout_breaks and not state['hanging']:
+            ended = PARA_END.search(cur[-1]) and PARA_START.match(s)
+            short = column and prev_len[0] < 0.85 * column
+            indented = margin + 2 <= i <= margin + 12 and not is_bullet
+            if ((pending and not runs_on) or (turned and TERMINAL.search(cur[-1]))
+                    or (ended and (short or indented))):
+                flush()
+        elif pending and cur:
             # A blank line ends the paragraph unless the sentence plainly runs on
             # (layout mode sometimes leaves a stray blank line mid-sentence or at a page foot).
-            if TERMINAL.search(cur[-1]) or not s[:1].islower():
+            if not runs_on:
                 flush()
                 state['hanging'] = False
-        elif state['page'] is not None and p != state['page'] and cur and TERMINAL.search(cur[-1]):
+        elif turned and cur and TERMINAL.search(cur[-1]):
             flush()
         pending = False
+        prev_len[0] = i + len(t.rstrip())
         state['page'] = p
         if is_bullet:
             flush()
@@ -617,7 +644,11 @@ def gate(entry, u, path):
     def ok(sec, text, page, after, maxgap=MAXGAP):
         if verified(text, path, page, after, maxgap):
             return True
-        DROPPED.append((u, sec, f'could not verify against PDF text: “{text[:100]}”'))
+        # Say so when the PDF text there carries a data table (a worked example printed inside the text).
+        rows = sum(1 for k in (page - 1, page) if 0 <= k < len(RAW[path])
+                   for line in RAW[path][k][0].split('\n') if is_numeric_row(line))
+        why = '; the PDF text around it contains a data table, which splits the passage' if rows >= 3 else ''
+        DROPPED.append((u, sec, f'could not verify against PDF text{why}: “{text[:100]}”'))
         return False
 
     def fixed(x, page, after):
@@ -702,7 +733,7 @@ def extract_unit(code, idx):
     entry = {}
     if 'summary' in found:
         body, page, _ = found['summary']
-        paras = parse_paragraphs(body)
+        paras = parse_paragraphs(body, layout_breaks=True)
         if paras:
             entry['summary'] = {'paragraphs': paras, 'source': src, 'page': page}
     if 'keywords' in found:
@@ -765,6 +796,11 @@ def main():
             for sec, label in SECTION_LABELS:
                 if sec in entry:
                     stats[(code, sec)] += 1
+                elif any(d[1] == sec for d in DROPPED):
+                    # The section exists but the verification gate dropped all of it: one gap with the real reason.
+                    reasons = [d[2] for d in DROPPED if d[1] == sec]
+                    DROPPED[:] = [d for d in DROPPED if d[1] != sec]
+                    gaps.append({**where, 'section': sec, 'reason': f'{label} section found but dropped by the verification gate ({"; ".join(reasons)})'})
                 else:
                     gaps.append({**where, 'section': sec, 'reason': f'No {label} section found in the unit text'})
             if entry.get('selfAssessment'):

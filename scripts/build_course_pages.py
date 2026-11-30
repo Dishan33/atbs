@@ -55,6 +55,15 @@ def pdf_source(prefix, unit, src, page_no):
             f'(<a href="{prefix}{q(quote(src))}#page={page_no}" target="_blank" rel="noopener">PDF p. {page_no}</a>)</p>')
 
 
+def pdf_sources(prefix, unit, refs):
+    """One source line for several (pdf, page) references: "(PDF pp. 41, 48, 52)", each page linked."""
+    refs = list(dict.fromkeys(refs))
+    if len(refs) == 1:
+        return pdf_source(prefix, unit, *refs[0])
+    links = ', '.join(f'<a href="{prefix}{q(quote(src))}#page={p}" target="_blank" rel="noopener">{p}</a>' for src, p in refs)
+    return f'<p class="ct-note">Source: IGNOU Block {unit["block"]}, Unit {unit["unit"]} (PDF pp. {links})</p>'
+
+
 def question_items(items, numbers=None):
     """<ol> of verbatim questions. Printed numbers are kept when they are not 1, 2, 3, ...;
     printed answer keys and instruction lines inside the list are shown as plain lines."""
@@ -96,9 +105,15 @@ def render_ignou_sections(prefix, unit, sec):
     if sec.get('questions') or boxes:
         inner = ''
         if boxes:
-            for b in boxes:
-                title = b['title'] + (f' (part {b["part"]})' if b.get('part') else '')
-                inner += f'<h3>{escape(title)}</h3>'
+            inner += '<h3>Self-assessment questions</h3>'
+            if len(boxes) > 1:
+                inner += f'<p class="ct-note">The unit prints {len(boxes)} self-assessment boxes in its text, in this order.</p>'
+            inner += '<div class="ct-checks">'
+            for n, b in enumerate(boxes, 1):
+                inner += '<div class="ct-check">'
+                if len(boxes) > 1:
+                    part = f' (part {b["part"]})' if b.get('part') else ''
+                    inner += f'<p class="ct-check-label">In-text check {n}{part}</p>'
                 if b.get('intro'):
                     inner += f'<p>{escape(b["intro"])}</p>'
                 inner += question_items(b['items'])
@@ -106,7 +121,8 @@ def render_ignou_sections(prefix, unit, sec):
                     inner += '<details><summary>Answers</summary>' + question_items(b['answers']) + '</details>'
                 elif b.get('answerKey'):
                     inner += f'<details><summary>Answers</summary><p>{escape(b["answerKey"])}</p></details>'
-                inner += pdf_source(prefix, unit, b['source'], b['page'])
+                inner += '</div>'
+            inner += '</div>' + pdf_sources(prefix, unit, [(b['source'], b['page']) for b in boxes])
         if sec.get('questions'):
             s = sec['questions']
             inner += '<h3>Unit end questions</h3>'
@@ -114,10 +130,10 @@ def render_ignou_sections(prefix, unit, sec):
                 inner += f'<p>{escape(s["intro"])}</p>'
             inner += question_items(s['items'], s.get('numbers'))
             inner += pdf_source(prefix, unit, s['source'], s['page'])
-        html += section('ignou-questions', 'Self-assessment questions', inner)
+        html += section('ignou-questions', 'IGNOU questions', inner)
     return html
 SITE = REG['site']['name']
-CSS_VERSION = '3'
+CSS_VERSION = '4'
 
 
 def q(value):
@@ -412,7 +428,10 @@ GAP_SECTIONS = [
     ('Unit objectives', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_objectives(c["code"], u))}/{len(c["cat"]["units"])}'),
     ('IGNOU summary', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("summary"))}/{len(c["cat"]["units"])}'),
     ('IGNOU key words', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("keywords"))}/{len(c["cat"]["units"])}'),
-    ('IGNOU questions', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("questions") or unit_sections(c["code"], u).get("selfAssessment"))}/{len(c["cat"]["units"])}'),
+    ('IGNOU unit end questions (units)', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("questions"))}/{len(c["cat"]["units"])}'),
+    ('IGNOU self-assessment boxes (units; boxes)', lambda c: (lambda n, b: f'{n}/{len(c["cat"]["units"])}; {b} boxes')(
+        sum(1 for u in c['cat']['units'] if unit_sections(c['code'], u).get('selfAssessment')),
+        sum(len(unit_sections(c['code'], u).get('selfAssessment', [])) for u in c['cat']['units']))),
     ('Unit summaries', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("points"))}/{len(c["cat"]["units"])}'),
     ('Key terms', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("terms"))}/{len(c["cat"]["units"])}'),
     ('Self-test question', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("question"))}/{len(c["cat"]["units"])}'),
@@ -474,18 +493,21 @@ def main():
     sec_gaps = SECTIONS.get('gaps', [])
     sec_lines = []
     for key, label in [('summary', 'IGNOU summary'), ('keywords', 'IGNOU key words'), ('questions', 'IGNOU unit end questions')]:
-        full = [g for g in sec_gaps if g['section'] == key and not g.get('partial')]
-        if full:
-            by_course = {}
-            for g in full:
-                by_course.setdefault(g['course'], []).append(f'B{g["block"]} U{g["unit"]}')
-            sec_lines.append(f'  - {label}: no such section found in ' + '; '.join(f'{c} ({", ".join(v)})' for c, v in by_course.items()) + '.')
+        # Whole-section gaps, grouped by their recorded reason (never a generic phrase).
+        by_reason = {}
+        for g in sec_gaps:
+            if g['section'] == key and not g.get('partial'):
+                by_reason.setdefault(g['reason'], {}).setdefault(g['course'], []).append(f'B{g["block"]} U{g["unit"]}')
+        for reason, by_course in by_reason.items():
+            sec_lines.append(f'  - {label}: ' + '; '.join(f'{c} ({", ".join(v)})' for c, v in by_course.items())
+                             + f' — {reason.rstrip(".")}.')
     for g in sec_gaps:
         if g.get('partial'):
-            sec_lines.append(f'  - {g["course"]} Block {g["block"]} Unit {g["unit"]} ({g["section"]}): {g["reason"]}.')
+            sec_lines.append(f'  - {g["course"]} Block {g["block"]} Unit {g["unit"]} ({g["section"]}, partial): {g["reason"].rstrip(".")}.')
     sec_note = ['- **IGNOU summary / key words / questions**: quoted verbatim from each unit\'s "Let Us Sum Up", "Key Words"/"Glossary", '
                 '"Unit End Questions" and in-text self-assessment boxes by `scripts/extract_unit_sections.py` into `data/unit-sections.json`. '
-                'The "IGNOU questions" row counts units with unit end questions or self-assessment boxes. Answers are shown only where the unit '
+                'The "IGNOU unit end questions" row counts units with a Unit End Questions section; the "IGNOU self-assessment boxes" row counts '
+                'units with at least one in-text box, then the number of boxes. Answers are shown only where the unit '
                 'prints them and they match a box.' + (' Remaining gaps:' if sec_lines else '')] if SECTIONS else []
     lines += ['', '## Notes', '',
               obj_note] + sec_note + (sec_lines if SECTIONS else []) + [
