@@ -19,10 +19,10 @@
         "title": "IGNOU MAPC Study Library",
         "eyebrow": "IGNOU MAPC",
         "headingHtml": "Study your MAPC courses.",
-        "introHtml": "Course materials, revision tools and progress in one place. Open to every learner; optional sign-in syncs progress across devices.",
+        "introHtml": "Course materials, revision tools and progress in one place.",
         "linksHtml": [
-          "<a href=\"coursework.html\" style=\"color:var(--sun);font-weight:700\">Explore the coursework map: every block, unit and remaining gap →</a>",
-          "<a href=\"assignments.html\" style=\"color:var(--sun)\">Prepare assignments →</a> · <a href=\"statistics-worked.html\" style=\"color:var(--sun)\">Practise Statistics calculations →</a>"
+          "<a href=\"coursework.html\">Coursework map</a>",
+          "<a href=\"assignments.html\">Assignments</a>"
         ]
       },
       "groups": [
