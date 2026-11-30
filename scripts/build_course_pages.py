@@ -38,6 +38,84 @@ OBJECTIVES = json.loads(_OBJ_PATH.read_text()) if _OBJ_PATH.exists() else {}
 
 def unit_objectives(code, unit):
     return OBJECTIVES.get(code, {}).get(str(unit['block']), {}).get(str(unit['unit']))
+
+
+# Verbatim end sections (Let Us Sum Up, Key Words / Glossary, Unit End Questions, self-assessment
+# boxes) extracted from the block PDFs by scripts/extract_unit_sections.py.
+_SEC_PATH = ROOT / 'data' / 'unit-sections.json'
+SECTIONS = json.loads(_SEC_PATH.read_text()) if _SEC_PATH.exists() else {}
+
+
+def unit_sections(code, unit):
+    return SECTIONS.get(code, {}).get(str(unit['block']), {}).get(str(unit['unit']), {})
+
+
+def pdf_source(prefix, unit, src, page_no):
+    return (f'<p class="ct-note">Source: IGNOU Block {unit["block"]}, Unit {unit["unit"]} '
+            f'(<a href="{prefix}{q(quote(src))}#page={page_no}" target="_blank" rel="noopener">PDF p. {page_no}</a>)</p>')
+
+
+def question_items(items, numbers=None):
+    """<ol> of verbatim questions. Printed numbers are kept when they are not 1, 2, 3, ...;
+    printed answer keys and instruction lines inside the list are shown as plain lines."""
+    out, open_ol = '', False
+    for k, it in enumerate(items):
+        text = it['text'] if isinstance(it, dict) else it
+        if isinstance(it, dict) and (it.get('answerKey') or it.get('instruction')):
+            if open_ol:
+                out += '</ol>'
+                open_ol = False
+            out += f'<p>{escape(text)}</p>'
+            continue
+        if not open_ol:
+            first = numbers[k] if numbers and numbers[k] else None
+            out += f'<ol start="{q(first)}">' if first and first != '1' else '<ol>'
+            open_ol = True
+        val = f' value="{q(numbers[k])}"' if numbers and numbers[k] else ''
+        note = ' <span class="ct-note">(The data table for this question is in the PDF.)</span>' if isinstance(it, dict) and it.get('table') else ''
+        out += f'<li{val}>{escape(text)}{note}</li>'
+    if open_ol:
+        out += '</ol>'
+    return out
+
+
+def render_ignou_sections(prefix, unit, sec):
+    """IGNOU summary, key words and self-assessment questions, verbatim from the unit."""
+    html = ''
+    if sec.get('summary'):
+        s = sec['summary']
+        inner = ''.join(f'<p>{escape(p)}</p>' for p in s['paragraphs']) + pdf_source(prefix, unit, s['source'], s['page'])
+        html += section('ignou-summary', 'IGNOU unit summary', inner)
+    if sec.get('keywords'):
+        s = sec['keywords']
+        lis = ''.join(f'<li><strong>{escape(x["term"])}</strong>: {escape(x["definition"])}</li>' if isinstance(x, dict)
+                      else f'<li>{escape(x)}</li>' for x in s['items'])
+        inner = f'<ul>{lis}</ul>' + pdf_source(prefix, unit, s['source'], s['page'])
+        html += section('ignou-keywords', 'IGNOU key words', inner)
+    boxes = sec.get('selfAssessment', [])
+    if sec.get('questions') or boxes:
+        inner = ''
+        if boxes:
+            for b in boxes:
+                title = b['title'] + (f' (part {b["part"]})' if b.get('part') else '')
+                inner += f'<h3>{escape(title)}</h3>'
+                if b.get('intro'):
+                    inner += f'<p>{escape(b["intro"])}</p>'
+                inner += question_items(b['items'])
+                if b.get('answers'):
+                    inner += '<details><summary>Answers</summary>' + question_items(b['answers']) + '</details>'
+                elif b.get('answerKey'):
+                    inner += f'<details><summary>Answers</summary><p>{escape(b["answerKey"])}</p></details>'
+                inner += pdf_source(prefix, unit, b['source'], b['page'])
+        if sec.get('questions'):
+            s = sec['questions']
+            inner += '<h3>Unit end questions</h3>'
+            if s.get('intro'):
+                inner += f'<p>{escape(s["intro"])}</p>'
+            inner += question_items(s['items'], s.get('numbers'))
+            inner += pdf_source(prefix, unit, s['source'], s['page'])
+        html += section('ignou-questions', 'Self-assessment questions', inner)
+    return html
 SITE = REG['site']['name']
 CSS_VERSION = '3'
 
@@ -98,7 +176,9 @@ def course_context(reg, cat):
     # Existing study tools (root-relative, URL-quoted).
     tools = []
     if res.get('flashcards'):
-        tools.append(('Flashcards', quote(res['flashcards']), 'Existing flashcard deck', False))
+        # Every registered deck is question/answer cards on the course's key terms and concepts
+        # (MPC-006's deck covers statistical concepts and tests, not theories).
+        tools.append(('Flashcards', quote(res['flashcards']), 'Revise key terms and concepts', False))
     elif any(u.get('points') for u in cat['units']):
         tools.append(('Flashcards', f'coursework.html?course={code}&view=flashcards&embedded=1', 'Built from the unit notes', False))
     if res.get('themes'):
@@ -274,6 +354,8 @@ def render_unit(ctx, unit, programme, course_href):
         inner += (f'<p class="ct-note">Source: IGNOU Block {unit["block"]}, Unit {unit["unit"]} '
                   f'(<a href="{prefix}{q(quote(obj["source"]))}#page={obj["page"]}" target="_blank" rel="noopener">PDF p. {obj["page"]}</a>)</p>')
         body += section('objectives', 'Objectives', inner)
+    sec = unit_sections(code, unit)
+    body += render_ignou_sections(prefix, unit, sec)
     if unit.get('points'):
         body += section('summary', 'Summary', ''.join(f'<p>{escape(p)}</p>' for p in unit['points']))
     if unit.get('terms'):
@@ -306,7 +388,8 @@ def render_unit(ctx, unit, programme, course_href):
         body += '<p class="ct-empty">Unit notes are not yet available. Read the prescribed unit below.</p>\n'
     cite = f'<p>IGNOU {escape(code)} {escape(reg["title"])}, Block {unit["block"]}, Unit {unit["unit"]} (“{escape(unit.get("sourceTitle") or title)}”), starting on page {unit.get("page", 1)} of the {block["pages"]}-page prescribed block.</p><p><a href="{prefix}{q(unit["source"])}" target="_blank" rel="noopener">Open the prescribed unit (PDF)</a></p>'
     if has_notes:
-        cite += '<p class="ct-note">The notes above are original study notes based on this unit, not official text.</p>'
+        cite += ('<p class="ct-note">The Summary, Key terms and other notes above are original study notes based on this unit, not official text.'
+                 + (' Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.' if sec or obj else '') + '</p>')
     body += section('source', 'Source', cite)
     # Prev / next within the course.
     units = cat['units']
@@ -327,6 +410,9 @@ GAP_SECTIONS = [
     ('Overview copy', lambda c: bool(c['reg'].get('dashboardCopy'))),
     ('Block PDFs', lambda c: bool(c['cat']['blocks'])),
     ('Unit objectives', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_objectives(c["code"], u))}/{len(c["cat"]["units"])}'),
+    ('IGNOU summary', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("summary"))}/{len(c["cat"]["units"])}'),
+    ('IGNOU key words', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("keywords"))}/{len(c["cat"]["units"])}'),
+    ('IGNOU questions', lambda c: f'{sum(1 for u in c["cat"]["units"] if unit_sections(c["code"], u).get("questions") or unit_sections(c["code"], u).get("selfAssessment"))}/{len(c["cat"]["units"])}'),
     ('Unit summaries', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("points"))}/{len(c["cat"]["units"])}'),
     ('Key terms', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("terms"))}/{len(c["cat"]["units"])}'),
     ('Self-test question', lambda c: f'{sum(1 for u in c["cat"]["units"] if u.get("question"))}/{len(c["cat"]["units"])}'),
@@ -384,8 +470,25 @@ def main():
     reasons = {f'{g["course"]} Block {g["block"]} Unit {g["unit"]}': g['reason'] for g in OBJECTIVES.get('gaps', [])}
     obj_note = ('- **Unit objectives**: extracted verbatim from the prescribed block PDFs into `data/unit-objectives.json` by `scripts/extract_objectives.py`. '
                 + ('Missing: ' + '; '.join(f'{m} ({reasons.get(m, "not extracted")})' for m in missing) + '.' if missing else 'Every catalogued unit has objectives.'))
+    # IGNOU end sections: remaining gaps, grouped by section and course.
+    sec_gaps = SECTIONS.get('gaps', [])
+    sec_lines = []
+    for key, label in [('summary', 'IGNOU summary'), ('keywords', 'IGNOU key words'), ('questions', 'IGNOU unit end questions')]:
+        full = [g for g in sec_gaps if g['section'] == key and not g.get('partial')]
+        if full:
+            by_course = {}
+            for g in full:
+                by_course.setdefault(g['course'], []).append(f'B{g["block"]} U{g["unit"]}')
+            sec_lines.append(f'  - {label}: no such section found in ' + '; '.join(f'{c} ({", ".join(v)})' for c, v in by_course.items()) + '.')
+    for g in sec_gaps:
+        if g.get('partial'):
+            sec_lines.append(f'  - {g["course"]} Block {g["block"]} Unit {g["unit"]} ({g["section"]}): {g["reason"]}.')
+    sec_note = ['- **IGNOU summary / key words / questions**: quoted verbatim from each unit\'s "Let Us Sum Up", "Key Words"/"Glossary", '
+                '"Unit End Questions" and in-text self-assessment boxes by `scripts/extract_unit_sections.py` into `data/unit-sections.json`. '
+                'The "IGNOU questions" row counts units with unit end questions or self-assessment boxes. Answers are shown only where the unit '
+                'prints them and they match a box.' + (' Remaining gaps:' if sec_lines else '')] if SECTIONS else []
     lines += ['', '## Notes', '',
-              obj_note,
+              obj_note] + sec_note + (sec_lines if SECTIONS else []) + [
               '- **eGyanKosh**: the repo only has eGyanKosh records for practical handbooks (`coursework/handbook-sources.json`), none for these ten courses.',
               '- **Exam pattern** is shown only as stated on verified paper records (duration, maximum marks). Courses without verified paper records have none.',
               '- **MPC-003**: course page generated since Milestone 3b; its mind map was extracted to `MPC003_Mind_Map.html`.', '']
