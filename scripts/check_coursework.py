@@ -57,8 +57,11 @@ for course in data['courses']:
             assert len(unit['points']) >= 3 and all(unit[k] for k in ['question','example','pitfall','terms'])
     for sheet in course['sheets']: check_path(sheet['path'])
     for paper in course.get('papers', []):
-        assert len(paper['topics']) == 12
-        assert len({row[0] for row in paper['topics']}) == 12
+        # Three-section papers have 12 questions; older "answer any five" papers print fewer (usually 10).
+        # questionMarks, when present, records the number actually printed; topics must match it one-to-one.
+        expected_questions = len(paper['questionMarks']) if paper.get('questionMarks') else 12
+        assert len(paper['topics']) == expected_questions, (course['code'], paper['id'])
+        assert [row[0] for row in paper['topics']] == list(range(1, expected_questions + 1)), (course['code'], paper['id'])
         assert all(row[2] is None or row[2] in {u['id'] for u in course['units']} for row in paper['topics'])
         assert paper['pages'] > 0 and paper['url'].startswith('https://')
         if paper.get('localPath'):

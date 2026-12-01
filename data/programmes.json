@@ -52,7 +52,8 @@
           "revisionSheets": { "kind": "legacy", "dir": "MPC 001/Cheat Sheets", "filename": "Block{}_CheatSheet.html" },
           "resources": {
             "flashcards": "MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Flashcards.html",
-            "themes": "MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Themes_and_Timeline.html"
+            "themes": "MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Themes_and_Timeline.html",
+            "analysis": "MPC 001 - Cognitive Psychology/MPC001_PYQ_Analysis.html"
           },
           "home": { "description": "Flashcards, theory timelines, prescribed blocks, and printable revision sheets.", "cta": "Open study desk", "progressKey": "m001" }
         },
@@ -77,7 +78,8 @@
           "revisionSheets": { "kind": "legacy", "dir": "Second Exam/Cheat Sheets", "filename": "Block{}_LifeSpan_CheatSheet.html" },
           "resources": {
             "flashcards": "MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Flashcards.html",
-            "themes": "MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Themes_and_Timeline.html"
+            "themes": "MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Themes_and_Timeline.html",
+            "analysis": "MPC 002 - Life Span Psychology/MPC002_PYQ_Analysis.html"
           },
           "home": { "description": "Flashcards, theory timelines, prescribed blocks, and printable revision sheets.", "cta": "Open study desk", "progressKey": "m002" }
         },

@@ -451,6 +451,180 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "902a9671169bb576c88633f30480364f284d0ce1462325377a1770b73088f13c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Domains and key issues of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Creativity; investment and confluence theory",
+              "b2u4"
+            ],
+            [
+              3,
+              "Evaluating Gardner's multiple intelligences",
+              "b2u2"
+            ],
+            [
+              4,
+              "Behaviouristic and innateness theories compared",
+              "b3u1"
+            ],
+            [
+              5,
+              "Craik and Lockhart's levels of processing",
+              "b1u4"
+            ],
+            [
+              6,
+              "Guilford's structure-of-intellect theory",
+              "b2u2"
+            ],
+            [
+              7,
+              "Structure of multilingualism",
+              "b3u3"
+            ],
+            [
+              8,
+              "Perceptual and emotional blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              9,
+              "Algorithms and heuristics",
+              "b4u2"
+            ],
+            [
+              10,
+              "Bloom's taxonomy",
+              "b1u2"
+            ],
+            [
+              11,
+              "Storage systems of memory",
+              "b1u2"
+            ],
+            [
+              12,
+              "Concept of IQ",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2025",
+          "session": "December 2025",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a92813597c82fc7cdb81d88cb8aa744f6b076599d352b7bb879e451ff5111dd2",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Atkinson and Shiffrin's stage model",
+              "b1u4"
+            ],
+            [
+              2,
+              "Sternberg's triarchic theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Chomsky's theory of language acquisition",
+              "b3u1"
+            ],
+            [
+              4,
+              "Approaches to problem solving",
+              "b4u3"
+            ],
+            [
+              5,
+              "Research methods in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Aspects and stages of creativity",
+              "b2u4"
+            ],
+            [
+              7,
+              "Binet's contribution to measuring intelligence",
+              "b2u3"
+            ],
+            [
+              8,
+              "Second-language acquisition",
+              "b3u3"
+            ],
+            [
+              9,
+              "Functional fixedness",
+              "b4u4"
+            ],
+            [
+              10,
+              "Waugh and Norman's primary and secondary memory",
+              "b1u4"
+            ],
+            [
+              11,
+              "Well-defined and ill-defined problems",
+              "b2u4"
+            ],
+            [
+              12,
+              "Aphasia",
+              "b3u4"
+            ]
+          ]
+        },
+        {
           "id": "jun-2025",
           "session": "June 2025",
           "pages": 3,
@@ -459,11 +633,26 @@ window.COURSEWORK = {
           "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPC-001.pdf",
           "verifiedAt": "2026-09-28",
           "sha256": "3c23a665967b67c3363407f38d21ad437a911b9366ef296fbc3608bbd863ce52",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
               "Atkinson–Shiffrin processing model",
-              "b1u2"
+              "b1u4"
             ],
             [
               2,
@@ -483,7 +672,7 @@ window.COURSEWORK = {
             [
               5,
               "Comparing memory stores",
-              "b1u4"
+              "b1u2"
             ],
             [
               6,
@@ -523,6 +712,116 @@ window.COURSEWORK = {
           ]
         },
         {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f60a10b547939d0c674d8f8b1c6d92e5c6e1388fa1213416a6a651a70b0fdbc2",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Principles of information processing; Sternberg's approach",
+              "b1u2"
+            ],
+            [
+              2,
+              "Neurocognitive revolution; key issues in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              3,
+              "Spearman's two-factor theory and its critics",
+              "b2u1"
+            ],
+            [
+              4,
+              "Innateness theory of language acquisition",
+              "b3u1"
+            ],
+            [
+              5,
+              "Principal research areas in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Three components of the triarchic theory",
+              "b2u2"
+            ],
+            [
+              7,
+              "Stages of language acquisition; building blocks of language",
+              null
+            ],
+            [
+              8,
+              "Problem solving; types of problems",
+              "b4u1"
+            ],
+            [
+              9,
+              "Traditional and Gestalt approaches to problem solving",
+              "b4u3"
+            ],
+            [
+              10,
+              "Dyspraxia",
+              "b3u4"
+            ],
+            [
+              11,
+              "Cellular bases of learning and memory",
+              "b1u3"
+            ],
+            [
+              12,
+              "Bodily-kinesthetic intelligence",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7aeea807f56bfd090a0f855f1ca48a2ac19a6ebc48d2ee9b33b53e487a24019b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -547,7 +846,7 @@ window.COURSEWORK = {
             [
               5,
               "Memory stores",
-              "b1u4"
+              "b1u2"
             ],
             [
               6,
@@ -567,7 +866,7 @@ window.COURSEWORK = {
             [
               9,
               "Creative discovery",
-              "b2u4"
+              "b4u2"
             ],
             [
               10,
@@ -584,17 +883,1773 @@ window.COURSEWORK = {
               "Acquired language impairment",
               "b3u4"
             ]
-          ],
-          "id": "dec-2023",
-          "session": "December 2023",
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
           "pages": 2,
           "duration": "2 hours",
           "maximumMarks": 50,
-          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-001.pdf"
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "ceaebcd59766043ad21b96d126a3c8ed25453bbc35d613668fadab6c998b0156",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Investment and confluence theory of creativity",
+              "b2u4"
+            ],
+            [
+              2,
+              "Speech disorders",
+              "b3u4"
+            ],
+            [
+              3,
+              "Concept and benefits of multilingualism",
+              "b3u3"
+            ],
+            [
+              4,
+              "Difficult problems; models and methods for effective problem solving",
+              null
+            ],
+            [
+              5,
+              "Cellular bases of learning and memory",
+              "b1u3"
+            ],
+            [
+              6,
+              "Sensory, short-term and long-term memory",
+              "b1u2"
+            ],
+            [
+              7,
+              "Factors affecting problem solving",
+              "b2u4"
+            ],
+            [
+              8,
+              "Chomsky's innateness theory",
+              "b3u1"
+            ],
+            [
+              9,
+              "Cultural blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              10,
+              "Procedural and declarative memory",
+              "b1u4"
+            ],
+            [
+              11,
+              "Typologies of problems",
+              "b2u4"
+            ],
+            [
+              12,
+              "Existential intelligence",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2022",
+          "session": "December 2022",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202022/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "02301e8ff5a7beffc258b36ce5cf99ac9e3af9890e423f2cdc3c38f173c37fc3",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "History and key issues of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Stages and strategies of problem solving",
+              "b4u2"
+            ],
+            [
+              3,
+              "Meaning and stages of creativity",
+              "b2u4"
+            ],
+            [
+              4,
+              "Comprehensive model of language processing",
+              "b3u2"
+            ],
+            [
+              5,
+              "Craik and Lockhart's levels of processing",
+              "b1u4"
+            ],
+            [
+              6,
+              "Principles of information processing",
+              "b1u2"
+            ],
+            [
+              7,
+              "Types of aphasia",
+              "b3u4"
+            ],
+            [
+              8,
+              "Multilingualism and thinking",
+              "b3u3"
+            ],
+            [
+              9,
+              "Three techniques of problem solving",
+              "b4u2"
+            ],
+            [
+              10,
+              "Memory consolidation and hippocampus",
+              "b1u3"
+            ],
+            [
+              11,
+              "Miller's magic number",
+              "b1u2"
+            ],
+            [
+              12,
+              "Bodily-kinesthetic intelligence",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2021",
+          "session": "December 2021",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202021/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "669a2d88dedcd170d948579e782c5ecf7e194d28c496f5fa68fcf9767cf5dd00",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Language and speech disorders; types of speech disorders",
+              "b3u4"
+            ],
+            [
+              2,
+              "Behaviouristic and innate theories of language acquisition",
+              "b3u1"
+            ],
+            [
+              3,
+              "Creativity and problem solving; stages in creative discoveries",
+              "b4u2"
+            ],
+            [
+              4,
+              "Gardner's multiple intelligences and implications",
+              "b2u2"
+            ],
+            [
+              5,
+              "Sensory, short-term and long-term memory",
+              "b1u2"
+            ],
+            [
+              6,
+              "Key issues in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              7,
+              "Emotional blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              8,
+              "Newell's approach to problem solving",
+              "b4u3"
+            ],
+            [
+              9,
+              "Algorithm and heuristic strategies",
+              "b4u2"
+            ],
+            [
+              10,
+              "Thurstone's primary mental abilities",
+              "b2u3"
+            ],
+            [
+              11,
+              "Spearman's two-factor theory",
+              "b2u1"
+            ],
+            [
+              12,
+              "Surface and deep structure",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2020",
+          "session": "December 2020",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202020/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "88350b32dceb5aaec796bd4e8fff482e5de227dc4616d5c472e9cebdb476c89b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Principles of information processing; its role in learning and memory",
+              "b1u2"
+            ],
+            [
+              2,
+              "Investment and confluence theory of creativity",
+              "b2u4"
+            ],
+            [
+              3,
+              "General-factor and multi-factor theories of intelligence",
+              "b2u3"
+            ],
+            [
+              4,
+              "Strategies and techniques for problem solving",
+              "b4u2"
+            ],
+            [
+              5,
+              "Craik and Lockhart's levels of processing",
+              "b1u4"
+            ],
+            [
+              6,
+              "Key issues in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              7,
+              "Cultural blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              8,
+              "Newell's approach to problem solving",
+              "b4u3"
+            ],
+            [
+              9,
+              "Speech sound disorders",
+              "b3u4"
+            ],
+            [
+              10,
+              "Hippocampus",
+              "b1u3"
+            ],
+            [
+              11,
+              "Concept of IQ",
+              "b2u3"
+            ],
+            [
+              12,
+              "Einstellung",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2020",
+          "session": "June 2020",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "9f7ff0de8e7fe2e66f6911313c6d7233f111e0da41a19abeb0889282330cf387",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Models of primary and secondary memory",
+              "b1u4"
+            ],
+            [
+              2,
+              "Domains of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              3,
+              "Stages of problem solving and factors affecting it",
+              "b2u4"
+            ],
+            [
+              4,
+              "Aspects and theory of creativity",
+              "b2u4"
+            ],
+            [
+              5,
+              "Sternberg's information processing approach",
+              "b1u2"
+            ],
+            [
+              6,
+              "Stages and measurement of creativity",
+              "b2u4"
+            ],
+            [
+              7,
+              "Spearman's two-factor theory",
+              "b2u1"
+            ],
+            [
+              8,
+              "Aphasia",
+              "b3u4"
+            ],
+            [
+              9,
+              "Cultural blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              10,
+              "Dysarthria",
+              "b3u4"
+            ],
+            [
+              11,
+              "Alzheimer's disease",
+              "b3u4"
+            ],
+            [
+              12,
+              "Innateness theory",
+              "b3u1"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2019",
+          "session": "December 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202019/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "6a1735bc36d5b84fc8d388ba408fb0acc01d2d949cf86632edae3cd25c6b0c8f",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Process and theories of information processing",
+              "b1u2"
+            ],
+            [
+              2,
+              "Aspects of creativity; creativity and intelligence",
+              "b2u4"
+            ],
+            [
+              3,
+              "Intellectual and emotional blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              4,
+              "Newell's approach to problem solving",
+              "b4u3"
+            ],
+            [
+              5,
+              "Key issues in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Strategies of problem solving",
+              "b4u2"
+            ],
+            [
+              7,
+              "Benefits of multilingualism",
+              "b3u3"
+            ],
+            [
+              8,
+              "Stages of language acquisition",
+              "b3u1"
+            ],
+            [
+              9,
+              "Artificial intelligence in problem solving",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short-term and long-term memory",
+              "b1u2"
+            ],
+            [
+              11,
+              "Memory consolidation and hippocampus",
+              "b1u3"
+            ],
+            [
+              12,
+              "Existential intelligence",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2019",
+          "session": "June 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202019/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "381d3f00482e7dc0b5410222e978ba4bfedc549db89aa0103e8f47b2e0ed217b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Problem solving; well-defined and ill-defined problems",
+              "b2u4"
+            ],
+            [
+              2,
+              "Creativity; investment and confluence theory",
+              "b2u4"
+            ],
+            [
+              3,
+              "Evaluating Sternberg's triarchic theory",
+              "b2u2"
+            ],
+            [
+              4,
+              "Artificial intelligence in problem solving",
+              "b4u2"
+            ],
+            [
+              5,
+              "Kintsch's model of comprehension",
+              "b3u2"
+            ],
+            [
+              6,
+              "Information processing; Bloom's taxonomy",
+              "b1u2"
+            ],
+            [
+              7,
+              "Information processing approach to learning and memory",
+              "b1u2"
+            ],
+            [
+              8,
+              "Meaning and aspects of creativity",
+              "b2u4"
+            ],
+            [
+              9,
+              "Mental set and functional fixedness",
+              "b4u4"
+            ],
+            [
+              10,
+              "Additive and subtractive bilingualism",
+              "b3u3"
+            ],
+            [
+              11,
+              "Hippocampus in memory",
+              "b1u3"
+            ],
+            [
+              12,
+              "Hebbian learning",
+              "b1u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2018",
+          "session": "December 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202018/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "844c3ec935af3ea7e3b203bced59d9a85462c67fce60e83d5909a95481b94803",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Spearman's two-factor and Thurstone's group-factor theories compared",
+              null
+            ],
+            [
+              2,
+              "Research methods in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              3,
+              "Stages of creativity; intelligence and creativity",
+              "b2u4"
+            ],
+            [
+              4,
+              "Haynes' and Hall's models; perceptual, cultural and emotional blocks",
+              "b4u4"
+            ],
+            [
+              5,
+              "Broca's and Wernicke's aphasia",
+              "b3u4"
+            ],
+            [
+              6,
+              "Atkinson and Shiffrin's stage model",
+              "b1u4"
+            ],
+            [
+              7,
+              "Key issues in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              8,
+              "Single-system and dual-system hypotheses",
+              "b3u3"
+            ],
+            [
+              9,
+              "Problem-solving strategies: advantages and disadvantages",
+              "b4u2"
+            ],
+            [
+              10,
+              "Episodic and semantic memory",
+              "b1u4"
+            ],
+            [
+              11,
+              "Language acquisition device",
+              "b3u1"
+            ],
+            [
+              12,
+              "Autism",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2018",
+          "session": "June 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202018/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f04b6cae2dff72701ccce5901f7963af9670f2d6974cbf1d1892bb22f9003b4d",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Evaluating Guilford's structure-of-intellect theory",
+              "b2u2"
+            ],
+            [
+              2,
+              "Stages and strategies of problem solving",
+              "b4u2"
+            ],
+            [
+              3,
+              "Basic units of language; higher levels of linguistic analysis",
+              "b3u2"
+            ],
+            [
+              4,
+              "Emotional and intellectual blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              5,
+              "Research methods in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Short-term and long-term memory",
+              "b1u2"
+            ],
+            [
+              7,
+              "Three elements of language expression",
+              "b3u2"
+            ],
+            [
+              8,
+              "Meaning and structure of multilingualism",
+              "b3u3"
+            ],
+            [
+              9,
+              "Aphasia",
+              "b3u4"
+            ],
+            [
+              10,
+              "Cognitive neuroscience",
+              null
+            ],
+            [
+              11,
+              "Schemas",
+              "b1u2"
+            ],
+            [
+              12,
+              "Language acquisition device",
+              "b3u1"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2017",
+          "session": "December 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202017/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "661305bb373d50c8ca6b441e58b199ee2c117ddc22d2d7421e5080e30e2eb9b5",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "PASS theory and its theoretical foundation",
+              "b2u1"
+            ],
+            [
+              2,
+              "Meaning and stages of creativity",
+              "b2u4"
+            ],
+            [
+              3,
+              "Stages of language acquisition; behaviouristic theory",
+              "b3u1"
+            ],
+            [
+              4,
+              "Newell's approach; artificial intelligence in problem solving",
+              null
+            ],
+            [
+              5,
+              "Key issues in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Principles of information processing",
+              "b1u2"
+            ],
+            [
+              7,
+              "Waugh and Norman's primary and secondary memory",
+              "b1u4"
+            ],
+            [
+              8,
+              "Single-system and dual-system hypotheses",
+              "b3u3"
+            ],
+            [
+              9,
+              "Backward search and thinking aloud",
+              "b4u2"
+            ],
+            [
+              10,
+              "Miller's magic number",
+              "b1u2"
+            ],
+            [
+              11,
+              "Bodily-kinesthetic intelligence",
+              "b2u2"
+            ],
+            [
+              12,
+              "Well-defined and ill-defined problems",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2017",
+          "session": "June 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f3c62c2bc99d86421fd9ff011f5650bdd5982c57a1cee0d1c5acb24f22abbeba",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Principles of information processing; Sternberg's approach",
+              "b1u2"
+            ],
+            [
+              2,
+              "Das, Naglieri and Kirby's PASS theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "Behaviouristic and innateness theories of language acquisition",
+              "b3u1"
+            ],
+            [
+              4,
+              "Information processing and computer simulation in problem solving",
+              "b4u3"
+            ],
+            [
+              5,
+              "Research methods in cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Animal models of memory",
+              "b1u3"
+            ],
+            [
+              7,
+              "Apraxia of speech",
+              "b3u4"
+            ],
+            [
+              8,
+              "Guilford's structure-of-intellect theory",
+              "b2u2"
+            ],
+            [
+              9,
+              "Measurement of creativity",
+              "b2u4"
+            ],
+            [
+              10,
+              "Neuroscience and cognitive psychology",
+              null
+            ],
+            [
+              11,
+              "Dyspraxia",
+              "b3u4"
+            ],
+            [
+              12,
+              "Vernon's hierarchical theory",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2016",
+          "session": "December 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202016/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "eba0917625d3eb6281bc1b95e2c95918b8ce076e62c1a373f7554db5344c223c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Key issues and current status of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Craik and Lockhart's levels of processing",
+              "b1u4"
+            ],
+            [
+              3,
+              "Wickelgren's general problem-solving strategies",
+              "b4u3"
+            ],
+            [
+              4,
+              "Kintsch's model of comprehension",
+              "b3u2"
+            ],
+            [
+              5,
+              "Types of problems",
+              "b4u1"
+            ],
+            [
+              6,
+              "Principles of information processing",
+              "b1u2"
+            ],
+            [
+              7,
+              "Torrance Test of Creative Thinking",
+              "b2u4"
+            ],
+            [
+              8,
+              "Aspects of creativity",
+              "b2u4"
+            ],
+            [
+              9,
+              "Vernon's hierarchical theory",
+              "b2u3"
+            ],
+            [
+              10,
+              "Thinking aloud",
+              "b4u2"
+            ],
+            [
+              11,
+              "Working memory",
+              "b1u2"
+            ],
+            [
+              12,
+              "Naturalistic intelligence",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2016",
+          "session": "June 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202016/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "5fe213d0ce752d865d527b387b10cbb671418c1f8fbaf8ac99b6014ff4658249",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Environmental and cultural blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              2,
+              "Investment and confluence theory of creativity",
+              "b2u4"
+            ],
+            [
+              3,
+              "Evaluating Gardner's multiple intelligences",
+              "b2u2"
+            ],
+            [
+              4,
+              "Speech disorder; apraxia of speech and dysarthria",
+              "b3u4"
+            ],
+            [
+              5,
+              "Pedagogical strategies for problem-solving skills",
+              "b4u4"
+            ],
+            [
+              6,
+              "Zinchenko's level of recall",
+              "b1u4"
+            ],
+            [
+              7,
+              "Sternberg's triarchic theory",
+              "b2u2"
+            ],
+            [
+              8,
+              "History of measuring intelligence",
+              "b2u3"
+            ],
+            [
+              9,
+              "Dyslexia as a language-based learning disability",
+              "b3u4"
+            ],
+            [
+              10,
+              "Stages in creative discoveries",
+              "b4u2"
+            ],
+            [
+              11,
+              "Episodic and semantic memory",
+              "b1u4"
+            ],
+            [
+              12,
+              "Wechsler intelligence scales",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2015",
+          "session": "December 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202015/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "ce209a857db7c46a5c723a624b35519c26e67b3651d8c9cbae4ca600ce69725f",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Sternberg's information processing approach",
+              "b1u2"
+            ],
+            [
+              2,
+              "Creativity and its measurement",
+              "b2u4"
+            ],
+            [
+              3,
+              "Behaviouristic and innateness theories of language acquisition",
+              "b3u1"
+            ],
+            [
+              4,
+              "Information processing approach to problem solving",
+              "b4u3"
+            ],
+            [
+              5,
+              "Domains of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Principles of information processing",
+              "b1u2"
+            ],
+            [
+              7,
+              "Binet's contribution to measuring intelligence",
+              "b2u3"
+            ],
+            [
+              8,
+              "Heuristics as a problem-solving strategy",
+              "b4u2"
+            ],
+            [
+              9,
+              "Higher levels of linguistic analysis",
+              "b3u2"
+            ],
+            [
+              10,
+              "Sensory memory",
+              "b1u2"
+            ],
+            [
+              11,
+              "g-factor and s-factor",
+              "b2u1"
+            ],
+            [
+              12,
+              "Dysprosody",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2015",
+          "session": "June 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202015/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "9359216659019fe5bdc1da1c351c85dfa75d7e2b7cd8619eb9299f8b56c7176b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Cognitive psychology defined; its research methods",
+              "b1u1"
+            ],
+            [
+              2,
+              "Evaluating the PASS theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "Acquisition of a second language",
+              "b3u3"
+            ],
+            [
+              4,
+              "Newell's approach to problem solving",
+              "b4u3"
+            ],
+            [
+              5,
+              "STM and LTM compared",
+              "b1u2"
+            ],
+            [
+              6,
+              "Algorithms and heuristics compared",
+              "b4u2"
+            ],
+            [
+              7,
+              "Thurstone's primary mental abilities",
+              "b2u3"
+            ],
+            [
+              8,
+              "Apraxia of speech",
+              "b3u4"
+            ],
+            [
+              9,
+              "Types of bilingualism",
+              "b3u3"
+            ],
+            [
+              10,
+              "Hippocampus in memory",
+              "b1u3"
+            ],
+            [
+              11,
+              "Functional fixedness",
+              "b4u4"
+            ],
+            [
+              12,
+              "Concept of IQ",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2014",
+          "session": "December 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202014/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "92334336d19dee1c67a909cb87691bfb6f756c1ea7dbf137f2ecbce058330446",
+          "instructions": "Answer any five questions in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Cognitive Information Processing (CIP) model of learning",
+              "b1u2"
+            ],
+            [
+              2,
+              "Bloom's taxonomy of the cognitive domain",
+              "b1u2"
+            ],
+            [
+              3,
+              "Guilford's structure-of-intellect model",
+              "b2u2"
+            ],
+            [
+              4,
+              "Stages of creativity; creativity and intelligence",
+              "b2u4"
+            ],
+            [
+              5,
+              "Problem solving: meaning, types and stages",
+              "b2u4"
+            ],
+            [
+              6,
+              "Any one theory of language acquisition",
+              "b3u1"
+            ],
+            [
+              7,
+              "Environmental and cultural blocks to problem solving",
+              "b4u4"
+            ],
+            [
+              8,
+              "Neurological issues related to memory",
+              "b1u3"
+            ],
+            [
+              9,
+              "Investment and confluence theory of creativity",
+              "b2u4"
+            ],
+            [
+              10,
+              "Short notes (any two): autism; productive problem solving; key issues in cognitive psychology",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2014",
+          "session": "June 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202014/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "98c10e2ad2663741030bb66d9b2f9ae8e33d3430b13ecabf3507dd9a2ebfb535",
+          "instructions": "Attempt any five questions. All questions carry equal marks. Answer each question in not more than 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Domains of cognitive psychology; cognitive psychology and cognitive science",
+              "b1u1"
+            ],
+            [
+              2,
+              "Atkinson and Shiffrin's stage model of memory",
+              "b1u4"
+            ],
+            [
+              3,
+              "Gardner's views on intelligence",
+              "b2u2"
+            ],
+            [
+              4,
+              "Significance of the PASS theory",
+              "b2u1"
+            ],
+            [
+              5,
+              "Problem solving and factors affecting it",
+              "b2u4"
+            ],
+            [
+              6,
+              "Stages of language acquisition",
+              "b3u1"
+            ],
+            [
+              7,
+              "Multilingualism in India",
+              "b3u3"
+            ],
+            [
+              8,
+              "Types of speech disorders",
+              "b3u4"
+            ],
+            [
+              9,
+              "Stages of creative thinking; creativity and problem solving",
+              "b2u4"
+            ],
+            [
+              10,
+              "Short notes (any two): aphasia; means-ends analysis; artificial intelligence",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2013",
+          "session": "June 2013",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202013/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f02ad830cc4bb4a4fcfd09957f87efd604f6ea34aaa038dac9faa0d3afd61c89",
+          "instructions": "All questions carry equal marks. Answer any five of the following. Each question is to be answered in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Key issues and research methods of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Principles of information processing; CIP model of learning",
+              "b1u2"
+            ],
+            [
+              3,
+              "Neurological issues and neural processes of learning and memory",
+              "b1u3"
+            ],
+            [
+              4,
+              "Constructs behind the PASS theory",
+              "b2u1"
+            ],
+            [
+              5,
+              "Intelligence tests and the theory of measurement",
+              "b2u3"
+            ],
+            [
+              6,
+              "Behaviouristic and innateness theories of language acquisition",
+              "b3u1"
+            ],
+            [
+              7,
+              "Processes in multilingualism",
+              "b3u3"
+            ],
+            [
+              8,
+              "Speech errors across speech disorders",
+              "b3u4"
+            ],
+            [
+              9,
+              "Artificial intelligence in problem solving",
+              "b4u2"
+            ],
+            [
+              10,
+              "Notes (any two): multiple intelligences; intellectual blocks; aspects of creativity",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2012",
+          "session": "December 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202012/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e373e7cb5c5db26361b5b3b7b5b7eaf6050957af3b439700cd1a868b2fccf5a8",
+          "instructions": "Answer any five questions. All questions carry equal marks. Each question is to be answered in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Intelligence defined; appraisal of two-factor theory",
+              "b2u1"
+            ],
+            [
+              2,
+              "Investment and confluence theory of creativity",
+              "b2u4"
+            ],
+            [
+              3,
+              "Impediments to problem solving",
+              "b4u4"
+            ],
+            [
+              4,
+              "Multilingualism and its applications",
+              "b3u3"
+            ],
+            [
+              5,
+              "Stages of language acquisition",
+              "b3u1"
+            ],
+            [
+              6,
+              "Measuring intelligence; Stanford-Binet test",
+              "b2u3"
+            ],
+            [
+              7,
+              "Waugh and Norman's primary and secondary memory",
+              "b1u4"
+            ],
+            [
+              8,
+              "Neuropsychological basis of learning",
+              "b1u3"
+            ],
+            [
+              9,
+              "Short notes: factors affecting problem solving; speech acts",
+              null
+            ],
+            [
+              10,
+              "Short notes: long-term memory; Bloom's taxonomy",
+              "b1u2"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2012",
+          "session": "June 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202012/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "867f891d6622262430245c1e50771a42a8f51f99466c4c4cb8e518f1f65b2e81",
+          "instructions": "Answer any five questions in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Measurement of intelligence",
+              "b2u3"
+            ],
+            [
+              2,
+              "Sternberg's triarchic theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Strategies of problem solving",
+              "b4u2"
+            ],
+            [
+              4,
+              "Learning disability: features and types",
+              "b3u4"
+            ],
+            [
+              5,
+              "Structure of language",
+              "b3u2"
+            ],
+            [
+              6,
+              "Information processing; Craik and Lockhart's levels of processing",
+              "b1u4"
+            ],
+            [
+              7,
+              "Meaning and aspects of creativity",
+              "b2u4"
+            ],
+            [
+              8,
+              "Gardner's multiple intelligences",
+              "b2u2"
+            ],
+            [
+              9,
+              "Short notes: functional fixedness; Alzheimer's disease",
+              null
+            ],
+            [
+              10,
+              "Short notes: research methods in cognitive psychology; primary and secondary memory",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2011",
+          "session": "December 2011",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Papers%20December%202011/SOSS/MAPC/MPC-001.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e4dfb4e9185bedc7dc52c30b04e514839ab33a20102431e4d4a21ccf44e754d4",
+          "instructions": "All questions carry equal marks. Answer any five of the following. Each question is to be answered in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Research methods and domains of cognitive psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Information processing in learning and memory",
+              "b1u2"
+            ],
+            [
+              3,
+              "Theories of multiple intelligence",
+              "b2u2"
+            ],
+            [
+              4,
+              "Evaluating the two-factor theory of intelligence",
+              "b2u1"
+            ],
+            [
+              5,
+              "Wechsler scales and WAIS subtests",
+              "b2u3"
+            ],
+            [
+              6,
+              "Behaviouristic theory of language acquisition",
+              "b3u1"
+            ],
+            [
+              7,
+              "Functions and structure of language",
+              "b3u2"
+            ],
+            [
+              8,
+              "Speech disorder and its types",
+              "b3u4"
+            ],
+            [
+              9,
+              "Problem solving and its strategies",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short notes (any two): aspects of creativity; multilingualism and thinking; functional fixedness",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
         }
       ],
       "existingFlashcards": "MPC%20001%20-%20Cognitive%20Psychology/Flashcards%20%26%20Notes/MPC001_Flashcards.html",
-      "existingThemes": "MPC%20001%20-%20Cognitive%20Psychology/Flashcards%20%26%20Notes/MPC001_Themes_and_Timeline.html"
+      "existingThemes": "MPC%20001%20-%20Cognitive%20Psychology/Flashcards%20%26%20Notes/MPC001_Themes_and_Timeline.html",
+      "existingAnalysis": "MPC%20001%20-%20Cognitive%20Psychology/MPC001_PYQ_Analysis.html"
     },
     {
       "code": "MPC-002",
@@ -1039,6 +3094,180 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "88fffd7cf2714103c78230b32fb97bd069efb2775aae3edae2d5611a4d4269dc",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Prenatal characteristics; environmental influences on the foetus",
+              "b1u2"
+            ],
+            [
+              2,
+              "Piaget's theoretical approach to cognitive development",
+              null
+            ],
+            [
+              3,
+              "Identifying and supporting two problems in school children",
+              "b2u4"
+            ],
+            [
+              4,
+              "Levinson and Erikson on early adulthood",
+              "b4u3"
+            ],
+            [
+              5,
+              "Cognitive changes in early adulthood",
+              "b4u2"
+            ],
+            [
+              6,
+              "Issues in life-span development",
+              "b1u1"
+            ],
+            [
+              7,
+              "Physical and psychological hazards of infancy",
+              "b1u3"
+            ],
+            [
+              8,
+              "Signs of negative self-concept in adolescence",
+              "b3u3"
+            ],
+            [
+              9,
+              "Piaget's and Kohlberg's moral development compared",
+              "b2u2"
+            ],
+            [
+              10,
+              "The 3 Rs of elementary education",
+              "b2u3"
+            ],
+            [
+              11,
+              "High-risk behaviour in adolescence",
+              "b3u4"
+            ],
+            [
+              12,
+              "Individual differences in personality traits",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2025",
+          "session": "December 2025",
+          "pages": 4,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "db7e44444a723a795f7e9ccaf8ff4eeb2d4397cb5621f206cb6ea37783410ce6",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics and periods of prenatal development",
+              "b1u2"
+            ],
+            [
+              2,
+              "Cognitive changes in middle adulthood",
+              "b4u2"
+            ],
+            [
+              3,
+              "Piaget's theory of cognitive development in childhood",
+              null
+            ],
+            [
+              4,
+              "Identity crisis; Marcia's identity statuses",
+              "b3u3"
+            ],
+            [
+              5,
+              "Intellectual disability: identification and remedial measures",
+              "b2u4"
+            ],
+            [
+              6,
+              "Value education and educational excursions",
+              "b2u3"
+            ],
+            [
+              7,
+              "Developmental tasks of middle adulthood; modifying life structure",
+              "b4u3"
+            ],
+            [
+              8,
+              "Cognitive changes in early adulthood",
+              "b4u2"
+            ],
+            [
+              9,
+              "Main components of language development",
+              "b1u3"
+            ],
+            [
+              10,
+              "Intimacy versus isolation",
+              "b4u3"
+            ],
+            [
+              11,
+              "Kohlberg's levels of moral reasoning",
+              "b2u2"
+            ],
+            [
+              12,
+              "Egocentrism in adolescence",
+              "b3u2"
+            ]
+          ]
+        },
+        {
           "id": "jun-2025",
           "session": "June 2025",
           "pages": 4,
@@ -1047,6 +3276,21 @@ window.COURSEWORK = {
           "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPC-002.pdf",
           "verifiedAt": "2026-09-28",
           "sha256": "0a4e45f4b96848b41618ace2d2cd122a0cbcf8aa92c27c4c90c9cc5810388b44",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -1076,7 +3320,7 @@ window.COURSEWORK = {
             [
               6,
               "Motor coordination and skill practice",
-              "b1u4"
+              "b2u1"
             ],
             [
               7,
@@ -1111,6 +3355,116 @@ window.COURSEWORK = {
           ]
         },
         {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "917f7cfb8455b9780221f27de153448ee51a6b2e23ec2b51ca48f32a3ac6dbd7",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Growth and development and their main areas",
+              "b1u1"
+            ],
+            [
+              2,
+              "Characteristics and periods of prenatal development",
+              "b1u2"
+            ],
+            [
+              3,
+              "Cognitive changes in middle adulthood",
+              "b4u2"
+            ],
+            [
+              4,
+              "Information processing approach to cognitive development",
+              null
+            ],
+            [
+              5,
+              "Language development in infancy",
+              "b1u3"
+            ],
+            [
+              6,
+              "Stage theories and contextual approach compared",
+              "b4u3"
+            ],
+            [
+              7,
+              "Identity crisis; Marcia's identity statuses",
+              "b3u3"
+            ],
+            [
+              8,
+              "Decentration and conservation tasks",
+              "b2u2"
+            ],
+            [
+              9,
+              "Remedial measures for intellectual disability",
+              "b2u4"
+            ],
+            [
+              10,
+              "Types of attachment patterns",
+              null
+            ],
+            [
+              11,
+              "Obstacles in studying life-span development",
+              "b1u1"
+            ],
+            [
+              12,
+              "Retirement and leisure",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0b931fea81e2ea79c296bccdad107d1cf9866bf50875171b7de88b5837b2717b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -1165,24 +3519,1693 @@ window.COURSEWORK = {
             [
               11,
               "Language rules and meaning",
-              "b1u4"
+              "b1u3"
             ],
             [
               12,
               "Childhood emotions",
               "b2u2"
             ]
-          ],
-          "id": "dec-2023",
-          "session": "December 2023",
+          ]
+        },
+        {
+          "id": "dec-2022",
+          "session": "December 2022",
           "pages": 2,
           "duration": "2 hours",
           "maximumMarks": 50,
-          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-002.pdf"
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202022/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "1893957fd6bbc7269a83e3d721cdd1c5eb86e5f71f9d8d5b92894fc2781da3c1",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Issues in life-span development; significant facts about development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Characteristics and hazards of infancy",
+              "b1u3"
+            ],
+            [
+              3,
+              "Cognitive development in middle childhood",
+              "b2u2"
+            ],
+            [
+              4,
+              "Psychosocial changes in old age",
+              "b4u3"
+            ],
+            [
+              5,
+              "Stages of prenatal development",
+              "b1u2"
+            ],
+            [
+              6,
+              "Cognitive changes in old age",
+              "b4u2"
+            ],
+            [
+              7,
+              "Identity crisis; Marcia's identity statuses",
+              "b3u3"
+            ],
+            [
+              8,
+              "Levinson's seasons of life",
+              "b4u3"
+            ],
+            [
+              9,
+              "Psychosocial changes in middle adulthood",
+              "b4u3"
+            ],
+            [
+              10,
+              "Height and weight in the early school years",
+              "b2u1"
+            ],
+            [
+              11,
+              "Basic school skills",
+              "b2u3"
+            ],
+            [
+              12,
+              "Egocentrism in adolescence",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2021",
+          "session": "December 2021",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202021/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "89cb359d192a7621aec317cf5786d8c4a57a4681ab2872a117528307b1007aeb",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Information processing approach to cognitive development",
+              null
+            ],
+            [
+              2,
+              "Psychosocial changes in early adulthood",
+              "b4u3"
+            ],
+            [
+              3,
+              "Piaget's and Kohlberg's moral development compared",
+              "b2u2"
+            ],
+            [
+              4,
+              "Challenges and issues in the ageing process",
+              "b4u4"
+            ],
+            [
+              5,
+              "Marcia's identity and identity status",
+              "b3u3"
+            ],
+            [
+              6,
+              "Environmental influences in prenatal development",
+              "b1u2"
+            ],
+            [
+              7,
+              "Identifying and managing ADHD",
+              "b2u4"
+            ],
+            [
+              8,
+              "Concrete operational stage",
+              "b2u2"
+            ],
+            [
+              9,
+              "Stage and contextual theories compared",
+              "b4u3"
+            ],
+            [
+              10,
+              "High-risk behaviour in adolescence",
+              "b3u4"
+            ],
+            [
+              11,
+              "Value education",
+              "b2u3"
+            ],
+            [
+              12,
+              "Teaching strategies for children with intellectual disability",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2020",
+          "session": "December 2020",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202020/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "bc5659c7b28a82308c5528a2160466b190f957b1292b95e4cfe4dfbc5f130951",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Infancy: characteristics, cognitive and linguistic development",
+              "b1u3"
+            ],
+            [
+              2,
+              "Information processing approach to adolescent cognition",
+              "b3u2"
+            ],
+            [
+              3,
+              "Social development in the early school years",
+              "b2u2"
+            ],
+            [
+              4,
+              "Psychosocial changes in old age",
+              "b4u3"
+            ],
+            [
+              5,
+              "Life-span perspective and its issues",
+              "b1u1"
+            ],
+            [
+              6,
+              "Identity development in adolescence",
+              "b3u3"
+            ],
+            [
+              7,
+              "Motor development and physical disorders (6-11 years)",
+              "b2u1"
+            ],
+            [
+              8,
+              "Cognitive change in old age",
+              "b4u2"
+            ],
+            [
+              9,
+              "Characteristics of life-span development",
+              "b1u1"
+            ],
+            [
+              10,
+              "Period of the zygote",
+              "b1u2"
+            ],
+            [
+              11,
+              "Egocentrism in adolescence",
+              "b3u2"
+            ],
+            [
+              12,
+              "Decentralization (as printed)",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "jun-2020",
+          "session": "June 2020",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "dd2354ec452d80981412ddc67bc6f2d5aa6fd8c075bb58ca8886b0a11c1dcae6",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Early childhood: characteristics, physical and psychosocial development",
+              "b1u4"
+            ],
+            [
+              2,
+              "Adolescent cognition and Piaget's approach",
+              "b3u2"
+            ],
+            [
+              3,
+              "Stage theories and contextual approach in adulthood",
+              "b4u3"
+            ],
+            [
+              4,
+              "Piaget's and Kohlberg's moral development in the school years",
+              "b2u2"
+            ],
+            [
+              5,
+              "Growth and development and their areas",
+              "b1u1"
+            ],
+            [
+              6,
+              "Infancy: characteristics and adjustments",
+              "b1u3"
+            ],
+            [
+              7,
+              "Self-concept, self-esteem and negative self-concept",
+              "b3u3"
+            ],
+            [
+              8,
+              "Learning disability: causes and remedial programmes",
+              "b2u4"
+            ],
+            [
+              9,
+              "Ageing issues and challenges in late adulthood",
+              "b4u4"
+            ],
+            [
+              10,
+              "Longitudinal and cross-sectional methods",
+              "b1u1"
+            ],
+            [
+              11,
+              "Psychological hazards in early childhood",
+              "b1u4"
+            ],
+            [
+              12,
+              "Ego integrity versus despair",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2019",
+          "session": "December 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202019/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a2dd148dfcdb79cddbdf9372a71412af72e6b6f043ff42c05179e071457456d5",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics and periods of prenatal development",
+              "b1u2"
+            ],
+            [
+              2,
+              "Piaget on cognitive development in middle childhood",
+              "b2u2"
+            ],
+            [
+              3,
+              "Psychosocial changes in late adulthood",
+              "b4u3"
+            ],
+            [
+              4,
+              "Psychosocial development in infancy",
+              "b1u3"
+            ],
+            [
+              5,
+              "Growth and development and their areas",
+              "b1u1"
+            ],
+            [
+              6,
+              "Motor development in early childhood",
+              "b1u4"
+            ],
+            [
+              7,
+              "Identity and identity crisis in adolescence",
+              "b3u3"
+            ],
+            [
+              8,
+              "Theories of psychosocial change in early adulthood",
+              "b4u3"
+            ],
+            [
+              9,
+              "Ageing process in late adulthood",
+              "b4u4"
+            ],
+            [
+              10,
+              "Time-lag and longitudinal methods",
+              "b1u1"
+            ],
+            [
+              11,
+              "Maths skills as a basic school skill",
+              "b2u3"
+            ],
+            [
+              12,
+              "Growth spurt",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "jun-2019",
+          "session": "June 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202019/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "393eaed5a226496ca006cd473dc891f7d5b547210b45dedeacea8dd30e06a0b6",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Life-span development: stages and characteristics",
+              "b1u1"
+            ],
+            [
+              2,
+              "Physical, psychosocial and cognitive development in early childhood",
+              "b1u4"
+            ],
+            [
+              3,
+              "Learning disability: characteristics and remedial programmes",
+              "b2u4"
+            ],
+            [
+              4,
+              "Cognitive changes in adulthood",
+              "b4u2"
+            ],
+            [
+              5,
+              "Infancy: characteristics and adjustments",
+              "b1u3"
+            ],
+            [
+              6,
+              "Social cognition; Piaget on moral development",
+              "b2u2"
+            ],
+            [
+              7,
+              "Cognitive development in adolescence",
+              "b3u2"
+            ],
+            [
+              8,
+              "Levinson's theory of adult development",
+              "b4u3"
+            ],
+            [
+              9,
+              "Ageing issues and challenges in late adulthood",
+              "b4u4"
+            ],
+            [
+              10,
+              "Obstacles in studying life-span development",
+              "b1u1"
+            ],
+            [
+              11,
+              "Semantics and grammar",
+              "b1u3"
+            ],
+            [
+              12,
+              "Concept formation",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2018",
+          "session": "December 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202018/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "1a78c971fe2710c99c29d680e1ece6e7e15bbb81ab356d4362ea10474f53bf9a",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Methods and obstacles in studying life-span development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Psychosocial development in infancy",
+              "b1u3"
+            ],
+            [
+              3,
+              "Social development in childhood",
+              null
+            ],
+            [
+              4,
+              "Psychosocial changes and developmental tasks of middle adulthood",
+              "b4u3"
+            ],
+            [
+              5,
+              "Motor development in early childhood",
+              "b1u4"
+            ],
+            [
+              6,
+              "Role of the school in development",
+              "b2u3"
+            ],
+            [
+              7,
+              "Cognitive development in adolescence",
+              "b3u2"
+            ],
+            [
+              8,
+              "Adolescents acknowledging sexuality",
+              "b3u4"
+            ],
+            [
+              9,
+              "Concept of ageing; ageing issues in middle adulthood",
+              "b4u4"
+            ],
+            [
+              10,
+              "Rh incompatibility",
+              "b1u2"
+            ],
+            [
+              11,
+              "Concept formation",
+              "b2u2"
+            ],
+            [
+              12,
+              "Gifted and talented children",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2018",
+          "session": "June 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202018/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "5d9825f2732ffa57c5660345939583083745850d51a2410e5e78daf1d9f9b591",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Concept of development; areas of growth and development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Piaget on cognitive development in middle childhood",
+              "b2u2"
+            ],
+            [
+              3,
+              "Challenges of adolescence",
+              "b3u4"
+            ],
+            [
+              4,
+              "Erikson and Levinson on early adulthood",
+              "b4u3"
+            ],
+            [
+              5,
+              "Environmental influences in prenatal development",
+              "b1u2"
+            ],
+            [
+              6,
+              "Linguistic development in infancy",
+              "b1u3"
+            ],
+            [
+              7,
+              "Disorders of physical development (6-11 years)",
+              "b2u1"
+            ],
+            [
+              8,
+              "Identity development and crisis in adolescence",
+              "b3u3"
+            ],
+            [
+              9,
+              "Concept of ageing; ageing issues in early adulthood",
+              "b4u4"
+            ],
+            [
+              10,
+              "Period of the foetus",
+              "b1u2"
+            ],
+            [
+              11,
+              "Educational excursion",
+              "b2u3"
+            ],
+            [
+              12,
+              "Remedial programmes for learning disability",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2017",
+          "session": "December 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202017/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "78607ca5aec7f43f864f719ca98fbe758313cfaad1dd18835cba2f94d4f2dfb9",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics and hazards of early childhood",
+              "b1u4"
+            ],
+            [
+              2,
+              "Social development in early childhood",
+              "b1u4"
+            ],
+            [
+              3,
+              "Sexuality and high-risk behaviour in adolescence",
+              "b3u4"
+            ],
+            [
+              4,
+              "Cognitive changes in middle adulthood",
+              "b4u2"
+            ],
+            [
+              5,
+              "Growth and development",
+              "b1u1"
+            ],
+            [
+              6,
+              "Cognitive development in infancy",
+              "b1u3"
+            ],
+            [
+              7,
+              "The 3 Rs in elementary education",
+              "b2u3"
+            ],
+            [
+              8,
+              "Marcia's concept of self",
+              "b3u3"
+            ],
+            [
+              9,
+              "Family life cycle in adulthood",
+              "b4u3"
+            ],
+            [
+              10,
+              "Sequential and time-lag methods",
+              "b1u1"
+            ],
+            [
+              11,
+              "Environmental influences in the prenatal period",
+              "b1u2"
+            ],
+            [
+              12,
+              "Gifted and talented children",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2017",
+          "session": "June 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "b0d8721faa569c8511f5868a5d967ee78c563393c2a6c8c806eb4a760f76adf7",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics and stages of prenatal development",
+              "b1u2"
+            ],
+            [
+              2,
+              "Basic school skills (6-11 years)",
+              "b2u3"
+            ],
+            [
+              3,
+              "Self-concept, self-esteem and negative self-concept",
+              "b3u3"
+            ],
+            [
+              4,
+              "Cognitive changes in early and middle adulthood",
+              "b4u2"
+            ],
+            [
+              5,
+              "Four components of language development",
+              "b1u3"
+            ],
+            [
+              6,
+              "Emotional development in the early school years",
+              "b2u2"
+            ],
+            [
+              7,
+              "Value education and its importance",
+              "b2u3"
+            ],
+            [
+              8,
+              "Cognitive development in adolescence",
+              "b3u2"
+            ],
+            [
+              9,
+              "Attachment and romantic relationships in adulthood",
+              "b4u3"
+            ],
+            [
+              10,
+              "Obstacles in studying life-span development",
+              "b1u1"
+            ],
+            [
+              11,
+              "Kohlberg's theory of moral development",
+              "b2u2"
+            ],
+            [
+              12,
+              "Puberty",
+              "b3u1"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2016",
+          "session": "December 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202016/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "51fcd6342c5be170b49f52095d99fec7fbe9da040665fbe313d0125eab3aab60",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Psychosocial changes in old age",
+              "b4u3"
+            ],
+            [
+              2,
+              "Characteristics and hazards of infancy",
+              "b1u3"
+            ],
+            [
+              3,
+              "Concept formation and language development in the early school years",
+              "b2u2"
+            ],
+            [
+              4,
+              "Identity and identity crisis in adolescence",
+              "b3u3"
+            ],
+            [
+              5,
+              "Generativity versus stagnation; tasks of middle adulthood",
+              "b4u3"
+            ],
+            [
+              6,
+              "Disorders of physical development (6-11 years)",
+              "b2u1"
+            ],
+            [
+              7,
+              "Value education and educational excursions",
+              "b2u3"
+            ],
+            [
+              8,
+              "School performance and adolescent cognition",
+              "b3u2"
+            ],
+            [
+              9,
+              "Kohlberg's theory of moral development",
+              "b2u2"
+            ],
+            [
+              10,
+              "Fluid intelligence",
+              "b4u2"
+            ],
+            [
+              11,
+              "Dreams and mentors",
+              "b4u3"
+            ],
+            [
+              12,
+              "Cerebral palsy",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2016",
+          "session": "June 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202016/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e827f2692a27d8eead2f6c05519d893f80329252198719ff613442d0225a5f3f",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Stage theory and contextual approach in adulthood",
+              "b4u3"
+            ],
+            [
+              2,
+              "Piaget's and Kohlberg's moral development in the school years",
+              "b2u2"
+            ],
+            [
+              3,
+              "Hazards of early childhood; Erikson's stage for this period",
+              "b1u4"
+            ],
+            [
+              4,
+              "Emotional development in the early school years",
+              "b2u2"
+            ],
+            [
+              5,
+              "Family life cycle in adulthood",
+              "b4u3"
+            ],
+            [
+              6,
+              "Learning disability and remedial programmes",
+              "b2u4"
+            ],
+            [
+              7,
+              "Components of language development",
+              "b1u3"
+            ],
+            [
+              8,
+              "Marcia's identity statuses",
+              "b3u3"
+            ],
+            [
+              9,
+              "Periods of prenatal development",
+              "b1u2"
+            ],
+            [
+              10,
+              "Crystallised intelligence",
+              "b4u2"
+            ],
+            [
+              11,
+              "Longitudinal and cross-sectional methods",
+              "b1u1"
+            ],
+            [
+              12,
+              "Early adolescence",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "dec-2015",
+          "session": "December 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202015/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "8e2cf8d38db85950b4229602b0c414b2f3dcb6d109ce4c6bbe1df329c8603f62",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics and hazards of early childhood",
+              "b1u4"
+            ],
+            [
+              2,
+              "Piaget on cognitive development in middle childhood",
+              "b2u2"
+            ],
+            [
+              3,
+              "Identity crisis in adolescence and its resolution",
+              "b3u3"
+            ],
+            [
+              4,
+              "Cognitive changes in middle adulthood",
+              "b4u2"
+            ],
+            [
+              5,
+              "Prenatal characteristics; environmental influences",
+              "b1u2"
+            ],
+            [
+              6,
+              "Stage and contextual theories of adult development",
+              "b4u3"
+            ],
+            [
+              7,
+              "Family life cycle in adulthood",
+              "b4u3"
+            ],
+            [
+              8,
+              "Coping with loss of normalcy in adolescence",
+              "b3u4"
+            ],
+            [
+              9,
+              "Piaget's and Kohlberg's moral development compared",
+              "b2u2"
+            ],
+            [
+              10,
+              "Longitudinal and cross-sectional study",
+              "b1u1"
+            ],
+            [
+              11,
+              "Cognitive development in infancy",
+              "b1u3"
+            ],
+            [
+              12,
+              "Characteristics of adolescence",
+              null
+            ]
+          ]
+        },
+        {
+          "id": "jun-2015",
+          "session": "June 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202015/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "92bdf51bbf60fc8bfc6a5905de63ac837a749103bf8528b9e7146ee6797d707c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Psychosocial development in infancy",
+              "b1u3"
+            ],
+            [
+              2,
+              "Motor development in middle childhood",
+              "b2u1"
+            ],
+            [
+              3,
+              "Information processing approach to adolescent cognition",
+              "b3u2"
+            ],
+            [
+              4,
+              "Challenges of adolescence",
+              "b3u4"
+            ],
+            [
+              5,
+              "Peer group and social development in the school years",
+              "b2u2"
+            ],
+            [
+              6,
+              "Cognitive changes in middle adulthood",
+              "b4u2"
+            ],
+            [
+              7,
+              "Psychosocial changes in early adulthood (Levinson)",
+              "b4u3"
+            ],
+            [
+              8,
+              "Psychosocial changes in old age",
+              "b4u3"
+            ],
+            [
+              9,
+              "Emotional patterns in the early school years",
+              "b2u2"
+            ],
+            [
+              10,
+              "Obstacles in studying life-span development",
+              "b1u1"
+            ],
+            [
+              11,
+              "Phonology and semantics",
+              "b1u3"
+            ],
+            [
+              12,
+              "Gifted and talented children",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2014",
+          "session": "December 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202014/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "34c521b37a9c3321d85eda0c32224bfe0b9c8c274783a33c0ae8730055f811f6",
+          "instructions": "Attempt five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Concept of human development; obstacles in studying life-span development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Short notes: stages of prenatal development; behavioural disorders in the early school years",
+              null
+            ],
+            [
+              3,
+              "Physical and cognitive development in early childhood",
+              "b1u4"
+            ],
+            [
+              4,
+              "Piaget on cognitive development in middle childhood",
+              "b2u2"
+            ],
+            [
+              5,
+              "Social development and the child's personality",
+              null
+            ],
+            [
+              6,
+              "Self-identity and identity crisis in adolescence",
+              "b3u3"
+            ],
+            [
+              7,
+              "Mental retardation: identification and remedial programme",
+              "b2u4"
+            ],
+            [
+              8,
+              "Short notes: cognitive development in adolescence; cognitive changes in old age",
+              null
+            ],
+            [
+              9,
+              "Psychosocial changes in middle adulthood",
+              "b4u3"
+            ],
+            [
+              10,
+              "Ageing process and gender differences",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2014",
+          "session": "June 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202014/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "4562570d191f929f9fca0c215a583f5004d5022cd5a2bca5f638bb4adc16d723",
+          "instructions": "Attempt any five questions. All questions carry equal marks. Answer each question in not more than 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Concept of human development; growth and development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Infancy; Erikson's psychosocial stage in infancy",
+              "b1u3"
+            ],
+            [
+              3,
+              "Early childhood; psychological and physical hazards",
+              "b1u4"
+            ],
+            [
+              4,
+              "Short notes: developmental milestones in the early school years; Piagetian conservation tasks",
+              null
+            ],
+            [
+              5,
+              "Adolescent cognition and school performance",
+              "b3u2"
+            ],
+            [
+              6,
+              "Psychosocial development in adolescence",
+              null
+            ],
+            [
+              7,
+              "ADHD and remedial measures",
+              "b2u4"
+            ],
+            [
+              8,
+              "Ageing issues and challenges of middle adulthood",
+              "b4u4"
+            ],
+            [
+              9,
+              "Psychosocial changes in late adulthood",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short notes: Marcia's identity statuses; negative self-concept in adolescence",
+              "b3u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2013",
+          "session": "June 2013",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202013/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "c1b43cf238ccd566a46c473b77add775fce2b6d11e9a0e072fc7b3b3d086e113",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in around 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics of life-span development; obstacles in studying it",
+              "b1u1"
+            ],
+            [
+              2,
+              "Early childhood and its characteristics",
+              "b1u4"
+            ],
+            [
+              3,
+              "Stages of prenatal development; genetic influences",
+              "b1u2"
+            ],
+            [
+              4,
+              "Piaget on cognitive development in the school years",
+              "b2u2"
+            ],
+            [
+              5,
+              "Mental retardation: remedial teaching strategies",
+              "b2u4"
+            ],
+            [
+              6,
+              "Marcia's concept of self; resolving identity crisis",
+              "b3u3"
+            ],
+            [
+              7,
+              "Challenges of adolescence",
+              "b3u4"
+            ],
+            [
+              8,
+              "Adulthood and ageing; challenges of late adulthood",
+              "b4u4"
+            ],
+            [
+              9,
+              "Physical changes and developmental tasks of middle adulthood",
+              null
+            ],
+            [
+              10,
+              "Short notes: Erikson's psychosocial theory; Kohlberg's moral development",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2012",
+          "session": "December 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202012/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "bb0f22ee7e64d8744c38848dadb7a369e678050a9f26f8f2434da0bcadb64e0c",
+          "instructions": "Attempt five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Life-span development: special techniques and obstacles",
+              "b1u1"
+            ],
+            [
+              2,
+              "Characteristics and psychosocial development of infancy",
+              "b1u3"
+            ],
+            [
+              3,
+              "Piaget's approach to adolescent cognition",
+              "b3u2"
+            ],
+            [
+              4,
+              "Social development in adolescence",
+              "b3u3"
+            ],
+            [
+              5,
+              "Issues and challenges faced by adolescents",
+              "b3u4"
+            ],
+            [
+              6,
+              "Cognitive changes in early adulthood",
+              "b4u2"
+            ],
+            [
+              7,
+              "Psychosocial changes in middle adulthood",
+              "b4u3"
+            ],
+            [
+              8,
+              "The ageing process",
+              "b4u4"
+            ],
+            [
+              9,
+              "Ageing issues and challenges in late adulthood",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short notes: motor development (6-11 years); identifying and supporting children with mental retardation",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2012",
+          "session": "June 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202012/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a0bc57f3f634c84cd038bc464c9b864a7166180f4e3f5fcd4ebe9a74c5c3a10f",
+          "instructions": "Attempt five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Life-span development; significant facts about development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Prenatal characteristics; environmental influences on the foetus",
+              "b1u2"
+            ],
+            [
+              3,
+              "Infancy; four components of language development",
+              "b1u3"
+            ],
+            [
+              4,
+              "Learning disability: identification and remedial programme",
+              "b2u4"
+            ],
+            [
+              5,
+              "Information processing approach to adolescent cognition",
+              "b3u2"
+            ],
+            [
+              6,
+              "Challenges of adolescence",
+              "b3u4"
+            ],
+            [
+              7,
+              "Stage and contextual theories of adult development",
+              "b4u3"
+            ],
+            [
+              8,
+              "Old age and cognitive development",
+              "b4u2"
+            ],
+            [
+              9,
+              "Psychosocial changes in old age",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short notes: Kohlberg's moral development; gifted children",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2011",
+          "session": "December 2011",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Papers%20December%202011/SOSS/MAPC/MPC-002.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "02fc4649e963cacd6cc00078f13e98e154fcc8b8cd92b4058274aeb70f89e565",
+          "instructions": "Attempt five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Major issues and research methods in life-span development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Characteristics and psychosocial development of infancy",
+              "b1u3"
+            ],
+            [
+              3,
+              "Cognitive development in the early school years",
+              "b2u2"
+            ],
+            [
+              4,
+              "Learning disability: identification and remedial programme",
+              "b2u4"
+            ],
+            [
+              5,
+              "Challenges of adolescence",
+              "b3u4"
+            ],
+            [
+              6,
+              "Identity, self-concept and self-esteem in adolescence",
+              "b3u3"
+            ],
+            [
+              7,
+              "Developmental tasks of middle adulthood",
+              "b4u3"
+            ],
+            [
+              8,
+              "Cognitive changes in adulthood",
+              "b4u2"
+            ],
+            [
+              9,
+              "Issues and challenges of old age",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short notes (any two): retirement and leisure; Kohlberg's moral development; adolescent egocentrism",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
         }
       ],
       "existingFlashcards": "MPC%20002%20-%20Life%20Span%20Psychology/Flashcards%20%26%20Notes/MPC002_Flashcards.html",
-      "existingThemes": "MPC%20002%20-%20Life%20Span%20Psychology/Flashcards%20%26%20Notes/MPC002_Themes_and_Timeline.html"
+      "existingThemes": "MPC%20002%20-%20Life%20Span%20Psychology/Flashcards%20%26%20Notes/MPC002_Themes_and_Timeline.html",
+      "existingAnalysis": "MPC%20002%20-%20Life%20Span%20Psychology/MPC002_PYQ_Analysis.html"
     },
     {
       "code": "MPC-003",
