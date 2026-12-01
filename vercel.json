@@ -36,32 +36,32 @@
   ],
   "redirects": [
     {
-      "source": "/MPCE 031 - Organisational Behaviour/Blocks \\(PDFs\\)/Block-4.pdf",
+      "source": "/:path(.*031.*)/Block-4.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-031/block-4.pdf",
       "permanent": true
     },
     {
-      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-1.pdf",
+      "source": "/:path(.*046.*)/Block-1.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-1.pdf",
       "permanent": true
     },
     {
-      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-2.pdf",
+      "source": "/:path(.*046.*)/Block-2.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-2.pdf",
       "permanent": true
     },
     {
-      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-3.pdf",
+      "source": "/:path(.*046.*)/Block-3.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-3.pdf",
       "permanent": true
     },
     {
-      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-4.pdf",
+      "source": "/:path(.*046.*)/Block-4.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-4.pdf",
       "permanent": true
     },
     {
-      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-5.pdf",
+      "source": "/:path(.*046.*)/Block-5.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-5.pdf",
       "permanent": true
     }
