@@ -136,22 +136,21 @@
     });
   }
 
-  // Homepage: inline optional form + profile bar. Never hides the library.
+  // Homepage: profile bar for signed-in users only. Never hides the library.
   function bindHomepageMarkup() {
     const shell = document.querySelector('#auth-shell');
     const bar = document.querySelector('#app-profile-bar');
     if (!shell && !bar) return;
-    let mountedSignedOut = false;
     const render = () => {
       if (currentUser) {
-        mountedSignedOut = false;
         if (shell) shell.hidden = true;
         if (bar) { bar.hidden = false; renderSignedIn(bar); }
       } else {
         if (bar) bar.hidden = true;
         if (shell) {
-          shell.hidden = !hasClient() && ready;
-          if (!mountedSignedOut) { mountForm(shell, { mode: shell.dataset.authMode || 'signin' }); mountedSignedOut = true; }
+          // No inline login form on the homepage (main 4815dc3); the header
+          // account button opens the optional sign-in dialog instead.
+          shell.hidden = true;
         }
       }
     };
