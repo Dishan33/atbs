@@ -1,0 +1,382 @@
+# Original planning prompts, grouped by course/session; each row is topic | prescribed units | planning prompt.
+# Order follows sections A (3), B (5), C (10). Printed numbering is handled by the generator.
+[MPC-001 2026-27]
+Atkinson–Shiffrin memory model|b1u4|Draw the three stores and control processes; explain transfer, rehearsal and retrieval, then consider evidence and limitations.
+Cognitive psychology: history and domains|b1u1|Build a short historical sequence, then organise the main domains with one research example for each.
+Problem-solving strategies|b4u2|Compare algorithms, heuristics and means–end analysis using one problem; explain when each helps and where it can fail.
+Bodily-kinesthetic and existential intelligence|b2u2|Define both proposed capacities, illustrate each and distinguish Gardner's established categories from the status of existential intelligence.
+Cellular bases of learning and memory|b1u3|Connect neuronal communication, synaptic change and memory formation; distinguish cellular mechanisms from whole-brain descriptions.
+Guilford's model|b2u2|Organise the model by operations, contents and products; give examples and explain how the dimensions combine.
+Chomsky and language innateness|b3u1|Explain the proposed innate contribution, its evidence and limitations; distinguish language capacity from learning a particular language.
+Gestalt and Newell approaches|b4u3|Compare restructuring and insight with problem spaces and search; apply both accounts to the same problem.
+Primary and secondary memory|b1u4|Define each store and contrast duration or accessibility; keep the historical terminology clear.
+Hippocampus and memory|b1u3|State its role in forming or consolidating particular memories without claiming that all memories are stored there.
+Bloom's cognitive taxonomy|b1u2|Identify the version used in the unit and summarise its ordered categories with consistent terminology.
+Information-processing principles|b1u2|Select the central processing assumptions and connect them in a concise description of learning.
+Well-defined and ill-defined problems|b4u1|Contrast clarity of goals, rules and solutions; add a compact example of each.
+Aphasia|b3u4|Define acquired language impairment and distinguish it from a general intelligence deficit.
+Multilingualism: structure|b3u3|Use the unit's account to describe how multiple languages are organised; avoid equating multilingualism with translation alone.
+Intelligence quotient|b2u3|Distinguish historical ratio IQ from modern age-normed scores; state what the score represents.
+Functional fixedness|b4u4|Define the restriction imposed by an object's familiar use and give one brief alternative-use example.
+Intellectual blocks|b4u4|Describe a thinking barrier and show how it can obstruct a solution; distinguish it from an emotional block.
+[MPC-001 2025-26]
+Information processing, learning and memory|b1u2,b1u4|Connect attention, encoding, storage and retrieval; compare relevant models and show how they explain a learning task.
+Creativity and its theories|b2u4|Define creativity, outline its stages, then compare investment and confluence accounts with an example and limitation.
+Sternberg's triarchic theory|b2u2|Organise the three components, show their relationship and apply them to a real-world problem before evaluating the theory.
+Levels of processing|b1u4|Contrast shallow and deep processing using a memory task; discuss elaboration and a limitation of the account.
+Key issues in cognitive psychology|b1u1|Select the unit's central debates and explain the competing positions rather than listing topic names.
+Cognitive research goals and methods|b1u1|Separate research aims from methods; connect each method to the kind of claim it can support.
+Second-language acquisition|b3u1,b3u3|Explain relevant learning processes and influences; distinguish acquiring another language from first-language development.
+Perceptual, emotional and intellectual blocks|b4u4|Define each barrier and use a different problem-solving example to demonstrate its effect.
+Cognitive neuroscience|b1u1,b1u3|Connect mental processes with brain evidence and name a suitable method without treating association as proof of causation.
+Creativity and intelligence|b2u4|Explain how the constructs relate while preserving the distinction between originality and conventional test performance.
+Vernon's hierarchy|b2u3|Describe the hierarchy from general ability to group and specific factors in the prescribed account.
+Apraxia of speech|b3u4|Define the speech-planning difficulty and distinguish it from a language-comprehension problem.
+Functions of language|b3u2|Name the functions described in the unit and illustrate one within the short word allowance.
+Limitations of Chomsky's theory|b3u1|Select a specific criticism concerning evidence or learning context; explain it rather than just rejecting innateness.
+Means–end analysis|b4u2|Describe comparing the present state with the goal and setting a subgoal to reduce the difference.
+Types of problems|b4u1|State the classification used in the unit and contrast its categories with brief examples.
+Newell's approach|b4u3|Explain problem space, states and operators as a connected account of searching for a solution.
+Dyslexia|b3u4|Define the reading difficulty and avoid explaining it as low intelligence or lack of effort.
+[MPC-002 2026-27]
+Adolescent periods and cognitive development|b3u1,b3u2|Outline the periods, then explain changes in reasoning with examples and qualifications about individual differences.
+Children's social development and peers|b2u2|Explain developing social competence and the roles of peer relationships; include both supportive and difficult experiences.
+Lifespan development|b1u1|Define development and explain its major lifespan characteristics, using examples across more than one age period.
+Stage accounts of development|b4u3|Explain what makes an account stage-based; outline prescribed stages and evaluate continuity and contextual variation.
+Middle-adulthood cognition|b4u2|Separate cognitive abilities that may change differently; consider expertise, experience and individual variation.
+Levinson's seasons of life|b4u3|Outline life structure, transitions and periods in the theory, then acknowledge limits to universal application.
+School-age muscular coordination|b2u1|Connect physical maturation, practice and motor skills; distinguish fine and gross coordination with school examples.
+Learning disabilities and support|b2u4|Define the difficulty, outline identification and educational support, and distinguish it from low motivation or global intellectual impairment.
+Integrity and despair|b4u3|Explain the psychosocial tension in later-life reflection and avoid presenting either outcome as inevitable.
+Longitudinal and cross-sectional designs|b1u1|Contrast following the same people over time with comparing age groups at one time.
+Kübler-Ross on dying|b4u4|Name the proposed responses while noting that experiences need not follow a fixed universal sequence.
+Growth and development|b1u1|Distinguish quantitative growth from broader developmental change and include one clear example.
+Decentration|b2u2|Explain considering multiple aspects of a situation and illustrate it with a childhood reasoning task.
+Children's emotional expression|b2u2|Connect increasing emotional understanding with changes in expression and social expectations.
+Value education|b2u3|State its educational purpose and illustrate a classroom practice that encourages reflection rather than rote agreement.
+Teaching learners with intellectual disability|b2u4|Select practical teaching supports such as task breakdown and repeated practice, adapting them to individual needs.
+Infancy: defining features|b1u3|Choose the main developmental characteristics and keep the age scope consistent with the unit.
+The zygote period|b1u2|Locate this prenatal period and summarise its key events without merging it with embryonic development.
+[MPC-002 2025-26]
+Prenatal development and environmental influences|b1u2|Organise prenatal periods, then discuss environmental influences in relation to timing, exposure and developmental outcomes.
+Adolescent self-concept and self-esteem|b3u3|Distinguish self-description from self-evaluation; explain developmental influences with examples and individual differences.
+Cognition in later adulthood|b4u2|Discuss different cognitive abilities separately, including retained strengths and influences on change.
+School skills in middle childhood|b2u3|Outline the main academic skills and connect their acquisition with instruction, practice and developmental readiness.
+Piaget's theory|b2u2,b3u2|Connect stages with mechanisms of change, illustrate a reasoning task and identify a limitation.
+Identity crisis in adolescence|b3u3|Explain exploration and commitment in context; distinguish a developmental challenge from a clinical diagnosis.
+Stage theories and contextual approaches|b1u1,b4u3|Compare assumptions about sequence, continuity and environment; use the same developmental example for both perspectives.
+Lifespan development: characteristics|b1u1|Define the field and explain its central characteristics with examples across age periods.
+Reminiscence and life review|b4u4|Distinguish recalling past experiences from a more evaluative review of one's life.
+Longitudinal and cross-sectional research|b1u1|Contrast the designs and identify one age, cohort or repeated-measurement issue.
+Identifying intellectual disability|b2u4|Mention intellectual and adaptive functioning and appropriate assessment; do not use a single classroom behaviour as diagnosis.
+Preconventional moral reasoning|b2u2|Explain reasoning based on consequences or exchange, using an example rather than merely naming the stages.
+Gifted and talented learners|b2u4|Define the educational category and acknowledge that strengths and support needs can differ across domains.
+Intimacy and isolation|b4u3|Explain forming close relationships within Erikson's framework without equating intimacy only with marriage.
+Psychological hazards in infancy|b1u3|Identify the unit's relevant risks and explain one developmental implication without treating risk as certainty.
+Semantics and grammar|b1u3|Contrast word or sentence meaning with rules for combining language; illustrate the difference.
+Middle-adulthood developmental tasks|b4u3|Select four tasks from the prescribed account and state their developmental significance concisely.
+Psychological wellbeing in later life|b4u4|Connect wellbeing with meaningful activity, relationships or adaptation while avoiding a single universal ageing experience.
+[MPC-003 2026-27]
+Personality and biological determinants|b1u1|Define personality, organise biological influences and explain their interaction with experience rather than biological inevitability.
+Rorschach administration|b1u3,b4u2|Outline the academic administration sequence, recording and inquiry; discuss standardisation without reproducing restricted test materials.
+Neurophysiology of traits and types|b3u3|Connect the proposed biological mechanisms with trait dimensions and distinguish theoretical claims from established evidence.
+Freud's account of personality|b2u1|Link structure, conflict and development; include an example and a concise limitation of the account.
+Aims and methods of assessment|b1u3,b4u1|Separate why assessment is undertaken from how it is performed; match methods to an assessment purpose.
+Allport's approach|b3u1|Explain dispositions and trait levels with examples, preserving the emphasis on the individual.
+Behavioural assessment|b4u3|Describe observable targets, context and recording; explain how observations support a functional account.
+Scientific criteria for assessment|b4u1|Explain reliability, validity, standardisation and norms as distinct criteria; relate each to interpretation.
+Aptitudes|b1u2|Define aptitude in relation to potential for learning and distinguish it from current achievement.
+NEO Personality Inventory|b3u4,b4u4|Identify its trait framework and assessment purpose without reproducing items or claiming a diagnosis.
+Limits of personality inventories|b4u2|Select key limitations such as response bias or context and explain their effect on interpretation.
+Ayurvedic body-type accounts|b3u3|Summarise the historical typology as presented in the unit; avoid presenting it as a validated medical diagnosis.
+Senior Apperception Test|b4u4|State its intended population and projective approach without reproducing protected stimuli.
+Holtzman Inkblot Technique|b4u4|Identify its format and an intended standardisation feature; keep claims about validity qualified.
+Growth needs|b2u4|Define growth-oriented needs and contrast them with deficiency needs within Maslow's framework.
+Reciprocal determinism|b2u2|Show the mutual influence of person, behaviour and environment through one compact example.
+Behaviour modification principles|b2u3|Select core learning principles and distinguish reinforcement from punishment by their effects on behaviour.
+Antisocial personality disorder|b1u4|Give an academic description of the enduring pattern; do not label a person from a single behaviour.
+[MPC-003 2025-26]
+Inkblot methods: reliability and validity|b1u3,b4u4|Describe the approaches, then evaluate reliability and validity separately using the prescribed discussion and appropriate qualifications.
+Allport's dispositional theory|b3u1|Organise trait levels and personal dispositions, explain the individual's coherence and evaluate the account with examples.
+Bandura's social-cognitive theory|b2u2|Connect observational learning, self-efficacy and reciprocal influence; illustrate their interaction in one situation.
+Five-factor model|b3u4|Explain each broad dimension with examples and distinguish dimensions from fixed personality categories.
+Case-study assessment|b4u3|Outline information gathering and synthesis, then weigh depth against generalisability and interpretive bias.
+Faking in self-reports|b4u2|Explain response distortion and approaches to detecting or reducing it; do not promise complete prevention.
+Horney's personality theory|b2u1|Connect basic anxiety with interpersonal strategies and describe the role of social relationships.
+Evaluating Maslow|b2u4|Explain the hierarchy before evaluating evidence, cultural scope and whether needs must follow a rigid order.
+Children's Apperception Test|b4u4|State the intended population and broad assessment method without reproducing protected materials.
+Behavioural assessment: strengths and limits|b4u3|Pair one advantage with one limitation and relate both to observing behaviour in context.
+Ayurvedic body types|b3u3|Describe the unit's historical classification without turning it into current clinical advice.
+The PEN model|b3u3|Name and distinguish its three dimensions; avoid confusing a dimension's label with a clinical diagnosis.
+Anal and phallic stages|b2u1|Locate the stages in Freud's theory and contrast their proposed developmental focus.
+Purposes of assessment|b4u1|Identify how assessment informs understanding or decisions and why the purpose determines method choice.
+Real and ideal self|b2u4|Contrast perceived current self with desired self and connect their relationship to congruence.
+Nature and nurture|b1u4|Explain interacting biological and environmental influences rather than treating them as exclusive alternatives.
+Classifying projective techniques|b4u2,b4u4|Use the unit's categories and give a brief example of the response each elicits.
+Ability, temperament and dynamic traits|b3u2|Distinguish effectiveness, characteristic style and motivational direction within Cattell's account.
+[MPC-004 2026-27]
+Areas of social influence|b2u1|Organise conformity, compliance and obedience; compare mechanisms, evidence and contextual influences using distinct examples.
+Helping behaviour: theories and influences|b2u2|Compare explanatory theories, then organise personal and situational influences; use examples without assuming a single motive.
+Interpersonal attraction|b2u3|Explain the main determinants and relevant evidence; distinguish initial attraction from maintaining a relationship.
+Attribution errors|b1u2|Define each selected error and illustrate it; distinguish a bias in explanation from an accurate situational inference.
+Observation as a research method|b1u3|Compare observation settings and recording approaches, then consider observer effects, ethics and limits to causal inference.
+Nature of attitudes|b3u1|Define attitudes, explain their components and discuss how evaluative tendencies relate imperfectly to behaviour.
+Reducing prejudice and discrimination|b3u3|Separate attitudes from actions; explain intervention conditions and why contact alone may not be sufficient.
+Types of groups|b4u1|Use the prescribed classifications and compare categories through concrete examples rather than isolated labels.
+Scope of social psychology|b1u1|State what the field studies and connect individual behaviour with social influence.
+Conformity|b2u1|Define adjustment to group influence and distinguish it from following a direct order.
+Factors affecting obedience|b2u1|Identify contextual factors and explain one mechanism influencing compliance with authority.
+Social identity theory|b4u3|Connect group membership, categorisation and self-concept without claiming that bias is inevitable.
+Social isolation|b2u3|Describe limited social contact and distinguish it from the subjective feeling of loneliness.
+General aggression model|b2u4|Connect inputs, internal states and appraisal to behavioural outcomes in the model.
+Stereotype characteristics|b3u1|Describe generalised group beliefs and explain how simplification can obscure individual differences.
+Group dynamics|b4u2|Define interacting processes within groups and name a relevant process such as roles or cohesion.
+Competition|b4u4|State its defining goal relationship and distinguish it from hostility or destructive conflict.
+Social contact|b4u4|Define contact as a basis for social interaction and distinguish its forms using the unit's examples.
+[MPC-004 2025-26]
+Attribution and education|b1u2|Explain attribution models, apply them to educational success or failure and consider consequences of biased explanations.
+Research on social influence|b2u1,b1u4|Organise the research described in the prescribed units by question, method and finding; date evidence rather than calling it current automatically.
+Factors affecting helping|b2u2|Group individual and situational influences, explain mechanisms and use contrasting examples of helping decisions.
+Areas of social influence|b2u1|Compare conformity, compliance and obedience through their sources of pressure and characteristic processes.
+Physical-attractiveness stereotypes|b2u3|Explain the stereotype, discuss relevant research and distinguish perceived characteristics from demonstrated abilities.
+Aggression: nature and types|b2u4|Define aggression using intention and harm, then compare prescribed types with examples.
+Causes of aggression|b2u4|Organise biological, learning and situational explanations; discuss interaction rather than a single inevitable cause.
+Attitude formation|b3u2|Explain learning, experience and social influences with examples that distinguish acquisition from later change.
+Forms of obedience|b2u1|Use the unit's distinctions and link each form to the relevant authority relationship.
+Social identity|b4u3|Define the part of self-concept associated with group membership and give a brief example.
+Reciprocity of liking|b2u3|Explain how perceived liking can influence attraction while avoiding a claim of guaranteed mutual affection.
+Self-esteem|b2u3|Define self-evaluation and relate it to interpersonal experience without equating it with superiority.
+Types of prejudice|b3u3|Use the prescribed classification and distinguish prejudicial evaluation from discriminatory action.
+Forms of social conflict|b3u4|Classify the forms discussed in the unit and illustrate one social disagreement.
+Group characteristics|b4u1|Identify features such as interaction, shared goals and interdependence; distinguish a group from a mere collection.
+Group dynamics and social integration|b4u2|Explain how group processes can support or obstruct members' inclusion and coordination.
+Crowd behaviour|b4u3|Describe behaviour in a crowd and avoid assuming every crowd is irrational or violent.
+Types of cooperation|b4u4|State the prescribed categories and illustrate how people coordinate towards compatible goals.
+[MPC-005 2026-27]
+Single-factor research designs|b3u1|Define a single factor, compare the main designs and illustrate conditions, allocation and control with a research example.
+Grounded theory: purpose and process|b4u2|Connect its goals and perspectives with iterative sampling, coding and theory development; explain practical implications.
+Research process in psychology|b1u1|Trace a research question through design, evidence, analysis and reporting; explain how each stage supports credible knowledge.
+Types of qualitative research|b4u1|Compare the aims, data and procedures of selected approaches rather than treating qualitative research as one method.
+Critical discourse analysis|b4u3|Explain the relationship between language and power, outline an analytic approach and consider interpretation and reflexivity.
+Qualitative data analysis|b4u4|Outline preparation, coding, categorisation and interpretation; include checks that connect claims to evidence.
+Ex post facto research|b2u2|Explain studying existing differences and the absence of manipulation; identify the resulting limits on causal conclusions.
+Experimental and field research|b2u3|Explain experimental control, then compare laboratory and field settings; recognise that a field experiment is an experiment.
+Why qualitative research matters|b4u1|Connect the approach with meaning, context or lived experience and state a fitting research question.
+Discourse-analysis assumptions|b4u3|Identify assumptions about language and context and explain their analytic significance.
+Functions of a research design|b1u1,b3u1|Explain how a design connects the question to evidence and addresses alternative explanations.
+Advantages of factorial designs|b3u2|Explain studying multiple factors and interactions within one design, using a compact example.
+Hypothesis-testing errors|b1u4|Distinguish rejecting a true null hypothesis from failing to reject a false one.
+Precautions in instrument design|b1u2|Select safeguards concerning clarity, relevance, bias or piloting and connect them to measurement quality.
+Post hoc fallacy|b2u2|Explain why temporal order alone cannot establish causation and give a short example.
+Split-half reliability|b1u2|Describe comparing item halves and the need to account for test length when estimating full-test reliability.
+Advantages of correlational research|b3u4|State what associations can reveal and retain the boundary between correlation and causation.
+Extraneous and confounding variables|b1u3|Distinguish an additional influence from one that varies systematically with the explanatory variable.
+[MPC-005 2025-26]
+Case-study research|b2u4|Organise its nature, types and stages; explain quality criteria and address misconceptions about depth and generalisation.
+Grounded theory and coding|b4u2|Trace iterative data collection, coding and theory development; explain relevance, coding stages and implications.
+Discourse-analysis approaches|b4u3|Connect assumptions with approaches and analytic steps; evaluate interpretive issues and the implications of studying language in context.
+Estimating reliability|b1u2|Compare stability, equivalence and internal-consistency approaches; explain what each estimate does and does not show.
+Types of variables|b1u3|Classify variables by their research role and illustrate them within one coherent study.
+Types of validity|b1u2|Distinguish forms of validity evidence and connect each to the interpretation or use of a measure.
+Hypotheses: importance and types|b1u4|Explain testable predictions, compare hypothesis types and show how they guide design and analysis.
+Factorial designs|b3u2|Explain factors and levels, compare types and weigh interaction analysis against complexity and sample demands.
+Research-report contents|b4u4|Outline the major report sections in a logical sequence and state their functions briefly.
+Safeguards for objectivity|b1u1|Identify a concrete safeguard against bias and explain how it improves a research decision.
+Types of constructs|b1u3|Use the unit's classification and distinguish an abstract construct from its operational measure.
+Quota sampling|b1u4|Explain filling category quotas and state why selection within quotas need not be random.
+Survey strengths and limitations|b2u1|Pair a practical advantage with a limitation involving responses, sampling or causal interpretation.
+Ex post facto and experimental designs|b2u2,b2u3|Contrast existing group differences with manipulated conditions and explain the causal-inference implication.
+Criteria for a good design|b3u1|Connect the design's suitability, control and feasibility with the research question.
+Quasi-experimental designs|b3u3|Explain intervention research without full random assignment and identify a resulting validity concern.
+Advantages of correlational designs|b3u4|Identify a useful application of association data while keeping causal claims appropriately limited.
+Ethnography|b4u1|Describe studying a group's practices in context and mention sustained engagement or participant observation.
+[MPC-006 2026-27]
+Relations between variables and point-biserial correlation|b2u1,b2u2|Sketch linear and nonlinear patterns; explain point-biserial requirements and build a transparent worked example with a genuine dichotomy.
+One-way ANOVA: job satisfaction|b3u3|Use the booklet's three groups; show group means, sums of squares, degrees of freedom, mean squares and F before interpretation.
+Normal probability curve|b3u1|Draw a labelled curve, explain its parameters and properties, then connect areas to probabilities without assuming every dataset is normal.
+Organising data|b1u2|Compare tables and graphs for suitable variable types; use a small example and explain the information each display preserves.
+Spearman rank correlation|b2u2|Read both PDF pages, assign average ranks to ties and correlate ranks; avoid the uncorrected no-ties shortcut.
+Mann–Whitney comparison|b4u2|Pool the two groups, average tied ranks, calculate rank sums and U, then state the chosen significance method and its assumptions.
+Two regression equations|b2u4|Use the five paired observations; calculate both directional equations and verify that each passes through the pair of means.
+Kruskal–Wallis test|b4u3|Explain independent groups, pooled ranks and H; include tie correction, degrees of freedom and the scope of interpretation.
+Nonparametric statistics|b4u1|Define the approach without calling it assumption-free and give a suitable use case.
+Mode|b1u2|Define the most frequent value or category and acknowledge that a dataset may have more than one mode.
+Quartile deviation|b1u2|State the semi-interquartile range and identify what part of the distribution it summarises.
+Type I and Type II errors|b1u3|Contrast false rejection with missed rejection of the null hypothesis using consistent hypothesis wording.
+Hypothesis testing|b1u4|Outline hypotheses, significance level, statistic and decision without claiming that a non-significant result proves the null.
+Tetrachoric correlation|b2u2|State the underlying continuous-variable assumption and distinguish it from correlation between genuinely binary attributes.
+Part correlation|b2u3|Explain controlling a variable's influence on only one of the two variables being correlated.
+Goodness of fit|b4u4|Explain comparing observed with expected frequencies and identify the role of an expected distribution.
+Kurtosis|b3u1|Explain the distributional feature and distinguish the coefficient convention from excess kurtosis if using numerical values.
+Regression equation|b2u4|Identify the intercept, slope and predicted variable; distinguish prediction from proof of causation.
+[MPC-006 2025-26]
+Organising statistical data|b1u2|Choose suitable tables and diagrams for example datasets; explain grouping decisions and what each display makes easier to interpret.
+One-way ANOVA: work motivation|b3u3|Transcribe the three groups from the booklet; show the ANOVA table, decision rule and interpretation with assumptions stated.
+Nonparametric statistics: assumptions and tradeoffs|b4u1|Define the approach, explain relevant assumptions and compare advantages and limitations with concrete test examples.
+Errors and significance levels|b1u3,b1u4|Distinguish both error types, then explain choosing alpha before analysis and its relationship with power and sample size.
+Pearson correlation calculation|b2u1|Preserve the ten score pairs; show deviations or the equivalent computational table, calculate r and interpret its sign and magnitude.
+Mann–Whitney: adolescent groups|b4u2|Rank all observations together, handle ties explicitly and calculate both U values; state the method used to judge significance.
+Multiple correlation|b2u3|Explain prediction from several variables, give a coherent example and distinguish multiple R from individual predictor correlations.
+Chi-square: managers and motivation|b4u4|Build expected counts from table margins, calculate chi-square and degrees of freedom, and check small expected frequencies before a significance claim.
+Hypothesis testing|b1u4|Give the decision sequence and distinguish evidence against a hypothesis from proof that an alternative is true.
+Central tendency|b1u2|Define a typical or central value and distinguish when mean, median or mode is informative.
+Scatter diagram|b2u1|Explain plotting paired scores and reading direction or shape without inferring causation.
+Correlation|b2u1|Define association and distinguish its direction and strength from causal explanation.
+Partial correlation|b2u3|Explain removing the control variable's contribution from both variables before examining their association.
+Regression equation|b2u4|State the roles of slope and intercept in predicting a specified outcome.
+Normal probability curve|b3u1|Describe its symmetry and parameters and connect curve area with probability.
+Degrees of freedom|b3u2,b3u3|Explain independent information remaining after constraints; use a formula only with its associated statistic.
+Skewness|b3u1|Define asymmetry and identify direction by the longer tail, not the position of the peak.
+Kruskal–Wallis test|b4u3|State the independent-group rank comparison and avoid describing significance as proof that every group differs.
+[MPCE-031 2026-27]
+Learning theories at work|b4u1|Compare conditioning and social-learning accounts, illustrate workplace applications and evaluate what each explains or overlooks.
+Leadership tasks and classifications|b3u1|Organise leadership tasks, characteristics and classifications; use workplace examples while distinguishing leadership from formal position alone.
+Job satisfaction: antecedents and outcomes|b2u1|Separate influences on satisfaction from possible consequences and discuss evidence without treating associations as certain causal effects.
+Types of motives|b4u3|Use the unit's classifications, explain their distinctions and illustrate how several motives can operate together.
+McGregor's theories|b2u3|Contrast assumptions about employees and their managerial implications; avoid treating the theories as fixed employee types.
+Quality control circles|b4u4|Explain membership, problem selection and improvement work; consider participation, support and limits to effectiveness.
+Scope of organisational psychology|b1u1|Organise individual, group and organisational concerns and connect each level with a practical research question.
+Nature of organisations|b1u3|Explain coordinated activity, purposes and environmental relationships; use a workplace example to connect these features.
+Outcomes of organisational behaviour management|b4u2|Identify observable outcomes and explain why evaluation needs a baseline and clear behavioural measures.
+Flexible working hours|b4u4|Define the arrangement and pair a potential benefit with a coordination requirement.
+Management|b3u2|Define management in relation to coordinated resources and goals, using the prescribed functions.
+Control in management|b3u2|Explain setting standards, comparing performance and making adjustments without equating control with punishment.
+Importance of motivation|b4u3|Connect motivation with direction and persistence while acknowledging that performance also depends on resources and ability.
+Organisations as machines|b1u1|Explain the metaphor's emphasis on structure and predictability, then identify one feature it overlooks.
+Paradigm shifts in organisational thinking|b1u3|Describe a shift in underlying assumptions and its consequence for understanding work.
+Team-training techniques|b3u3|Name relevant techniques and briefly connect one to a team skill such as coordination.
+Types of conflict|b3u4|Use the unit's classification and distinguish the level or source of each selected type.
+Principles of conflict resolution|b3u4|Select principles that clarify interests and support workable agreements; avoid promising that conflict always disappears.
+[MPCE-031 2025-26]
+Job satisfaction and its measurement|b2u1|Define the construct, separate antecedents and outcomes, then compare measurement approaches and interpretive limitations.
+Characteristics of organisational behaviour|b1u2,b1u3|Explain the field's levels and interdisciplinary nature; connect characteristics to workplace questions and date claims about current trends.
+Models of organisational behaviour|b1u4|Compare model assumptions, managerial practices and employee implications using a consistent workplace example.
+Creating effective teams|b3u3|Connect team purpose, composition, roles and working processes; explain how effectiveness will be assessed.
+Two process theories of motivation|b2u3|Choose two prescribed process theories, compare their mechanisms and apply both to one workplace situation.
+Organisational commitment|b2u4|Define commitment, distinguish its components and consider how different bases of attachment affect interpretation.
+Leadership and its influences|b3u1|Define leadership and organise leader, follower and situational factors with concrete examples.
+Scope and importance of organisational behaviour|b1u2|Connect individual, group and system-level study with practical decisions and limits of prediction.
+Organisations as brains|b1u1|Explain learning and information-processing features of the metaphor and acknowledge a limitation.
+Types of organisations|b1u3|Use the prescribed classification and a brief example rather than mixing unrelated classification systems.
+Team development|b3u3|Outline the developmental stages while allowing for movement back and forth rather than a guaranteed linear sequence.
+Work motivation: characteristics|b2u2|Explain direction, effort or persistence and distinguish motivation from ability and performance.
+Intellectual leadership|b3u1|Use the unit's definition and identify how ideas or understanding contribute to influence.
+Nature of management|b3u2|Describe management as coordinated, purposeful activity and relate it to a core function.
+Making teamwork happen|b3u3|Identify a concrete practice supporting shared goals, accountability or coordination.
+Team-training techniques|b3u3|Connect a selected technique with the teamwork capability it aims to improve.
+Types of conflict|b3u4|Differentiate selected types by their source or level and include one concise example.
+Conflict-resolution principles|b3u4|Explain a principle such as clarifying interests or listening and its role in reaching an agreement.
+[MPCE-032 2026-27]
+Human-resource planning: goals and principles|b4u1,b1u1|Organise goals, objectives and principles; connect workforce decisions to organisational needs and assumptions requiring review.
+Workplace violence|b3u3|Define and classify violence, discuss effects and outline prevention and response responsibilities without blaming affected workers.
+Workforce diversity in context|b2u3|Explain dimensions and organisational context; distinguish representation from inclusion and evaluate conditions for benefits.
+Corporate social responsibility|b4u1|Explain the prescribed types and significance, using examples and distinguishing stated commitments from demonstrated outcomes.
+Retention strategies|b4u3|Connect reasons for leaving with appropriate retention responses and measures; avoid assuming pay solves every problem.
+Intellectual property rights|b3u1|Explain objectives and the nature of the rights covered in the unit; distinguish categories and their purposes.
+The workforce-planning process|b1u1|Trace assessment, forecasts, gaps, actions and review; state assumptions behind demand and supply estimates.
+Future roles of HR professionals|b2u4|Use the unit's proposed roles and explain capabilities they require; distinguish forecasts from verified current developments.
+Benefits of operational strategy|b4u2|Connect day-to-day resource decisions with a strategic objective and a measurable operational outcome.
+Multicultural competitive advantage|b2u3|Explain a possible mechanism for advantage and the inclusion conditions needed to realise it.
+Indian patent legislation|b3u1|Summarise the prescribed historical account; verify current official amendments before making a present-day legal claim.
+Emergence of international labour law|b3u2|Identify the historical context and purpose of international standards without presenting the unit as current legal advice.
+Protection of Human Rights Act, 1993|b3u4|State the law's purpose in the prescribed account; distinguish historical course material from currently amended provisions.
+Management as a social process|b2u1|Explain how coordination depends on relationships and interaction, not only technical procedures.
+Internal workforce|b1u1|Describe existing employee supply in terms of skills and availability rather than headcount alone.
+Transforming HR structures|b1u2|Identify a structural change and connect it with the HR service or organisational need it addresses.
+Partnership in HR|b1u2|Explain the partnership idea in the unit and distinguish shared responsibility from simply outsourcing an activity.
+Job sharing|b1u3|Define sharing one role between workers and identify a coordination requirement.
+[MPCE-032 2025-26]
+Globalisation and HR leadership|b2u4|Organise the dilemmas, practical responses and future roles described in the unit; examine tensions across organisational and local contexts.
+Aims and functions of HR management|b2u1|Connect HR objectives with its functions and illustrate how coordinated activities support employees and organisational goals.
+Attitudes and perception at work|b1u3|Distinguish attitudes from perception, explain their organisational relevance and illustrate how biased interpretations affect decisions.
+Transforming HR staff and structures|b1u2|Explain changing roles, capabilities and structures, relating each change to service delivery and strategic purpose.
+Aspects of HR planning|b1u1|Organise demand, supply, skills and timing; explain why plans require assumptions and ongoing review.
+Principles of management|b2u1|Explain the prescribed principles with workplace examples and consider limits to rigid application.
+Training and development|b2u2|Distinguish immediate skill needs from broader development; connect needs assessment, delivery and evaluation.
+Workforce diversity|b2u3|Explain characteristics and dimensions, then discuss value alongside the practices needed for inclusion.
+Talent inventory|b1u1|Describe a record of available capabilities and explain how it supports a planning decision.
+Workforce demand|b1u1|Explain estimating future staffing and skills from workload or strategy, making assumptions explicit.
+Subcontracting|b1u3|Define contracting work externally and identify a planning implication or limitation.
+Games and simulations in training|b2u2|Explain learning through a modelled situation and the need to connect practice with workplace transfer.
+Corporate social responsibility|b4u1|Define organisational responsibilities beyond immediate profit and give one relevant example.
+Objectives of intellectual property rights|b3u1|Connect protection and incentives with the specific objectives discussed in the unit.
+Features of Indian labour law|b3u2|Summarise the unit's historical account; check official current legislation before asserting that provisions remain in force.
+Business strategy and HR leadership|b4u2|Explain how HR decisions connect workforce capabilities with a business objective.
+Motivation|b2u1|Define the processes directing and sustaining effort without equating motivation with performance alone.
+Competency mapping|b4u3|Explain identifying role-relevant capabilities and comparing them with available or required evidence.
+[MPCE-033 2026-27]
+Organisational development: meaning and goals|b1u1|Define OD, organise its goals and characteristics and distinguish planned developmental work from any organisational change.
+Organisational learning and parallel structures|b2u3|Explain learning processes and how a parallel structure enables inquiry or experimentation alongside ordinary work; consider implementation limits.
+Change and its models|b3u3|Define organisational change, compare prescribed models and apply their stages or mechanisms to one coherent example.
+Managers, participation and empowerment|b2u1|Explain managerial practices that enable involvement and decision authority; distinguish consultation from meaningful empowerment.
+Job design|b1u4|Compare ways of organising tasks and responsibility; connect a design choice with employee and organisational outcomes.
+Teamwork and its problems|b2u2|Explain interdependence, then analyse coordination, role or relationship problems and suitable responses.
+Normative-reeducative change|b2u4|Explain changing shared norms through participation and learning; contrast the mechanism with coercion.
+Success factors in OD interventions|b4u1|Connect diagnosis, fit, participation and follow-through with evaluation; avoid promising success from a technique alone.
+Action research|b1u4|Describe the recurring diagnosis, action and evaluation cycle and the role of participants.
+Total quality management|b1u4|Connect continuous improvement, participation and customer requirements in the prescribed account.
+Values in OD|b1u2|Identify a value and show how it influences a change process or decision.
+Power-coercive change|b2u4|Explain reliance on authority or sanctions and identify a limitation for sustained commitment.
+Types of evaluation|b3u4|Use the prescribed classification and distinguish the purpose of each selected type.
+Global orientation|b1u3|Explain the orientation in the OD framework and its implication for understanding organisational context.
+Entry in organisational diagnosis|b3u2|Identify the purpose of initial contact and contracting before collecting diagnostic evidence.
+Mosaic mentoring|b4u4|Describe support drawn from multiple mentors and how their contributions can differ.
+Management by objectives|b4u3|Explain agreed objectives and review, keeping objectives distinguishable from a list of activities.
+Coaching|b4u4|Define focused developmental support and distinguish it from merely giving instructions.
+[MPCE-033 2025-26]
+Goals and characteristics of OD|b1u1|Connect planned change, participation and organisational effectiveness; explain each characteristic through a coherent example.
+Participation at work|b2u1|Define participation, discuss benefits and describe processes and programmes; examine conditions for meaningful influence.
+Organisational change models|b3u3|Explain change and compare prescribed models using the same organisational case, including implementation limitations.
+Teams and development stages|b2u2|Classify teams and explain development stages; distinguish a descriptive model from an inevitable sequence.
+Action research and its theoretical bases|b1u4|Explain the cyclical process and the major theories identified in the prescribed unit, linking inquiry to action.
+Parallel learning structures|b2u3|Explain their purpose, membership and relationship with normal structures; consider how learning reaches daily practice.
+Two programme-evaluation models|b3u4|Choose two prescribed models and compare their focus, evidence needs and usefulness for evaluating the same programme.
+Mentoring and its techniques|b4u4|Define mentoring, explain selected techniques and distinguish developmental guidance from supervision or counselling.
+Organisational change|b3u3|Define change and identify what may change, such as structure, process or culture.
+Process consultation|b4u4|Explain helping people understand and improve their interaction processes rather than prescribing every answer.
+Job design|b1u4|Describe organising tasks and responsibilities and identify one employee or performance implication.
+Second-order change|b1u4|Distinguish a change in underlying assumptions or systems from an adjustment within the existing framework.
+Empowerment|b2u1|Explain meaningful decision authority together with resources and capability to use it.
+Normative-reeducative strategy|b2u4|Connect change with shared norms, learning and participation rather than force alone.
+Implementation evaluation|b3u4|Explain checking whether activities were delivered as intended before attributing outcomes to them.
+Survey feedback|b4u3|Describe collecting, sharing and jointly interpreting findings to guide organisational action.
+Quality-of-work-life programmes|b4u3|State the purpose and illustrate an improvement in employees' experience of work.
+Consequence-based interventions|b4u3|Explain changing consequences to influence behaviour, distinguishing reinforcement from punishment.
+[MPCE-046 2026-27]
+Broaden-and-build theory and wellbeing|b2u6|Explain broadening and resource-building mechanisms, apply them to an example and distinguish theoretical predictions from guaranteed outcomes.
+Mindfulness and interventions|b3u11|Define mindfulness, describe prescribed interventions and evaluate evidence and limitations without promising health benefits.
+Positive schooling|b4u12|Organise components, models and interventions; connect each approach with student experience and suitable evaluation.
+Seligman and Wong|b1u1|Compare their positive-psychology perspectives, including how each accommodates adversity, meaning and wellbeing.
+Developmental assets|b1u4|Explain the Search Institute framework's internal and external categories; organise the forty assets rather than presenting an unstructured list.
+Indian perspectives on happiness|b1u3,b2u7|Explain the prescribed perspectives in their cultural context and distinguish philosophical models from empirical findings.
+Components of flow|b3u11|Connect the components with challenge, skill and engagement using one activity; distinguish flow from simple enjoyment.
+Self-concept and self-efficacy|b3u8|Contrast self-beliefs about identity with beliefs about performing a task; use one situation to illustrate both.
+Grotberg's resilience account|b3u9|Organise the model's sources of resilience and connect them with a concise example.
+Panchakosha and wellbeing|b2u7|Summarise the five-layer framework as a traditional perspective without presenting it as a clinical assessment tool.
+Vipassana|b5u16|Describe the practice in its traditional context without promising treatment or universal benefit.
+Self-forgiveness and interpersonal forgiveness|b1u4,b1u5|Contrast the target of forgiveness and distinguish forgiveness from excusing harm or abandoning responsibility.
+Benefits of hope|b3u10|Connect goal-directed thinking with a potential benefit, avoiding a claim that hope guarantees success.
+Positive parenting|b4u12|Describe supportive parenting practices while acknowledging children's differing needs and contexts.
+Sternberg's theory of love|b4u13|Name and distinguish the three components and explain their combinations briefly.
+Successful ageing|b4u13|State the concept and acknowledge that definitions vary with context, health and personal priorities.
+Positive interventions at work|b4u14|Identify a workplace intervention and its intended outcome, keeping evidence and limitations in view.
+Diathesis-stress model|b5u15|Explain the interaction between vulnerability and stress without treating either as a sufficient cause alone.
+[MPCE-046 2025-26]
+Happiness and wellbeing models|b2u7|Define the constructs, compare prescribed models and distinguish pleasure, evaluation and meaningful functioning.
+Close relationships and applications|b4u13|Explain relevant relationship concepts and connect applications with mechanisms, examples and contextual limitations.
+Successful ageing: theories and applications|b4u13|Compare the prescribed theories, illustrate applications and evaluate assumptions about what counts as successful ageing.
+Research ethics|b1u2|Connect consent, confidentiality, risk and fair treatment with a positive-psychology research example.
+Self-forgiveness|b1u5|Explain components and determinants while preserving responsibility, repair and the distinction from self-excusing.
+Self-efficacy and its development|b3u8|Define task-related efficacy beliefs, explain their sources and illustrate development without confusing confidence with competence.
+Positive workplace interventions|b4u14|Describe selected interventions, their intended mechanisms and evaluation; avoid using positivity to dismiss structural work problems.
+Stress-management strategies|b5u15|Organise strategies by their targets, apply them to a situation and consider fit and evidence without clinical promises.
+Health and positive psychology|b5u17|Explain a research connection while distinguishing association, intervention evidence and guaranteed health improvement.
+Qualitative research designs|b1u2|Name relevant designs and connect one with a research question about meaning or experience.
+Fixed and growth mindsets|b1u5|Contrast beliefs about developing abilities while avoiding the claim that effort alone overcomes every constraint.
+Emotional storytelling|b2u6|Explain the practice in the unit and its proposed emotional function, keeping outcomes qualified.
+Dispositional optimism|b3u10|Define generalised positive expectations and distinguish them from certainty or denial of difficulties.
+Mindfulness and physical health|b3u11|Summarise the proposed relationship cautiously and distinguish research findings from treatment advice.
+Circumplex model of the family|b4u13|Identify the model's dimensions and explain how they describe family functioning.
+Psychological capital|b4u14|Name its components and explain the shared developmental focus in organisational contexts.
+Meditation: potential benefits|b5u16|Identify a studied outcome and distinguish potential benefit from universal or guaranteed effects.
+Ashtanga yoga|b5u16|Outline the traditional eightfold framework without reducing it to physical postures or medical treatment.

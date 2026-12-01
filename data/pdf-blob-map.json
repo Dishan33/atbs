@@ -1,0 +1,50 @@
+{
+  "store": "ignou-course-pdfs",
+  "storeId": "store_oRKE05GsdK28ME2J",
+  "region": "bom1",
+  "baseUrl": "https://orke05gsdk28me2j.public.blob.vercel-storage.com",
+  "files": [
+    {
+      "path": "MPCE 031 - Organisational Behaviour/Blocks (PDFs)/Block-4.pdf",
+      "blobPath": "mpce-031/block-4.pdf",
+      "url": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-031/block-4.pdf",
+      "sha256": "b75f5bc53eb25014f619c9afdab2ed808ef544b475602ffc2a058fa93baf35bc",
+      "bytes": 101018135
+    },
+    {
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-1.pdf",
+      "blobPath": "mpce-046/block-1.pdf",
+      "url": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-1.pdf",
+      "sha256": "5fd932d8f9c4c12b52e3e5b2172fa45908d3cb8d4684fd120cfd3b0fbb3290f0",
+      "bytes": 23078802
+    },
+    {
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-2.pdf",
+      "blobPath": "mpce-046/block-2.pdf",
+      "url": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-2.pdf",
+      "sha256": "13e3c5e4cc675a8fe1855e4b0209b2afa9098b9949395d726f77bca634e553d4",
+      "bytes": 6785983
+    },
+    {
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-3.pdf",
+      "blobPath": "mpce-046/block-3.pdf",
+      "url": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-3.pdf",
+      "sha256": "b5b4a1167e5ff74d391ef02a9cecc68e8728dc2b17ec567476c1af06a9fc96f7",
+      "bytes": 15615758
+    },
+    {
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-4.pdf",
+      "blobPath": "mpce-046/block-4.pdf",
+      "url": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-4.pdf",
+      "sha256": "3e73f49fdedcb771525015cb73a93a0eb9a594252f15a7ad776df3d99319cebc",
+      "bytes": 15519735
+    },
+    {
+      "path": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/Block-5.pdf",
+      "blobPath": "mpce-046/block-5.pdf",
+      "url": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-5.pdf",
+      "sha256": "a6550f84a1d52f66cff1031f776b8ec5210331a9017123351f80045285571d30",
+      "bytes": 10028681
+    }
+  ]
+}

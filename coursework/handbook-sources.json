@@ -1,0 +1,30 @@
+{
+  "reviewedAt": "2026-10-16",
+  "note": "Unmodified official handbooks. Editions do not establish current registration requirements.",
+  "documents": [
+    {
+      "path": "coursework/handbooks/MPCL007-Handbook-2022.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/90101",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/90101/3/MAPC-MPCL-007-%202022%20July.pdf",
+      "pages": 27,
+      "bytes": 517467,
+      "sha256": "51d6dd598396b1a09e799807db2f7cbc4a4e126302d5b35e049e7526f434f1ba"
+    },
+    {
+      "path": "coursework/handbooks/MPCE034-Handbook-2022.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/90105",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/90105/3/MPCE-014.pdf",
+      "pages": 39,
+      "bytes": 626581,
+      "sha256": "37b541693ae7c6db91eb090a8e339085dd41bc30fe596e53724ac520afc4ab2c"
+    },
+    {
+      "path": "coursework/handbooks/MPCE035-Handbook-2018.pdf",
+      "record": "https://egyankosh.ac.in/handle/123456789/50280",
+      "download": "https://egyankosh.ac.in/bitstream/123456789/50280/1/MPCE-35.pdf",
+      "pages": 56,
+      "bytes": 287948,
+      "sha256": "680a34a2d0505f4f7d0c65e4b1c568a259d5be6eeefd8bb59b0c3ad672228c44"
+    }
+  ]
+}

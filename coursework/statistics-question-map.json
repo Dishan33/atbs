@@ -1,0 +1,2989 @@
+{
+  "reviewedAt": "2026-09-30",
+  "source": "MPC 006 - Statistics in Psychology/PYQ_MPC006_2011-2025.pdf",
+  "sha256": "89a3000ddc2575a6420eef7fda0c69fc1b0bce8225ae1ceb65b57c59e16b540a",
+  "rules": [
+    "Manual question-level classification of the 28 paper sections in this local collection; not a complete IGNOU archive.",
+    "Each paper counts at most once per topic, including optional questions and short-note options. A hit does not mean the topic was compulsory.",
+    "Topic tags can overlap, especially 2/15/16. Do not add topic counts to obtain a total number of papers or questions.",
+    "Marks are the total numbered-question/section band, not the marks allocated to each tagged subpart. Old 10-mark questions may contain optional 5-mark notes.",
+    "Page links point to the start of a numbered question; continued subparts may be on the next page. Topic matches are editorial classifications, not official IGNOU categories.",
+    "Three session labels remain unconfirmed. The corresponding distinct PDF sections remain in the denominator.",
+    "Historical frequency is descriptive and does not establish future exam probability."
+  ],
+  "topics": [
+    {
+      "id": 1,
+      "title": "Data organisation & descriptive statistics",
+      "definition": "Classification, tables, graphs, frequency distributions, central tendency, dispersion, variance and covariance. A named descriptive-statistics subpart counts; raw data in another computation does not."
+    },
+    {
+      "id": 2,
+      "title": "Parametric / non-parametric foundations & measurement",
+      "definition": "Definitions, assumptions, merits, uses or comparison of parametric/non-parametric statistics; measurement scales. Merely calling a named test parametric does not count."
+    },
+    {
+      "id": 3,
+      "title": "Inference, hypothesis testing & decision errors",
+      "definition": "Inferential statistics, hypotheses, significance levels, tails and decision errors. A critical value supplied for a computation does not count."
+    },
+    {
+      "id": 4,
+      "title": "Normal distribution, skewness & kurtosis",
+      "definition": "Normal-curve properties, uses, probabilities, divergence, skewness and kurtosis."
+    },
+    {
+      "id": 5,
+      "title": "Sampling, estimation, standard error & t tests",
+      "definition": "Sampling error, point/interval estimation, standard error, t tests and explicit mean-difference inference. General hypothesis-testing theory is topic 3."
+    },
+    {
+      "id": 6,
+      "title": "Pearson & general correlation concepts",
+      "definition": "Pearson/product moment correlation; an explicit general-correlation definition, strength, linearity, outliers, covariance or causality subpart. A named rank test alone is topic 7."
+    },
+    {
+      "id": 7,
+      "title": "Rank & dichotomous correlation coefficients",
+      "definition": "Spearman, Kendall, phi, point-biserial, biserial and tetrachoric correlation. Multiple named coefficients in a paper still count once."
+    },
+    {
+      "id": 8,
+      "title": "Partial, part & multiple correlation",
+      "definition": "Partial, semipartial/part and multiple correlation. Multiple regression belongs to topic 9."
+    },
+    {
+      "id": 9,
+      "title": "Regression & prediction",
+      "definition": "Regression definitions, equations, assumptions, linear, bivariate and multiple regression."
+    },
+    {
+      "id": 10,
+      "title": "One-way & general ANOVA",
+      "definition": "One-way computations and generic ANOVA assumptions, uses or procedures. Explicit two-way or Kruskal–Wallis questions are topics 11 and 13."
+    },
+    {
+      "id": 11,
+      "title": "Two-way ANOVA & interaction",
+      "definition": "Two-factor ANOVA, merits/demerits and interaction effects."
+    },
+    {
+      "id": 12,
+      "title": "Mann–Whitney & Wilcoxon",
+      "definition": "Mann–Whitney U and Wilcoxon signed-rank, including computations and theory."
+    },
+    {
+      "id": 13,
+      "title": "Kruskal–Wallis",
+      "definition": "Kruskal–Wallis rank ANOVA, including short notes."
+    },
+    {
+      "id": 14,
+      "title": "Chi-square",
+      "definition": "Chi-square tests, distribution, goodness of fit, categorical association and Yates correction."
+    },
+    {
+      "id": 15,
+      "title": "Non-parametric rationale & use",
+      "definition": "Explicit reasons, advantages/disadvantages or uses of non-parametric statistics. This is a subset overlapping topic 2; assumptions alone are excluded."
+    },
+    {
+      "id": 16,
+      "title": "Explicit parametric / non-parametric comparisons",
+      "definition": "Prompts explicitly asking to compare or differentiate parametric and non-parametric statistics. Overlaps topic 2. Separate definitions or assumptions without a comparison command are excluded."
+    },
+    {
+      "id": 17,
+      "title": "General interpretation & degrees of freedom",
+      "definition": "Standalone degrees-of-freedom or general reporting/interpretation prompts. Method-specific interpretation is counted under that method; hypothesis decisions under topic 3."
+    }
+  ],
+  "papers": [
+    {
+      "session": "December 2025",
+      "startPage": 1,
+      "endPage": 5,
+      "dateStatus": "read from paper header",
+      "id": "pdf-1",
+      "questions": [
+        {
+          "number": 1,
+          "page": 1,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 2,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 2,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 3,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 3,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 4,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 4,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 4,
+          "topics": [
+            8
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 4,
+          "topics": [
+            2
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 5,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 5,
+          "topics": [
+            6
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 5,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2025",
+      "startPage": 6,
+      "endPage": 10,
+      "dateStatus": "read from paper header",
+      "id": "pdf-6",
+      "questions": [
+        {
+          "number": 1,
+          "page": 6,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 7,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 7,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 8,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 8,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 9,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 9,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 9,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 9,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 10,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 10,
+          "topics": [
+            4
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 10,
+          "topics": [
+            7
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2024",
+      "startPage": 11,
+      "endPage": 14,
+      "dateStatus": "read from paper header",
+      "id": "pdf-11",
+      "questions": [
+        {
+          "number": 1,
+          "page": 11,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 11,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 12,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 12,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 13,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 13,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 13,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 14,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 14,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 14,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 14,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 14,
+          "topics": [
+            12
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2024",
+      "startPage": 15,
+      "endPage": 17,
+      "dateStatus": "read from paper header",
+      "id": "pdf-15",
+      "questions": [
+        {
+          "number": 1,
+          "page": 15,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 15,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 16,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 16,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 16,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 17,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 17,
+          "topics": [
+            8
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 17,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 17,
+          "topics": [
+            1
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 17,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 17,
+          "topics": [
+            13
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 17,
+          "topics": [
+            5
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2023",
+      "startPage": 18,
+      "endPage": 21,
+      "dateStatus": "read from paper header",
+      "id": "pdf-18",
+      "questions": [
+        {
+          "number": 1,
+          "page": 18,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 18,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 19,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 20,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 20,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 20,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 21,
+          "topics": [
+            5
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 21,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 21,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6,
+          "note": "The source prints 2+6 although this Section B question is within a 6-mark section; the section band is retained, not an invented correction to the printed subparts."
+        },
+        {
+          "number": 10,
+          "page": 21,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 21,
+          "topics": [
+            6
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 21,
+          "topics": [
+            12
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2022",
+      "startPage": 22,
+      "endPage": 25,
+      "dateStatus": "read from paper header",
+      "id": "pdf-22",
+      "questions": [
+        {
+          "number": 1,
+          "page": 22,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 22,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 22,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 23,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 24,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 24,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 24,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 24,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 24,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 25,
+          "topics": [
+            5
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 25,
+          "topics": [
+            8
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 25,
+          "topics": [
+            12
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2022",
+      "startPage": 26,
+      "endPage": 29,
+      "dateStatus": "read from paper header",
+      "id": "pdf-26",
+      "questions": [
+        {
+          "number": 1,
+          "page": 26,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 26,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 26,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 27,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 28,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 28,
+          "topics": [
+            5
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 28,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 28,
+          "topics": [
+            13
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 28,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 29,
+          "topics": [
+            1
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 29,
+          "topics": [
+            6
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 29,
+          "topics": [
+            4
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2021",
+      "startPage": 30,
+      "endPage": 32,
+      "dateStatus": "read from paper header",
+      "id": "pdf-30",
+      "questions": [
+        {
+          "number": 1,
+          "page": 30,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 30,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 30,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 31,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 31,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 31,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 31,
+          "topics": [
+            6
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 32,
+          "topics": [
+            1
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 32,
+          "topics": [
+            13
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 32,
+          "topics": [
+            17
+          ],
+          "questionMarks": 3,
+          "note": "The Section C instruction says any four while showing 2×3=6; use the original paper to inspect the inconsistency."
+        },
+        {
+          "number": 11,
+          "page": 32,
+          "topics": [
+            11
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 32,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2021",
+      "startPage": 33,
+      "endPage": 34,
+      "dateStatus": "read from paper header",
+      "id": "pdf-33",
+      "questions": [
+        {
+          "number": 1,
+          "page": 33,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 33,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 33,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 33,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 33,
+          "topics": [
+            2,
+            16
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 33,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 34,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 34,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 34,
+          "topics": [
+            2
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 34,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 34,
+          "topics": [
+            1
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 34,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "February 2021",
+      "startPage": 35,
+      "endPage": 38,
+      "dateStatus": "read from paper header",
+      "id": "pdf-35",
+      "questions": [
+        {
+          "number": 1,
+          "page": 35,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 35,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 35,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 36,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 37,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 37,
+          "topics": [
+            5
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 37,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 37,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 37,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 38,
+          "topics": [
+            1
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 38,
+          "topics": [
+            11
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 38,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "Session unconfirmed",
+      "startPage": 39,
+      "endPage": 40,
+      "dateStatus": "incomplete date in extracted header",
+      "id": "pdf-39",
+      "questions": [
+        {
+          "number": 1,
+          "page": 39,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 39,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 39,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 39,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 40,
+          "topics": [
+            1
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 40,
+          "topics": [
+            8
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 40,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 40,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 40,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 40,
+          "topics": [
+            5
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 40,
+          "topics": [
+            10
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 40,
+          "topics": [
+            2
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "2019 · month unconfirmed",
+      "startPage": 41,
+      "endPage": 43,
+      "dateStatus": "incomplete date in extracted header",
+      "id": "pdf-41",
+      "questions": [
+        {
+          "number": 1,
+          "page": 41,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 41,
+          "topics": [
+            8
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 41,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 42,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 42,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 42,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 43,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 43,
+          "topics": [
+            2
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 43,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 43,
+          "topics": [
+            1
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 43,
+          "topics": [
+            4
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 43,
+          "topics": [
+            13
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "2019 · month unconfirmed",
+      "startPage": 44,
+      "endPage": 46,
+      "dateStatus": "incomplete date in extracted header",
+      "id": "pdf-44",
+      "questions": [
+        {
+          "number": 1,
+          "page": 44,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 44,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 44,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 45,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 45,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 45,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 46,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 46,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 46,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 46,
+          "topics": [
+            8
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 46,
+          "topics": [
+            4
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 46,
+          "topics": [
+            1
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2018",
+      "startPage": 47,
+      "endPage": 49,
+      "dateStatus": "read from paper header",
+      "id": "pdf-47",
+      "questions": [
+        {
+          "number": 1,
+          "page": 47,
+          "topics": [
+            1,
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 47,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 47,
+          "topics": [
+            7,
+            8
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 47,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 48,
+          "topics": [
+            5
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 48,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 48,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 48,
+          "topics": [
+            5
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 48,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 49,
+          "topics": [
+            7
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 49,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 49,
+          "topics": [
+            11
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2018",
+      "startPage": 50,
+      "endPage": 52,
+      "dateStatus": "read from paper header",
+      "id": "pdf-50",
+      "questions": [
+        {
+          "number": 1,
+          "page": 50,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 50,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 50,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 51,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 51,
+          "topics": [
+            1
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 51,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 51,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 52,
+          "topics": [
+            9
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 52,
+          "topics": [
+            2
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 52,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 52,
+          "topics": [
+            7
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 52,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2017",
+      "startPage": 53,
+      "endPage": 55,
+      "dateStatus": "read from paper header",
+      "id": "pdf-53",
+      "questions": [
+        {
+          "number": 1,
+          "page": 53,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 53,
+          "topics": [
+            8
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 53,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 54,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 54,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 54,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 54,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 55,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 55,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 55,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 55,
+          "topics": [
+            4
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 55,
+          "topics": [
+            2
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2017",
+      "startPage": 56,
+      "endPage": 58,
+      "dateStatus": "read from paper header",
+      "id": "pdf-56",
+      "questions": [
+        {
+          "number": 1,
+          "page": 56,
+          "topics": [
+            2,
+            16
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 56,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 56,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 57,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 57,
+          "topics": [
+            2
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 57,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 57,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6,
+          "note": "Categorical association task with a chi-square critical value; method identified from the question design."
+        },
+        {
+          "number": 8,
+          "page": 58,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 58,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 58,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 58,
+          "topics": [
+            6
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 58,
+          "topics": [
+            11
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2016",
+      "startPage": 59,
+      "endPage": 62,
+      "dateStatus": "read from paper header",
+      "id": "pdf-59",
+      "questions": [
+        {
+          "number": 1,
+          "page": 59,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 59,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 59,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 60,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 61,
+          "topics": [
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 61,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 61,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 61,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 61,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 62,
+          "topics": [
+            13
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 62,
+          "topics": [
+            2
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 62,
+          "topics": [
+            12
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2016",
+      "startPage": 63,
+      "endPage": 65,
+      "dateStatus": "read from paper header",
+      "id": "pdf-63",
+      "questions": [
+        {
+          "number": 1,
+          "page": 63,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 63,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 63,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 64,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 64,
+          "topics": [
+            1
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 64,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 65,
+          "topics": [
+            14
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 65,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 65,
+          "topics": [
+            7
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 65,
+          "topics": [
+            7
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 65,
+          "topics": [
+            12
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 65,
+          "topics": [
+            8
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2015",
+      "startPage": 66,
+      "endPage": 69,
+      "dateStatus": "read from paper header",
+      "id": "pdf-66",
+      "questions": [
+        {
+          "number": 1,
+          "page": 66,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 66,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 67,
+          "topics": [
+            2,
+            14,
+            16
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 67,
+          "topics": [
+            1,
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 68,
+          "topics": [
+            1,
+            3
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 68,
+          "topics": [
+            9
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 68,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 68,
+          "topics": [
+            4
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 68,
+          "topics": [
+            11
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 69,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 69,
+          "topics": [
+            6
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 69,
+          "topics": [
+            17
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "June 2015",
+      "startPage": 70,
+      "endPage": 73,
+      "dateStatus": "read from paper header",
+      "id": "pdf-70",
+      "questions": [
+        {
+          "number": 1,
+          "page": 70,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 70,
+          "topics": [
+            6,
+            7,
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 71,
+          "topics": [
+            2,
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 71,
+          "topics": [
+            1,
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 72,
+          "topics": [
+            1
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 6,
+          "page": 72,
+          "topics": [
+            9
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 7,
+          "page": 72,
+          "topics": [
+            12
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 8,
+          "page": 72,
+          "topics": [
+            2
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 9,
+          "page": 72,
+          "topics": [
+            10
+          ],
+          "questionMarks": 6
+        },
+        {
+          "number": 10,
+          "page": 73,
+          "topics": [
+            3
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 11,
+          "page": 73,
+          "topics": [
+            9
+          ],
+          "questionMarks": 3
+        },
+        {
+          "number": 12,
+          "page": 73,
+          "topics": [
+            4
+          ],
+          "questionMarks": 3
+        }
+      ]
+    },
+    {
+      "session": "December 2014",
+      "startPage": 74,
+      "endPage": 76,
+      "dateStatus": "read from paper header",
+      "id": "pdf-74",
+      "questions": [
+        {
+          "number": 1,
+          "page": 74,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 74,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 74,
+          "topics": [
+            1,
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 74,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 75,
+          "topics": [
+            6,
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 75,
+          "topics": [
+            8,
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 7,
+          "page": 75,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 76,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 9,
+          "page": 76,
+          "topics": [
+            13
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 10,
+          "page": 76,
+          "topics": [
+            1,
+            3,
+            4,
+            6,
+            9,
+            14
+          ],
+          "questionMarks": 10
+        }
+      ]
+    },
+    {
+      "session": "June 2014",
+      "startPage": 77,
+      "endPage": 79,
+      "dateStatus": "read from paper header",
+      "id": "pdf-77",
+      "questions": [
+        {
+          "number": 1,
+          "page": 77,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 77,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 77,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 77,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 77,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 78,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 7,
+          "page": 78,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 78,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 9,
+          "page": 79,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 10,
+          "page": 79,
+          "topics": [
+            1,
+            3,
+            5,
+            17
+          ],
+          "questionMarks": 10
+        }
+      ]
+    },
+    {
+      "session": "December 2013",
+      "startPage": 80,
+      "endPage": 82,
+      "dateStatus": "read from paper header",
+      "id": "pdf-80",
+      "questions": [
+        {
+          "number": 1,
+          "page": 80,
+          "topics": [
+            1,
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 80,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 80,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 81,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 81,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 81,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 7,
+          "page": 81,
+          "topics": [
+            12
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 81,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 9,
+          "page": 81,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 10,
+          "page": 82,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        }
+      ]
+    },
+    {
+      "session": "June 2013",
+      "startPage": 83,
+      "endPage": 85,
+      "dateStatus": "read from paper header",
+      "id": "pdf-83",
+      "questions": [
+        {
+          "number": 1,
+          "page": 83,
+          "topics": [
+            2,
+            15,
+            16
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 83,
+          "topics": [
+            1,
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 83,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 84,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 84,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 84,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 7,
+          "page": 84,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 84,
+          "topics": [
+            11
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 9,
+          "page": 85,
+          "topics": [
+            1,
+            3,
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 10,
+          "page": 85,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10,
+          "note": "Paired mean-difference inference inferred from the repeated-trial design; the question does not name the t test."
+        }
+      ]
+    },
+    {
+      "session": "December 2012",
+      "startPage": 86,
+      "endPage": 89,
+      "dateStatus": "read from paper header",
+      "id": "pdf-86",
+      "questions": [
+        {
+          "number": 1,
+          "page": 86,
+          "topics": [
+            2
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 86,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 86,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 86,
+          "topics": [
+            3
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 87,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 87,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 7,
+          "page": 88,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 88,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 9,
+          "page": 88,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 10,
+          "page": 89,
+          "topics": [
+            12
+          ],
+          "questionMarks": 10
+        }
+      ]
+    },
+    {
+      "session": "June 2012",
+      "startPage": 90,
+      "endPage": 93,
+      "dateStatus": "read from paper header",
+      "id": "pdf-90",
+      "questions": [
+        {
+          "number": 1,
+          "page": 90,
+          "topics": [
+            2,
+            16
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 90,
+          "topics": [
+            6
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 90,
+          "topics": [
+            1
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 90,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 91,
+          "topics": [
+            10
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 91,
+          "topics": [
+            5
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 7,
+          "page": 91,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 92,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 9,
+          "page": 92,
+          "topics": [
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 10,
+          "page": 93,
+          "topics": [
+            12
+          ],
+          "questionMarks": 10
+        }
+      ]
+    },
+    {
+      "session": "June 2011",
+      "startPage": 94,
+      "endPage": 97,
+      "dateStatus": "read from paper header",
+      "id": "pdf-94",
+      "questions": [
+        {
+          "number": 1,
+          "page": 94,
+          "topics": [
+            2,
+            15
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 2,
+          "page": 94,
+          "topics": [
+            6,
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 3,
+          "page": 94,
+          "topics": [
+            7
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 4,
+          "page": 95,
+          "topics": [
+            8,
+            9
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 5,
+          "page": 95,
+          "topics": [
+            4
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 6,
+          "page": 95,
+          "topics": [
+            5,
+            12
+          ],
+          "questionMarks": 10,
+          "note": "Scanned page visually checked: both t test and Mann–Whitney U are explicitly named."
+        },
+        {
+          "number": 7,
+          "page": 95,
+          "topics": [
+            14
+          ],
+          "questionMarks": 10
+        },
+        {
+          "number": 8,
+          "page": 96,
+          "topics": [
+            13
+          ],
+          "questionMarks": 10,
+          "note": "Scanned page visually checked: explicitly Kruskal–Wallis; not one-way parametric ANOVA."
+        },
+        {
+          "number": 9,
+          "page": 96,
+          "topics": [
+            5,
+            12
+          ],
+          "questionMarks": 10,
+          "note": "Scanned page visually checked: mean-difference discussion plus an explicitly named U test."
+        },
+        {
+          "number": 10,
+          "page": 97,
+          "topics": [
+            3,
+            14
+          ],
+          "questionMarks": 10
+        }
+      ]
+    }
+  ]
+}

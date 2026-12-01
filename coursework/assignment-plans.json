@@ -1,0 +1,5628 @@
+{
+  "generatedAt": "2026-10-17",
+  "scope": "Original planning prompts, not model answers or official marking schemes. Topics paraphrase the verified English MAPC booklets; unit links are suggested starting points.",
+  "guides": [
+    {
+      "code": "MPC-001",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPC-001-2026-27.html",
+      "source": "coursework/assignments/MPC-001-2026-27.pdf",
+      "sourceSha256": "bedbc950fbf45557e2da4641f7eec07c93b80225a89ff288234c85033e2ca03e",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Atkinson–Shiffrin memory model",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Draw the three stores and control processes; explain transfer, rehearsal and retrieval, then consider evidence and limitations.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Cognitive psychology: history and domains",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Build a short historical sequence, then organise the main domains with one research example for each.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Problem-solving strategies",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Compare algorithms, heuristics and means–end analysis using one problem; explain when each helps and where it can fail.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Bodily-kinesthetic and existential intelligence",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Define both proposed capacities, illustrate each and distinguish Gardner's established categories from the status of existential intelligence.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Cellular bases of learning and memory",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Connect neuronal communication, synaptic change and memory formation; distinguish cellular mechanisms from whole-brain descriptions.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Guilford's model",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Organise the model by operations, contents and products; give examples and explain how the dimensions combine.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Chomsky and language innateness",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Explain the proposed innate contribution, its evidence and limitations; distinguish language capacity from learning a particular language.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Gestalt and Newell approaches",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Compare restructuring and insight with problem spaces and search; apply both accounts to the same problem.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Primary and secondary memory",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Define each store and contrast duration or accessibility; keep the historical terminology clear.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Hippocampus and memory",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "State its role in forming or consolidating particular memories without claiming that all memories are stored there.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Bloom's cognitive taxonomy",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Identify the version used in the unit and summarise its ordered categories with consistent terminology.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Information-processing principles",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Select the central processing assumptions and connect them in a concise description of learning.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Well-defined and ill-defined problems",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Contrast clarity of goals, rules and solutions; add a compact example of each.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Aphasia",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Define acquired language impairment and distinguish it from a general intelligence deficit.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Multilingualism: structure",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Use the unit's account to describe how multiple languages are organised; avoid equating multilingualism with translation alone.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Intelligence quotient",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Distinguish historical ratio IQ from modern age-normed scores; state what the score represents.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Functional fixedness",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Define the restriction imposed by an object's familiar use and give one brief alternative-use example.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Intellectual blocks",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Describe a thinking barrier and show how it can obstruct a solution; distinguish it from an emotional block.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-001",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPC-001-2025-26.html",
+      "source": "coursework/assignments/MPC-001-2025-26.pdf",
+      "sourceSha256": "f62537e5b87925ccc6b7aa2563ca2e41882519f50fd1f2192160e16c1f3cd443",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Information processing, learning and memory",
+          "units": [
+            "b1u2",
+            "b1u4"
+          ],
+          "plan": "Connect attention, encoding, storage and retrieval; compare relevant models and show how they explain a learning task.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Creativity and its theories",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Define creativity, outline its stages, then compare investment and confluence accounts with an example and limitation.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Sternberg's triarchic theory",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Organise the three components, show their relationship and apply them to a real-world problem before evaluating the theory.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Levels of processing",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Contrast shallow and deep processing using a memory task; discuss elaboration and a limitation of the account.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Key issues in cognitive psychology",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Select the unit's central debates and explain the competing positions rather than listing topic names.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Cognitive research goals and methods",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Separate research aims from methods; connect each method to the kind of claim it can support.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Second-language acquisition",
+          "units": [
+            "b3u1",
+            "b3u3"
+          ],
+          "plan": "Explain relevant learning processes and influences; distinguish acquiring another language from first-language development.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Perceptual, emotional and intellectual blocks",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Define each barrier and use a different problem-solving example to demonstrate its effect.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Cognitive neuroscience",
+          "units": [
+            "b1u1",
+            "b1u3"
+          ],
+          "plan": "Connect mental processes with brain evidence and name a suitable method without treating association as proof of causation.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Creativity and intelligence",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Explain how the constructs relate while preserving the distinction between originality and conventional test performance.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Vernon's hierarchy",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Describe the hierarchy from general ability to group and specific factors in the prescribed account.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Apraxia of speech",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Define the speech-planning difficulty and distinguish it from a language-comprehension problem.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Functions of language",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Name the functions described in the unit and illustrate one within the short word allowance.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Limitations of Chomsky's theory",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Select a specific criticism concerning evidence or learning context; explain it rather than just rejecting innateness.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Means–end analysis",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Describe comparing the present state with the goal and setting a subgoal to reduce the difference.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of problems",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "State the classification used in the unit and contrast its categories with brief examples.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Newell's approach",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain problem space, states and operators as a connected account of searching for a solution.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Dyslexia",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Define the reading difficulty and avoid explaining it as low intelligence or lack of effort.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-002",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPC-002-2026-27.html",
+      "source": "coursework/assignments/MPC-002-2026-27.pdf",
+      "sourceSha256": "f8a58c9cfa511a66c9d5d95b6b643b6edc81c1b07b7fccd9c662c0c6c5d12132",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Adolescent periods and cognitive development",
+          "units": [
+            "b3u1",
+            "b3u2"
+          ],
+          "plan": "Outline the periods, then explain changes in reasoning with examples and qualifications about individual differences.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Children's social development and peers",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain developing social competence and the roles of peer relationships; include both supportive and difficult experiences.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Lifespan development",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Define development and explain its major lifespan characteristics, using examples across more than one age period.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Stage accounts of development",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain what makes an account stage-based; outline prescribed stages and evaluate continuity and contextual variation.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Middle-adulthood cognition",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Separate cognitive abilities that may change differently; consider expertise, experience and individual variation.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Levinson's seasons of life",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Outline life structure, transitions and periods in the theory, then acknowledge limits to universal application.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "School-age muscular coordination",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Connect physical maturation, practice and motor skills; distinguish fine and gross coordination with school examples.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Learning disabilities and support",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Define the difficulty, outline identification and educational support, and distinguish it from low motivation or global intellectual impairment.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Integrity and despair",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain the psychosocial tension in later-life reflection and avoid presenting either outcome as inevitable.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Longitudinal and cross-sectional designs",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Contrast following the same people over time with comparing age groups at one time.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Kübler-Ross on dying",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Name the proposed responses while noting that experiences need not follow a fixed universal sequence.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Growth and development",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Distinguish quantitative growth from broader developmental change and include one clear example.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Decentration",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain considering multiple aspects of a situation and illustrate it with a childhood reasoning task.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Children's emotional expression",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Connect increasing emotional understanding with changes in expression and social expectations.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Value education",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "State its educational purpose and illustrate a classroom practice that encourages reflection rather than rote agreement.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Teaching learners with intellectual disability",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Select practical teaching supports such as task breakdown and repeated practice, adapting them to individual needs.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Infancy: defining features",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Choose the main developmental characteristics and keep the age scope consistent with the unit.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "The zygote period",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Locate this prenatal period and summarise its key events without merging it with embryonic development.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-002",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPC-002-2025-26.html",
+      "source": "coursework/assignments/MPC-002-2025-26.pdf",
+      "sourceSha256": "af3ec572d96f97791440320e9bef239cf477b9cfbd502de1c2959f722c0c14c4",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Prenatal development and environmental influences",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Organise prenatal periods, then discuss environmental influences in relation to timing, exposure and developmental outcomes.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Adolescent self-concept and self-esteem",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Distinguish self-description from self-evaluation; explain developmental influences with examples and individual differences.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Cognition in later adulthood",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Discuss different cognitive abilities separately, including retained strengths and influences on change.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "School skills in middle childhood",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Outline the main academic skills and connect their acquisition with instruction, practice and developmental readiness.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Piaget's theory",
+          "units": [
+            "b2u2",
+            "b3u2"
+          ],
+          "plan": "Connect stages with mechanisms of change, illustrate a reasoning task and identify a limitation.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Identity crisis in adolescence",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Explain exploration and commitment in context; distinguish a developmental challenge from a clinical diagnosis.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Stage theories and contextual approaches",
+          "units": [
+            "b1u1",
+            "b4u3"
+          ],
+          "plan": "Compare assumptions about sequence, continuity and environment; use the same developmental example for both perspectives.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Lifespan development: characteristics",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Define the field and explain its central characteristics with examples across age periods.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Reminiscence and life review",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Distinguish recalling past experiences from a more evaluative review of one's life.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Longitudinal and cross-sectional research",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Contrast the designs and identify one age, cohort or repeated-measurement issue.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Identifying intellectual disability",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Mention intellectual and adaptive functioning and appropriate assessment; do not use a single classroom behaviour as diagnosis.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Preconventional moral reasoning",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain reasoning based on consequences or exchange, using an example rather than merely naming the stages.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Gifted and talented learners",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Define the educational category and acknowledge that strengths and support needs can differ across domains.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Intimacy and isolation",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain forming close relationships within Erikson's framework without equating intimacy only with marriage.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Psychological hazards in infancy",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Identify the unit's relevant risks and explain one developmental implication without treating risk as certainty.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Semantics and grammar",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Contrast word or sentence meaning with rules for combining language; illustrate the difference.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Middle-adulthood developmental tasks",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Select four tasks from the prescribed account and state their developmental significance concisely.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Psychological wellbeing in later life",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Connect wellbeing with meaningful activity, relationships or adaptation while avoiding a single universal ageing experience.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-003",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPC-003-2026-27.html",
+      "source": "coursework/assignments/MPC-003-2026-27.pdf",
+      "sourceSha256": "5dcc295281ff98ca4e2c6d369fe718a0a700e526b8f42f1740af14f4a41e1c74",
+      "numberingNote": "This booklet restarts question numbering in each section. Labels here retain that numbering: A1–A3, B1–B5 and C1–C10.",
+      "questions": [
+        {
+          "topic": "Personality and biological determinants",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Define personality, organise biological influences and explain their interaction with experience rather than biological inevitability.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Rorschach administration",
+          "units": [
+            "b1u3",
+            "b4u2"
+          ],
+          "plan": "Outline the academic administration sequence, recording and inquiry; discuss standardisation without reproducing restricted test materials.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Neurophysiology of traits and types",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Connect the proposed biological mechanisms with trait dimensions and distinguish theoretical claims from established evidence.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Freud's account of personality",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Link structure, conflict and development; include an example and a concise limitation of the account.",
+          "section": "B",
+          "number": 1,
+          "id": "B1",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Aims and methods of assessment",
+          "units": [
+            "b1u3",
+            "b4u1"
+          ],
+          "plan": "Separate why assessment is undertaken from how it is performed; match methods to an assessment purpose.",
+          "section": "B",
+          "number": 2,
+          "id": "B2",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Allport's approach",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Explain dispositions and trait levels with examples, preserving the emphasis on the individual.",
+          "section": "B",
+          "number": 3,
+          "id": "B3",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Behavioural assessment",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Describe observable targets, context and recording; explain how observations support a functional account.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Scientific criteria for assessment",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Explain reliability, validity, standardisation and norms as distinct criteria; relate each to interpretation.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Aptitudes",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Define aptitude in relation to potential for learning and distinguish it from current achievement.",
+          "section": "C",
+          "number": 1,
+          "id": "C1",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "NEO Personality Inventory",
+          "units": [
+            "b3u4",
+            "b4u4"
+          ],
+          "plan": "Identify its trait framework and assessment purpose without reproducing items or claiming a diagnosis.",
+          "section": "C",
+          "number": 2,
+          "id": "C2",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Limits of personality inventories",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Select key limitations such as response bias or context and explain their effect on interpretation.",
+          "section": "C",
+          "number": 3,
+          "id": "C3",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ayurvedic body-type accounts",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Summarise the historical typology as presented in the unit; avoid presenting it as a validated medical diagnosis.",
+          "section": "C",
+          "number": 4,
+          "id": "C4",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Senior Apperception Test",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "State its intended population and projective approach without reproducing protected stimuli.",
+          "section": "C",
+          "number": 5,
+          "id": "C5",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Holtzman Inkblot Technique",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Identify its format and an intended standardisation feature; keep claims about validity qualified.",
+          "section": "C",
+          "number": 6,
+          "id": "C6",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Growth needs",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Define growth-oriented needs and contrast them with deficiency needs within Maslow's framework.",
+          "section": "C",
+          "number": 7,
+          "id": "C7",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Reciprocal determinism",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Show the mutual influence of person, behaviour and environment through one compact example.",
+          "section": "C",
+          "number": 8,
+          "id": "C8",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Behaviour modification principles",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Select core learning principles and distinguish reinforcement from punishment by their effects on behaviour.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Antisocial personality disorder",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Give an academic description of the enduring pattern; do not label a person from a single behaviour.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-003",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPC-003-2025-26.html",
+      "source": "coursework/assignments/MPC-003-2025-26.pdf",
+      "sourceSha256": "90cca051b2adc2920538e381a6545ab0ad7d595f5b241557ecafba33e94577d6",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Inkblot methods: reliability and validity",
+          "units": [
+            "b1u3",
+            "b4u4"
+          ],
+          "plan": "Describe the approaches, then evaluate reliability and validity separately using the prescribed discussion and appropriate qualifications.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Allport's dispositional theory",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Organise trait levels and personal dispositions, explain the individual's coherence and evaluate the account with examples.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Bandura's social-cognitive theory",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Connect observational learning, self-efficacy and reciprocal influence; illustrate their interaction in one situation.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Five-factor model",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Explain each broad dimension with examples and distinguish dimensions from fixed personality categories.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Case-study assessment",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Outline information gathering and synthesis, then weigh depth against generalisability and interpretive bias.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Faking in self-reports",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Explain response distortion and approaches to detecting or reducing it; do not promise complete prevention.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Horney's personality theory",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Connect basic anxiety with interpersonal strategies and describe the role of social relationships.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Evaluating Maslow",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Explain the hierarchy before evaluating evidence, cultural scope and whether needs must follow a rigid order.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Children's Apperception Test",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "State the intended population and broad assessment method without reproducing protected materials.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Behavioural assessment: strengths and limits",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Pair one advantage with one limitation and relate both to observing behaviour in context.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ayurvedic body types",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Describe the unit's historical classification without turning it into current clinical advice.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "The PEN model",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Name and distinguish its three dimensions; avoid confusing a dimension's label with a clinical diagnosis.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Anal and phallic stages",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Locate the stages in Freud's theory and contrast their proposed developmental focus.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Purposes of assessment",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Identify how assessment informs understanding or decisions and why the purpose determines method choice.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Real and ideal self",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Contrast perceived current self with desired self and connect their relationship to congruence.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Nature and nurture",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Explain interacting biological and environmental influences rather than treating them as exclusive alternatives.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Classifying projective techniques",
+          "units": [
+            "b4u2",
+            "b4u4"
+          ],
+          "plan": "Use the unit's categories and give a brief example of the response each elicits.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ability, temperament and dynamic traits",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Distinguish effectiveness, characteristic style and motivational direction within Cattell's account.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-004",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPC-004-2026-27.html",
+      "source": "coursework/assignments/MPC-004-2026-27.pdf",
+      "sourceSha256": "ff2659da82ed8ae92d00ef1f48762beb632146231f0407b4c3da86c1be19f275",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Areas of social influence",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Organise conformity, compliance and obedience; compare mechanisms, evidence and contextual influences using distinct examples.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Helping behaviour: theories and influences",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Compare explanatory theories, then organise personal and situational influences; use examples without assuming a single motive.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Interpersonal attraction",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain the main determinants and relevant evidence; distinguish initial attraction from maintaining a relationship.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Attribution errors",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Define each selected error and illustrate it; distinguish a bias in explanation from an accurate situational inference.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Observation as a research method",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Compare observation settings and recording approaches, then consider observer effects, ethics and limits to causal inference.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Nature of attitudes",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Define attitudes, explain their components and discuss how evaluative tendencies relate imperfectly to behaviour.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Reducing prejudice and discrimination",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Separate attitudes from actions; explain intervention conditions and why contact alone may not be sufficient.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of groups",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Use the prescribed classifications and compare categories through concrete examples rather than isolated labels.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Scope of social psychology",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "State what the field studies and connect individual behaviour with social influence.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Conformity",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Define adjustment to group influence and distinguish it from following a direct order.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Factors affecting obedience",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Identify contextual factors and explain one mechanism influencing compliance with authority.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Social identity theory",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Connect group membership, categorisation and self-concept without claiming that bias is inevitable.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Social isolation",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Describe limited social contact and distinguish it from the subjective feeling of loneliness.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "General aggression model",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Connect inputs, internal states and appraisal to behavioural outcomes in the model.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Stereotype characteristics",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Describe generalised group beliefs and explain how simplification can obscure individual differences.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Group dynamics",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Define interacting processes within groups and name a relevant process such as roles or cohesion.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Competition",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "State its defining goal relationship and distinguish it from hostility or destructive conflict.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Social contact",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Define contact as a basis for social interaction and distinguish its forms using the unit's examples.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-004",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPC-004-2025-26.html",
+      "source": "coursework/assignments/MPC-004-2025-26.pdf",
+      "sourceSha256": "88dbc05f79df176cd521c514024befdeadb96101e76be2eba33c4f054631b622",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Attribution and education",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Explain attribution models, apply them to educational success or failure and consider consequences of biased explanations.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Research on social influence",
+          "units": [
+            "b2u1",
+            "b1u4"
+          ],
+          "plan": "Organise the research described in the prescribed units by question, method and finding; date evidence rather than calling it current automatically.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Factors affecting helping",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Group individual and situational influences, explain mechanisms and use contrasting examples of helping decisions.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Areas of social influence",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Compare conformity, compliance and obedience through their sources of pressure and characteristic processes.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Physical-attractiveness stereotypes",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain the stereotype, discuss relevant research and distinguish perceived characteristics from demonstrated abilities.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Aggression: nature and types",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Define aggression using intention and harm, then compare prescribed types with examples.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Causes of aggression",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Organise biological, learning and situational explanations; discuss interaction rather than a single inevitable cause.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Attitude formation",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Explain learning, experience and social influences with examples that distinguish acquisition from later change.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Forms of obedience",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Use the unit's distinctions and link each form to the relevant authority relationship.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Social identity",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Define the part of self-concept associated with group membership and give a brief example.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Reciprocity of liking",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain how perceived liking can influence attraction while avoiding a claim of guaranteed mutual affection.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Self-esteem",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Define self-evaluation and relate it to interpersonal experience without equating it with superiority.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of prejudice",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Use the prescribed classification and distinguish prejudicial evaluation from discriminatory action.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Forms of social conflict",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Classify the forms discussed in the unit and illustrate one social disagreement.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Group characteristics",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Identify features such as interaction, shared goals and interdependence; distinguish a group from a mere collection.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Group dynamics and social integration",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Explain how group processes can support or obstruct members' inclusion and coordination.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Crowd behaviour",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Describe behaviour in a crowd and avoid assuming every crowd is irrational or violent.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of cooperation",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "State the prescribed categories and illustrate how people coordinate towards compatible goals.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-005",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPC-005-2026-27.html",
+      "source": "coursework/assignments/MPC-005-2026-27.pdf",
+      "sourceSha256": "257242ab2c99cd0e020bc53aff886fa395824cc4e1102969d3d5c0fef144be84",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Single-factor research designs",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Define a single factor, compare the main designs and illustrate conditions, allocation and control with a research example.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Grounded theory: purpose and process",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Connect its goals and perspectives with iterative sampling, coding and theory development; explain practical implications.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Research process in psychology",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Trace a research question through design, evidence, analysis and reporting; explain how each stage supports credible knowledge.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of qualitative research",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Compare the aims, data and procedures of selected approaches rather than treating qualitative research as one method.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Critical discourse analysis",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain the relationship between language and power, outline an analytic approach and consider interpretation and reflexivity.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Qualitative data analysis",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Outline preparation, coding, categorisation and interpretation; include checks that connect claims to evidence.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ex post facto research",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain studying existing differences and the absence of manipulation; identify the resulting limits on causal conclusions.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Experimental and field research",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain experimental control, then compare laboratory and field settings; recognise that a field experiment is an experiment.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Why qualitative research matters",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Connect the approach with meaning, context or lived experience and state a fitting research question.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Discourse-analysis assumptions",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Identify assumptions about language and context and explain their analytic significance.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Functions of a research design",
+          "units": [
+            "b1u1",
+            "b3u1"
+          ],
+          "plan": "Explain how a design connects the question to evidence and addresses alternative explanations.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Advantages of factorial designs",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Explain studying multiple factors and interactions within one design, using a compact example.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Hypothesis-testing errors",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Distinguish rejecting a true null hypothesis from failing to reject a false one.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Precautions in instrument design",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Select safeguards concerning clarity, relevance, bias or piloting and connect them to measurement quality.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Post hoc fallacy",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain why temporal order alone cannot establish causation and give a short example.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Split-half reliability",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Describe comparing item halves and the need to account for test length when estimating full-test reliability.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Advantages of correlational research",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "State what associations can reveal and retain the boundary between correlation and causation.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Extraneous and confounding variables",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Distinguish an additional influence from one that varies systematically with the explanatory variable.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-005",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPC-005-2025-26.html",
+      "source": "coursework/assignments/MPC-005-2025-26.pdf",
+      "sourceSha256": "388c43a6a4a3e8472e52220823b51d293bdf4ab023de7f490010a7f02027e1d1",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Case-study research",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Organise its nature, types and stages; explain quality criteria and address misconceptions about depth and generalisation.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Grounded theory and coding",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Trace iterative data collection, coding and theory development; explain relevance, coding stages and implications.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Discourse-analysis approaches",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Connect assumptions with approaches and analytic steps; evaluate interpretive issues and the implications of studying language in context.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Estimating reliability",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Compare stability, equivalence and internal-consistency approaches; explain what each estimate does and does not show.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of variables",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Classify variables by their research role and illustrate them within one coherent study.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of validity",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Distinguish forms of validity evidence and connect each to the interpretation or use of a measure.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Hypotheses: importance and types",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Explain testable predictions, compare hypothesis types and show how they guide design and analysis.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Factorial designs",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Explain factors and levels, compare types and weigh interaction analysis against complexity and sample demands.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Research-report contents",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Outline the major report sections in a logical sequence and state their functions briefly.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Safeguards for objectivity",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Identify a concrete safeguard against bias and explain how it improves a research decision.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of constructs",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Use the unit's classification and distinguish an abstract construct from its operational measure.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Quota sampling",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Explain filling category quotas and state why selection within quotas need not be random.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Survey strengths and limitations",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Pair a practical advantage with a limitation involving responses, sampling or causal interpretation.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ex post facto and experimental designs",
+          "units": [
+            "b2u2",
+            "b2u3"
+          ],
+          "plan": "Contrast existing group differences with manipulated conditions and explain the causal-inference implication.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Criteria for a good design",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Connect the design's suitability, control and feasibility with the research question.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Quasi-experimental designs",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Explain intervention research without full random assignment and identify a resulting validity concern.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Advantages of correlational designs",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Identify a useful application of association data while keeping causal claims appropriately limited.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ethnography",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Describe studying a group's practices in context and mention sustained engagement or participant observation.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-006",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPC-006-2026-27.html",
+      "source": "coursework/assignments/MPC-006-2026-27.pdf",
+      "sourceSha256": "70678cb53eb799ad132b1c41c12740d1d6344b39ab1f9d5fdf3e07f14b5375dd",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Relations between variables and point-biserial correlation",
+          "units": [
+            "b2u1",
+            "b2u2"
+          ],
+          "plan": "Sketch linear and nonlinear patterns; explain point-biserial requirements and build a transparent worked example with a genuine dichotomy.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "One-way ANOVA: job satisfaction",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Use the booklet's three groups; show group means, sums of squares, degrees of freedom, mean squares and F before interpretation.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Normal probability curve",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Draw a labelled curve, explain its parameters and properties, then connect areas to probabilities without assuming every dataset is normal.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organising data",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Compare tables and graphs for suitable variable types; use a small example and explain the information each display preserves.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Spearman rank correlation",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Read both PDF pages, assign average ranks to ties and correlate ranks; avoid the uncorrected no-ties shortcut.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5,
+            6
+          ]
+        },
+        {
+          "topic": "Mann–Whitney comparison",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Pool the two groups, average tied ranks, calculate rank sums and U, then state the chosen significance method and its assumptions.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Two regression equations",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Use the five paired observations; calculate both directional equations and verify that each passes through the pair of means.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Kruskal–Wallis test",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain independent groups, pooled ranks and H; include tie correction, degrees of freedom and the scope of interpretation.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Nonparametric statistics",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Define the approach without calling it assumption-free and give a suitable use case.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Mode",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Define the most frequent value or category and acknowledge that a dataset may have more than one mode.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Quartile deviation",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "State the semi-interquartile range and identify what part of the distribution it summarises.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Type I and Type II errors",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Contrast false rejection with missed rejection of the null hypothesis using consistent hypothesis wording.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Hypothesis testing",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Outline hypotheses, significance level, statistic and decision without claiming that a non-significant result proves the null.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Tetrachoric correlation",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "State the underlying continuous-variable assumption and distinguish it from correlation between genuinely binary attributes.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Part correlation",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain controlling a variable's influence on only one of the two variables being correlated.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Goodness of fit",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Explain comparing observed with expected frequencies and identify the role of an expected distribution.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Kurtosis",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Explain the distributional feature and distinguish the coefficient convention from excess kurtosis if using numerical values.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Regression equation",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Identify the intercept, slope and predicted variable; distinguish prediction from proof of causation.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPC-006",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPC-006-2025-26.html",
+      "source": "coursework/assignments/MPC-006-2025-26.pdf",
+      "sourceSha256": "53c408b16051bcc2e1b0d2e88fa549bed362a86ed29655cd2bc8a12ffe8f7bf0",
+      "numberingNote": "The original booklet prints Section B as 3, 4, 5, 6, 8. This guide preserves those labels, including the repeated 3 and missing 7; always include the section when matching a question.",
+      "questions": [
+        {
+          "topic": "Organising statistical data",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Choose suitable tables and diagrams for example datasets; explain grouping decisions and what each display makes easier to interpret.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "One-way ANOVA: work motivation",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Transcribe the three groups from the booklet; show the ANOVA table, decision rule and interpretation with assumptions stated.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Nonparametric statistics: assumptions and tradeoffs",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Define the approach, explain relevant assumptions and compare advantages and limitations with concrete test examples.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Errors and significance levels",
+          "units": [
+            "b1u3",
+            "b1u4"
+          ],
+          "plan": "Distinguish both error types, then explain choosing alpha before analysis and its relationship with power and sample size.",
+          "section": "B",
+          "number": 3,
+          "id": "B3",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Pearson correlation calculation",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Preserve the ten score pairs; show deviations or the equivalent computational table, calculate r and interpret its sign and magnitude.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Mann–Whitney: adolescent groups",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Rank all observations together, handle ties explicitly and calculate both U values; state the method used to judge significance.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Multiple correlation",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain prediction from several variables, give a coherent example and distinguish multiple R from individual predictor correlations.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Chi-square: managers and motivation",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Build expected counts from table margins, calculate chi-square and degrees of freedom, and check small expected frequencies before a significance claim.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Hypothesis testing",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Give the decision sequence and distinguish evidence against a hypothesis from proof that an alternative is true.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Central tendency",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Define a typical or central value and distinguish when mean, median or mode is informative.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Scatter diagram",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Explain plotting paired scores and reading direction or shape without inferring causation.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Correlation",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Define association and distinguish its direction and strength from causal explanation.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Partial correlation",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain removing the control variable's contribution from both variables before examining their association.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Regression equation",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "State the roles of slope and intercept in predicting a specified outcome.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Normal probability curve",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Describe its symmetry and parameters and connect curve area with probability.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Degrees of freedom",
+          "units": [
+            "b3u2",
+            "b3u3"
+          ],
+          "plan": "Explain independent information remaining after constraints; use a formula only with its associated statistic.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Skewness",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Define asymmetry and identify direction by the longer tail, not the position of the peak.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        },
+        {
+          "topic": "Kruskal–Wallis test",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "State the independent-group rank comparison and avoid describing significance as proof that every group differs.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-031",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPCE-031-2026-27.html",
+      "source": "coursework/assignments/MPCE-031-2026-27.pdf",
+      "sourceSha256": "c25c2dcd84e5f2dd0cdf2a67b6bc93c0efa3c5b69d33d3ec65f48c85cebc573f",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Learning theories at work",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Compare conditioning and social-learning accounts, illustrate workplace applications and evaluate what each explains or overlooks.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Leadership tasks and classifications",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Organise leadership tasks, characteristics and classifications; use workplace examples while distinguishing leadership from formal position alone.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Job satisfaction: antecedents and outcomes",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Separate influences on satisfaction from possible consequences and discuss evidence without treating associations as certain causal effects.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of motives",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Use the unit's classifications, explain their distinctions and illustrate how several motives can operate together.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "McGregor's theories",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Contrast assumptions about employees and their managerial implications; avoid treating the theories as fixed employee types.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Quality control circles",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Explain membership, problem selection and improvement work; consider participation, support and limits to effectiveness.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Scope of organisational psychology",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Organise individual, group and organisational concerns and connect each level with a practical research question.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Nature of organisations",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Explain coordinated activity, purposes and environmental relationships; use a workplace example to connect these features.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Outcomes of organisational behaviour management",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Identify observable outcomes and explain why evaluation needs a baseline and clear behavioural measures.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Flexible working hours",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Define the arrangement and pair a potential benefit with a coordination requirement.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Management",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Define management in relation to coordinated resources and goals, using the prescribed functions.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Control in management",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Explain setting standards, comparing performance and making adjustments without equating control with punishment.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Importance of motivation",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Connect motivation with direction and persistence while acknowledging that performance also depends on resources and ability.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organisations as machines",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Explain the metaphor's emphasis on structure and predictability, then identify one feature it overlooks.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Paradigm shifts in organisational thinking",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Describe a shift in underlying assumptions and its consequence for understanding work.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Team-training techniques",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Name relevant techniques and briefly connect one to a team skill such as coordination.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of conflict",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Use the unit's classification and distinguish the level or source of each selected type.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Principles of conflict resolution",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Select principles that clarify interests and support workable agreements; avoid promising that conflict always disappears.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-031",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPCE-031-2025-26.html",
+      "source": "coursework/assignments/MPCE-031-2025-26.pdf",
+      "sourceSha256": "c8766aefc66a541365853069dcdfccfc02706dd56819099f084e76b725345a06",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Job satisfaction and its measurement",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Define the construct, separate antecedents and outcomes, then compare measurement approaches and interpretive limitations.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Characteristics of organisational behaviour",
+          "units": [
+            "b1u2",
+            "b1u3"
+          ],
+          "plan": "Explain the field's levels and interdisciplinary nature; connect characteristics to workplace questions and date claims about current trends.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Models of organisational behaviour",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Compare model assumptions, managerial practices and employee implications using a consistent workplace example.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Creating effective teams",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Connect team purpose, composition, roles and working processes; explain how effectiveness will be assessed.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Two process theories of motivation",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Choose two prescribed process theories, compare their mechanisms and apply both to one workplace situation.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organisational commitment",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Define commitment, distinguish its components and consider how different bases of attachment affect interpretation.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Leadership and its influences",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Define leadership and organise leader, follower and situational factors with concrete examples.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Scope and importance of organisational behaviour",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Connect individual, group and system-level study with practical decisions and limits of prediction.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organisations as brains",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Explain learning and information-processing features of the metaphor and acknowledge a limitation.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of organisations",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Use the prescribed classification and a brief example rather than mixing unrelated classification systems.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Team development",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Outline the developmental stages while allowing for movement back and forth rather than a guaranteed linear sequence.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Work motivation: characteristics",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain direction, effort or persistence and distinguish motivation from ability and performance.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Intellectual leadership",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Use the unit's definition and identify how ideas or understanding contribute to influence.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Nature of management",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Describe management as coordinated, purposeful activity and relate it to a core function.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Making teamwork happen",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Identify a concrete practice supporting shared goals, accountability or coordination.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Team-training techniques",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Connect a selected technique with the teamwork capability it aims to improve.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of conflict",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Differentiate selected types by their source or level and include one concise example.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Conflict-resolution principles",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Explain a principle such as clarifying interests or listening and its role in reaching an agreement.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-032",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPCE-032-2026-27.html",
+      "source": "coursework/assignments/MPCE-032-2026-27.pdf",
+      "sourceSha256": "1342acdab2104b419f2209ece50f5800496e644632cd0230773a4291cee748d6",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Human-resource planning: goals and principles",
+          "units": [
+            "b4u1",
+            "b1u1"
+          ],
+          "plan": "Organise goals, objectives and principles; connect workforce decisions to organisational needs and assumptions requiring review.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Workplace violence",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Define and classify violence, discuss effects and outline prevention and response responsibilities without blaming affected workers.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Workforce diversity in context",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain dimensions and organisational context; distinguish representation from inclusion and evaluate conditions for benefits.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Corporate social responsibility",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Explain the prescribed types and significance, using examples and distinguishing stated commitments from demonstrated outcomes.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Retention strategies",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Connect reasons for leaving with appropriate retention responses and measures; avoid assuming pay solves every problem.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Intellectual property rights",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Explain objectives and the nature of the rights covered in the unit; distinguish categories and their purposes.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "The workforce-planning process",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Trace assessment, forecasts, gaps, actions and review; state assumptions behind demand and supply estimates.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Future roles of HR professionals",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Use the unit's proposed roles and explain capabilities they require; distinguish forecasts from verified current developments.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Benefits of operational strategy",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Connect day-to-day resource decisions with a strategic objective and a measurable operational outcome.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Multicultural competitive advantage",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain a possible mechanism for advantage and the inclusion conditions needed to realise it.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Indian patent legislation",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Summarise the prescribed historical account; verify current official amendments before making a present-day legal claim.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Emergence of international labour law",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Identify the historical context and purpose of international standards without presenting the unit as current legal advice.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Protection of Human Rights Act, 1993",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "State the law's purpose in the prescribed account; distinguish historical course material from currently amended provisions.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Management as a social process",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Explain how coordination depends on relationships and interaction, not only technical procedures.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Internal workforce",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Describe existing employee supply in terms of skills and availability rather than headcount alone.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Transforming HR structures",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Identify a structural change and connect it with the HR service or organisational need it addresses.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Partnership in HR",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Explain the partnership idea in the unit and distinguish shared responsibility from simply outsourcing an activity.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Job sharing",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Define sharing one role between workers and identify a coordination requirement.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-032",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPCE-032-2025-26.html",
+      "source": "coursework/assignments/MPCE-032-2025-26.pdf",
+      "sourceSha256": "d98a806d1fdf6997c84ae3c028f3d0febeedd6e3821618008206897c76118548",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Globalisation and HR leadership",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Organise the dilemmas, practical responses and future roles described in the unit; examine tensions across organisational and local contexts.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Aims and functions of HR management",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Connect HR objectives with its functions and illustrate how coordinated activities support employees and organisational goals.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Attitudes and perception at work",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Distinguish attitudes from perception, explain their organisational relevance and illustrate how biased interpretations affect decisions.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Transforming HR staff and structures",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Explain changing roles, capabilities and structures, relating each change to service delivery and strategic purpose.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Aspects of HR planning",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Organise demand, supply, skills and timing; explain why plans require assumptions and ongoing review.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Principles of management",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Explain the prescribed principles with workplace examples and consider limits to rigid application.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Training and development",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Distinguish immediate skill needs from broader development; connect needs assessment, delivery and evaluation.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Workforce diversity",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain characteristics and dimensions, then discuss value alongside the practices needed for inclusion.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Talent inventory",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Describe a record of available capabilities and explain how it supports a planning decision.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Workforce demand",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Explain estimating future staffing and skills from workload or strategy, making assumptions explicit.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Subcontracting",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Define contracting work externally and identify a planning implication or limitation.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Games and simulations in training",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain learning through a modelled situation and the need to connect practice with workplace transfer.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Corporate social responsibility",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Define organisational responsibilities beyond immediate profit and give one relevant example.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Objectives of intellectual property rights",
+          "units": [
+            "b3u1"
+          ],
+          "plan": "Connect protection and incentives with the specific objectives discussed in the unit.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Features of Indian labour law",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Summarise the unit's historical account; check official current legislation before asserting that provisions remain in force.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Business strategy and HR leadership",
+          "units": [
+            "b4u2"
+          ],
+          "plan": "Explain how HR decisions connect workforce capabilities with a business objective.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Motivation",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Define the processes directing and sustaining effort without equating motivation with performance alone.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Competency mapping",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain identifying role-relevant capabilities and comparing them with available or required evidence.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-033",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPCE-033-2026-27.html",
+      "source": "coursework/assignments/MPCE-033-2026-27.pdf",
+      "sourceSha256": "a0e5aaec1b898aac110edd255b11afa9361e51bfe3e27f28a59e06defc8b5259",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Organisational development: meaning and goals",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Define OD, organise its goals and characteristics and distinguish planned developmental work from any organisational change.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organisational learning and parallel structures",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain learning processes and how a parallel structure enables inquiry or experimentation alongside ordinary work; consider implementation limits.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Change and its models",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Define organisational change, compare prescribed models and apply their stages or mechanisms to one coherent example.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Managers, participation and empowerment",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Explain managerial practices that enable involvement and decision authority; distinguish consultation from meaningful empowerment.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Job design",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Compare ways of organising tasks and responsibility; connect a design choice with employee and organisational outcomes.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Teamwork and its problems",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Explain interdependence, then analyse coordination, role or relationship problems and suitable responses.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Normative-reeducative change",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Explain changing shared norms through participation and learning; contrast the mechanism with coercion.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Success factors in OD interventions",
+          "units": [
+            "b4u1"
+          ],
+          "plan": "Connect diagnosis, fit, participation and follow-through with evaluation; avoid promising success from a technique alone.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Action research",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Describe the recurring diagnosis, action and evaluation cycle and the role of participants.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Total quality management",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Connect continuous improvement, participation and customer requirements in the prescribed account.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Values in OD",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Identify a value and show how it influences a change process or decision.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Power-coercive change",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Explain reliance on authority or sanctions and identify a limitation for sustained commitment.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Types of evaluation",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Use the prescribed classification and distinguish the purpose of each selected type.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Global orientation",
+          "units": [
+            "b1u3"
+          ],
+          "plan": "Explain the orientation in the OD framework and its implication for understanding organisational context.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Entry in organisational diagnosis",
+          "units": [
+            "b3u2"
+          ],
+          "plan": "Identify the purpose of initial contact and contracting before collecting diagnostic evidence.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Mosaic mentoring",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Describe support drawn from multiple mentors and how their contributions can differ.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Management by objectives",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain agreed objectives and review, keeping objectives distinguishable from a list of activities.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Coaching",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Define focused developmental support and distinguish it from merely giving instructions.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-033",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPCE-033-2025-26.html",
+      "source": "coursework/assignments/MPCE-033-2025-26.pdf",
+      "sourceSha256": "7d8bc3a60e6f4ebcbcc0b3557596454a2b6394971aa7118e79b78d55d540170c",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Goals and characteristics of OD",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Connect planned change, participation and organisational effectiveness; explain each characteristic through a coherent example.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Participation at work",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Define participation, discuss benefits and describe processes and programmes; examine conditions for meaningful influence.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organisational change models",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Explain change and compare prescribed models using the same organisational case, including implementation limitations.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Teams and development stages",
+          "units": [
+            "b2u2"
+          ],
+          "plan": "Classify teams and explain development stages; distinguish a descriptive model from an inevitable sequence.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Action research and its theoretical bases",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Explain the cyclical process and the major theories identified in the prescribed unit, linking inquiry to action.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Parallel learning structures",
+          "units": [
+            "b2u3"
+          ],
+          "plan": "Explain their purpose, membership and relationship with normal structures; consider how learning reaches daily practice.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Two programme-evaluation models",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Choose two prescribed models and compare their focus, evidence needs and usefulness for evaluating the same programme.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Mentoring and its techniques",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Define mentoring, explain selected techniques and distinguish developmental guidance from supervision or counselling.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Organisational change",
+          "units": [
+            "b3u3"
+          ],
+          "plan": "Define change and identify what may change, such as structure, process or culture.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Process consultation",
+          "units": [
+            "b4u4"
+          ],
+          "plan": "Explain helping people understand and improve their interaction processes rather than prescribing every answer.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Job design",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Describe organising tasks and responsibilities and identify one employee or performance implication.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Second-order change",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Distinguish a change in underlying assumptions or systems from an adjustment within the existing framework.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Empowerment",
+          "units": [
+            "b2u1"
+          ],
+          "plan": "Explain meaningful decision authority together with resources and capability to use it.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Normative-reeducative strategy",
+          "units": [
+            "b2u4"
+          ],
+          "plan": "Connect change with shared norms, learning and participation rather than force alone.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Implementation evaluation",
+          "units": [
+            "b3u4"
+          ],
+          "plan": "Explain checking whether activities were delivered as intended before attributing outcomes to them.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Survey feedback",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Describe collecting, sharing and jointly interpreting findings to guide organisational action.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Quality-of-work-life programmes",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "State the purpose and illustrate an improvement in employees' experience of work.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Consequence-based interventions",
+          "units": [
+            "b4u3"
+          ],
+          "plan": "Explain changing consequences to influence behaviour, distinguishing reinforcement from punishment.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-046",
+      "session": "2026-27",
+      "path": "coursework/assignment-guides/MPCE-046-2026-27.html",
+      "source": "coursework/assignments/MPCE-046-2026-27.pdf",
+      "sourceSha256": "7435b4814ec2f331aa3021f8211b60a184ba032f13de282a271355d72020be37",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Broaden-and-build theory and wellbeing",
+          "units": [
+            "b2u6"
+          ],
+          "plan": "Explain broadening and resource-building mechanisms, apply them to an example and distinguish theoretical predictions from guaranteed outcomes.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Mindfulness and interventions",
+          "units": [
+            "b3u11"
+          ],
+          "plan": "Define mindfulness, describe prescribed interventions and evaluate evidence and limitations without promising health benefits.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Positive schooling",
+          "units": [
+            "b4u12"
+          ],
+          "plan": "Organise components, models and interventions; connect each approach with student experience and suitable evaluation.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Seligman and Wong",
+          "units": [
+            "b1u1"
+          ],
+          "plan": "Compare their positive-psychology perspectives, including how each accommodates adversity, meaning and wellbeing.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Developmental assets",
+          "units": [
+            "b1u4"
+          ],
+          "plan": "Explain the Search Institute framework's internal and external categories; organise the forty assets rather than presenting an unstructured list.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Indian perspectives on happiness",
+          "units": [
+            "b1u3",
+            "b2u7"
+          ],
+          "plan": "Explain the prescribed perspectives in their cultural context and distinguish philosophical models from empirical findings.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Components of flow",
+          "units": [
+            "b3u11"
+          ],
+          "plan": "Connect the components with challenge, skill and engagement using one activity; distinguish flow from simple enjoyment.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Self-concept and self-efficacy",
+          "units": [
+            "b3u8"
+          ],
+          "plan": "Contrast self-beliefs about identity with beliefs about performing a task; use one situation to illustrate both.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Grotberg's resilience account",
+          "units": [
+            "b3u9"
+          ],
+          "plan": "Organise the model's sources of resilience and connect them with a concise example.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Panchakosha and wellbeing",
+          "units": [
+            "b2u7"
+          ],
+          "plan": "Summarise the five-layer framework as a traditional perspective without presenting it as a clinical assessment tool.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Vipassana",
+          "units": [
+            "b5u16"
+          ],
+          "plan": "Describe the practice in its traditional context without promising treatment or universal benefit.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Self-forgiveness and interpersonal forgiveness",
+          "units": [
+            "b1u4",
+            "b1u5"
+          ],
+          "plan": "Contrast the target of forgiveness and distinguish forgiveness from excusing harm or abandoning responsibility.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Benefits of hope",
+          "units": [
+            "b3u10"
+          ],
+          "plan": "Connect goal-directed thinking with a potential benefit, avoiding a claim that hope guarantees success.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Positive parenting",
+          "units": [
+            "b4u12"
+          ],
+          "plan": "Describe supportive parenting practices while acknowledging children's differing needs and contexts.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Sternberg's theory of love",
+          "units": [
+            "b4u13"
+          ],
+          "plan": "Name and distinguish the three components and explain their combinations briefly.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Successful ageing",
+          "units": [
+            "b4u13"
+          ],
+          "plan": "State the concept and acknowledge that definitions vary with context, health and personal priorities.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Positive interventions at work",
+          "units": [
+            "b4u14"
+          ],
+          "plan": "Identify a workplace intervention and its intended outcome, keeping evidence and limitations in view.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Diathesis-stress model",
+          "units": [
+            "b5u15"
+          ],
+          "plan": "Explain the interaction between vulnerability and stress without treating either as a sufficient cause alone.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MPCE-046",
+      "session": "2025-26",
+      "path": "coursework/assignment-guides/MPCE-046-2025-26.html",
+      "source": "coursework/assignments/MPCE-046-2025-26.pdf",
+      "sourceSha256": "0c3a48f65b2cb468df6fdbea34dd6065cd748372a01a27a98f901ab2ed60fa4a",
+      "numberingNote": "",
+      "questions": [
+        {
+          "topic": "Happiness and wellbeing models",
+          "units": [
+            "b2u7"
+          ],
+          "plan": "Define the constructs, compare prescribed models and distinguish pleasure, evaluation and meaningful functioning.",
+          "section": "A",
+          "number": 1,
+          "id": "A1",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Close relationships and applications",
+          "units": [
+            "b4u13"
+          ],
+          "plan": "Explain relevant relationship concepts and connect applications with mechanisms, examples and contextual limitations.",
+          "section": "A",
+          "number": 2,
+          "id": "A2",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Successful ageing: theories and applications",
+          "units": [
+            "b4u13"
+          ],
+          "plan": "Compare the prescribed theories, illustrate applications and evaluate assumptions about what counts as successful ageing.",
+          "section": "A",
+          "number": 3,
+          "id": "A3",
+          "marks": 15,
+          "words": 1000,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Research ethics",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Connect consent, confidentiality, risk and fair treatment with a positive-psychology research example.",
+          "section": "B",
+          "number": 4,
+          "id": "B4",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Self-forgiveness",
+          "units": [
+            "b1u5"
+          ],
+          "plan": "Explain components and determinants while preserving responsibility, repair and the distinction from self-excusing.",
+          "section": "B",
+          "number": 5,
+          "id": "B5",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Self-efficacy and its development",
+          "units": [
+            "b3u8"
+          ],
+          "plan": "Define task-related efficacy beliefs, explain their sources and illustrate development without confusing confidence with competence.",
+          "section": "B",
+          "number": 6,
+          "id": "B6",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Positive workplace interventions",
+          "units": [
+            "b4u14"
+          ],
+          "plan": "Describe selected interventions, their intended mechanisms and evaluation; avoid using positivity to dismiss structural work problems.",
+          "section": "B",
+          "number": 7,
+          "id": "B7",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Stress-management strategies",
+          "units": [
+            "b5u15"
+          ],
+          "plan": "Organise strategies by their targets, apply them to a situation and consider fit and evidence without clinical promises.",
+          "section": "B",
+          "number": 8,
+          "id": "B8",
+          "marks": 5,
+          "words": 400,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Health and positive psychology",
+          "units": [
+            "b5u17"
+          ],
+          "plan": "Explain a research connection while distinguishing association, intervention evidence and guaranteed health improvement.",
+          "section": "C",
+          "number": 9,
+          "id": "C9",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Qualitative research designs",
+          "units": [
+            "b1u2"
+          ],
+          "plan": "Name relevant designs and connect one with a research question about meaning or experience.",
+          "section": "C",
+          "number": 10,
+          "id": "C10",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Fixed and growth mindsets",
+          "units": [
+            "b1u5"
+          ],
+          "plan": "Contrast beliefs about developing abilities while avoiding the claim that effort alone overcomes every constraint.",
+          "section": "C",
+          "number": 11,
+          "id": "C11",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Emotional storytelling",
+          "units": [
+            "b2u6"
+          ],
+          "plan": "Explain the practice in the unit and its proposed emotional function, keeping outcomes qualified.",
+          "section": "C",
+          "number": 12,
+          "id": "C12",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Dispositional optimism",
+          "units": [
+            "b3u10"
+          ],
+          "plan": "Define generalised positive expectations and distinguish them from certainty or denial of difficulties.",
+          "section": "C",
+          "number": 13,
+          "id": "C13",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Mindfulness and physical health",
+          "units": [
+            "b3u11"
+          ],
+          "plan": "Summarise the proposed relationship cautiously and distinguish research findings from treatment advice.",
+          "section": "C",
+          "number": 14,
+          "id": "C14",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Circumplex model of the family",
+          "units": [
+            "b4u13"
+          ],
+          "plan": "Identify the model's dimensions and explain how they describe family functioning.",
+          "section": "C",
+          "number": 15,
+          "id": "C15",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Psychological capital",
+          "units": [
+            "b4u14"
+          ],
+          "plan": "Name its components and explain the shared developmental focus in organisational contexts.",
+          "section": "C",
+          "number": 16,
+          "id": "C16",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Meditation: potential benefits",
+          "units": [
+            "b5u16"
+          ],
+          "plan": "Identify a studied outcome and distinguish potential benefit from universal or guaranteed effects.",
+          "section": "C",
+          "number": 17,
+          "id": "C17",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        },
+        {
+          "topic": "Ashtanga yoga",
+          "units": [
+            "b5u16"
+          ],
+          "plan": "Outline the traditional eightfold framework without reducing it to physical postures or medical treatment.",
+          "section": "C",
+          "number": 18,
+          "id": "C18",
+          "marks": 3,
+          "words": 50,
+          "pages": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

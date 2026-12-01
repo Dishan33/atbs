@@ -8,9 +8,9 @@
   :root{--bg:#0f172a;--surface:#1e293b;--surface-hover:#253347;--accent:#3b82f6;--accent-light:#60a5fa;--accent-glow:rgba(59,130,246,0.15);--purple:#a855f7;--green:#22c55e;--amber:#f59e0b;--rose:#f43f5e;--cyan:#06b6d4;--text:#e2e8f0;--text-muted:#94a3b8;--text-bright:#f8fafc;--border:#334155;}
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
-  .hero{background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);border-bottom:1px solid var(--border);padding:40px 24px;text-align:center;}
+  .hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 24px;text-align:center;}
   .hero h1{font-size:2rem;font-weight:800;color:var(--text-bright);margin-bottom:8px;}
-  .hero h1 span{background:linear-gradient(90deg,var(--accent-light),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero h1 span{background:var(--surface);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
   .hero p{color:var(--text-muted);font-size:1rem;}
   .search-wrap{max-width:520px;margin:20px auto 0;position:relative;}
   .search-wrap input{width:100%;padding:10px 16px 10px 40px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;}
@@ -45,7 +45,7 @@
   <h1>🃏 MPC-003 <span>Assessment of Personality: Themes & Theories</span></h1>
   <p>Overarching themes, theory maps & key concepts</p>
   <div class="search-wrap">
-    <span class="si">🔍</span>
+    <span class="si"></span>
     <input type="text" id="searchInput" placeholder="Search theories, theorists, concepts..." oninput="doSearch()">
   </div>
 </div>
@@ -54,7 +54,7 @@
 <!-- FOUNDATIONS -->
 <div class="theme-section open" data-theme="foundations">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">🏗️</span><span class="theme-title">Foundations & Determinants</span><span class="theme-count">10 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Foundations & Determinants</span><span class="theme-count">10 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="personality definition allport 1937 individuality consistency dynamic organisation psychophysical character temperament">
@@ -126,7 +126,7 @@
 <!-- TYPE THEORIES -->
 <div class="theme-section" data-theme="type">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">🏷️</span><span class="theme-title">Type Theories</span><span class="theme-count">5 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Type Theories</span><span class="theme-count">5 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="hippocrates galen four humour theory sanguine phlegmatic melancholic choleric blood phlegm bile">
@@ -167,7 +167,7 @@
 <!-- TRAIT THEORIES -->
 <div class="theme-section" data-theme="trait">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">📊</span><span class="theme-title">Trait Theories</span><span class="theme-count">6 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Trait Theories</span><span class="theme-count">6 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="allport trait theory lexical approach cardinal central secondary proprium functional autonomy idiographic">
@@ -212,7 +212,7 @@
 <!-- PSYCHODYNAMIC -->
 <div class="theme-section" data-theme="psychodynamic">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">🎭</span><span class="theme-title">Psychodynamic Theories</span><span class="theme-count">6 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Psychodynamic Theories</span><span class="theme-count">6 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="freud psychoanalytic topographical structural id ego superego conscious preconscious unconscious pleasure reality principle">
@@ -259,7 +259,7 @@
 <!-- LEARNING & COGNITIVE -->
 <div class="theme-section" data-theme="learning">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">⚙️</span><span class="theme-title">Learning & Cognitive Theories</span><span class="theme-count">4 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Learning & Cognitive Theories</span><span class="theme-count">4 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="pavlov classical conditioning UCS UCR CS CR acquisition generalisation discrimination extinction experimental neurosis systematic desensitisation">
@@ -294,7 +294,7 @@
 <!-- HUMANISTIC -->
 <div class="theme-section" data-theme="humanistic">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">🌟</span><span class="theme-title">Humanistic Theories</span><span class="theme-count">3 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Humanistic Theories</span><span class="theme-count">3 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="maslow hierarchy of needs physiological safety belongingness esteem self-actualisation D-needs B-needs peak experiences">
@@ -323,7 +323,7 @@
 <!-- ASSESSMENT -->
 <div class="theme-section" data-theme="assessment">
 <div class="theme-header" onclick="this.parentElement.classList.toggle('open')">
-<span class="theme-icon">📋</span><span class="theme-title">Assessment Methods</span><span class="theme-count">10 theories</span><span class="theme-chevron">▾</span>
+<span class="theme-icon"></span><span class="theme-title">Assessment Methods</span><span class="theme-count">10 theories</span><span class="theme-chevron">▾</span>
 </div>
 <div class="theme-body">
 <div class="theory-card" data-search="personality assessment overview subjective objective projective standardisation norms reliability validity technical criteria">

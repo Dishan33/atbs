@@ -26,7 +26,7 @@
   .btn-outline:hover { border-color: var(--accent); color: var(--accent-light); }
   .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
   .progress-bar { height: 3px; background: var(--border); }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a855f7); transition: width 0.3s ease; }
+  .progress-fill { height: 100%; background:var(--surface); transition: width 0.3s ease; }
   .main { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
   .counter { text-align: center; margin-bottom: 16px; font-size: 0.9rem; color: var(--text-muted); }
   .counter strong { color: var(--accent-light); font-variant-numeric: tabular-nums; }
@@ -64,7 +64,7 @@
 </head>
 <body>
 <div class="topbar">
-  <h1>📚 Life Span Development <span>Flashcards</span></h1>
+  <h1>Life Span Development <span>Flashcards</span></h1>
   <div class="topbar-right">
     <select class="theme-select" id="themeFilter">
       <option value="all">All Topics (29)</option>
@@ -77,13 +77,13 @@
       <option value="adulthood">Adulthood & Ageing</option>
       <option value="special">Special Topics</option>
     </select>
-    <button class="btn btn-outline btn-sm" id="shuffleBtn" onclick="toggleShuffle()">🔀 Shuffle</button>
-    <button class="btn btn-outline btn-sm" onclick="resetCard()">↻ Reset</button>
+    <button class="btn btn-outline btn-sm" id="shuffleBtn" onclick="toggleShuffle()">Shuffle</button>
+    <button class="btn btn-outline btn-sm" onclick="resetCard()">Reset</button>
   </div>
 </div>
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 <div class="main">
-  <div class="counter">Card <strong id="currentNum">1</strong> of <strong id="totalNum">29</strong> <span class="shuffle-on" id="shuffleIndicator">🔀 shuffled</span></div>
+  <div class="counter">Card <strong id="currentNum">1</strong> of <strong id="totalNum">29</strong> <span class="shuffle-on" id="shuffleIndicator">shuffled</span></div>
   <div class="card-container">
     <div class="card" id="flashcard" onclick="flipCard()">
       <div class="card-face card-front" id="cardFront"></div>
@@ -396,16 +396,17 @@ let currentIndex = 0, filteredCards = [...cards], isShuffled = false, cardFlippe
 function renderCard() {
   const c = filteredCards[currentIndex];
   if (!c) return;
+  window.MapcFlashcardProgress?.notifyIndex(c.title);
   const marksClass = c.marks >= 10 ? 'marks-high' : c.marks >= 6 ? 'marks-med' : 'marks-low';
   document.getElementById('cardFront').innerHTML = `
     <div class="card-label">${getThemeLabel(c.theme)}</div>
     <div class="card-title">${c.title}</div>
-    <div class="marks-badge ${marksClass}">🎯 Likely ${c.marks} Marks</div>
+    <div class="marks-badge ${marksClass}">Likely ${c.marks} Marks</div>
     <div class="card-body"><p>${c.front}</p></div>`;
   document.getElementById('cardBack').innerHTML = `
     <div class="card-label back-label">Answer</div>
     <div class="card-title">${c.title}</div>
-    <div class="marks-badge ${marksClass}">🎯 Likely ${c.marks} Marks</div>
+    <div class="marks-badge ${marksClass}">Likely ${c.marks} Marks</div>
     <div class="card-body">${c.back}</div>`;
   document.getElementById('currentNum').textContent = currentIndex + 1;
   document.getElementById('totalNum').textContent = filteredCards.length;
@@ -456,5 +457,9 @@ document.addEventListener('keydown', (e) => {
 
 renderCard();
 </script>
+<script src="../../supabase-client.js"></script>
+<script src="../../app-auth.js"></script>
+<script src="../../study-progress.js"></script>
+<script>window.initFlashcardProgress?.({course:"m002",mount:document.querySelector("#flashcard")});</script>
 </body>
 </html>

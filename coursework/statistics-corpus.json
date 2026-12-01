@@ -1,0 +1,177 @@
+{
+  "checkedAt": "2026-09-28",
+  "source": "MPC 006 - Statistics in Psychology/PYQ_MPC006_2011-2025.pdf",
+  "sha256": "89a3000ddc2575a6420eef7fda0c69fc1b0bce8225ae1ceb65b57c59e16b540a",
+  "pdfPages": 97,
+  "note": "Page ranges are PDF pages; some contain more than one printed page. Session labels come from extracted paper headers. Three labels need further verification. The manually reviewed 322-question topic ledger is statistics-question-map.json (reviewed 2026-09-30).",
+  "papers": [
+    {
+      "session": "December 2025",
+      "startPage": 1,
+      "endPage": 5,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2025",
+      "startPage": 6,
+      "endPage": 10,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2024",
+      "startPage": 11,
+      "endPage": 14,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2024",
+      "startPage": 15,
+      "endPage": 17,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2023",
+      "startPage": 18,
+      "endPage": 21,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2022",
+      "startPage": 22,
+      "endPage": 25,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2022",
+      "startPage": 26,
+      "endPage": 29,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2021",
+      "startPage": 30,
+      "endPage": 32,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2021",
+      "startPage": 33,
+      "endPage": 34,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "February 2021",
+      "startPage": 35,
+      "endPage": 38,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "Session unconfirmed",
+      "startPage": 39,
+      "endPage": 40,
+      "dateStatus": "incomplete date in extracted header"
+    },
+    {
+      "session": "2019 \u00b7 month unconfirmed",
+      "startPage": 41,
+      "endPage": 43,
+      "dateStatus": "incomplete date in extracted header"
+    },
+    {
+      "session": "2019 \u00b7 month unconfirmed",
+      "startPage": 44,
+      "endPage": 46,
+      "dateStatus": "incomplete date in extracted header"
+    },
+    {
+      "session": "December 2018",
+      "startPage": 47,
+      "endPage": 49,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2018",
+      "startPage": 50,
+      "endPage": 52,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2017",
+      "startPage": 53,
+      "endPage": 55,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2017",
+      "startPage": 56,
+      "endPage": 58,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2016",
+      "startPage": 59,
+      "endPage": 62,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2016",
+      "startPage": 63,
+      "endPage": 65,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2015",
+      "startPage": 66,
+      "endPage": 69,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2015",
+      "startPage": 70,
+      "endPage": 73,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2014",
+      "startPage": 74,
+      "endPage": 76,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2014",
+      "startPage": 77,
+      "endPage": 79,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2013",
+      "startPage": 80,
+      "endPage": 82,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2013",
+      "startPage": 83,
+      "endPage": 85,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "December 2012",
+      "startPage": 86,
+      "endPage": 89,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2012",
+      "startPage": 90,
+      "endPage": 93,
+      "dateStatus": "read from paper header"
+    },
+    {
+      "session": "June 2011",
+      "startPage": 94,
+      "endPage": 97,
+      "dateStatus": "read from paper header"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.agents/
+.git/
+.legacy-hosting/
+node_modules/
+dist/
+release/
+memory.md
+.env*
+*.zip
+__pycache__/
+*.pyc
+# These official PDFs are restored and checksum-verified during the cloud build.
+MPCE 031 - Organisational Behaviour/Blocks (PDFs)/Block-4.pdf
+MPCE 046 - Applied Positive Psychology/Blocks (PDFs)/

@@ -1,0 +1,439 @@
+{
+  "session": "jun-2025",
+  "reviewedAt": "2026-10-16",
+  "description": "Original question-specific revision plans, not full-length model answers or official marking schemes. Read the linked paper for exact wording and every subpart.",
+  "courses": {
+    "MPCE-031": [
+      {
+        "number": 1,
+        "parts": "Definition 3 marks; scope 7 marks",
+        "steps": [
+          "Define organisational behaviour through individual, group and organisational processes. Explain how organisational psychology contributes psychological theory and evidence.",
+          "Organise the scope around people entering work, attitudes and motivation, groups and leadership, work design, change and employee well-being. Explain what each area investigates rather than only listing terms.",
+          "Connect levels of analysis and conclude with a contingency argument: the same practice can work differently across tasks and settings."
+        ],
+        "example": "Turnover may reflect expectations, supervision and reward arrangements at the same time.",
+        "check": "Keep the short definition separate from the larger discussion of scope.",
+        "units": [
+          "b1u1",
+          "b1u2"
+        ]
+      },
+      {
+        "number": 2,
+        "parts": "Theory 7 marks; managerial implications 3 marks",
+        "steps": [
+          "Explain expectancy as the perceived effort–performance link, instrumentality as the performance–outcome link and valence as the attractiveness of an outcome.",
+          "Use the simple expectancy × instrumentality × valence representation to explain why a weak link can undermine motivation; it is a conceptual model, not a precise score for every worker.",
+          "For management, connect training and resources to expectancy, credible performance-linked outcomes to instrumentality, and individual preferences to valence."
+        ],
+        "example": "A worker who values promotion may still withhold effort if promotion seems unrelated to performance.",
+        "check": "Do not interchange expectancy and instrumentality.",
+        "units": [
+          "b2u3",
+          "b4u3"
+        ]
+      },
+      {
+        "number": 3,
+        "parts": "10 marks; explain purpose, process and importance",
+        "steps": [
+          "Define the observable behaviour and why it matters. Use a baseline to distinguish an impression from a measurable problem.",
+          "Explain functional assessment: identify preceding conditions and consequences, then distinguish skill gaps from barriers to performing an existing skill.",
+          "Connect the plan to teaching a suitable replacement, changes to work conditions, feedback, reinforcement, responsibilities and review dates.",
+          "Explain its value for consistency, accountability, assessment of improvement and revision. Include participation and ethical limits."
+        ],
+        "example": "Improve handover completeness through clear fields, practice and feedback, then compare performance with the baseline.",
+        "check": "The question uses “implementation plan”; the source discusses intervention plans and functional assessment. Do not turn historical wording into a legal rule.",
+        "units": [
+          "b4u2"
+        ]
+      },
+      {
+        "number": 4,
+        "parts": "10 marks; explain principles and their application",
+        "steps": [
+          "Establish a reason for change, a shared direction and realistic scope. Identify who is affected and how their concerns will be heard.",
+          "Explain honest communication, involvement, suitable leadership, resources and capability development. Connect each principle to readiness and implementation.",
+          "Plan achievable stages, gather feedback and assess results. Support the new practices through roles and work arrangements while staying open to correction."
+        ],
+        "example": "Pilot a new scheduling system with staff input before extending it across departments.",
+        "check": "Resistance can expose a genuine problem; do not treat persuasion as a substitute for consultation."
+      },
+      {
+        "number": 5,
+        "parts": "6 marks; compare and evaluate two models",
+        "steps": [
+          "Choose two models explicitly. For example, contrast an autocratic model based on authority with a supportive model based on leadership and participation.",
+          "Compare management orientation, employee experience and expected behaviour using the same dimensions for both.",
+          "Explain potential strengths and limits: fast direction may fit urgent tasks but restrict voice; support can encourage involvement but needs capability and clear accountability."
+        ],
+        "example": "Contrast emergency task direction with a team designing a new work process.",
+        "check": "Critical comparison requires limitations and conditions, not a claim that one model is always best."
+      },
+      {
+        "number": 6,
+        "parts": "Meaning 3 marks; outcomes 3 marks",
+        "steps": [
+          "Define satisfaction as an evaluation of the job; distinguish an overall attitude from satisfaction with pay, supervision or work content.",
+          "Discuss links with withdrawal, performance, organisational citizenship and wider well-being. Explain at least one possible pathway.",
+          "Qualify the associations: job conditions and individual differences can influence both satisfaction and an outcome."
+        ],
+        "example": "Unpredictable scheduling can reduce satisfaction even when the work itself is valued.",
+        "check": "An association with productivity is not proof that raising a satisfaction score causes productivity."
+      },
+      {
+        "number": 7,
+        "parts": "Definition 2 marks; components 4 marks",
+        "steps": [
+          "Define commitment as the employee’s relationship with and attachment to the organisation.",
+          "Explain affective commitment as wanting to remain, continuance commitment as perceived costs of leaving, and normative commitment as a felt obligation.",
+          "Compare their reasons for staying and show that the components can coexist."
+        ],
+        "example": "A colleague may value the team while also depending on benefits that would be lost on departure.",
+        "check": "Remaining employed does not by itself establish emotional attachment."
+      },
+      {
+        "number": 8,
+        "parts": "6 marks; explain mechanisms for morale and productivity",
+        "steps": [
+          "Briefly distinguish morale from productivity, then link motivation to work arrangements and participation.",
+          "Explain flexible or compressed schedules, employee ownership, quality circles and high-involvement arrangements. State how each might improve control, coordination or commitment.",
+          "Balance advantages with fatigue, coordination costs and token participation; evaluate employee experience as well as output."
+        ],
+        "example": "A quality circle tests a remedy for recurring errors and reviews both error rates and workload.",
+        "check": "Use the Block 4 treatment of work arrangements, not only a generic list of motivation theories.",
+        "units": [
+          "b4u4"
+        ]
+      },
+      {
+        "number": 9,
+        "parts": "6 marks; distinguish techniques and their fit",
+        "steps": [
+          "Explain avoidance, accommodation, competition, compromise and collaboration as different ways of handling disagreement.",
+          "Add problem solving through clarification of interests, shared goals and communication. Mediation can assist when direct discussion stalls.",
+          "Compare conditions: temporary avoidance may allow cooling down, compromise trades concessions, and collaboration seeks a solution addressing both sides."
+        ],
+        "example": "Two departments negotiate handover rules around a shared delivery goal.",
+        "check": "Collaboration needs time and willingness; coercion is not the same as resolving underlying interests."
+      },
+      {
+        "number": 10,
+        "parts": "3 marks; a focused short note",
+        "steps": [
+          "Link motivation to the direction, intensity and persistence of effort.",
+          "Explain its relevance to learning, cooperation and goal pursuit, while distinguishing motivation from ability and opportunity.",
+          "End with one organisational implication rather than a catalogue of every motivation theory."
+        ],
+        "example": "Clear goals and useful feedback can help direct effort when the worker has the tools to act.",
+        "check": "Avoid claiming that motivated employees inevitably perform well.",
+        "units": [
+          "b4u3"
+        ]
+      },
+      {
+        "number": 11,
+        "parts": "3 marks; concept, mechanism and example",
+        "steps": [
+          "Describe a cognitive map as an internal representation of relationships within an environment.",
+          "Connect Tolman’s account to flexible routes towards a goal and learning that is not exhausted by a fixed sequence of movements.",
+          "Use a workplace example showing how understanding relationships permits adaptation."
+        ],
+        "example": "An employee reaches the right decision maker through an alternative contact when the usual route is unavailable.",
+        "check": "An organisational chart or a drawing may represent a map, but the psychological concept concerns internal representation.",
+        "units": [
+          "b4u1"
+        ]
+      },
+      {
+        "number": 12,
+        "parts": "3 marks; methods linked to team needs",
+        "steps": [
+          "Identify the team capability being developed, such as coordination, shared understanding or problem solving.",
+          "Explain suitable techniques, including role play, simulation, group exercises and feedback on actual interaction.",
+          "Close with review and transfer to work; a social event alone does not demonstrate improved coordination."
+        ],
+        "example": "A simulation followed by a debrief helps a team examine unclear handovers.",
+        "check": "Name what the method teaches instead of giving an unexplained list."
+      }
+    ],
+    "MPCE-032": [
+      {
+        "number": 1,
+        "parts": "Definition 5 marks; types 5 marks",
+        "steps": [
+          "Explain corporate responsibility through the organisation’s effects on people, work practices, communities and the environment. Include stakeholder relationships and accountability.",
+          "Use the prescribed unit’s classification: responsibilities towards people in society, the environment, nonprofit organisations and the wider business environment.",
+          "For each type, give an example and explain the intended benefit. Distinguish a genuine change in practice from publicity alone."
+        ],
+        "example": "Combine reduced pollution in operations with transparent reporting of results.",
+        "check": "The prescribed classification differs from other CSR models; name the classification you use. This is curricular discussion, not current compliance guidance."
+      },
+      {
+        "number": 2,
+        "parts": "10 marks; significance and strategies",
+        "steps": [
+          "Explain the value of retaining capability, working relationships and organisational knowledge, and the cost of repeated replacement and induction.",
+          "Diagnose reasons people leave before recommending fair rewards, development, career opportunities, supportive supervision, recognition and workable conditions.",
+          "Connect strategies to different employee needs and to evidence such as turnover patterns and exit feedback. Evaluate retention alongside performance and well-being."
+        ],
+        "example": "Provide a credible development route when skilled employees report blocked progression.",
+        "check": "Retention does not mean preventing every departure or relying entirely on pay increases."
+      },
+      {
+        "number": 3,
+        "parts": "10 marks; instruments, distinctions and examples",
+        "steps": [
+          "Locate the topic in international labour standards. Distinguish ILO conventions and recommendations from broader human-rights instruments.",
+          "Explain examples from the prescribed unit: UN declarations and covenants, European instruments and African charters, alongside the role of ILO standards.",
+          "Connect examples to work, fair treatment, association and protection against exploitation. Explain the difference between a statement of principle and a binding obligation in a particular jurisdiction."
+        ],
+        "example": "Use an instrument’s treatment of fair conditions of work to illustrate the link between labour standards and human rights.",
+        "check": "The unit is historical. Do not infer present ratification, domestic enforceability or the current list of fundamental conventions from it."
+      },
+      {
+        "number": 4,
+        "parts": "10 marks; management process and principles",
+        "steps": [
+          "Explain planning, organising, staffing, directing and controlling as connected activities with feedback.",
+          "Organise relevant management principles around work division, authority with responsibility, unity of direction, coordination, fairness and employee initiative.",
+          "Apply the principles to a common situation and discuss their limits under changing tasks and environments."
+        ],
+        "example": "A training programme needs objectives, assigned resources, capable trainers, communication and an evaluation loop.",
+        "check": "A list of principles alone leaves the process part unanswered."
+      },
+      {
+        "number": 5,
+        "parts": "6 marks; prevention linked to causes",
+        "steps": [
+          "Address work conditions, escalation risks, clear expectations and routes for reporting concerns.",
+          "Explain supervisor preparation, employee awareness, fair handling of complaints, support and suitable organisational procedures.",
+          "Include review of incidents and prevention measures, with confidentiality and protection from retaliation."
+        ],
+        "example": "Analyse recurring conflict around overloaded shifts and revise the work arrangement alongside reporting procedures.",
+        "check": "Do not frame violence only as a personality problem or imply that training replaces organisational responsibility."
+      },
+      {
+        "number": 6,
+        "parts": "6 marks; effects at several levels",
+        "steps": [
+          "Explain how unfair differential treatment can affect dignity, trust, participation, job satisfaction and opportunities.",
+          "Connect these effects to relationships, morale, withdrawal, turnover and loss of organisational capability.",
+          "Use mechanisms and examples; discuss effects without treating group membership as a measure of individual competence."
+        ],
+        "example": "Excluding qualified employees from development opportunities can reduce trust and narrow the organisation’s skills pipeline.",
+        "check": "Avoid stereotypes and unsupported claims that every affected person responds identically."
+      },
+      {
+        "number": 7,
+        "parts": "6 marks; role of workforce planning",
+        "steps": [
+          "Explain forecasting demand and supply of people and capabilities in relation to organisational goals.",
+          "Describe identifying gaps and planning recruitment, development, redeployment and succession.",
+          "Connect planning with adaptation and cost control while recognising uncertain forecasts and changing conditions."
+        ],
+        "example": "A new service needs both a headcount estimate and an assessment of missing skills.",
+        "check": "Human resource planning concerns capability and timing, not just counting employees."
+      },
+      {
+        "number": 8,
+        "parts": "6 marks; six connected elements",
+        "steps": [
+          "Explain changes to HR staff capability and structure, plus more efficient administration.",
+          "Connect HR with strategic planning and align its practices both with strategy and with one another.",
+          "Explain partnership with line managers and measurement of HR’s contribution to organisational outcomes. Give a brief example of the connections."
+        ],
+        "example": "A skills strategy needs hiring criteria, development and performance expectations that support the same goals.",
+        "check": "Do not substitute a generic list of HR functions for the unit’s six development elements."
+      },
+      {
+        "number": 9,
+        "parts": "6 marks; explain the six practice choices",
+        "steps": [
+          "Cover staffing, appraisal, compensation, training and development, employee influence, and work systems.",
+          "For each, describe a choice: internal versus external hiring, individual versus team rewards, or limited versus shared decision authority.",
+          "Explain alignment across the choices and with the organisation’s direction; practices can undermine one another when they reward conflicting behaviour."
+        ],
+        "example": "Teamwork training is weakened if appraisal and rewards recognise only individual output.",
+        "check": "The question asks about choices and fit, not merely definitions of six HR activities."
+      },
+      {
+        "number": 10,
+        "parts": "3 marks; a short sequence",
+        "steps": [
+          "Clarify business priorities and the behaviours or capabilities needed.",
+          "Review existing people practices, identify gaps and align selection, development, work design and rewards.",
+          "Specify responsibilities and measures, implement and revise from feedback."
+        ],
+        "example": "A service-quality strategy requires suitable hiring, coaching and quality measures.",
+        "check": "Alignment is an ongoing review, not a one-time statement in an HR policy."
+      },
+      {
+        "number": 11,
+        "parts": "3 marks; benefits with conditions",
+        "steps": [
+          "Explain how appraisal can clarify expectations, provide feedback and identify development needs.",
+          "Connect it to informed decisions about responsibilities, progression and recognition.",
+          "Qualify the benefits with clear criteria, relevant evidence, fair discussion and follow-up."
+        ],
+        "example": "A review identifies a specific coaching need and agrees a follow-up measure.",
+        "check": "An appraisal rating is not automatically objective or a complete explanation of performance."
+      },
+      {
+        "number": 12,
+        "parts": "3 marks; purposes of protection",
+        "steps": [
+          "Explain incentives for creation and innovation, recognition of creators and structured use of protected work.",
+          "Distinguish the types of subject matter, such as inventions, creative expression and identifying marks.",
+          "Balance protection with access and wider public benefit rather than describing every right as unlimited."
+        ],
+        "example": "An original written work and a brand identifier involve different kinds of protection.",
+        "check": "Do not give current legal deadlines or claim that an idea alone always receives protection."
+      }
+    ],
+    "MPCE-033": [
+      {
+        "number": 1,
+        "parts": "Success factors 5 marks; design steps 5 marks",
+        "steps": [
+          "Explain readiness, capability, leadership support, participation, resources and fit with culture and the diagnosed problem.",
+          "Describe a design sequence: agree the need, set objectives, choose target level and methods, assign roles and resources, and plan implementation.",
+          "Build in feedback, evaluation and follow-up. Explain how each design choice addresses a success factor."
+        ],
+        "example": "A pilot feedback process needs participant preparation and a response to concerns before wider use.",
+        "check": "Do not devote all the answer to design and omit the separate factors question.",
+        "units": [
+          "b4u1",
+          "b4u2"
+        ]
+      },
+      {
+        "number": 2,
+        "parts": "10 marks; compare models and uses",
+        "steps": [
+          "Explain Kirkpatrick’s reaction, learning, behaviour and results, separating favourable reactions from demonstrated transfer.",
+          "Compare CIPP (context, input, process, product) with CIRO (context, input, reaction, outcome). The source has inconsistent “content/context” wording; its explanation concerns context.",
+          "Explain the ROI approach as net benefits relative to costs with attention to attribution. Add Kaufman’s progression from inputs and learning/application towards outputs and societal outcomes.",
+          "Compare what each model asks, what evidence it needs and what it can miss."
+        ],
+        "example": "A praised workshop may produce learning without a change in work practice.",
+        "check": "Cover the models in the prescribed unit; no framework makes a weak causal design strong by itself."
+      },
+      {
+        "number": 3,
+        "parts": "Development stages 5 marks; team types and activities 5 marks",
+        "steps": [
+          "Explain forming, storming, norming, performing and adjourning as a useful development account, with possible revisiting of stages.",
+          "Describe team types such as problem-solving, cross-functional and self-managed teams, linking their structure to their purpose.",
+          "Explain activities including problem diagnosis, decision making, coordination, implementation and review. Keep types distinct from stages."
+        ],
+        "example": "A cross-functional group may revisit disagreement when membership changes.",
+        "check": "Do not treat the stages as an inevitable timetable followed by every team."
+      },
+      {
+        "number": 4,
+        "parts": "Definition 3 marks; approaches 7 marks",
+        "steps": [
+          "Define job design through the organisation of tasks, responsibilities and relationships between people and work.",
+          "Compare engineering approaches to efficiency with human-relations approaches to interesting and responsible work.",
+          "Explain skill variety, task identity, task significance, autonomy and feedback in the job-characteristics approach.",
+          "Add the sociotechnical approach: consider social and technical arrangements together, often at team level. Evaluate trade-offs."
+        ],
+        "example": "Redesign an assembly role to preserve safe efficiency while increasing feedback and responsibility.",
+        "check": "Job enlargement adds tasks; enrichment increases meaningful responsibility. Do not confuse them."
+      },
+      {
+        "number": 5,
+        "parts": "6 marks; strategies with mechanisms",
+        "steps": [
+          "Connect meaningful goals, feedback and recognition to direction and perceived progress.",
+          "Explain development opportunities, participation, suitable rewards, job design and supportive supervision.",
+          "Choose strategies from diagnosed needs and evaluate outcomes; resources and role clarity can matter as much as incentives."
+        ],
+        "example": "A team receives clearer goals and authority to fix a recurring process problem.",
+        "check": "A universal reward scheme ignores different needs and may incentivise the wrong behaviour."
+      },
+      {
+        "number": 6,
+        "parts": "Definition 2 marks; purposes 4 marks",
+        "steps": [
+          "Define diagnosis as systematic inquiry into organisational functioning and the conditions behind observed problems.",
+          "Explain purposes: locate strengths and needs, examine relationships between parts, identify priorities and select interventions.",
+          "Connect diagnosis to a baseline and later evaluation; triangulate interviews, observation, documents or surveys."
+        ],
+        "example": "Conflicting targets may explain delays that initially looked like poor cooperation.",
+        "check": "A symptom or a single survey score is not a demonstrated cause."
+      },
+      {
+        "number": 7,
+        "parts": "6 marks; explain five learning disciplines",
+        "steps": [
+          "Organise the answer around systems thinking, personal mastery, mental models, shared vision and team learning.",
+          "Explain how each supports questioning assumptions, seeing interdependence and collective adaptation.",
+          "Contrast these with rigid information barriers and unquestioned routines; do not suggest that every formal rule prevents learning."
+        ],
+        "example": "A team examines how its output creates rework elsewhere and revises shared assumptions.",
+        "check": "This question belongs primarily to Block 2 Unit 3, not the job-design unit.",
+        "units": [
+          "b2u3"
+        ]
+      },
+      {
+        "number": 8,
+        "parts": "6 marks; elements and benefits",
+        "steps": [
+          "Explain participation through involvement in decisions, willingness to contribute and shared responsibility.",
+          "Link meaningful participation to better information, ownership, cooperation and the possibility of improved decisions.",
+          "Explain necessary conditions: relevant knowledge, time, authority, trust and management responsiveness."
+        ],
+        "example": "Employees help redesign a procedure and see how their recommendations affect the decision.",
+        "check": "Consultation without influence or response can create frustration rather than commitment."
+      },
+      {
+        "number": 9,
+        "parts": "6 marks; goals with organisational meaning",
+        "steps": [
+          "Explain improving organisational effectiveness while supporting human development and workable relationships.",
+          "Cover capability for problem solving, collaboration, adaptation, communication and constructive handling of conflict.",
+          "Connect goals to planned, evidence-informed change and sustainable learning; identify concrete indicators instead of vague claims."
+        ],
+        "example": "Improve cross-department problem solving and track whether repeat coordination failures decline.",
+        "check": "OD is broader than a single training event or a short-term productivity campaign."
+      },
+      {
+        "number": 10,
+        "parts": "3 marks; relationship, purpose and boundaries",
+        "steps": [
+          "Define mentoring as a developmental relationship that supports learning, judgement and longer-term growth.",
+          "Explain advice, perspective, role modelling and support; contrast its broader focus with coaching on a specific goal.",
+          "Include trust, clear expectations and increasing independence."
+        ],
+        "example": "An experienced colleague helps a newcomer understand career choices and organisational context.",
+        "check": "Mentoring is not making every decision for the learner or promising promotion."
+      },
+      {
+        "number": 11,
+        "parts": "3 marks; reasons and response",
+        "steps": [
+          "Explain resistance through uncertainty, perceived losses, habit, mistrust or disagreement with the proposed change.",
+          "Distinguish personal concerns from problems in design or implementation.",
+          "Connect the response to listening, information, participation and suitable support."
+        ],
+        "example": "An employee questions a new process because an essential task has been overlooked.",
+        "check": "Resistance may contain useful evidence rather than merely obstruction."
+      },
+      {
+        "number": 12,
+        "parts": "3 marks; participation through objectives",
+        "steps": [
+          "Describe management by objectives as agreeing goals and responsibilities, then reviewing progress against them.",
+          "Explain the participative element: goals are discussed and understood rather than imposed without dialogue.",
+          "Include feedback, resources and revision; balance measurable goals against quality and unintended incentives."
+        ],
+        "example": "A manager and employee agree a service goal together with a quality measure.",
+        "check": "A numerical target alone does not establish meaningful participation."
+      }
+    ]
+  }
+}
