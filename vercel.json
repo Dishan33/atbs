@@ -2,21 +2,68 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "node scripts/restore-source-pdfs.mjs && node scripts/build-site.mjs",
+  "buildCommand": "node scripts/build-site.mjs",
   "outputDirectory": "dist",
   "cleanUrls": false,
   "headers": [
     {
       "source": "/(.*)\\.pdf",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     },
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/(.*)\\.(css|js|svg|png)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/MPCE 031 - Organisational Behaviour/Blocks \\(PDFs\\)/Block-4.pdf",
+      "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-031/block-4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-1.pdf",
+      "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-1.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-2.pdf",
+      "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-2.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-3.pdf",
+      "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-3.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-4.pdf",
+      "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/MPCE 046 - Applied Positive Psychology/Blocks \\(PDFs\\)/Block-5.pdf",
+      "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-046/block-5.pdf",
+      "permanent": true
     }
   ]
 }

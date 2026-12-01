@@ -1,5 +1,6 @@
-// Large official books are fetched during the cloud build to keep CLI uploads
-// within the Hobby source-upload limit. Published PDFs remain byte-for-byte originals.
+// Retired from the cloud/site build: the six large official books now live on
+// Vercel Blob (see data/pdf-blob-map.json). This script remains for local recovery.
+// Published PDFs remain byte-for-byte originals.
 import { readFile, writeFile, mkdir, rename, rm } from 'node:fs/promises';
 import { createHash, X509Certificate } from 'node:crypto';
 import { rootCertificates } from 'node:tls';

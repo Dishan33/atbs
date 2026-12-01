@@ -112,7 +112,31 @@ function ensureSkipLink(html) {
   return html.slice(0, bodyEnd) + link + html.slice(bodyEnd);
 }
 
-const files = [...new Set(assets)].sort();
+const blobMap = JSON.parse(await readFile(path.join(root, 'data/pdf-blob-map.json')));
+const blobByPath = new Map(blobMap.files.map(file => [file.path, file.url]));
+
+// Resolve a local PDF href (relative or root-relative, plain or encoded) to its
+// Blob URL, keeping any #page= fragment. Absolute http(s) links are left alone.
+function blobUrlFor(from, link) {
+  if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return null;
+  try {
+    const url = new URL(link.replaceAll('&amp;', '&'), `https://release.invalid/${from}`);
+    const target = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    const dest = blobByPath.get(target);
+    return dest ? dest + url.hash : null;
+  } catch {
+    return null;
+  }
+}
+
+function rewriteBlobLinks(text, from) {
+  return text.replace(/(["'])([^"']+\.pdf(?:#[^"']*)?)\1/gi, (all, quote, link) => {
+    const next = blobUrlFor(from, link);
+    return next ? `${quote}${next}${quote}` : all;
+  });
+}
+
+const files = [...new Set(assets)].filter(file => !blobByPath.has(file)).sort();
 const included = new Set(files);
 const contents = new Map();
 const courses = courseIndex(registry);
@@ -142,6 +166,7 @@ for (const file of files) {
     if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));
     bytes = Buffer.from(html);
   }
+  if (/\.(html|js|json|md|txt|css)$/.test(file)) bytes = Buffer.from(rewriteBlobLinks(bytes.toString(), file));
   contents.set(file, bytes);
 }
 
@@ -222,3 +247,4 @@ await writeFile(path.join(output, 'release.json'), JSON.stringify(release, null,
 await mkdir(path.join(root, 'release'), { recursive: true });
 await writeFile(path.join(root, 'release/public-files.json'), JSON.stringify(files, null, 2) + '\n');
 console.log(`Release ${release.id}: ${release.files} assets, ${release.htmlPages} pages, ${release.pdfFiles} PDFs, ${(release.bytes / 1e6).toFixed(1)} MB. All checked local links are included.`);
+console.log(`Hosted ${blobByPath.size} official PDFs on Vercel Blob and omitted them from dist.`);
