@@ -24,13 +24,13 @@ async function copy(relative, sourceRoot) {
 const publicFiles = JSON.parse(await readFile(path.join(root, 'release/public-files.json')));
 for (const relative of publicFiles) if (!restored.has(relative)) await copy(relative, path.join(root, 'dist'));
 // build-site.mjs reads the course registry to find course folders.
-for (const file of ['scripts/build-site.mjs', 'scripts/build-registry.mjs', 'data/programmes.json', 'scripts/restore-source-pdfs.mjs', 'scripts/certificates/globalsign-rsa-ov-2018.pem', 'vercel.json']) await copy(file, root);
+for (const file of ['scripts/build-site.mjs', 'scripts/build-registry.mjs', 'data/programmes.json', 'data/pdf-blob-map.json', 'vercel.json']) await copy(file, root);
 if (bytes >= 100_000_000) throw new Error(`Upload exceeds 100 MB: ${bytes}`);
 const project = JSON.parse(await readFile(path.join(root, '.vercel/project.json')));
 if (project.projectId !== 'prj_SyvQljk3EMMuQAhbk2WR8SARC0b3' || project.orgId !== 'team_tOzaZ10ANtzsN8wSKIsI0F1M') throw new Error('Unexpected Vercel target');
 await mkdir(path.join(stage, '.vercel'), { recursive: true });
 await writeFile(path.join(stage, '.vercel/project.json'), JSON.stringify({projectId: project.projectId, orgId: project.orgId, projectName:'ignou'}));
-await writeFile(path.join(stage, 'package.json'), JSON.stringify({private:true, scripts:{build:'node scripts/restore-source-pdfs.mjs && node scripts/build-site.mjs'}}));
+await writeFile(path.join(stage, 'package.json'), JSON.stringify({private:true, scripts:{build:'node scripts/build-site.mjs'}}));
 await writeFile(path.join(root, 'release/vercel-staging.json'), JSON.stringify({directory:stage, release:release.id}, null, 2));
-console.log(`Prepared ${(bytes / 1e6).toFixed(1)} MB for dishan33/ignou. Six checksum-verified source PDFs will be restored during the build.`);
+console.log(`Prepared ${(bytes / 1e6).toFixed(1)} MB for dishan33/ignou. Official source PDFs are served from Vercel Blob.`);
 console.log(`Staging directory: ${stage}`);
