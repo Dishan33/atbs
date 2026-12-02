@@ -8782,6 +8782,93 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e3973a8e983d48effee25a0a8f2dd116d98920ac02f34bc0b0494ba6d3fb42d3",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10).",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Emotion, mood and affect; managing emotions",
+              "b2u6"
+            ],
+            [
+              2,
+              "Mindfulness and mindfulness-based interventions",
+              "b3u11"
+            ],
+            [
+              3,
+              "Diathesis-stress model; stress-management strategies",
+              "b5u15"
+            ],
+            [
+              4,
+              "VIA classification of strengths and virtues",
+              "b1u4"
+            ],
+            [
+              5,
+              "Self- versus interpersonal forgiveness; determinants of self-forgiveness",
+              "b1u5"
+            ],
+            [
+              6,
+              "Indian perspective on happiness",
+              "b2u7"
+            ],
+            [
+              7,
+              "Hope and Snyder’s model of hope",
+              "b3u10"
+            ],
+            [
+              8,
+              "Components of positive schooling; interventions in schools",
+              "b4u12"
+            ],
+            [
+              9,
+              "Meaningful work",
+              "b4u14"
+            ],
+            [
+              10,
+              "Types of research design",
+              "b1u2"
+            ],
+            [
+              11,
+              "The challenge to sustainable happiness",
+              "b1u3"
+            ],
+            [
+              12,
+              "Circumplex model of family",
+              "b4u13"
+            ]
+          ]
+        },
+        {
           "id": "dec-2025",
           "session": "December 2025",
           "pages": 3,
@@ -8954,6 +9041,267 @@ window.COURSEWORK = {
               12,
               "Forgiveness and wellbeing",
               "b1u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 3,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "66789f2ebd36212e082431a6f8e273d32544b9943f7cfa2bdc6d2a0bced911ff",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10).",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Goals and types of research in psychology",
+              "b1u2"
+            ],
+            [
+              2,
+              "Self-concept versus self-esteem and self-efficacy",
+              "b3u8"
+            ],
+            [
+              3,
+              "Successful aging and positive psychology",
+              "b4u13"
+            ],
+            [
+              4,
+              "Character strengths; VIA classification",
+              "b1u4"
+            ],
+            [
+              5,
+              "Four waves of resilience research; theoretical models",
+              "b3u9"
+            ],
+            [
+              6,
+              "Approaches to optimism",
+              "b3u10"
+            ],
+            [
+              7,
+              "Positive schooling and applications in schools",
+              "b4u12"
+            ],
+            [
+              8,
+              "Cognitive and affective strategies for managing stress",
+              "b5u15"
+            ],
+            [
+              9,
+              "Broad categories of meditation",
+              "b5u16"
+            ],
+            [
+              10,
+              "Gunas and Svabhava",
+              "b1u3"
+            ],
+            [
+              11,
+              "Determinants of self-forgiveness",
+              "b1u5"
+            ],
+            [
+              12,
+              "Hedonic and eudaimonic perspectives of happiness",
+              "b2u7"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 3,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "59c69c56339469c3a045f488660b4c144d9ee57ebb3a9c32c715f9648e4d7923",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10).",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Types of mindset and well-being",
+              "b1u5"
+            ],
+            [
+              2,
+              "Emotion, mood and affect; managing emotions",
+              "b2u6"
+            ],
+            [
+              3,
+              "Concept and models of happiness",
+              "b2u7"
+            ],
+            [
+              4,
+              "Two waves of positive psychology compared",
+              "b1u1"
+            ],
+            [
+              5,
+              "Forgiveness and its role in well-being",
+              "b1u4"
+            ],
+            [
+              6,
+              "Snyder’s model of hope and its benefits",
+              "b3u10"
+            ],
+            [
+              7,
+              "Positive psychology interventions in the workplace",
+              "b4u14"
+            ],
+            [
+              8,
+              "Components of flow experience",
+              "b3u11"
+            ],
+            [
+              9,
+              "Main ideas in Patanjali’s Yogasutra",
+              "b5u16"
+            ],
+            [
+              10,
+              "Broaden-and-build theory of positive emotions",
+              "b2u6"
+            ],
+            [
+              11,
+              "Mindfulness in parenting",
+              "b4u12"
+            ],
+            [
+              12,
+              "Post-traumatic growth",
+              "b5u15"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
+          "pages": 2,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e8628978cb44267d4be13fb68279b1cbea356eb1dd29eec668be01741615c396",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10). Section C prints only the section total (2 × 5 = 10), not a mark against each note.",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Positive psychology and other areas of psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Strategies for managing stress",
+              "b5u15"
+            ],
+            [
+              3,
+              "Mindfulness and mindfulness-based interventions",
+              "b3u11"
+            ],
+            [
+              4,
+              "Indian and Western psychological perspectives",
+              "b1u3"
+            ],
+            [
+              5,
+              "Grit: characteristics and benefits",
+              "b1u5"
+            ],
+            [
+              6,
+              "Factors affecting happiness",
+              "b2u7"
+            ],
+            [
+              7,
+              "Positive psychology in the family context",
+              "b4u13"
+            ],
+            [
+              8,
+              "Psychological capital",
+              "b4u14"
+            ],
+            [
+              9,
+              "Positive psychology in close relationships",
+              "b4u13"
+            ],
+            [
+              10,
+              "Gratitude and well-being",
+              "b1u4"
+            ],
+            [
+              11,
+              "Emotional storytelling",
+              "b2u6"
+            ],
+            [
+              12,
+              "Benefits of optimism",
+              "b3u10"
             ]
           ]
         }
@@ -9148,7 +9496,8 @@ window.COURSEWORK = {
             ]
           }
         ]
-      }
+      },
+      "existingAnalysis": "MPCE%20046%20-%20Applied%20Positive%20Psychology/MPCE046_PYQ_Analysis.html"
     }
   ]
 };

@@ -331,6 +331,7 @@
           },
           "blocks": { "dir": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 5], [6, 7], [8, 11], [12, 14], [15, 17]] },
           "revisionSheets": { "kind": "fromNotes" },
+          "resources": { "analysis": "MPCE 046 - Applied Positive Psychology/MPCE046_PYQ_Analysis.html" },
           "home": { "description": "Five blocks, 17 unit frameworks, 34 flashcards, revision sheets and verified 2025 paper maps.", "cta": "Open study desk" }
         }
       ]
