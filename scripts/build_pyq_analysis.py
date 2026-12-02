@@ -60,6 +60,18 @@ REMAP = {
     ('MPCE-033', 'dec-2019', 12): ('b1u4', 'b1u4 4.7 Job Design; 4.7.1 Human Relations Approach'),
     ('MPCE-033', 'dec-2022', 6): ('b1u4', 'action research and its major theories: Block 1 Unit 4 (4.3.1), same question as Dec 2018 Q5'),
     ('MPCE-033', 'jun-2026', 7): ('b1u4', 'participative management and its benefits: Block 1 Unit 4 (4.8, 4.8.1), same question as Jun 2018 Q5'),
+    ('MPC-003', 'dec-2015', 1): ('b1u4', 'consistency: Block 1 Unit 4, 4.2 Genes and Personality (4.2.1-4.2.7: nature vs nurture, twin studies, family studies). B'),
+    ('MPCE-031', 'jun-2025', 10): ('b2u2', 'consistency: Block 2 Unit 2, 2.6 Importance of Motivation in Organisations. Block 4 Unit 3 has no importance section (3.'),  # hand-reviewed paper, clearly wrong
+    ('MPCE-031', 'jun-2022', 1): ('b1u1', 'consistency: Block 1 Unit 1, 1.6 Scope of Organisational Psychology (1.6.1-1.6.8); 1.5 Organisational Psychology and Org'),
+    ('MPCE-031', 'dec-2025', 10): ('b2u3', "consistency: Block 2 Unit 3, 3.5 Reinforcement Theory, with its own sub-heading 'Managerial implications of reinforcemen"),
+    ('MPCE-031', 'dec-2021', 11): ('b2u2', 'consistency: Block 2 Unit 2, 2.4.1 Primary and Secondary Motives: one section that sets the two side by side (unlearned '),
+    ('MPCE-031', 'dec-2018', 7): ('b2u2', 'consistency: Block 2 Unit 2, 2.4.1 Primary and Secondary Motives: one section that sets the two side by side (unlearned '),
+    ('MPCE-032', 'jun-2019', 7): ('b2u4', 'consistency: Block 2 Unit 4 (Globalisation and Changing ...), 4.7 Future Role of HR Professionals. The unit objectives i'),
+    ('MPCE-033', 'jun-2026', 1): ('b1u2', 'consistency: Block 1 Unit 2 (Foundations of OD), 2.3 Characteristics of Organisational Development (2.3.1-2.3.7). Block '),
+    ('MPCE-033', 'jun-2012', 2): ('b1u4', 'consistency: Block 1 Unit 4, 4.8 Participative Management, 4.8.1 Benefits of Participative Management. Block 2 Unit 1 me'),
+    ('MPCE-033', 'dec-2025', 7): ('b1u4', "consistency: Block 1 Unit 4, 4.3 Action Research, 4.3.1 Major Theories of Action Research. ('memories' in the paper is a"),
+    ('MPCE-033', 'jun-2016', 1): ('b1u2', "consistency: Block 1 Unit 2 (Foundations of OD), 2.2 Nature of Organisational Development. Block 1 Unit 1 has no 'nature"),
+    ('MPCE-033', 'dec-2012', 1): ('b1u2', "consistency: Block 1 Unit 2 (Foundations of OD), 2.2 Nature of Organisational Development. Block 1 Unit 1 has no 'nature"),
 }
 # Kept for the page note; nothing is left unmapped for this reason now.
 IMPOSSIBLE = {}
@@ -577,6 +589,9 @@ def build_papers(code, final, existing_all, report):
             assert old, (code, pid, 'expected a hand-reviewed entry')
             topics = [list(t) for t in old['topics']]
             assert [t[0] for t in topics] == [q['n'] for q in qs], (code, pid)
+            for t in topics:
+                if (code, pid, t[0]) in REMAP:
+                    t[2] = REMAP[(code, pid, t[0])][0]
         else:
             topics = []
             for q in qs:

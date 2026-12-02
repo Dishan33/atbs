@@ -7001,7 +7001,7 @@ window.COURSEWORK = {
             [
               1,
               "Definition of personality and genes",
-              "b1u1"
+              "b1u4"
             ],
             [
               2,
@@ -8807,7 +8807,7 @@ window.COURSEWORK = {
             [
               10,
               "Managerial implications of reinforcement theory",
-              "b4u2"
+              "b2u3"
             ],
             [
               11,
@@ -8894,7 +8894,7 @@ window.COURSEWORK = {
             [
               10,
               "Why work motivation matters",
-              "b4u3"
+              "b2u2"
             ],
             [
               11,
@@ -9198,7 +9198,7 @@ window.COURSEWORK = {
             [
               1,
               "Defining OB; scope of organisational psychology",
-              null
+              "b1u1"
             ],
             [
               2,
@@ -9335,7 +9335,7 @@ window.COURSEWORK = {
             [
               11,
               "Primary versus secondary motives",
-              "b4u3"
+              "b2u2"
             ],
             [
               12,
@@ -9750,7 +9750,7 @@ window.COURSEWORK = {
             [
               7,
               "Primary versus secondary motives",
-              "b4u3"
+              "b2u2"
             ],
             [
               8,
@@ -12227,7 +12227,7 @@ window.COURSEWORK = {
             [
               7,
               "Future role of HR professionals",
-              "b4u2"
+              "b2u4"
             ],
             [
               8,
@@ -13975,7 +13975,7 @@ window.COURSEWORK = {
             [
               1,
               "Definition and characteristics of OD",
-              "b1u1"
+              "b1u2"
             ],
             [
               2,
@@ -14092,7 +14092,7 @@ window.COURSEWORK = {
             [
               7,
               "Action research and its major memories (wording as printed)",
-              "b4u4"
+              "b1u4"
             ],
             [
               8,
@@ -15368,7 +15368,7 @@ window.COURSEWORK = {
             [
               1,
               "Definition and nature of OD",
-              "b1u1"
+              "b1u2"
             ],
             [
               2,
@@ -15855,7 +15855,7 @@ window.COURSEWORK = {
             [
               1,
               "Definition and nature of organisational development",
-              "b1u1"
+              "b1u2"
             ],
             [
               2,
@@ -15936,7 +15936,7 @@ window.COURSEWORK = {
             [
               2,
               "Participative management explained",
-              "b2u1"
+              "b1u4"
             ],
             [
               3,
