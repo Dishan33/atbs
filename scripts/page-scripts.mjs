@@ -14,7 +14,14 @@ const PROGRESS_INIT = /\bwindow\.init(?:Study|Flashcard|Home)Progress\b/;
 export const queueInit = code => `(window.mapcInit = window.mapcInit || []).push(function () {\n${code}\n});`;
 
 // Vercel Web Analytics (static snippet; cookieless). Records only once enabled for the project.
-export const VERCEL_ANALYTICS = '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script><script defer src="/_vercel/insights/script.js"></script>';
+// Pages shown inside a dashboard iframe (framed, with ?embedded=1) do not load the script, so the
+// embedded view is not counted as a second page view. The test is "framed", not the query string:
+// many pages link to coursework.html?…&embedded=1 as normal top-level navigation, and those visits
+// must still count (coursework.js likewise treats only framed ?embedded=1 views as embedded).
+// The script element is created from an inline snippet with defer, so it never blocks rendering.
+export const VERCEL_ANALYTICS = '<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };'
+  + '(function () { if (window.self !== window.top) return;'
+  + ' var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s); })();</script>';
 
 export function normaliseScripts(html, prefix = null) {
   html = html.replace(LIBRARY_TAG, '');
