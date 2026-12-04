@@ -53,7 +53,7 @@ def sheet_html(code, number, title, sections, practice, source):
 <p class="eyebrow">{code} · Block {number} · Revision sheet</p><h1>{escape(title)}</h1>
 <div class="sheet-grid">{body}</div><aside><h2>Try without looking</h2><p>{escape(practice)}</p></aside>
 <footer>Original revision notes. Read all units in <a href="../../{source}" target="_blank" rel="noopener">the prescribed Block {number}</a> for the complete treatment.</footer>
-</main><script src="../../coursework-print.js"></script></body></html>'''
+</main><script defer src="../../coursework-print.js"></script></body></html>'''
 
 def main():
     notes = read_json('core-notes.json') | read_json('io-notes.json') | read_json('positive-notes.json')

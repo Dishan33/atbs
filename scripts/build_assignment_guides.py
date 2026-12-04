@@ -88,7 +88,7 @@ for item in catalogue['items']:
 <nav class="section-navigation" aria-label="Assignment sections"><a href="#section-A">A · Long answers</a><a href="#section-B">B · Short answers</a><a href="#section-C">C · Brief notes</a></nav>
 {''.join(sections)}
 <section class="guide-review"><h2>Before you submit</h2><p>Check every subpart against the original question. Write in your own words, keep source references, follow the booklet's word guidance and check current study-centre submission notices.</p><p><a href="../templates/assignment-plan.html">Open a blank printable answer plan →</a></p></section>
-<footer><p>English · MAPC · Booklet checked 16 October 2026; guide prepared 17 October 2026. <a href="{escape(item['source'])}" target="_blank" rel="noopener">Official booklet source ↗</a></p><p>This session choice is for browsing; it does not record a learner's registration or submission.</p><a href="#content">Back to top ↑</a></footer></main><script src="../../coursework-print.js"></script></body></html>'''
+<footer><p>English · MAPC · Booklet checked 16 October 2026; guide prepared 17 October 2026. <a href="{escape(item['source'])}" target="_blank" rel="noopener">Official booklet source ↗</a></p><p>This session choice is for browsing; it does not record a learner's registration or submission.</p><a href="#content">Back to top ↑</a></footer></main><script defer src="../../coursework-print.js"></script></body></html>'''
     (ROOT / path).write_text(html)
     manifest['guides'].append({'code': code, 'session': session, 'path': path, 'source': item['path'], 'sourceSha256': source_hash, 'numberingNote': note, 'questions': questions})
 

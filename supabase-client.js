@@ -1,5 +1,7 @@
 // Optional Supabase client for saving study progress to an account.
-// Never throws: if the supabase-js library is missing or blocked, window.sb stays
+// Pages never include the supabase-js library: load() fetches it on demand
+// (login dialog, or a saved session restored at idle time by app-auth.js).
+// Never throws: if the library is missing or blocked, window.sb stays
 // undefined and app-auth.js keeps progress on this device only.
 (() => {
   const SUPABASE_URL = 'https://dhvpdopwsmupuqkbujsd.supabase.co';
@@ -26,10 +28,14 @@
     pending = new Promise(resolve => {
       const done = () => { clearTimeout(timer); resolve(create()); };
       const timer = setTimeout(done, LOAD_TIMEOUT_MS);
-      let tag = document.querySelector(`script[src="${LIBRARY_URL}"]`);
-      if (!tag) { tag = document.createElement('script'); tag.src = LIBRARY_URL; tag.async = true; document.head.append(tag); }
+      // A tag from an earlier failed attempt never fires again; replace it.
+      document.querySelector(`script[src="${LIBRARY_URL}"]`)?.remove();
+      const tag = document.createElement('script');
+      tag.src = LIBRARY_URL;
+      tag.async = true;
       tag.addEventListener('load', done, { once: true });
       tag.addEventListener('error', done, { once: true });
+      document.head.append(tag);
     }).then(client => { if (!client) pending = null; return client; });
     return pending;
   };

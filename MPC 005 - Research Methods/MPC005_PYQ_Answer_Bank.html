@@ -588,11 +588,10 @@ body{background:#0f172a;color:#e2e8f0;font-family:"Segoe UI",system-ui,sans-seri
   });
   main.replaceChildren(title, intro, fragment);
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../supabase-client.js"></script>
-<script src="../app-auth.js"></script>
-<script src="../study-progress.js"></script>
-<script>
+<script defer src="../supabase-client.js"></script>
+<script defer src="../app-auth.js"></script>
+<script defer src="../study-progress.js"></script>
+<script>(window.mapcInit = window.mapcInit || []).push(function () {
 const m005AnswerKeys=['pyq-1','pyq-3','pyq-4','pyq-5','pyq-7','pyq-8','pyq-9','pyq-10','pyq-11','pyq-12','pyq-13','pyq-14','pyq-15','pyq-17','pyq-18','pyq-19','pyq-20','pyq-21','pyq-21','pyq-1','pyq-2','pyq-6','pyq-1','pyq-16','pyq-13','pyq-8','pyq-20'];
 const m005AnswerRefs={'pyq-1':'Block 1 · Unit 1 · printed pp. 5–18.','pyq-2':'Block 2 · Unit 3 · printed pp. 28–38.','pyq-3':'Block 1 · Unit 2 · printed pp. 19–33.','pyq-4':'Block 1 · Unit 2 · printed pp. 19–33.','pyq-5':'Block 1 · Unit 3 · printed pp. 34–45.','pyq-6':'Block 1 · Unit 4 · printed pp. 46–61.','pyq-7':'Block 1 · Unit 4 · printed pp. 46–61.','pyq-8':'Block 2 · Unit 1 · printed pp. 5–18.','pyq-9':'Block 2 · Unit 2 · printed pp. 19–27.','pyq-10':'Block 2 · Unit 3 · printed pp. 28–38.','pyq-11':'Block 2 · Unit 4 · printed pp. 39–45.','pyq-12':'Block 3 · Unit 1 · printed pp. 5–15.','pyq-13':'Block 3 · Unit 2 · printed pp. 16–26.','pyq-14':'Block 3 · Unit 3 · printed pp. 27–36.','pyq-15':'Block 3 · Unit 4 · printed pp. 37–47.','pyq-16':'Block 3 · Unit 4 · printed pp. 37–47.','pyq-17':'Block 4 · Unit 1 · printed pp. 5–14.','pyq-18':'Block 4 · Unit 1 · printed pp. 5–14.','pyq-19':'Block 4 · Unit 2 · printed pp. 15–24.','pyq-20':'Block 4 · Unit 3 · printed pp. 25–34.','pyq-21':'Block 4 · Unit 4 · printed pp. 35–45.'};
 const originalM005Init = window.initStudyProgress; window.initStudyProgress = () => {};
@@ -607,5 +606,5 @@ const priorityFragment=document.createDocumentFragment();
 [5,4,3,2,1].forEach(rank=>{const group=priorityCards.filter(card=>heatRank[card.dataset.studyKey]===rank);if(!group.length)return;const heading=document.createElement('h2');heading.className='topic-heading';heading.textContent=heatLabels[rank];priorityFragment.append(heading,...group)});
 main.replaceChildren(title,intro,priorityFragment);
 originalM005Init({course:'m005',keys:priorityCards.map(card=>card.dataset.studyKey),refs:m005AnswerRefs,targets:()=>priorityCards});
-</script></body>
+});</script></body>
 </html>

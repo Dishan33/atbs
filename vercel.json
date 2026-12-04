@@ -25,16 +25,30 @@
       ]
     },
     {
-      "source": "/assets/(.*)\\.(css|js|svg|png)",
+      "source": "/assets/(.*)\\.(svg|png)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
         }
       ]
+    },
+    {
+      "source": "/((?!_vercel/).*)\\.(js|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "redirects": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg",
+      "statusCode": 301
+    },
     {
       "source": "/:path(.*031.*)/Block-4.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-031/block-4.pdf",
