@@ -5406,6 +5406,2204 @@ window.COURSEWORK = {
           "path": "MPC%20003%20-%20Personality/Cheat%20Sheets/Block4_CheatSheet.html"
         }
       ],
+      "papers": [
+        {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "be04d5766b957ee0bd34ba5e5b75457ef8a643f51cdfbca67a162c4e71d8df82",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Environmental factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Sullivan's personality theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "The various inkblot tests",
+              "b4u4"
+            ],
+            [
+              4,
+              "Controversies in personality study",
+              "b1u4"
+            ],
+            [
+              5,
+              "Cattell's trait approach",
+              "b3u2"
+            ],
+            [
+              6,
+              "Bandura's self-efficacy: role and sources",
+              "b2u2"
+            ],
+            [
+              7,
+              "Faking in inventories; overcoming self-report weaknesses",
+              "b4u2"
+            ],
+            [
+              8,
+              "Principles of classical conditioning",
+              "b2u3"
+            ],
+            [
+              9,
+              "Allport's characteristics of the mature personality",
+              "b3u1"
+            ],
+            [
+              10,
+              "Limitations of projective tests",
+              "b1u3"
+            ],
+            [
+              11,
+              "Purpose of personality assessment",
+              "b4u1"
+            ],
+            [
+              12,
+              "NEO Personality Inventory (NEO-PI)",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2025",
+          "session": "December 2025",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "5d4f5b071cde2bad8e6342530f42f7aefaa53c410f261b946cb4b759e19533b1",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Psychological factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Freud's psychosexual stages and critique",
+              "b2u1"
+            ],
+            [
+              3,
+              "Self-report personality tests",
+              "b4u2"
+            ],
+            [
+              4,
+              "Allport's development of selfhood",
+              "b3u1"
+            ],
+            [
+              5,
+              "Guilford's trait theory",
+              "b1u2"
+            ],
+            [
+              6,
+              "Controversies in personality study",
+              "b1u4"
+            ],
+            [
+              7,
+              "Characteristics of self-actualisers",
+              "b2u4"
+            ],
+            [
+              8,
+              "Thematic Apperception Test (TAT) description",
+              "b4u4"
+            ],
+            [
+              9,
+              "Situational tests in behavioural assessment; limitations",
+              "b4u3"
+            ],
+            [
+              10,
+              "Classification of projective techniques",
+              "b4u2"
+            ],
+            [
+              11,
+              "Short note on Myers Briggs Type Indicator",
+              "b4u2"
+            ],
+            [
+              12,
+              "NEO Personality Inventory (NEO-PI)",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2025",
+          "session": "June 2025",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "395556cbd4d0a8a592629df55d75e0b6cc8f4a0658339baaff4d7452a8a367ad",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Biological factors in personality",
+              "b1u1"
+            ],
+            [
+              2,
+              "Karen Horney's personality theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "Rogers' theory of personality development",
+              "b2u4"
+            ],
+            [
+              4,
+              "Allport's development of self",
+              "b3u1"
+            ],
+            [
+              5,
+              "Interview method purpose and weaknesses",
+              "b4u3"
+            ],
+            [
+              6,
+              "Guilford's trait theory",
+              "b1u2"
+            ],
+            [
+              7,
+              "Standardisation criteria of tests",
+              "b4u1"
+            ],
+            [
+              8,
+              "Faking in inventories and how to avoid it",
+              "b4u2"
+            ],
+            [
+              9,
+              "Eysenck's trait/type hierarchy and arousal theory",
+              "b3u3"
+            ],
+            [
+              10,
+              "Sheldon's somatotype personality",
+              "b3u3"
+            ],
+            [
+              11,
+              "Differences between introverts and extroverts",
+              "b3u3"
+            ],
+            [
+              12,
+              "Nomothetic versus idiographic approaches",
+              "b1u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0de11ba11d337e5e88a13fe2ba29acb10347f637cc55a01b6fa8b413f1f75a5c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; the Big Five model",
+              "b3u4"
+            ],
+            [
+              2,
+              "Sullivan's personality theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "Pavlov's learning theory of personality",
+              "b2u3"
+            ],
+            [
+              4,
+              "Allport's functional autonomy and mature personality",
+              "b3u1"
+            ],
+            [
+              5,
+              "Neurophysiological basis of traits and types",
+              "b3u3"
+            ],
+            [
+              6,
+              "Criteria of testing and measurement",
+              "b4u1"
+            ],
+            [
+              7,
+              "Ink-blot techniques of personality assessment",
+              "b1u3"
+            ],
+            [
+              8,
+              "Observational learning principles",
+              "b2u2"
+            ],
+            [
+              9,
+              "Maslow deficiency and growth needs",
+              "b2u4"
+            ],
+            [
+              10,
+              "Short note on the MMPI-2",
+              "b4u4"
+            ],
+            [
+              11,
+              "The self: real and ideal",
+              "b2u1"
+            ],
+            [
+              12,
+              "Introvert versus extrovert differences",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a50fe8c35ed65092119434f6896df38fbff020bcd09c59f65e53a1c19f1a0df1",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; role of biological factors",
+              "b1u1"
+            ],
+            [
+              2,
+              "Cattell trait theory",
+              "b3u2"
+            ],
+            [
+              3,
+              "Self-system in Bandura's social learning theory",
+              "b2u2"
+            ],
+            [
+              4,
+              "Allport dispositional theory",
+              "b3u1"
+            ],
+            [
+              5,
+              "Concept of Eysenck's hierarchical taxonomy",
+              "b3u3"
+            ],
+            [
+              6,
+              "Self-report tests: strengths, weaknesses and remedies",
+              "b4u2"
+            ],
+            [
+              7,
+              "Case study method: purpose and types",
+              "b4u3"
+            ],
+            [
+              8,
+              "Nomothetic versus idiographic; theoretical model issues",
+              "b1u4"
+            ],
+            [
+              9,
+              "Generalisation and discrimination in classical conditioning",
+              "b2u3"
+            ],
+            [
+              10,
+              "Purpose of personality assessment",
+              "b4u1"
+            ],
+            [
+              11,
+              "Short note on defense mechanism",
+              "b2u1"
+            ],
+            [
+              12,
+              "Short note on developmental epochs",
+              "b2u1"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "d5c1cd8f1cc1a2784d6c86a560dc9b969bb9ab2fc3bb446ab043df008fdbfcc4",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three (2 × 3 = 6); no word limit is printed.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Physiological factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Bandura's social learning theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Three type theories of personality",
+              "b3u3"
+            ],
+            [
+              4,
+              "Historical development of personality assessment",
+              "b4u1"
+            ],
+            [
+              5,
+              "Nature versus nurture debate",
+              "b1u4"
+            ],
+            [
+              6,
+              "Sullivan's developmental epochs",
+              "b2u1"
+            ],
+            [
+              7,
+              "Schedules of reinforcement",
+              "b2u3"
+            ],
+            [
+              8,
+              "Developmental stages of proprium",
+              "b3u1"
+            ],
+            [
+              9,
+              "Reliability and validity concepts",
+              "b4u1"
+            ],
+            [
+              10,
+              "Short note on personality inventories",
+              "b4u2"
+            ],
+            [
+              11,
+              "Short note on the Five Factor model",
+              "b3u4"
+            ],
+            [
+              12,
+              "Constitutional versus environmental traits",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2022",
+          "session": "December 2022",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202022/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0c41290312cdadbb56ddba7e6ad0c2a904fea64b78db5a0c5dae7a320be01c8b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Guilford's trait theory of personality",
+              "b1u2"
+            ],
+            [
+              2,
+              "Skinner learning theory",
+              "b2u3"
+            ],
+            [
+              3,
+              "Neurophysiological basis of traits",
+              "b3u3"
+            ],
+            [
+              4,
+              "Assessment meaning and purpose; scientific criteria",
+              "b4u1"
+            ],
+            [
+              5,
+              "Psychological factors in personality development",
+              "b1u1"
+            ],
+            [
+              6,
+              "Characteristics of self-actualisers",
+              "b2u4"
+            ],
+            [
+              7,
+              "Allport trait characteristics",
+              "b3u1"
+            ],
+            [
+              8,
+              "Modelling process steps",
+              "b2u2"
+            ],
+            [
+              9,
+              "Types of inkblot tests",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on generalisation and discrimination",
+              "b2u3"
+            ],
+            [
+              11,
+              "Common versus unique traits",
+              "b3u2"
+            ],
+            [
+              12,
+              "Short note on Children Apperception Test",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2021",
+          "session": "December 2021",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202021/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0167c2c2add20cdf44cd3383548cd391df05d1f0c7ede5b7d82e5bc273943e27",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; Eysenck's type/trait hierarchy",
+              "b3u3"
+            ],
+            [
+              2,
+              "Bandura social learning theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Cattell formula and trait categories",
+              "b3u2"
+            ],
+            [
+              4,
+              "Projective techniques classification, strengths, weaknesses",
+              "b4u2"
+            ],
+            [
+              5,
+              "Nature versus nurture debate with research examples",
+              "b1u4"
+            ],
+            [
+              6,
+              "Operant behaviour and reinforcement schedules",
+              "b2u3"
+            ],
+            [
+              7,
+              "Maslow hierarchy of needs",
+              "b2u4"
+            ],
+            [
+              8,
+              "Sheldon somatotype and Ayurvedic body types",
+              "b3u3"
+            ],
+            [
+              9,
+              "Apperception and Thematic Apperception Test",
+              "b4u4"
+            ],
+            [
+              10,
+              "Extinction and spontaneous recovery",
+              "b2u3"
+            ],
+            [
+              11,
+              "Purpose of personality assessment",
+              "b4u1"
+            ],
+            [
+              12,
+              "Types of behavioural assessment",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2020",
+          "session": "December 2020",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202020/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "2aba87609d8058eb1abe80369d0e5899e93711535d8e4a101b764734742fd14a",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Classifying and discussing projective techniques",
+              "b4u2"
+            ],
+            [
+              2,
+              "Critical evaluation of Carl Rogers' theory",
+              "b2u4"
+            ],
+            [
+              3,
+              "Behavioural assessment: characteristics, assumptions and use",
+              "b4u3"
+            ],
+            [
+              4,
+              "Types of self-report inventories; two described",
+              "b4u2"
+            ],
+            [
+              5,
+              "Cattell's trait approach to personality",
+              "b3u2"
+            ],
+            [
+              6,
+              "Principles of classical conditioning",
+              "b2u3"
+            ],
+            [
+              7,
+              "Allport's functional autonomy and mature personality",
+              "b3u1"
+            ],
+            [
+              8,
+              "Neurophysiological basis of personality types and traits",
+              "b3u3"
+            ],
+            [
+              9,
+              "Interview method in assessment",
+              "b4u3"
+            ],
+            [
+              10,
+              "Nomothetic versus idiographic approach",
+              "b1u4"
+            ],
+            [
+              11,
+              "Short note on infant shyness",
+              "b1u4"
+            ],
+            [
+              12,
+              "Short note on operant behaviour",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2020",
+          "session": "June 2020",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "fa5bad826795b7869b67c0baf7ba69c0a96d8635100aeb08d5bfaf177e046f8c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Factors influencing personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Humanistic theory of personality",
+              "b2u4"
+            ],
+            [
+              3,
+              "Behavioural assessment and case study method",
+              "b4u3"
+            ],
+            [
+              4,
+              "Assessment purpose; test norms, reliability and validity",
+              "b4u1"
+            ],
+            [
+              5,
+              "Guilford's trait theory",
+              "b1u2"
+            ],
+            [
+              6,
+              "Self-system, sources and role of self-efficacy",
+              "b2u2"
+            ],
+            [
+              7,
+              "Karen Horney's basic anxiety and neurotic needs",
+              "b2u1"
+            ],
+            [
+              8,
+              "Classification of projective techniques",
+              "b4u2"
+            ],
+            [
+              9,
+              "Apperception concept and test types",
+              "b4u4"
+            ],
+            [
+              10,
+              "The person-situation controversy",
+              "b1u4"
+            ],
+            [
+              11,
+              "Short note on the MMPI-2",
+              "b4u4"
+            ],
+            [
+              12,
+              "Antisocial personality disorder",
+              "b1u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2019",
+          "session": "December 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202019/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "b73442678864f97da0b8a3bdefc92e05f6bc816265b5b1791558a307f1115d94",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Biological and psychological factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Bandura's social learning theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Case study method: meaning, purpose and types",
+              "b4u3"
+            ],
+            [
+              4,
+              "Behavioural assessment: types, advantages and disadvantages",
+              "b4u3"
+            ],
+            [
+              5,
+              "Guilford's trait theory",
+              "b1u2"
+            ],
+            [
+              6,
+              "Freud's structural model of personality",
+              "b2u1"
+            ],
+            [
+              7,
+              "Cattell trait categories",
+              "b3u2"
+            ],
+            [
+              8,
+              "The NEO Personality Inventory (NEO-PI)",
+              "b4u4"
+            ],
+            [
+              9,
+              "Projective technique classification",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short note on the MMPI",
+              "b4u4"
+            ],
+            [
+              11,
+              "Short note on self-actualisation",
+              "b2u4"
+            ],
+            [
+              12,
+              "Ayurvedic body types",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2019",
+          "session": "June 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202019/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "b5143264f311e7a80fc4fa7891ad0f98a64973e878a229e4b6633c242440ab63",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Aims of assessment; projective techniques as method",
+              "b1u3"
+            ],
+            [
+              2,
+              "Allport's trait theory",
+              "b3u1"
+            ],
+            [
+              3,
+              "Sullivan's personality theory",
+              "b2u1"
+            ],
+            [
+              4,
+              "Eysenck's theory of personality",
+              "b3u3"
+            ],
+            [
+              5,
+              "Karen Horney neurotic needs",
+              "b2u1"
+            ],
+            [
+              6,
+              "Behavioural assessment: characteristics and assumptions",
+              "b4u3"
+            ],
+            [
+              7,
+              "Overcoming faking and weaknesses of self-report tests",
+              "b4u2"
+            ],
+            [
+              8,
+              "Standardisation criteria for assessment",
+              "b4u1"
+            ],
+            [
+              9,
+              "Principles of classical conditioning",
+              "b2u3"
+            ],
+            [
+              10,
+              "Schedules of reinforcement",
+              "b2u3"
+            ],
+            [
+              11,
+              "Block's personality types",
+              "b3u3"
+            ],
+            [
+              12,
+              "Differences between introverts and extroverts",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2018",
+          "session": "December 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202018/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "79057f0f64a30c260697983e55e7b5630343390810f78219d26961c4df46f633",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Biological and psychological factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Karen Horney's personality theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "Functional autonomy and mature adult traits",
+              "b3u1"
+            ],
+            [
+              4,
+              "Projective techniques: strengths and weaknesses",
+              "b4u2"
+            ],
+            [
+              5,
+              "Guilford's trait theory",
+              "b1u2"
+            ],
+            [
+              6,
+              "Sullivan's developmental epochs",
+              "b2u1"
+            ],
+            [
+              7,
+              "Observational learning principles; evaluating Bandura's theory",
+              "b2u2"
+            ],
+            [
+              8,
+              "Type theory of personality",
+              "b3u3"
+            ],
+            [
+              9,
+              "Case study method purpose and types",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on infant shyness",
+              "b1u4"
+            ],
+            [
+              11,
+              "Extraversion and cortical arousal",
+              "b3u3"
+            ],
+            [
+              12,
+              "Reliability in measurement",
+              "b4u1"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2018",
+          "session": "June 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202018/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a0c6217c0e557c49e6fe3c3ae76435d0b287d46a62dcd42bf66d6f4354686629",
+          "instructions": "First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Personality concept; emotional and intellectual determinants",
+              "b1u1"
+            ],
+            [
+              2,
+              "Freud psychoanalytic theory",
+              "b2u1"
+            ],
+            [
+              3,
+              "Cattell's personality formula and trait categories",
+              "b3u2"
+            ],
+            [
+              4,
+              "Technical criteria in testing and measurement",
+              "b4u1"
+            ],
+            [
+              5,
+              "Nomothetic versus idiographic",
+              "b1u4"
+            ],
+            [
+              6,
+              "Skinner reinforcement schedules",
+              "b2u3"
+            ],
+            [
+              7,
+              "Maslow's characteristics of self-actualisers",
+              "b2u4"
+            ],
+            [
+              8,
+              "Allport's concept of the proprium",
+              "b3u1"
+            ],
+            [
+              9,
+              "Taking in personality inventories (wording as printed)",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short note on the Thematic Apperception Test",
+              "b4u4"
+            ],
+            [
+              11,
+              "Deficiency needs and growth needs",
+              "b2u4"
+            ],
+            [
+              12,
+              "Strengths and weaknesses of interview method",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2017",
+          "session": "December 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202017/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7c983f86a9f37b5c45b91a440cdb8aa128460750bee93ceae982f430c5756a61",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; Allport's trait approach",
+              "b3u1"
+            ],
+            [
+              2,
+              "Freud psychosexual stages",
+              "b2u1"
+            ],
+            [
+              3,
+              "Neurophysiological basis of traits",
+              "b3u3"
+            ],
+            [
+              4,
+              "Self-report inventories: avoiding faking and weaknesses",
+              "b4u2"
+            ],
+            [
+              5,
+              "Elucidating the Five Factor Model",
+              "b3u4"
+            ],
+            [
+              6,
+              "Personification; Sullivan's developmental epochs",
+              "b2u1"
+            ],
+            [
+              7,
+              "Principles of observational learning",
+              "b2u2"
+            ],
+            [
+              8,
+              "Behavioural assessment characteristics",
+              "b4u3"
+            ],
+            [
+              9,
+              "Interview method: strengths and weaknesses",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on the Thematic Apperception Test",
+              "b4u4"
+            ],
+            [
+              11,
+              "Short note on reciprocal determinism",
+              "b2u2"
+            ],
+            [
+              12,
+              "Short note on validity",
+              "b4u1"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2017",
+          "session": "June 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "63ca09d55a0d7af291e16925df2e97c5953995be0b635ebe354cb8ba6d855b44",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; Eysenck's type-trait hierarchy",
+              "b3u3"
+            ],
+            [
+              2,
+              "Bandura social learning theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Allport: functional autonomy and psychological maturity",
+              "b3u1"
+            ],
+            [
+              4,
+              "Observation and situational behavioural tests",
+              "b4u3"
+            ],
+            [
+              5,
+              "Environmental factors: social acceptance/deprivation",
+              "b1u1"
+            ],
+            [
+              6,
+              "Genes and personality",
+              "b1u4"
+            ],
+            [
+              7,
+              "Horney's neurotic needs",
+              "b2u1"
+            ],
+            [
+              8,
+              "Projective techniques and Lindzey's classification",
+              "b4u2"
+            ],
+            [
+              9,
+              "NEO-Personality Inventory details",
+              "b4u4"
+            ],
+            [
+              10,
+              "Surface traits and source traits",
+              "b3u2"
+            ],
+            [
+              11,
+              "Short note on defense mechanisms",
+              "b2u1"
+            ],
+            [
+              12,
+              "Ayurvedic body types",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2016",
+          "session": "December 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202016/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "5904ab8dc454cbb38d76a51cc743b780e88f654fee88f8accfae25d91f66de7f",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Biological and psychological factors of personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Bandura's Social Learning Theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Neuropsychological basis of traits and types",
+              "b3u3"
+            ],
+            [
+              4,
+              "Behavioural assessment definition and characteristics",
+              "b4u3"
+            ],
+            [
+              5,
+              "Cattell's trait approach",
+              "b3u2"
+            ],
+            [
+              6,
+              "Projective techniques and classification",
+              "b4u2"
+            ],
+            [
+              7,
+              "Skinner's operant behaviour; schedules of reinforcement",
+              "b2u3"
+            ],
+            [
+              8,
+              "Testing and measurement concepts in personality assessment",
+              "b4u1"
+            ],
+            [
+              9,
+              "Case study method in assessment",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on the Thematic Apperception Test",
+              "b4u4"
+            ],
+            [
+              11,
+              "Short note on defense mechanisms",
+              "b2u1"
+            ],
+            [
+              12,
+              "Short note on self-report inventory",
+              "b4u2"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2016",
+          "session": "June 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202016/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e77fa0c19b69dd551de7bdf561a04e19bb309f643d70fc3497064823f0e8ed6e",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; the Five Factor Model",
+              "b3u4"
+            ],
+            [
+              2,
+              "Pavlovian learning theory",
+              "b2u3"
+            ],
+            [
+              3,
+              "Allport's propium and trait characteristics",
+              "b3u1"
+            ],
+            [
+              4,
+              "Self-report tests strengths and weaknesses",
+              "b4u2"
+            ],
+            [
+              5,
+              "Body build and homeostasis as biological factors",
+              "b1u1"
+            ],
+            [
+              6,
+              "Observational learning principles",
+              "b2u2"
+            ],
+            [
+              7,
+              "Maslow hierarchy of needs",
+              "b2u4"
+            ],
+            [
+              8,
+              "Cattell trait categories",
+              "b3u2"
+            ],
+            [
+              9,
+              "Interview method strengths and weaknesses",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on arousal theory",
+              "b3u3"
+            ],
+            [
+              11,
+              "Short note on aversive stimuli",
+              "b2u3"
+            ],
+            [
+              12,
+              "Ayurvedic body types (doshas)",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2015",
+          "session": "December 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202015/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "4da79a98d40e9e9bf0b94bc34a2bec611a220afa14e295ad33249aaed34876d7",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition of personality and genes",
+              "b1u4"
+            ],
+            [
+              2,
+              "Bandura social learning theory",
+              "b2u2"
+            ],
+            [
+              3,
+              "Eysenck trait-type theory",
+              "b3u3"
+            ],
+            [
+              4,
+              "Projective techniques with suitable examples",
+              "b1u3"
+            ],
+            [
+              5,
+              "Psychological factors in personality development",
+              "b1u1"
+            ],
+            [
+              6,
+              "Guilford trait theory",
+              "b1u2"
+            ],
+            [
+              7,
+              "Description of various defense mechanisms",
+              "b2u1"
+            ],
+            [
+              8,
+              "Maslow hierarchy of needs",
+              "b2u4"
+            ],
+            [
+              9,
+              "Behavioural assessment types",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on secondary traits",
+              "b3u1"
+            ],
+            [
+              11,
+              "Short note on vicarious learning",
+              "b2u2"
+            ],
+            [
+              12,
+              "Short note on apperception",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2015",
+          "session": "June 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202015/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "3dab19fad37b528c229ea79c8f89e173807c0b2e2b32883cbcd06077f8c37d7a",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining personality; issues in theoretical models",
+              "b1u4"
+            ],
+            [
+              2,
+              "Karen Horney's social foundation of personality",
+              "b2u1"
+            ],
+            [
+              3,
+              "Concept of traits and personal dispositions",
+              "b3u1"
+            ],
+            [
+              4,
+              "Self-report personality tests and examples",
+              "b4u2"
+            ],
+            [
+              5,
+              "Environmental factors of personality development",
+              "b1u1"
+            ],
+            [
+              6,
+              "Five-factor model of personality",
+              "b3u4"
+            ],
+            [
+              7,
+              "Freud's psychosexual stages",
+              "b2u1"
+            ],
+            [
+              8,
+              "Schedules of reinforcement",
+              "b2u3"
+            ],
+            [
+              9,
+              "Common characteristics of behavioural assessment",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on cardinal traits",
+              "b3u1"
+            ],
+            [
+              11,
+              "Short note on self-efficacy",
+              "b2u2"
+            ],
+            [
+              12,
+              "Case study method",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2014",
+          "session": "December 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202014/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7c4464b1d5834bbaf9ed80db09d007b8388c731c5515dc9050a9bab5016cb8f9",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Biological factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Eysenck versus Guilford trait theories",
+              "b1u2"
+            ],
+            [
+              3,
+              "Nomothetic versus ideographic debate",
+              "b1u4"
+            ],
+            [
+              4,
+              "Patterns of neurotic needs in Horney",
+              "b2u1"
+            ],
+            [
+              5,
+              "Principles of classical conditioning",
+              "b2u3"
+            ],
+            [
+              6,
+              "Deficiency versus growth needs in personality",
+              "b2u4"
+            ],
+            [
+              7,
+              "Significance of Allport's concept of proprium",
+              "b3u1"
+            ],
+            [
+              8,
+              "Purpose of personality testing; observation method",
+              "b4u1"
+            ],
+            [
+              9,
+              "Participative versus non-participative observation",
+              null
+            ],
+            [
+              10,
+              "Interview method and techniques",
+              "b4u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2014",
+          "session": "June 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202014/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "47a55ed75d41a81de678949595e9da059ff81c3e70a2d4e1d94a87fb5ac75fdc",
+          "instructions": "Attempt any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Environmental factors in personality development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Trait and type theories; Allport versus Cattell",
+              "b1u2"
+            ],
+            [
+              3,
+              "The person-situation controversy in detail",
+              "b1u4"
+            ],
+            [
+              4,
+              "Psychoanalytic theory of personality development",
+              "b2u1"
+            ],
+            [
+              5,
+              "Bandura's observational learning principles",
+              "b2u2"
+            ],
+            [
+              6,
+              "Humanistic approach and Maslow versus Rogers",
+              "b2u4"
+            ],
+            [
+              7,
+              "Neurophysiology of neuroticism, extraversion and psychoticism",
+              "b3u3"
+            ],
+            [
+              8,
+              "Validity in personality testing",
+              "b4u1"
+            ],
+            [
+              9,
+              "Self-report inventories versus projective techniques",
+              "b4u2"
+            ],
+            [
+              10,
+              "Case study method in personality assessment",
+              "b4u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2013",
+          "session": "June 2013",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202013/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "d75215b24ba9287e02b63eb20badfd2bfc3b9956d0869d8b1b9e715caed5d22e",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and psychological factors of personality",
+              "b1u1"
+            ],
+            [
+              2,
+              "Eysenck type-trait hierarchy",
+              "b3u3"
+            ],
+            [
+              3,
+              "Personality inventories and examples",
+              "b4u2"
+            ],
+            [
+              4,
+              "Ayurvedic body types",
+              "b3u3"
+            ],
+            [
+              5,
+              "Neurophysiological basis of traits and types",
+              "b3u3"
+            ],
+            [
+              6,
+              "Thematic Apperception Test features",
+              "b4u4"
+            ],
+            [
+              7,
+              "Case study method strengths and weaknesses",
+              "b4u3"
+            ],
+            [
+              8,
+              "Principles of observational learning",
+              "b2u2"
+            ],
+            [
+              9,
+              "Maslow humanistic approach to personality",
+              "b2u4"
+            ],
+            [
+              10,
+              "Carl Rogers' theory of personality",
+              "b2u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2012",
+          "session": "December 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202012/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "6bf473ab865817cfbb6275d4c00ebe525aa549d8aa39461206cf8cc1eeebdd15",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Concept of personality and psychological factors",
+              "b1u1"
+            ],
+            [
+              2,
+              "Cattell's trait approach",
+              "b3u2"
+            ],
+            [
+              3,
+              "Sullivan's personality theory",
+              "b2u1"
+            ],
+            [
+              4,
+              "Observational learning principles",
+              "b2u2"
+            ],
+            [
+              5,
+              "Operant behaviour and reinforcement schedules",
+              "b2u3"
+            ],
+            [
+              6,
+              "Carl Rogers personality theory",
+              "b2u4"
+            ],
+            [
+              7,
+              "Measurement of Big Five Inventory",
+              "b3u4"
+            ],
+            [
+              8,
+              "History of personality assessment",
+              "b4u1"
+            ],
+            [
+              9,
+              "Testing and measurement concepts",
+              "b4u1"
+            ],
+            [
+              10,
+              "Behavioural assessment characteristics",
+              "b4u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2012",
+          "session": "June 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202012/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f8ace84006ca2504b0b4b6c4a8268b54976de494e55a401e07f5aaf4c7f9aa8b",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and biological factors of personality",
+              "b1u1"
+            ],
+            [
+              2,
+              "Allport's trait theory of personality",
+              "b3u1"
+            ],
+            [
+              3,
+              "Skinner learning theory of personality",
+              "b2u3"
+            ],
+            [
+              4,
+              "Reciprocal determinism and self-system",
+              "b2u2"
+            ],
+            [
+              5,
+              "Maslow humanistic approach",
+              "b2u4"
+            ],
+            [
+              6,
+              "Sheldon's somatotype personality",
+              "b3u3"
+            ],
+            [
+              7,
+              "Neurophysiological basis of traits and types",
+              "b3u3"
+            ],
+            [
+              8,
+              "Meaning and purpose of personality assessment",
+              "b4u1"
+            ],
+            [
+              9,
+              "Self-report inventories and examples",
+              "b4u2"
+            ],
+            [
+              10,
+              "Projective techniques strengths and weaknesses",
+              "b4u2"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2011",
+          "session": "December 2011",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Papers%20December%202011/SOSS/MAPC/MPC-003.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "dfc23eb680351203d4350ed053b91178caf40dc02702b5c08970d3a52f46fd30",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Methods of personality assessment",
+              "b1u3"
+            ],
+            [
+              2,
+              "Relationship between genes and personality",
+              "b1u4"
+            ],
+            [
+              3,
+              "Freud dynamic model of personality",
+              "b2u1"
+            ],
+            [
+              4,
+              "Bandura social learning theory",
+              "b2u2"
+            ],
+            [
+              5,
+              "State/trait approach to personality",
+              "b1u2"
+            ],
+            [
+              6,
+              "Meaning and purpose of personality assessment",
+              "b4u1"
+            ],
+            [
+              7,
+              "Self-report personality inventories",
+              "b4u2"
+            ],
+            [
+              8,
+              "Rorschach test strengths and weaknesses",
+              "b1u3"
+            ],
+            [
+              9,
+              "Behavioural assessment: characteristics and assumptions",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short notes: apperceptive test; classical conditioning principles; personality profile",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        }
+      ],
       "existingFlashcards": "MPC%20003%20-%20Personality/Flashcards%20%26%20Notes/MPC003_Flashcards.html",
       "existingThemes": "MPC%20003%20-%20Personality/Flashcards%20%26%20Notes/MPC003_Themes_and_Timeline.html",
       "existingAnalysis": "MPC%20003%20-%20Personality/MPC003_PYQ_Analysis.html",
@@ -6450,6 +8648,180 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "1d1b4706139dcb1059404ea89d036c5fd9d252540582eaf1ad8863fdd6a304df",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Basic premises about people in OB",
+              "b1u3"
+            ],
+            [
+              2,
+              "Five conflict-handling styles; ten resolution steps",
+              "b3u4"
+            ],
+            [
+              3,
+              "Maslow versus Alderfer motivation theories",
+              "b2u3"
+            ],
+            [
+              4,
+              "Luthans' five-step OBM plan and its applications",
+              "b4u2"
+            ],
+            [
+              5,
+              "Expectancy theory of motivation",
+              "b2u3"
+            ],
+            [
+              6,
+              "Scope of organisational psychology",
+              "b1u1"
+            ],
+            [
+              7,
+              "Custodial model of OB",
+              "b1u4"
+            ],
+            [
+              8,
+              "Methods to create an effective team",
+              "b3u3"
+            ],
+            [
+              9,
+              "Organisational commitment components",
+              "b2u4"
+            ],
+            [
+              10,
+              "Short note on psychological contract",
+              "b3u2"
+            ],
+            [
+              11,
+              "Extrinsic and intrinsic motivation",
+              "b2u2"
+            ],
+            [
+              12,
+              "Quality control circles",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2025",
+          "session": "December 2025",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "4e27eecbd2fd64e00134f0a8d5f49eb9bafdc4daa7038541c0ef17ad07e0355f",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational behaviour characteristics",
+              "b1u2"
+            ],
+            [
+              2,
+              "Content motivation theories",
+              "b2u3"
+            ],
+            [
+              3,
+              "Learning definition and principles",
+              "b4u1"
+            ],
+            [
+              4,
+              "Leadership definition and approaches",
+              "b3u1"
+            ],
+            [
+              5,
+              "Organisational behaviour models comparison",
+              "b1u4"
+            ],
+            [
+              6,
+              "Job satisfaction meaning and measures",
+              "b2u1"
+            ],
+            [
+              7,
+              "Work motivation meaning and performance link",
+              "b2u2"
+            ],
+            [
+              8,
+              "Employee ownership concept and responses",
+              "b4u4"
+            ],
+            [
+              9,
+              "Methods to create effective team",
+              "b3u3"
+            ],
+            [
+              10,
+              "Managerial implications of reinforcement theory",
+              "b2u3"
+            ],
+            [
+              11,
+              "Ethics in organisational behaviour management",
+              "b4u2"
+            ],
+            [
+              12,
+              "Interpersonal conflict sources",
+              "b3u4"
+            ]
+          ]
+        },
+        {
           "id": "jun-2025",
           "session": "June 2025",
           "pages": 2,
@@ -6458,6 +8830,21 @@ window.COURSEWORK = {
           "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-031.pdf",
           "verifiedAt": "2026-09-28",
           "sha256": "4ef9b8b3c0ca7c9541a39d497424d242214e6800c1d70bcc896f4fe6e5db1210",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -6507,7 +8894,7 @@ window.COURSEWORK = {
             [
               10,
               "Why work motivation matters",
-              "b4u3"
+              "b2u2"
             ],
             [
               11,
@@ -6523,6 +8910,116 @@ window.COURSEWORK = {
           "readingReviewedAt": "2026-10-16"
         },
         {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 1,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7e4c92ae470c76148b308bddd3745c1d38008dcdf4806affa0ad94490f659647",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "The various organisational metaphors",
+              "b1u1"
+            ],
+            [
+              2,
+              "Job satisfaction nature and antecedents",
+              "b2u1"
+            ],
+            [
+              3,
+              "Effective team creation methods",
+              "b3u3"
+            ],
+            [
+              4,
+              "Theories of learning",
+              "b4u1"
+            ],
+            [
+              5,
+              "Holistic organizational behaviour",
+              "b1u3"
+            ],
+            [
+              6,
+              "Expectancy theory managerial implications",
+              "b2u3"
+            ],
+            [
+              7,
+              "Leadership factors and characteristics",
+              "b3u1"
+            ],
+            [
+              8,
+              "Issues of change management",
+              "b3u2"
+            ],
+            [
+              9,
+              "Ethics in OBM applications",
+              "b4u2"
+            ],
+            [
+              10,
+              "Goals of organisational behaviour",
+              "b1u2"
+            ],
+            [
+              11,
+              "Autocratic model of organisation",
+              "b1u4"
+            ],
+            [
+              12,
+              "Importance of motivation in organisations",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0f67bc53dbcc8f500990ec52b3f2b1dd546b993a423fa4f3e7d96e65672de170",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -6584,13 +9081,1692 @@ window.COURSEWORK = {
               "Interpersonal conflict sources",
               "b3u4"
             ]
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "8fd67b95e77df26a9f9e2688f2ed55765928ca3010458e5f0d857ecf0d90c35a",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
           ],
-          "id": "dec-2023",
-          "session": "December 2023",
+          "topics": [
+            [
+              1,
+              "Morgan's organisational metaphors",
+              "b1u1"
+            ],
+            [
+              2,
+              "Evolution of OB in India and current field characteristics",
+              "b1u2"
+            ],
+            [
+              3,
+              "Models of organisational behaviour",
+              "b1u4"
+            ],
+            [
+              4,
+              "Work motivation and general model",
+              "b2u2"
+            ],
+            [
+              5,
+              "Antecedents of job satisfaction",
+              "b2u1"
+            ],
+            [
+              6,
+              "Maslow's hierarchy of needs",
+              "b2u3"
+            ],
+            [
+              7,
+              "Equity theory implications",
+              "b2u3"
+            ],
+            [
+              8,
+              "Leadership definition and approaches",
+              "b3u1"
+            ],
+            [
+              9,
+              "Issues in change management",
+              "b3u2"
+            ],
+            [
+              10,
+              "Short note on employee ownership",
+              "b4u4"
+            ],
+            [
+              11,
+              "Cognitive factors in social learning",
+              "b4u1"
+            ],
+            [
+              12,
+              "Conflict resolution components",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2022",
+          "session": "June 2022",
           "pages": 2,
           "duration": "2 hours",
           "maximumMarks": 50,
-          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-031.pdf"
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202022/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0944e8175a9ad2fe512471143c0767ea549e28d4d1fb36950c70d1d159cf58ac",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining OB; scope of organisational psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Vroom expectancy theory",
+              "b2u3"
+            ],
+            [
+              3,
+              "Leadership classification and characteristics",
+              "b3u1"
+            ],
+            [
+              4,
+              "The social learning theory",
+              "b4u1"
+            ],
+            [
+              5,
+              "Goals of organisational behaviour",
+              "b1u2"
+            ],
+            [
+              6,
+              "Comparing models of organisational behaviour",
+              "b1u4"
+            ],
+            [
+              7,
+              "The job characteristic model",
+              "b2u3"
+            ],
+            [
+              8,
+              "Psychological contract and people-organisation relationship",
+              "b3u2"
+            ],
+            [
+              9,
+              "Meta-needs and characteristics of self-actualised people",
+              "b4u3"
+            ],
+            [
+              10,
+              "Job satisfaction measurement",
+              "b2u1"
+            ],
+            [
+              11,
+              "Primary and secondary motives",
+              "b2u2"
+            ],
+            [
+              12,
+              "Conflict resolution techniques",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2021",
+          "session": "December 2021",
+          "pages": 1,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202021/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "ade745daf5b2246336cb4d37e62e2cbe154c8d88a361f46fe30b4dd26514751e",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Field characteristics of OB",
+              "b1u2"
+            ],
+            [
+              2,
+              "Nature of people in OB",
+              "b1u3"
+            ],
+            [
+              3,
+              "Motivation process for morale and productivity",
+              "b4u4"
+            ],
+            [
+              4,
+              "Team concept and twelve Cs",
+              "b3u3"
+            ],
+            [
+              5,
+              "Scope of organisational psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Compare four OB models",
+              "b1u4"
+            ],
+            [
+              7,
+              "Ten steps in conflict resolution",
+              "b3u4"
+            ],
+            [
+              8,
+              "Reinforcement theory of motivation",
+              "b2u3"
+            ],
+            [
+              9,
+              "Herzberg motivator-hygiene theory",
+              "b2u3"
+            ],
+            [
+              10,
+              "Quality control circles",
+              "b4u4"
+            ],
+            [
+              11,
+              "Primary versus secondary motives",
+              "b2u2"
+            ],
+            [
+              12,
+              "Short note on psychological contract",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2021",
+          "session": "June 2021",
+          "pages": 1,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202021/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "63a9a8b5d95a7ee5e248a9e00f5a36a880f0035f23cf177f8ae682ba6a96fd60",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition of organisation and Morgan's metaphors",
+              "b1u1"
+            ],
+            [
+              2,
+              "Types of organisational behaviour models",
+              "b1u4"
+            ],
+            [
+              3,
+              "Definition and functions of management",
+              "b3u2"
+            ],
+            [
+              4,
+              "Expectancy theory of motivation",
+              "b2u3"
+            ],
+            [
+              5,
+              "Organisational behaviour in India",
+              "b1u2"
+            ],
+            [
+              6,
+              "Types of organisations",
+              "b1u3"
+            ],
+            [
+              7,
+              "Components of organisational commitment",
+              "b2u4"
+            ],
+            [
+              8,
+              "Conflict resolution techniques",
+              "b3u4"
+            ],
+            [
+              9,
+              "Principles of managing change",
+              "b3u2"
+            ],
+            [
+              10,
+              "Managerial grid leadership approach",
+              "b3u1"
+            ],
+            [
+              11,
+              "Organisational paradigm shift",
+              "b1u3"
+            ],
+            [
+              12,
+              "Process of motivation",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2020",
+          "session": "June 2020",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "59e53d7a5a373f48d85b97271cd7f09426d42e25e30e7759ddc7d1ebe479040c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Fundamental concepts of people in OB",
+              "b1u3"
+            ],
+            [
+              2,
+              "Motivation for morale and productivity",
+              "b4u4"
+            ],
+            [
+              3,
+              "Conflict resolution principles and techniques",
+              "b3u4"
+            ],
+            [
+              4,
+              "Behaviour intervention plans and OBM steps",
+              "b4u2"
+            ],
+            [
+              5,
+              "Cognitive mapping in learning",
+              "b4u1"
+            ],
+            [
+              6,
+              "Change management and factors in consent to change",
+              "b3u2"
+            ],
+            [
+              7,
+              "Cross-cultural approach in OB",
+              "b1u2"
+            ],
+            [
+              8,
+              "Supportive versus custodial models",
+              "b1u4"
+            ],
+            [
+              9,
+              "Equity theory and managerial implications",
+              "b2u3"
+            ],
+            [
+              10,
+              "Herzberg hygiene factors",
+              "b2u3"
+            ],
+            [
+              11,
+              "Managerial grid approach",
+              "b3u1"
+            ],
+            [
+              12,
+              "Human relations movement",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2019",
+          "session": "December 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202019/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "2184509b8adbdc4a3d8de8b3b1167f5f1b561692d1af63b6fd698e19585f5084",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and use of OBM",
+              "b4u2"
+            ],
+            [
+              2,
+              "Differences in perceptions as an OB concept",
+              "b1u3"
+            ],
+            [
+              3,
+              "Content motivation theories",
+              "b2u3"
+            ],
+            [
+              4,
+              "Methods to build effective team",
+              "b3u3"
+            ],
+            [
+              5,
+              "Scope of organisational psychology",
+              "b1u1"
+            ],
+            [
+              6,
+              "Work motivation and extrinsic/intrinsic",
+              "b2u2"
+            ],
+            [
+              7,
+              "Components of organisational commitment",
+              "b2u4"
+            ],
+            [
+              8,
+              "Job characteristics model of motivation",
+              "b2u3"
+            ],
+            [
+              9,
+              "Self-efficacy and behaviour",
+              "b4u1"
+            ],
+            [
+              10,
+              "Goals of organisational behaviour",
+              "b1u2"
+            ],
+            [
+              11,
+              "Managerial grid approach to leadership",
+              "b3u1"
+            ],
+            [
+              12,
+              "Relationship between stress and conflict resolution",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2019",
+          "session": "June 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202019/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "731295b4479e264b92bcd8de3392fbe284f7acf88e104f74ff2ca4a30b7d963d",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Autocratic versus collegial models",
+              "b1u4"
+            ],
+            [
+              2,
+              "Definition and process of work motivation",
+              "b2u2"
+            ],
+            [
+              3,
+              "Process theories of motivation",
+              "b2u3"
+            ],
+            [
+              4,
+              "Components of conflict resolution",
+              "b3u4"
+            ],
+            [
+              5,
+              "Cross-cultural approach in OB",
+              "b1u2"
+            ],
+            [
+              6,
+              "Psychological contract and people-organisation relationship",
+              "b3u2"
+            ],
+            [
+              7,
+              "Job satisfaction features and life satisfaction link",
+              "b2u1"
+            ],
+            [
+              8,
+              "Organisational behaviour management and ethics",
+              "b4u2"
+            ],
+            [
+              9,
+              "Any two kinds of work schedules",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on organisational culture",
+              "b1u1"
+            ],
+            [
+              11,
+              "Short note on transformational leadership",
+              "b3u1"
+            ],
+            [
+              12,
+              "Short note on organisational commitment",
+              "b2u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2018",
+          "session": "December 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202018/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "ba1aedbb1a850af1a288ff3484e593dacda3f3fa272879a65330074c7a02e9af",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Define work motivation and its process",
+              "b2u2"
+            ],
+            [
+              2,
+              "Organisation through Morgan's eight metaphors",
+              "b1u1"
+            ],
+            [
+              3,
+              "Leadership characteristics and approaches",
+              "b3u1"
+            ],
+            [
+              4,
+              "Reinforcement theory of motivation and managerial implications",
+              "b2u3"
+            ],
+            [
+              5,
+              "Goals of organisational behaviour",
+              "b1u2"
+            ],
+            [
+              6,
+              "Custodial model of organisational behaviour",
+              "b1u4"
+            ],
+            [
+              7,
+              "Primary versus secondary motives",
+              "b2u2"
+            ],
+            [
+              8,
+              "Components of organisational commitment",
+              "b2u4"
+            ],
+            [
+              9,
+              "Quality control circles significance and drawbacks",
+              "b4u4"
+            ],
+            [
+              10,
+              "Extrinsic and intrinsic job satisfaction",
+              "b2u1"
+            ],
+            [
+              11,
+              "Sources of interpersonal conflict",
+              "b3u4"
+            ],
+            [
+              12,
+              "Short note on the Porter-Lawler model",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2018",
+          "session": "June 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202018/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "21633310d875fc0742ec06b5140a1ee9aeb6e81497a6f561aea68ed588128fea",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Compare autocratic and collegial models",
+              "b1u4"
+            ],
+            [
+              2,
+              "Factors contributing to successful team building",
+              "b3u3"
+            ],
+            [
+              3,
+              "Content models of work motivation",
+              "b2u3"
+            ],
+            [
+              4,
+              "Vroom's expectancy theory",
+              "b2u3"
+            ],
+            [
+              5,
+              "Types of organizations",
+              "b1u3"
+            ],
+            [
+              6,
+              "Importance of motivation in organizations",
+              "b2u2"
+            ],
+            [
+              7,
+              "Principles of social learning theory",
+              "b4u1"
+            ],
+            [
+              8,
+              "Kotter's eight steps of change",
+              "b3u2"
+            ],
+            [
+              9,
+              "Open systems approach to organization study",
+              "b1u2"
+            ],
+            [
+              10,
+              "Holistic organisational behaviour",
+              "b1u3"
+            ],
+            [
+              11,
+              "Short note on extrinsic motivation",
+              "b2u2"
+            ],
+            [
+              12,
+              "Short note on extinction",
+              "b4u1"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2017",
+          "session": "December 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202017/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f9203afc131a959a249a29227ad5a8c5a3ca73e63858ecd2e7e8f02aae134003",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational metaphors by Morgan",
+              "b1u1"
+            ],
+            [
+              2,
+              "Reinforcement theory and managerial implications",
+              "b2u3"
+            ],
+            [
+              3,
+              "Definition and sources of conflict",
+              "b3u4"
+            ],
+            [
+              4,
+              "Principles of managing change",
+              "b3u2"
+            ],
+            [
+              5,
+              "OBM programme five-step plan",
+              "b4u2"
+            ],
+            [
+              6,
+              "Employee involvement strategies and effects",
+              "b4u4"
+            ],
+            [
+              7,
+              "Nature and functions of management",
+              "b3u2"
+            ],
+            [
+              8,
+              "Factors influencing leadership",
+              "b3u1"
+            ],
+            [
+              9,
+              "Classifying work motives; general model of motivation",
+              "b2u2"
+            ],
+            [
+              10,
+              "Kotter's eight steps",
+              "b3u2"
+            ],
+            [
+              11,
+              "Components of organisational commitment",
+              "b2u4"
+            ],
+            [
+              12,
+              "Job characteristics model",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2017",
+          "session": "June 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "c263a96cad339467ffa5bc641ab2b706198666a35e507a6f1faf1d260499e4ca",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Evaluate two OB models",
+              "b1u4"
+            ],
+            [
+              2,
+              "Morale and productivity techniques",
+              "b4u4"
+            ],
+            [
+              3,
+              "Need hierarchy theory compared with two-factor theory",
+              "b4u3"
+            ],
+            [
+              4,
+              "Learning theories and implications",
+              "b4u1"
+            ],
+            [
+              5,
+              "Vroom's Expectancy theory",
+              "b2u3"
+            ],
+            [
+              6,
+              "Work motivation characteristics and importance",
+              "b2u2"
+            ],
+            [
+              7,
+              "Twelve Cs of team building",
+              "b3u3"
+            ],
+            [
+              8,
+              "Thomas and Kilmann conflict styles; resolution steps",
+              "b3u4"
+            ],
+            [
+              9,
+              "Field of organisational behaviour",
+              "b1u2"
+            ],
+            [
+              10,
+              "Short note on types of organisations",
+              "b1u3"
+            ],
+            [
+              11,
+              "Short note on goal-setting theory",
+              "b2u3"
+            ],
+            [
+              12,
+              "McClelland's learned needs theory",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2016",
+          "session": "December 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202016/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "eb63fb6a8bb25279732a92e9148925e1d988d97f188b2833dde2531c50598bde",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Field characteristics of organisational behaviour",
+              "b1u2"
+            ],
+            [
+              2,
+              "Content motivation theories",
+              "b2u3"
+            ],
+            [
+              3,
+              "Definition and components of organisational commitment",
+              "b2u4"
+            ],
+            [
+              4,
+              "Leadership characteristics and approaches",
+              "b3u1"
+            ],
+            [
+              5,
+              "Nature of organisations",
+              "b1u3"
+            ],
+            [
+              6,
+              "Importance of motivation in organisations",
+              "b2u2"
+            ],
+            [
+              7,
+              "Kotter's eight steps to successful change",
+              "b3u2"
+            ],
+            [
+              8,
+              "Principles of conflict resolution",
+              "b3u4"
+            ],
+            [
+              9,
+              "Social learning theory principles",
+              "b4u1"
+            ],
+            [
+              10,
+              "Primary versus secondary motives",
+              "b2u2"
+            ],
+            [
+              11,
+              "Short note on cognitive mapping",
+              "b4u1"
+            ],
+            [
+              12,
+              "Short note on flexible working hours",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2016",
+          "session": "June 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202016/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "6495217bfda3e56224e47447f4d3dd424d806c110169a65294218ce7c1265061",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Organisation definition and Morgan's metaphors",
+              "b1u1"
+            ],
+            [
+              2,
+              "Models of organisational behaviour",
+              "b1u4"
+            ],
+            [
+              3,
+              "Work motivation: nature, process, characteristics and performance",
+              "b2u2"
+            ],
+            [
+              4,
+              "Process theories of motivation",
+              "b2u3"
+            ],
+            [
+              5,
+              "Management approaches and nature",
+              "b3u2"
+            ],
+            [
+              6,
+              "OBM and ethics",
+              "b4u2"
+            ],
+            [
+              7,
+              "Methods for effective team creation",
+              "b3u3"
+            ],
+            [
+              8,
+              "Compressed work week concept",
+              "b4u4"
+            ],
+            [
+              9,
+              "Defining TQM; employee ownership",
+              "b4u4"
+            ],
+            [
+              10,
+              "Organisational paradigm shift",
+              "b1u3"
+            ],
+            [
+              11,
+              "Steps in conflict resolution",
+              "b3u4"
+            ],
+            [
+              12,
+              "Behaviour systems analysis",
+              "b4u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2015",
+          "session": "December 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202015/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "2d630818076b8f8bae16f9f259ba9cda0d20d2a861d47a0912dc2b46821729b7",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Basic premises about people in OB",
+              "b1u3"
+            ],
+            [
+              2,
+              "Definition and components of organisational commitment",
+              "b2u4"
+            ],
+            [
+              3,
+              "Types of organisational change and change-management issues",
+              "b3u2"
+            ],
+            [
+              4,
+              "Organisational behaviour management",
+              "b4u2"
+            ],
+            [
+              5,
+              "Defining OB; its cross-cultural approach",
+              "b1u2"
+            ],
+            [
+              6,
+              "McClelland's learned-needs theory and implications",
+              "b2u3"
+            ],
+            [
+              7,
+              "Conflict resolution techniques",
+              "b3u4"
+            ],
+            [
+              8,
+              "Flexible working hours, morale and productivity",
+              "b4u4"
+            ],
+            [
+              9,
+              "Employee ownership concept",
+              "b4u4"
+            ],
+            [
+              10,
+              "Autocratic model of organisational behaviour",
+              "b1u4"
+            ],
+            [
+              11,
+              "Importance of work motivation",
+              "b2u2"
+            ],
+            [
+              12,
+              "Short note on team management",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2015",
+          "session": "June 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202015/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "bf690398eeaa2eeacf7d91c5651c8864ec51ebe44b54b320d08b711becb6ce1b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and scope of organisational psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Four models of organisational behaviour",
+              "b1u4"
+            ],
+            [
+              3,
+              "Vroom's expectancy theory",
+              "b2u3"
+            ],
+            [
+              4,
+              "Motivation for higher morale and productivity",
+              "b4u4"
+            ],
+            [
+              5,
+              "Definition and characteristics of work motivation",
+              "b2u2"
+            ],
+            [
+              6,
+              "Job characteristics model",
+              "b2u3"
+            ],
+            [
+              7,
+              "Conflict resolution techniques",
+              "b3u4"
+            ],
+            [
+              8,
+              "Self-efficacy and behaviour",
+              "b4u1"
+            ],
+            [
+              9,
+              "Ethics in organisational behaviour management",
+              "b4u2"
+            ],
+            [
+              10,
+              "Organisational behaviour in the Indian context",
+              "b1u2"
+            ],
+            [
+              11,
+              "Measurement of job satisfaction",
+              "b2u1"
+            ],
+            [
+              12,
+              "Characteristics of a leader",
+              "b3u1"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2014",
+          "session": "December 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202014/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "5b1b0013055a1564c7605973ce01ce85e7906f060b5ccb98123ef8f7120cf320",
+          "instructions": "Attempt any five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics and goals of OB",
+              "b1u2"
+            ],
+            [
+              2,
+              "Organisation as a social system; types of OB models",
+              "b1u3"
+            ],
+            [
+              3,
+              "Vroom and Equity theory implications",
+              "b2u3"
+            ],
+            [
+              4,
+              "Short notes: extrinsic and intrinsic motivation; commitment components",
+              null
+            ],
+            [
+              5,
+              "Leadership classification and features",
+              "b3u1"
+            ],
+            [
+              6,
+              "Types of organisational change and change management issues",
+              "b3u2"
+            ],
+            [
+              7,
+              "Twelve Cs of team building",
+              "b3u3"
+            ],
+            [
+              8,
+              "Short notes: psychological contract; cognition in social learning; OB modification steps",
+              null
+            ],
+            [
+              9,
+              "Conflict resolution principles and causes",
+              "b3u4"
+            ],
+            [
+              10,
+              "Strategies to enhance morale and productivity",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2014",
+          "session": "June 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202014/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "8cb8f97b9f231ea0e222a16486d2ce317accf6d9f230c68889c89cba5abc0ba6",
+          "instructions": "Attempt any five questions. All questions carry equal marks. Answer each question in not more than 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Organisation as machines, brains, cultures and political systems",
+              "b1u1"
+            ],
+            [
+              2,
+              "Definition and process of motivation",
+              "b2u2"
+            ],
+            [
+              3,
+              "Evaluating Maslow's hierarchy and Alderfer's ERG theory",
+              "b2u3"
+            ],
+            [
+              4,
+              "Short notes: comparing OB models; schedules of reinforcement",
+              null
+            ],
+            [
+              5,
+              "Leadership approaches and components",
+              "b3u1"
+            ],
+            [
+              6,
+              "Nature of management and managerial functions",
+              "b3u2"
+            ],
+            [
+              7,
+              "Team training steps and techniques",
+              "b3u3"
+            ],
+            [
+              8,
+              "Short notes: OB ethics; employee ownership; 12 C's of team building",
+              null
+            ],
+            [
+              9,
+              "Workplace conflict and resolution techniques",
+              "b3u4"
+            ],
+            [
+              10,
+              "Herzberg two-factor theory",
+              "b2u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2013",
+          "session": "June 2013",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202013/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e0d57685a9a765b32cd6871b28f296937b2e26f6ee176827a44b6ab30d21e962",
+          "instructions": "Attempt any five questions. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Evolutionary phases of OB in India",
+              "b1u2"
+            ],
+            [
+              2,
+              "Conclusions from organisational models",
+              "b1u4"
+            ],
+            [
+              3,
+              "Definition and characteristics of work motivation",
+              "b2u2"
+            ],
+            [
+              4,
+              "Short notes: extrinsic versus intrinsic motivation; McClelland's theory",
+              "b2u3"
+            ],
+            [
+              5,
+              "Equity theory in organisations",
+              "b2u3"
+            ],
+            [
+              6,
+              "Definition and antecedents of organisational commitment",
+              "b2u4"
+            ],
+            [
+              7,
+              "Types of organisational change and change-management issues",
+              "b3u2"
+            ],
+            [
+              8,
+              "Conflict: definition, sources, causes and types",
+              "b3u4"
+            ],
+            [
+              9,
+              "Vroom's expectancy theory",
+              "b2u3"
+            ],
+            [
+              10,
+              "Short notes: flexible working hours; quality control circles; OBM ethics",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2012",
+          "session": "December 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202012/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "8b2dc3db928cc0efcbb1fbf6b7e6216c1cb2091d3cbb77b71428de56074c804a",
+          "instructions": "Attempt any five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Law of effect and behaviour shaping",
+              "b4u1"
+            ],
+            [
+              2,
+              "OBM programme benefits and ethics",
+              "b4u2"
+            ],
+            [
+              3,
+              "Process motivation theories",
+              "b2u3"
+            ],
+            [
+              4,
+              "Organisation as a social system; types of organisation",
+              "b1u3"
+            ],
+            [
+              5,
+              "Definition and features of an organization",
+              "b1u1"
+            ],
+            [
+              6,
+              "Short notes: primary and secondary motives; reinforcement theory; equity theory",
+              null
+            ],
+            [
+              7,
+              "Antecedents and outcomes of commitment",
+              "b2u4"
+            ],
+            [
+              8,
+              "Classification of leadership by origin",
+              "b3u1"
+            ],
+            [
+              9,
+              "Short notes: change management issues; types of conflict",
+              null
+            ],
+            [
+              10,
+              "Creating an effective team",
+              "b3u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2012",
+          "session": "June 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202012/SOSS/MAPC/MPCE-031.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7470a505ce791affe5d36c72a2e18defebb7766c3a9522924e541a88b95ab08c",
+          "instructions": "Attempt any five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Social learning theory and workplace implications",
+              "b4u1"
+            ],
+            [
+              2,
+              "OBM programme steps and outcomes",
+              "b4u2"
+            ],
+            [
+              3,
+              "Herzberg's two factor theory and implications",
+              "b2u3"
+            ],
+            [
+              4,
+              "Psychological contract; types of organisation by activity",
+              "b1u3"
+            ],
+            [
+              5,
+              "Comparison of organisational models",
+              "b1u4"
+            ],
+            [
+              6,
+              "Short notes: work motivation; extrinsic versus intrinsic motivation",
+              "b2u2"
+            ],
+            [
+              7,
+              "Commitment components; commitment versus job satisfaction",
+              "b2u4"
+            ],
+            [
+              8,
+              "Characteristics of a good leader",
+              "b3u1"
+            ],
+            [
+              9,
+              "Short notes: team building; conflict resolution techniques; change management principles",
+              "b3u3"
+            ],
+            [
+              10,
+              "Five basic principles of managing change",
+              "b3u2"
+            ]
+          ],
+          "format": "Any 5 of 10"
         }
       ],
       "paperPractice": {
@@ -6783,7 +10959,8 @@ window.COURSEWORK = {
             ]
           }
         ]
-      }
+      },
+      "existingAnalysis": "MPCE%20031%20-%20Organisational%20Behaviour/MPCE031_PYQ_Analysis.html"
     },
     {
       "code": "MPCE-032",
@@ -7210,6 +11387,180 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "ddacae16258f3bf9a1cb0f4aa26e367ceb433894d69b342e9238f64cecf0461d",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Short-term HR programmes",
+              "b1u4"
+            ],
+            [
+              2,
+              "Cognitive training methods",
+              "b2u2"
+            ],
+            [
+              3,
+              "Effects of workplace violence and prevention steps",
+              "b3u3"
+            ],
+            [
+              4,
+              "Performance appraisal process and benefits",
+              "b4u3"
+            ],
+            [
+              5,
+              "Big-five personality traits",
+              "b1u3"
+            ],
+            [
+              6,
+              "Dysfunctional behaviour and methods to overcome it",
+              "b1u3"
+            ],
+            [
+              7,
+              "Major functions of an HR manager",
+              "b2u1"
+            ],
+            [
+              8,
+              "Types of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              9,
+              "Aligning business strategy with HR practices",
+              "b4u2"
+            ],
+            [
+              10,
+              "On-the-job training methods",
+              "b2u2"
+            ],
+            [
+              11,
+              "The Trade Union Act, 1926",
+              "b3u2"
+            ],
+            [
+              12,
+              "Short note on competency mapping",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2025",
+          "session": "December 2025",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "1040331146cf9c721f6082bc8219a7ba556300ba51522abcf0839b824472ae9c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Principles and goals of HR planning",
+              "b4u1"
+            ],
+            [
+              2,
+              "Types and effects of workplace violence",
+              "b3u3"
+            ],
+            [
+              3,
+              "Process and principles of management",
+              "b2u1"
+            ],
+            [
+              4,
+              "Performance appraisal: process, benefits and constraints",
+              "b4u3"
+            ],
+            [
+              5,
+              "Emerging issues of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              6,
+              "Managerial functions of HRM",
+              "b2u1"
+            ],
+            [
+              7,
+              "Aims and process of HR planning",
+              "b2u1"
+            ],
+            [
+              8,
+              "Personality traits influencing behaviour",
+              "b1u3"
+            ],
+            [
+              9,
+              "Operational strategies in a business plan",
+              "b4u2"
+            ],
+            [
+              10,
+              "Role of HR professionals in business strategies",
+              "b4u2"
+            ],
+            [
+              11,
+              "Operational strategies in HR planning",
+              "b4u2"
+            ],
+            [
+              12,
+              "Short note on trademarks",
+              "b3u1"
+            ]
+          ]
+        },
+        {
           "id": "jun-2025",
           "session": "June 2025",
           "pages": 2,
@@ -7218,6 +11569,21 @@ window.COURSEWORK = {
           "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-032.pdf",
           "verifiedAt": "2026-09-28",
           "sha256": "a600809a4d6a6b2be9b7c4ef78f8dfdc480bd3fa97060defe80e535df8315740",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -7282,6 +11648,116 @@ window.COURSEWORK = {
           ]
         },
         {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "0fa167f93027daebaaa7053c463867c6a8897f382ca39b15ea938c75882b6f8a",
+          "instructions": "First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining HR planning; forecasting supply and demand",
+              "b1u1"
+            ],
+            [
+              2,
+              "Methods of training and development",
+              "b2u2"
+            ],
+            [
+              3,
+              "Workplace violence definition and prevention",
+              "b3u3"
+            ],
+            [
+              4,
+              "Corporate social responsibility types and significance",
+              "b4u1"
+            ],
+            [
+              5,
+              "Perception in an organisation",
+              "b1u3"
+            ],
+            [
+              6,
+              "Cross-cultural training goals and phases",
+              "b1u4"
+            ],
+            [
+              7,
+              "Managing diversity: individual and organisational approaches",
+              "b2u3"
+            ],
+            [
+              8,
+              "Types of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              9,
+              "Aligning business strategy with HR practices",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short note on competency mapping",
+              "b4u3"
+            ],
+            [
+              11,
+              "The Trade Unions Act, 1926",
+              "b3u2"
+            ],
+            [
+              12,
+              "Objectives of human resource management",
+              "b2u1"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "3543a52278325afa8c84c92c7db791eb3fc37ae81a481cb0b6945dad547625b7",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -7343,13 +11819,1518 @@ window.COURSEWORK = {
               "Planning limitations",
               "b1u1"
             ]
-          ],
-          "id": "dec-2023",
-          "session": "December 2023",
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
           "pages": 2,
           "duration": "2 hours",
           "maximumMarks": 50,
-          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-032.pdf"
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "4af10a57df4091986ca103cd4f652b60864a7d2b683641588b6f3e57fb4fa3ed",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "HR planning concept; HR and business strategy",
+              "b1u1"
+            ],
+            [
+              2,
+              "HR management definition, aims and functions",
+              "b2u1"
+            ],
+            [
+              3,
+              "Nature and emergence of diversity in organisations",
+              "b2u3"
+            ],
+            [
+              4,
+              "Objectives and types of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              5,
+              "Training needs assessment methods and levels",
+              "b2u2"
+            ],
+            [
+              6,
+              "Stages of creating a multicultural organisation",
+              "b2u3"
+            ],
+            [
+              7,
+              "Definition and driving factors of globalisation",
+              "b2u4"
+            ],
+            [
+              8,
+              "Types and significance of corporate social responsibility",
+              "b4u1"
+            ],
+            [
+              9,
+              "Performance appraisal process and benefits",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on talent inventory",
+              "b1u1"
+            ],
+            [
+              11,
+              "Flexible hour arrangement",
+              "b1u3"
+            ],
+            [
+              12,
+              "The Industrial Disputes Act, 1947",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2022",
+          "session": "December 2022",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202022/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "656b79eed2503d1e2f84585047dec8d5cdc14a35bc91856c142d42edabcb704c",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Fitting HR practices into business strategy",
+              "b1u2"
+            ],
+            [
+              2,
+              "Diversity relevance; individual and organisational approaches",
+              "b2u3"
+            ],
+            [
+              3,
+              "Types, effects and prevention of workplace violence",
+              "b3u3"
+            ],
+            [
+              4,
+              "HRD strategies; planned investment as innovation",
+              "b4u4"
+            ],
+            [
+              5,
+              "Six Sigma interventions in HR professions",
+              "b1u4"
+            ],
+            [
+              6,
+              "Future role of HR professionals",
+              "b2u4"
+            ],
+            [
+              7,
+              "Nature and objectives of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              8,
+              "Significance of corporate social responsibility",
+              "b4u1"
+            ],
+            [
+              9,
+              "The Universal Declaration of Human Rights (1948)",
+              "b3u4"
+            ],
+            [
+              10,
+              "Methods of evaluating training outcomes",
+              "b2u2"
+            ],
+            [
+              11,
+              "The Trade Union Act, 1926",
+              "b3u2"
+            ],
+            [
+              12,
+              "Short note on competency mapping",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2020",
+          "session": "June 2020",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a3767190d087eb7e18f1da811fa6f5e2d01940a8c36cfc794e57995c4bf754e0",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Short-term HR planning programmes",
+              "b1u4"
+            ],
+            [
+              2,
+              "Aims and functions of HR management",
+              "b2u1"
+            ],
+            [
+              3,
+              "Cognitive training methods in organisations",
+              "b2u2"
+            ],
+            [
+              4,
+              "Business strategy for leaders; aligning with HR",
+              "b4u2"
+            ],
+            [
+              5,
+              "Assertiveness training and ways of voice training",
+              "b1u4"
+            ],
+            [
+              6,
+              "Key elements of developing HR management",
+              "b1u2"
+            ],
+            [
+              7,
+              "Types of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              8,
+              "Strategies, laws and responses against rights violations",
+              "b3u4"
+            ],
+            [
+              9,
+              "Performance appraisal benefits and process",
+              "b4u3"
+            ],
+            [
+              10,
+              "Benchmarking HR practices",
+              "b1u2"
+            ],
+            [
+              11,
+              "Hard and soft HR planning",
+              "b2u1"
+            ],
+            [
+              12,
+              "Short note on global instruments",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2019",
+          "session": "December 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202019/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "2f0357018ca3c3badac75b31172645769c411a784763f021af688a87b84e3dfb",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Strategic HRM theoretical perspectives",
+              "b1u2"
+            ],
+            [
+              2,
+              "Human rights laws in India",
+              "b3u4"
+            ],
+            [
+              3,
+              "Process, activities and principles of management",
+              "b2u1"
+            ],
+            [
+              4,
+              "Cross-cultural training: concept, goals, phases, design",
+              "b1u4"
+            ],
+            [
+              5,
+              "HRD concept and strategies",
+              "b4u4"
+            ],
+            [
+              6,
+              "Types and effects of workplace violence",
+              "b3u3"
+            ],
+            [
+              7,
+              "Emerging issues of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              8,
+              "Multicultural organisation: meaning and creation stages",
+              "b2u3"
+            ],
+            [
+              9,
+              "Importance of training and development",
+              "b2u2"
+            ],
+            [
+              10,
+              "Short note on workplace harassment",
+              "b3u3"
+            ],
+            [
+              11,
+              "Distinctive features of Indian labour laws",
+              "b3u2"
+            ],
+            [
+              12,
+              "Value of diversity",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2019",
+          "session": "June 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202019/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "1602e9663806086190b6b38c654ba7279f4b96cdee955253c6b1d6eaf92703a3",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Corporate Social Responsibility types and significance",
+              "b4u1"
+            ],
+            [
+              2,
+              "Performance appraisal process and methods",
+              "b4u3"
+            ],
+            [
+              3,
+              "Nature and types of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              4,
+              "Needs assessment basis; training and development methods",
+              "b2u2"
+            ],
+            [
+              5,
+              "Corporate counselling: effective ways and relevance",
+              "b4u4"
+            ],
+            [
+              6,
+              "Concept and types of workplace bullying",
+              "b3u3"
+            ],
+            [
+              7,
+              "Future role of HR professionals",
+              "b2u4"
+            ],
+            [
+              8,
+              "Organisational approaches to managing diversity",
+              "b2u3"
+            ],
+            [
+              9,
+              "Different ways of time management",
+              "b1u4"
+            ],
+            [
+              10,
+              "Benefits of operational strategies in HR planning",
+              "b4u2"
+            ],
+            [
+              11,
+              "Universal Declaration of Human Rights",
+              "b3u4"
+            ],
+            [
+              12,
+              "Objectives of International Labour Organisation",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2018",
+          "session": "December 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202018/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "696e84082278f0e0f7336c146859eacbb9eb24a4da074663bdd55b4d80524846",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Strategies for time management",
+              "b1u4"
+            ],
+            [
+              2,
+              "HRM definition and functions",
+              "b2u1"
+            ],
+            [
+              3,
+              "Human rights violation: strategies, laws and responses",
+              "b3u4"
+            ],
+            [
+              4,
+              "Traditional and modern performance appraisal methods",
+              "b4u3"
+            ],
+            [
+              5,
+              "Attitude structure and key work attitudes",
+              "b1u3"
+            ],
+            [
+              6,
+              "Evaluating a training programme: methods",
+              "b2u2"
+            ],
+            [
+              7,
+              "Three cognitive methods of training",
+              "b2u2"
+            ],
+            [
+              8,
+              "Definition and types of workplace violence",
+              "b3u3"
+            ],
+            [
+              9,
+              "Operational strategies in a business plan",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short note on self-efficacy",
+              "b1u3"
+            ],
+            [
+              11,
+              "Short note on diversity training",
+              "b1u4"
+            ],
+            [
+              12,
+              "Short note on counselling",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2018",
+          "session": "June 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202018/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f41aa7b2e93153a3e9678ef5ded23bc85adec7e2aa7010fe1de2b8d3d2b9e8b7",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Short-term programmes in HR planning",
+              "b1u4"
+            ],
+            [
+              2,
+              "Individual and organisational approaches to diversity",
+              "b2u3"
+            ],
+            [
+              3,
+              "Intellectual property rights: concept and types",
+              "b3u1"
+            ],
+            [
+              4,
+              "Corporate social responsibility: significance and types",
+              "b4u1"
+            ],
+            [
+              5,
+              "Creative individuals; enhancing creativity in organisations",
+              "b1u3"
+            ],
+            [
+              6,
+              "The downsizing plan in detail",
+              "b4u1"
+            ],
+            [
+              7,
+              "Behavioural training methods",
+              "b2u2"
+            ],
+            [
+              8,
+              "Trade Union Act and Workmen's Compensation Act",
+              "b3u2"
+            ],
+            [
+              9,
+              "Six strategies for employee retention",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on workplace bullying",
+              "b3u3"
+            ],
+            [
+              11,
+              "Short note on locus of control",
+              "b1u3"
+            ],
+            [
+              12,
+              "Short note on programmed instruction",
+              "b2u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2017",
+          "session": "December 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202017/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "94970c7a94f3a82adbd8b602a947d83209d1386a0e4a4d2581aa7d851d5df877",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Activities and principles of management",
+              "b2u1"
+            ],
+            [
+              2,
+              "Value of diversity; approaches to managing it",
+              "b2u3"
+            ],
+            [
+              3,
+              "Cognitive training methods",
+              "b2u2"
+            ],
+            [
+              4,
+              "Types and issues of intellectual property rights",
+              "b3u1"
+            ],
+            [
+              5,
+              "Time management strategies",
+              "b1u4"
+            ],
+            [
+              6,
+              "International HRM trends; future HR role",
+              "b2u4"
+            ],
+            [
+              7,
+              "Workplace bullying and its types",
+              "b3u3"
+            ],
+            [
+              8,
+              "Human rights violation and prevention strategies",
+              "b3u4"
+            ],
+            [
+              9,
+              "Performance appraisal methods",
+              "b4u3"
+            ],
+            [
+              10,
+              "HR strategy and business strategy relationship",
+              "b1u1"
+            ],
+            [
+              11,
+              "Objectives of HRM",
+              "b2u1"
+            ],
+            [
+              12,
+              "The Minimum Wages Act, 1948",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2017",
+          "session": "June 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7db1ecaabc6ab045c526855fa664d0fa2435e9f019834520428cefc4ae306019",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Dilemmas faced by the HR head",
+              "b2u4"
+            ],
+            [
+              2,
+              "Multicultural organisation characteristics and stages",
+              "b2u3"
+            ],
+            [
+              3,
+              "CSR definition, types and significance",
+              "b4u1"
+            ],
+            [
+              4,
+              "Workplace violence effects and prevention",
+              "b3u3"
+            ],
+            [
+              5,
+              "Big Five and other personality traits",
+              "b1u3"
+            ],
+            [
+              6,
+              "Two behavioural methods of training",
+              "b2u2"
+            ],
+            [
+              7,
+              "Fundamental human rights of Indian citizens",
+              "b3u4"
+            ],
+            [
+              8,
+              "Employee retention strategies",
+              "b4u3"
+            ],
+            [
+              9,
+              "HRD concept and strategies",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on talent inventory",
+              "b1u1"
+            ],
+            [
+              11,
+              "Reasons for diversity emergence",
+              "b2u3"
+            ],
+            [
+              12,
+              "Core conventions of the ILO",
+              "b3u2"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2016",
+          "session": "December 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202016/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "cf5545adfa548677d38741aafa72480877544d0dd07cb70c145156bd5e920e41",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Employee choice plans for recruitment",
+              "b1u3"
+            ],
+            [
+              2,
+              "One technique and method of training",
+              "b2u2"
+            ],
+            [
+              3,
+              "Performance appraisal definition and methods",
+              "b4u3"
+            ],
+            [
+              4,
+              "Diversity and apprenticeship training",
+              "b1u4"
+            ],
+            [
+              5,
+              "Dysfunctional behaviours and ways to overcome them",
+              "b1u3"
+            ],
+            [
+              6,
+              "Time management techniques",
+              "b1u4"
+            ],
+            [
+              7,
+              "Fayol's principles of management",
+              "b2u1"
+            ],
+            [
+              8,
+              "Defining SHRM; two theoretical perspectives",
+              "b1u2"
+            ],
+            [
+              9,
+              "Intellectual property rights concept and objectives",
+              "b3u1"
+            ],
+            [
+              10,
+              "Short note on corporate social responsibility",
+              "b4u1"
+            ],
+            [
+              11,
+              "The Trade Union Act, 1926",
+              "b3u2"
+            ],
+            [
+              12,
+              "Aims of HR planning",
+              "b2u1"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2016",
+          "session": "June 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202016/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "3195c3c3ba21801f22c786a966e2b7211cdc57f0a5debd9e875d64137680dfb5",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "HR integration into strategic planning",
+              "b1u2"
+            ],
+            [
+              2,
+              "Human rights laws in India",
+              "b3u4"
+            ],
+            [
+              3,
+              "Defining HRD and its strategies",
+              "b4u4"
+            ],
+            [
+              4,
+              "Managing diversity and organisational approaches",
+              "b2u3"
+            ],
+            [
+              5,
+              "Big Five personality traits",
+              "b1u3"
+            ],
+            [
+              6,
+              "Preventing workplace violence",
+              "b3u3"
+            ],
+            [
+              7,
+              "Characteristics of multicultural organisations",
+              "b2u3"
+            ],
+            [
+              8,
+              "Globalisation and HRM in a changing environment",
+              "b2u4"
+            ],
+            [
+              9,
+              "Corporate social responsibility relevance and types",
+              "b4u1"
+            ],
+            [
+              10,
+              "Short note on talent inventory",
+              "b1u1"
+            ],
+            [
+              11,
+              "Benchmarking HR practices",
+              "b1u2"
+            ],
+            [
+              12,
+              "Short note on workplace harassment",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2015",
+          "session": "December 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202015/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "d862d0f5c5116944aa975f633d503e6e1ba21f93566f1d61808814f3e9aadf0b",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Defining HR planning; forecasting supply and demand",
+              "b1u1"
+            ],
+            [
+              2,
+              "Importance of training and development",
+              "b2u2"
+            ],
+            [
+              3,
+              "Types of workplace bullying and sexual harassment",
+              "b3u3"
+            ],
+            [
+              4,
+              "Definition and strategies of HR development",
+              "b4u4"
+            ],
+            [
+              5,
+              "Apprenticeship training explained",
+              "b1u4"
+            ],
+            [
+              6,
+              "Principles of management",
+              "b2u1"
+            ],
+            [
+              7,
+              "Assessment of training needs",
+              "b2u2"
+            ],
+            [
+              8,
+              "The Industrial Disputes Act, 1947",
+              "b3u2"
+            ],
+            [
+              9,
+              "Strategies for employee retention",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on voice training",
+              "b1u4"
+            ],
+            [
+              11,
+              "Short note on globalisation",
+              "b2u4"
+            ],
+            [
+              12,
+              "Right to freedom; right to freedom of religion",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2015",
+          "session": "June 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202015/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "d498692d9f9d5e5701f25199b850cfa733c8ff195bd944cf07fe8d4595d19380",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Attitude and perception in organisations",
+              "b1u3"
+            ],
+            [
+              2,
+              "Diversity management approaches",
+              "b2u3"
+            ],
+            [
+              3,
+              "Intellectual property rights definition and types",
+              "b3u1"
+            ],
+            [
+              4,
+              "Corporate social responsibility concepts and types",
+              "b4u1"
+            ],
+            [
+              5,
+              "Two theoretical perspectives of strategic HRM",
+              "b1u2"
+            ],
+            [
+              6,
+              "Cross-cultural training explained",
+              "b1u4"
+            ],
+            [
+              7,
+              "Functions of human resource management",
+              "b2u1"
+            ],
+            [
+              8,
+              "The Minimum Wages Act, 1948",
+              "b3u2"
+            ],
+            [
+              9,
+              "Significance of business strategy for HR leaders",
+              "b4u2"
+            ],
+            [
+              10,
+              "Short note on sub-contracting",
+              "b1u3"
+            ],
+            [
+              11,
+              "Brech's four elements of management",
+              "b2u1"
+            ],
+            [
+              12,
+              "Short note on right to equality",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2014",
+          "session": "December 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202014/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "163c7dc49e1bbd417a02bdaf2443fac08ea3e249d78603dee4163959beff9a67",
+          "instructions": "Attempt any five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Talent inventory and workforce forecasting",
+              "b1u1"
+            ],
+            [
+              2,
+              "Transforming HR staff and structure; benchmarking",
+              "b1u2"
+            ],
+            [
+              3,
+              "Short-term programmes enhancing employee competency",
+              "b1u4"
+            ],
+            [
+              4,
+              "Short notes: Six Sigma in HR; HR planning limitations",
+              null
+            ],
+            [
+              5,
+              "Two techniques of training and development",
+              "b2u2"
+            ],
+            [
+              6,
+              "Workforce diversity and approaches to managing it",
+              "b2u3"
+            ],
+            [
+              7,
+              "Multicultural organisation: characteristics and stages",
+              "b2u3"
+            ],
+            [
+              8,
+              "Short notes: industry categories; Workmen's Compensation Act",
+              "b3u2"
+            ],
+            [
+              9,
+              "Workplace harassment and its consequences",
+              "b3u3"
+            ],
+            [
+              10,
+              "HRD strategies; an effective corporate counsellor",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2014",
+          "session": "June 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202014/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "58c797e99914348983ceb34cf650d25fd3c22b1a747d9807e63fa192cc45cbd9",
+          "instructions": "Attempt any five questions. All questions carry equal marks. Answer each question in not more than 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "HR planning levels and strategy link",
+              "b1u1"
+            ],
+            [
+              2,
+              "Big Five and other influential personality traits",
+              "b1u3"
+            ],
+            [
+              3,
+              "Employee choice plans for recruitment",
+              "b1u3"
+            ],
+            [
+              4,
+              "Short notes: time management; principles of management",
+              null
+            ],
+            [
+              5,
+              "Training and development relevance and advantages",
+              "b2u2"
+            ],
+            [
+              6,
+              "Workforce diversity: dimensions and reasons for emergence",
+              "b2u3"
+            ],
+            [
+              7,
+              "Globalisation drivers and HR manager competencies",
+              "b2u4"
+            ],
+            [
+              8,
+              "Short notes: types of IPR; Minimum Wages Act",
+              null
+            ],
+            [
+              9,
+              "Workplace discrimination; laws on violence and discrimination",
+              "b3u3"
+            ],
+            [
+              10,
+              "Performance appraisal methods and benefits",
+              "b4u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2013",
+          "session": "June 2013",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202013/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "81cc246d6f1fa5c8963b9e405d0b07ea34db32028e60d011785ce911415299d4",
+          "instructions": "Attempt any five questions. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Strategic business and workforce plans in HR planning",
+              "b1u1"
+            ],
+            [
+              2,
+              "Strategic HRM and its theoretical models",
+              "b1u2"
+            ],
+            [
+              3,
+              "Workplace behaviour types; overcoming dysfunctional behaviour",
+              "b1u3"
+            ],
+            [
+              4,
+              "Short notes: self-esteem and self-efficacy; perception in organisations",
+              "b1u3"
+            ],
+            [
+              5,
+              "Essential roles and functions of an HR manager",
+              "b2u1"
+            ],
+            [
+              6,
+              "Cognitive methods of employee training",
+              "b2u2"
+            ],
+            [
+              7,
+              "Factors contributing to globalisation",
+              "b2u4"
+            ],
+            [
+              8,
+              "Employee retention strategies",
+              "b4u3"
+            ],
+            [
+              9,
+              "Indian labour laws: distinctive feature and acts",
+              "b3u2"
+            ],
+            [
+              10,
+              "Short notes: international and global HRM; IPR; human rights violation",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2012",
+          "session": "December 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202012/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "c23523002873e5a0319a267e8534aac27c8fc2455947412b75f6b33daf6759db",
+          "instructions": "Attempt any five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Internal and external workforce; workforce paradoxes",
+              "b1u1"
+            ],
+            [
+              2,
+              "Integrating HR into strategic planning",
+              "b1u2"
+            ],
+            [
+              3,
+              "Workplace behaviour types; overcoming dysfunctional behaviour",
+              "b1u3"
+            ],
+            [
+              4,
+              "Fayol's principles of management",
+              "b2u1"
+            ],
+            [
+              5,
+              "Short notes: developing HRM; HR benchmarking; anger management",
+              null
+            ],
+            [
+              6,
+              "Functions of an HR manager",
+              "b2u1"
+            ],
+            [
+              7,
+              "Globalisation dilemmas faced by the HR head",
+              "b2u4"
+            ],
+            [
+              8,
+              "Short notes: Indian labour laws; workplace bullying; preventing rights violations",
+              null
+            ],
+            [
+              9,
+              "Definition and types of workplace violence",
+              "b3u3"
+            ],
+            [
+              10,
+              "Types and significance of corporate social responsibility",
+              "b4u1"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2012",
+          "session": "June 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202012/SOSS/MAPC/MPCE-032.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "17435bf96ed0e24215a4a7841a4ea42865baaa829e9bcf14a5ed614916143b24",
+          "instructions": "Attempt any five questions in all. Each question is to be answered in about 500 words. All questions carry equal marks.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "HR planning levels; HR and business strategy",
+              "b1u1"
+            ],
+            [
+              2,
+              "Effective ways of managing people",
+              "b1u3"
+            ],
+            [
+              3,
+              "Factors to consider when recruiting employees",
+              "b2u1"
+            ],
+            [
+              4,
+              "Short-term programmes of HR planning",
+              "b1u4"
+            ],
+            [
+              5,
+              "Short notes: locus of control and self-efficacy; Big Five; time management",
+              "b1u3"
+            ],
+            [
+              6,
+              "Training and development: needs and implications",
+              "b2u2"
+            ],
+            [
+              7,
+              "Challenges of managing a diverse workforce",
+              "b2u3"
+            ],
+            [
+              8,
+              "Short notes: Indian Patent Act; workplace discrimination; appraisal methods",
+              null
+            ],
+            [
+              9,
+              "Human rights laws in India",
+              "b3u4"
+            ],
+            [
+              10,
+              "Steps in designing an HRD strategy",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
         }
       ],
       "paperPractice": {
@@ -7539,7 +13520,8 @@ window.COURSEWORK = {
             ]
           }
         ]
-      }
+      },
+      "existingAnalysis": "MPCE%20032%20-%20Human%20Resource%20Development/MPCE032_PYQ_Analysis.html"
     },
     {
       "code": "MPCE-033",
@@ -7966,6 +13948,180 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a4a5b72191f4ab529d8cdf7acf296e6f061ae6d3aee1e2aea90bc941fc09702d",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and characteristics of OD",
+              "b1u2"
+            ],
+            [
+              2,
+              "Empowerment determinants and techniques",
+              "b2u1"
+            ],
+            [
+              3,
+              "Programme evaluation and types",
+              "b3u4"
+            ],
+            [
+              4,
+              "Motivation and strategies for motivating employees",
+              "b4u4"
+            ],
+            [
+              5,
+              "Phases of diagnosis in OD",
+              "b3u2"
+            ],
+            [
+              6,
+              "Factors affecting success of OD interventions",
+              "b4u1"
+            ],
+            [
+              7,
+              "Participative management benefits",
+              "b1u4"
+            ],
+            [
+              8,
+              "Team types and development stages",
+              "b2u2"
+            ],
+            [
+              9,
+              "Cultural analysis and appreciative inquiry",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on organisational culture",
+              "b1u1"
+            ],
+            [
+              11,
+              "Parallel learning structures",
+              "b2u3"
+            ],
+            [
+              12,
+              "Short note on behaviour modelling",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2025",
+          "session": "December 2025",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "c0feee41c7910b10cbaf2bce727304134267e110f4065d59edd8c4945fe65e77",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and importance of OD",
+              "b1u1"
+            ],
+            [
+              2,
+              "Participation concept and programmes",
+              "b2u1"
+            ],
+            [
+              3,
+              "Resistance, change strategies and one change model",
+              "b3u3"
+            ],
+            [
+              4,
+              "Classification of OD interventions by target groups",
+              "b4u3"
+            ],
+            [
+              5,
+              "Programme evaluation models",
+              "b3u4"
+            ],
+            [
+              6,
+              "Marvin Weisbord's six-box model",
+              "b3u2"
+            ],
+            [
+              7,
+              "Action research and its major memories (wording as printed)",
+              "b1u4"
+            ],
+            [
+              8,
+              "Measures to develop high-performing teams",
+              "b2u2"
+            ],
+            [
+              9,
+              "Effective intervention steps",
+              "b4u2"
+            ],
+            [
+              10,
+              "Second-order change in OD",
+              "b1u4"
+            ],
+            [
+              11,
+              "Normative re-educative strategy",
+              "b2u4"
+            ],
+            [
+              12,
+              "Short note on mentoring",
+              "b4u4"
+            ]
+          ]
+        },
+        {
           "id": "jun-2025",
           "session": "June 2025",
           "pages": 3,
@@ -7974,6 +14130,21 @@ window.COURSEWORK = {
           "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/MPCE-033.pdf",
           "verifiedAt": "2026-09-28",
           "sha256": "c2360c329ddda64488e9e017d4c28a68365338442e511b8158cf944aa0871b9a",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -8039,6 +14210,116 @@ window.COURSEWORK = {
           "readingReviewedAt": "2026-10-16"
         },
         {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "d33f40898c28241b2fcba82599c7dc0f4b92b92db619a30edc4fcf2cbb3d8a4a",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "First- and second-order change; survey feedback",
+              "b1u4"
+            ],
+            [
+              2,
+              "Parallel learning structures",
+              "b2u3"
+            ],
+            [
+              3,
+              "Diagnosis concept and purpose",
+              "b3u2"
+            ],
+            [
+              4,
+              "Human process interventions",
+              "b4u4"
+            ],
+            [
+              5,
+              "Goals of organisational development",
+              "b1u1"
+            ],
+            [
+              6,
+              "Participation concept and programmes",
+              "b2u1"
+            ],
+            [
+              7,
+              "Overcoming resistance to change",
+              "b2u4"
+            ],
+            [
+              8,
+              "Programme evaluation types",
+              "b3u4"
+            ],
+            [
+              9,
+              "Techniques used in mentoring",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on teamwork",
+              "b2u2"
+            ],
+            [
+              11,
+              "John Fisher Change Model",
+              "b3u3"
+            ],
+            [
+              12,
+              "Short note on cultural analysis",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "75fa29b9610c4d22e326663c94614d623d7a931ab2e4587ed8e72a5207328fd4",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
           "topics": [
             [
               1,
@@ -8100,13 +14381,1605 @@ window.COURSEWORK = {
               "CIRO evaluation",
               "b3u4"
             ]
-          ],
-          "id": "dec-2023",
-          "session": "December 2023",
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
           "pages": 2,
           "duration": "2 hours",
           "maximumMarks": 50,
-          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-033.pdf"
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f2d63374044411af79c8fbdf3a59feb2223bfcff62b151e877288c47d01d7870",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Empowerment meaning, process, determinants",
+              "b2u1"
+            ],
+            [
+              2,
+              "Team definition, development stages, activities",
+              "b2u2"
+            ],
+            [
+              3,
+              "Organisational development process steps",
+              "b3u1"
+            ],
+            [
+              4,
+              "Three change models",
+              "b3u3"
+            ],
+            [
+              5,
+              "History of organisational development",
+              "b1u3"
+            ],
+            [
+              6,
+              "Job design approaches",
+              "b1u4"
+            ],
+            [
+              7,
+              "Programme evaluation models",
+              "b3u4"
+            ],
+            [
+              8,
+              "Major families of OD intervention activities",
+              "b4u1"
+            ],
+            [
+              9,
+              "OD intervention classification by target groups",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short note on OD practitioners",
+              "b1u2"
+            ],
+            [
+              11,
+              "Short note on team building",
+              "b1u4"
+            ],
+            [
+              12,
+              "Strategies for organisational learning",
+              "b2u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2022",
+          "session": "December 2022",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202022/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e54c24f906df7b6bc397e28c170d6e2202cccf18a2cdaf443baf7bc0bd9aa889",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational development nature characteristics",
+              "b1u2"
+            ],
+            [
+              2,
+              "Participation and empowerment programmes",
+              "b2u1"
+            ],
+            [
+              3,
+              "Models of change",
+              "b3u3"
+            ],
+            [
+              4,
+              "Designing OD intervention strategy",
+              "b4u2"
+            ],
+            [
+              5,
+              "Key areas of OD worldwide",
+              "b1u3"
+            ],
+            [
+              6,
+              "Major theories of action research",
+              "b1u4"
+            ],
+            [
+              7,
+              "Teamwork and problems affecting it",
+              "b2u2"
+            ],
+            [
+              8,
+              "Parallel learning structures features",
+              "b2u3"
+            ],
+            [
+              9,
+              "Goals of organisational diagnosis",
+              "b3u2"
+            ],
+            [
+              10,
+              "Sub-strategies of normative re-educative strategies",
+              "b2u4"
+            ],
+            [
+              11,
+              "Marvin Weisbord's six-box model",
+              "b3u2"
+            ],
+            [
+              12,
+              "Concept of change",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2020",
+          "session": "December 2020",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202020/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "65c55a426c2ee567909e322fbd42a1f3f4a03354f52ef9cd3cced63c92fe8402",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: the paper prints “answer any five” for its five questions, in about 250 words each (6 marks each). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "First-order change and action research",
+              "b1u4"
+            ],
+            [
+              2,
+              "Empowerment concept, benefits and techniques",
+              "b2u1"
+            ],
+            [
+              3,
+              "Programme evaluation models",
+              "b3u4"
+            ],
+            [
+              4,
+              "OD intervention concept and major families",
+              "b4u1"
+            ],
+            [
+              5,
+              "Defining OD; Weisbord's six-step model",
+              "b3u2"
+            ],
+            [
+              6,
+              "Two approaches to job design",
+              "b1u4"
+            ],
+            [
+              7,
+              "Team definition and teamwork problems",
+              "b2u2"
+            ],
+            [
+              8,
+              "Phases of organisational diagnosis",
+              "b3u2"
+            ],
+            [
+              9,
+              "Mentoring relationship and techniques",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on organisational learning",
+              "b2u3"
+            ],
+            [
+              11,
+              "Short note on resistance to change",
+              "b2u4"
+            ],
+            [
+              12,
+              "Management by objectives (MBO)",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2020",
+          "session": "June 2020",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202020/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7457c06de57aa0e98ba9d84d31a0a6c36e83d20310b28146b3597e9b28d7e35d",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational development nature",
+              "b1u2"
+            ],
+            [
+              2,
+              "Core areas of organisational learning",
+              "b2u3"
+            ],
+            [
+              3,
+              "Diagnosis and organisational processes to diagnose",
+              "b3u2"
+            ],
+            [
+              4,
+              "Total organisation interventions",
+              "b4u3"
+            ],
+            [
+              5,
+              "Process consultation model of team building",
+              "b4u4"
+            ],
+            [
+              6,
+              "Benefits of participation and empowerment",
+              "b2u1"
+            ],
+            [
+              7,
+              "Models of organisational change",
+              "b3u3"
+            ],
+            [
+              8,
+              "Families of OD intervention activities",
+              "b4u1"
+            ],
+            [
+              9,
+              "Mentoring and mentoring relationship",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on global orientation",
+              "b1u3"
+            ],
+            [
+              11,
+              "Team interaction strategies",
+              "b2u2"
+            ],
+            [
+              12,
+              "Third wave consulting",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2019",
+          "session": "December 2019",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202019/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "247fd334f79733a2c1db9d1b454e887102e3805b47c53578f9915be5e87b5a6e",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Goals and importance of OD",
+              "b1u1"
+            ],
+            [
+              2,
+              "Participation concept and programmes",
+              "b2u1"
+            ],
+            [
+              3,
+              "Diagnosis concept and phases",
+              "b3u2"
+            ],
+            [
+              4,
+              "Effective interventions and design steps",
+              "b4u2"
+            ],
+            [
+              5,
+              "Action research in detail",
+              "b1u4"
+            ],
+            [
+              6,
+              "Manager role in participation and empowerment",
+              "b2u1"
+            ],
+            [
+              7,
+              "Teamwork and problems affecting it",
+              "b2u2"
+            ],
+            [
+              8,
+              "Preparations before change implementation",
+              "b3u3"
+            ],
+            [
+              9,
+              "Evaluation types and stages",
+              "b3u4"
+            ],
+            [
+              10,
+              "Characteristics of OD programmes",
+              "b4u4"
+            ],
+            [
+              11,
+              "Short note on executive coaching",
+              "b4u4"
+            ],
+            [
+              12,
+              "Human relations approach to job design",
+              "b1u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2019",
+          "session": "June 2019",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202019/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "cd98e781439a32050e76e8dc2b7d7f619964c364a75e8300b17cf7558783a039",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definitions and goals of OD",
+              "b1u1"
+            ],
+            [
+              2,
+              "Participation definition and programmes",
+              "b2u1"
+            ],
+            [
+              3,
+              "Kirkpatrick and Phillips ROI evaluation models",
+              "b3u4"
+            ],
+            [
+              4,
+              "Classification of OD interventions by target groups",
+              "b4u3"
+            ],
+            [
+              5,
+              "Process consultation in OD",
+              "b1u4"
+            ],
+            [
+              6,
+              "Job design and engineering approach",
+              "b1u4"
+            ],
+            [
+              7,
+              "Team definition and development stages",
+              "b2u2"
+            ],
+            [
+              8,
+              "Kotter's eight-step change model",
+              "b3u3"
+            ],
+            [
+              9,
+              "Designing intervention strategy steps",
+              "b4u2"
+            ],
+            [
+              10,
+              "Groupware and benchmarking",
+              "b2u3"
+            ],
+            [
+              11,
+              "Short note on cultural analysis",
+              "b4u3"
+            ],
+            [
+              12,
+              "Short note on new-hire mentorship",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2018",
+          "session": "December 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202018/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "b859855b73c3e4f914d38da33a1ec7a6e5ee1fde7f8f4915959c8a160e4fe42f",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Characteristics of organisational development",
+              "b1u2"
+            ],
+            [
+              2,
+              "Teamwork and problems affecting it",
+              "b2u2"
+            ],
+            [
+              3,
+              "Resistance to change; preparation before implementing",
+              "b3u3"
+            ],
+            [
+              4,
+              "OD interventions and their major families",
+              "b4u1"
+            ],
+            [
+              5,
+              "Action research and its major theories",
+              "b1u4"
+            ],
+            [
+              6,
+              "Role of managers in participation",
+              "b2u1"
+            ],
+            [
+              7,
+              "Parallel learning structures features",
+              "b2u3"
+            ],
+            [
+              8,
+              "Purpose of organisational diagnosis",
+              "b3u2"
+            ],
+            [
+              9,
+              "Survey feedback and appreciative inquiry",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on job design",
+              "b1u4"
+            ],
+            [
+              11,
+              "Short note on organisational change",
+              "b2u4"
+            ],
+            [
+              12,
+              "Third wave consulting",
+              "b3u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2018",
+          "session": "June 2018",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202018/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "ec1e52bd78b25afd7808d491f298948f7af09f4ce291c36a41ba49e60dd21fc0",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational development nature and characteristics",
+              "b1u2"
+            ],
+            [
+              2,
+              "Strategies to overcome resistance to change",
+              "b2u4"
+            ],
+            [
+              3,
+              "Definition and purpose of diagnosis",
+              "b3u2"
+            ],
+            [
+              4,
+              "Five stages of team development; team activities",
+              "b2u2"
+            ],
+            [
+              5,
+              "Benefits of participative management",
+              "b1u4"
+            ],
+            [
+              6,
+              "Learning organisation versus bureaucratic organisation",
+              "b2u3"
+            ],
+            [
+              7,
+              "OD interventions by target groups",
+              "b4u3"
+            ],
+            [
+              8,
+              "Characteristics and process of OD interventions",
+              "b4u1"
+            ],
+            [
+              9,
+              "Strategies for organisational learning",
+              "b2u3"
+            ],
+            [
+              10,
+              "Short note on first-order change",
+              "b1u4"
+            ],
+            [
+              11,
+              "Problems affecting teamwork",
+              "b2u2"
+            ],
+            [
+              12,
+              "Lewin's change model",
+              "b3u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2017",
+          "session": "December 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202017/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "496124cca15a89fa3650998c498dc300fc931d5a0703096206e2969be82d5f6c",
+          "instructions": "First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "First-order change; action research",
+              "b1u4"
+            ],
+            [
+              2,
+              "Teamwork and problems affecting it",
+              "b2u2"
+            ],
+            [
+              3,
+              "Lewin's change model; Weisbord's six-box model",
+              "b3u3"
+            ],
+            [
+              4,
+              "Classify OD interventions by target group",
+              "b4u3"
+            ],
+            [
+              5,
+              "Organisational change concept",
+              "b3u3"
+            ],
+            [
+              6,
+              "Significance and strengths of process consultation",
+              "b1u4"
+            ],
+            [
+              7,
+              "Define participation and its benefits",
+              "b2u1"
+            ],
+            [
+              8,
+              "Meaning and purpose of diagnosis in OD",
+              "b3u2"
+            ],
+            [
+              9,
+              "T-groups; characteristics of OD programmes",
+              "b4u4"
+            ],
+            [
+              10,
+              "Features of parallel learning structures",
+              "b2u3"
+            ],
+            [
+              11,
+              "Return on investment (ROI) model",
+              "b3u4"
+            ],
+            [
+              12,
+              "Short note on executive coaching",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2017",
+          "session": "June 2017",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202017/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "05c276dda0bc3aad720c5a7ce4a0d203114ee9b01cb9ea0add468a22fbf5adfa",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Job design: engineering versus job characteristics approaches",
+              "b1u4"
+            ],
+            [
+              2,
+              "Empowerment: benefits, determinants and techniques",
+              "b2u1"
+            ],
+            [
+              3,
+              "Concept of change; preparations before implementing",
+              "b3u3"
+            ],
+            [
+              4,
+              "Employee motivation strategies",
+              "b4u4"
+            ],
+            [
+              5,
+              "First-order versus second-order change",
+              "b1u4"
+            ],
+            [
+              6,
+              "Participative management and its benefits",
+              "b1u4"
+            ],
+            [
+              7,
+              "High performing team measures",
+              "b2u2"
+            ],
+            [
+              8,
+              "Normative re-educative strategy and its sub-strategies",
+              "b2u4"
+            ],
+            [
+              9,
+              "Programme evaluation; Kirkpatrick's evaluation model",
+              "b3u4"
+            ],
+            [
+              10,
+              "Short note on multinational orientation",
+              "b1u3"
+            ],
+            [
+              11,
+              "Short note on cultural analysis",
+              "b4u3"
+            ],
+            [
+              12,
+              "Short note on behaviour modelling",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2016",
+          "session": "December 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202016/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "7e20a6f6f2842d3b11603b94685290a568696a8df9d64b95903742491b7f3334",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Elements of first-order change",
+              "b1u4"
+            ],
+            [
+              2,
+              "Normative re-educative strategy",
+              "b2u4"
+            ],
+            [
+              3,
+              "Concept of change; preparation before implementing",
+              "b3u3"
+            ],
+            [
+              4,
+              "Interventions related to total organisations",
+              "b4u3"
+            ],
+            [
+              5,
+              "Significance of organisational development",
+              "b1u1"
+            ],
+            [
+              6,
+              "Benefits of participation and empowerment",
+              "b2u1"
+            ],
+            [
+              7,
+              "Team definition and stages of development",
+              "b2u2"
+            ],
+            [
+              8,
+              "Kotter's eight-step plan for change",
+              "b3u3"
+            ],
+            [
+              9,
+              "Major families of OD interventions",
+              "b4u1"
+            ],
+            [
+              10,
+              "Short note on parallel learning structures",
+              "b2u3"
+            ],
+            [
+              11,
+              "Short note on programme evaluation",
+              "b3u4"
+            ],
+            [
+              12,
+              "Short note on mentoring",
+              "b4u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2016",
+          "session": "June 2016",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202016/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "3a53afa9e5f40f5902b654ac7610f56355fee2b37698ca501bed90a8ba7ef976",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 450 words each (2 × 10 = 20). Second section: answer any four of five in about 250 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and nature of OD",
+              "b1u2"
+            ],
+            [
+              2,
+              "Parallel learning structures and their features",
+              "b2u3"
+            ],
+            [
+              3,
+              "Diagnosis defined and its phases",
+              "b3u2"
+            ],
+            [
+              4,
+              "Effective interventions; designing intervention strategy",
+              "b4u2"
+            ],
+            [
+              5,
+              "Major theories of action research",
+              "b1u4"
+            ],
+            [
+              6,
+              "Role of managers in participation",
+              "b2u1"
+            ],
+            [
+              7,
+              "Teamwork and problems affecting it",
+              "b2u2"
+            ],
+            [
+              8,
+              "Greiner's change model",
+              "b3u3"
+            ],
+            [
+              9,
+              "Employee motivation strategies",
+              "b4u4"
+            ],
+            [
+              10,
+              "Short note on values",
+              "b1u2"
+            ],
+            [
+              11,
+              "Short note on behaviour modelling",
+              "b4u4"
+            ],
+            [
+              12,
+              "Second-order change in OD",
+              "b1u4"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2015",
+          "session": "December 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202015/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "06929e8b1f0679b8c034fc17141638ef02934b20c8c676be8168bad54c4bfb49",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definitions and goals of OD",
+              "b1u1"
+            ],
+            [
+              2,
+              "Organisational learning core areas; parallel structures",
+              "b2u3"
+            ],
+            [
+              3,
+              "Programme evaluation types",
+              "b3u4"
+            ],
+            [
+              4,
+              "Mentoring and techniques used by mentors",
+              "b4u4"
+            ],
+            [
+              5,
+              "Description of global orientation",
+              "b1u3"
+            ],
+            [
+              6,
+              "Programmes to promote participation",
+              "b2u1"
+            ],
+            [
+              7,
+              "Team definition and types",
+              "b2u2"
+            ],
+            [
+              8,
+              "Success factors for OD interventions",
+              "b4u1"
+            ],
+            [
+              9,
+              "Kotter's eight-step model of change",
+              "b3u3"
+            ],
+            [
+              10,
+              "Second-order change in OD",
+              "b1u4"
+            ],
+            [
+              11,
+              "Short note on executive coaching",
+              "b4u4"
+            ],
+            [
+              12,
+              "Short note on management by objectives",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2015",
+          "session": "June 2015",
+          "pages": 3,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202015/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "a3dae418457062e1327120db80878be175e880d4d3f33e45703dd0f2af477722",
+          "instructions": "All sections are compulsory. First section: answer any two of four questions in about 500 words each (2 × 10 = 20). Second section: answer any four of five in about 300 words each (4 × 6 = 24). Third section: short notes on any two of three in about 100 words each (2 × 3 = 6).",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            6,
+            6,
+            6,
+            6,
+            6,
+            3,
+            3,
+            3
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and characteristics of OD",
+              "b1u2"
+            ],
+            [
+              2,
+              "Team development stages and teamwork problems",
+              "b2u2"
+            ],
+            [
+              3,
+              "Concept of change; preparation before implementation",
+              "b3u3"
+            ],
+            [
+              4,
+              "Survey feedback and appreciative inquiry as interventions",
+              "b4u3"
+            ],
+            [
+              5,
+              "Multinational orientation in OD worldwide",
+              "b1u3"
+            ],
+            [
+              6,
+              "Empowerment techniques for employees",
+              "b2u1"
+            ],
+            [
+              7,
+              "Coercive power approach to resistance",
+              "b2u4"
+            ],
+            [
+              8,
+              "Diagnosis significance in OD process",
+              "b3u2"
+            ],
+            [
+              9,
+              "Burke and Litwin's model of change",
+              "b3u3"
+            ],
+            [
+              10,
+              "First-order change in OD",
+              "b1u4"
+            ],
+            [
+              11,
+              "Short note on mentoring",
+              "b4u4"
+            ],
+            [
+              12,
+              "Short note on cultural analysis",
+              "b4u3"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2014",
+          "session": "December 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202014/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "3f200516433202d601451068041080586b5ac011e29a98d6c53e8c5a2a62e67b",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Values and organisational culture in OD",
+              null
+            ],
+            [
+              2,
+              "Characteristics of OD and the most significant",
+              "b1u2"
+            ],
+            [
+              3,
+              "Action research and its theories",
+              "b1u4"
+            ],
+            [
+              4,
+              "Participation and empowerment compared",
+              "b2u1"
+            ],
+            [
+              5,
+              "Team concept; creating high-performing teams",
+              "b2u2"
+            ],
+            [
+              6,
+              "Resistance to change and strategies",
+              "b2u4"
+            ],
+            [
+              7,
+              "Diagnosis definition and purposes",
+              "b3u2"
+            ],
+            [
+              8,
+              "Two programme evaluation models analysed critically",
+              "b3u4"
+            ],
+            [
+              9,
+              "Designing intervention strategy steps",
+              "b4u2"
+            ],
+            [
+              10,
+              "Coaching versus mentoring",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2014",
+          "session": "June 2014",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202014/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "19420ba637e5445b693dd6d207bef274117e433260f9daf9d64664daf9f66742",
+          "instructions": "Attempt any five questions. All questions carry equal marks. Answer each question in not more than 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational development versus organisational change",
+              "b1u1"
+            ],
+            [
+              2,
+              "OD process and its most significant component",
+              "b3u1"
+            ],
+            [
+              3,
+              "Job design and two approaches to it",
+              "b1u4"
+            ],
+            [
+              4,
+              "Manager role in participation and empowerment",
+              "b2u1"
+            ],
+            [
+              5,
+              "Teamwork and problems affecting it",
+              "b2u2"
+            ],
+            [
+              6,
+              "Organisational learning strategies",
+              "b2u3"
+            ],
+            [
+              7,
+              "Diagnosis and its phases",
+              "b3u2"
+            ],
+            [
+              8,
+              "Two models of change analysed critically",
+              "b3u3"
+            ],
+            [
+              9,
+              "Success factors for OD interventions",
+              "b4u1"
+            ],
+            [
+              10,
+              "Information-based versus design-based interventions",
+              "b4u3"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2013",
+          "session": "June 2013",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202013/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "95c6db7eafe7d8774331431d61e9997b4030bfbb3ca9834c90819379e0f6f5eb",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Organisational development and organisational change discussed critically",
+              "b1u1"
+            ],
+            [
+              2,
+              "First-order change and job design",
+              "b1u4"
+            ],
+            [
+              3,
+              "Participation as a strategy for motivation",
+              "b2u1"
+            ],
+            [
+              4,
+              "Team concept and high-performing team",
+              "b2u2"
+            ],
+            [
+              5,
+              "Parallel learning structures for learning",
+              "b2u3"
+            ],
+            [
+              6,
+              "Diagnosis measures and its most important purpose",
+              "b3u2"
+            ],
+            [
+              7,
+              "Programme evaluation concept and stages",
+              "b3u4"
+            ],
+            [
+              8,
+              "Issues in selecting OD intervention activities",
+              "b4u2"
+            ],
+            [
+              9,
+              "Classification of OD interventions by target group",
+              "b4u3"
+            ],
+            [
+              10,
+              "Short notes: motivation; coaching and counselling; empowerment",
+              null
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "dec-2012",
+          "session": "December 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202012/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "f5b7f9a1012e00ecf563bbede6a92e0b1f09717b9c79face3a5158aa869700cf",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and nature of organisational development",
+              "b1u2"
+            ],
+            [
+              2,
+              "Action research concept",
+              "b1u4"
+            ],
+            [
+              3,
+              "Participation programmes in organisations",
+              "b2u1"
+            ],
+            [
+              4,
+              "Parallel learning structures features",
+              "b2u3"
+            ],
+            [
+              5,
+              "Strategies to overcome resistance to change",
+              "b2u4"
+            ],
+            [
+              6,
+              "Selection and design of interventions in OD",
+              "b3u1"
+            ],
+            [
+              7,
+              "Initial diagnosis relevance in OD",
+              "b3u1"
+            ],
+            [
+              8,
+              "Types of programme evaluation",
+              "b3u4"
+            ],
+            [
+              9,
+              "Interventions related to the total organisation",
+              "b4u3"
+            ],
+            [
+              10,
+              "Coaching and counselling in organisations",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
+        },
+        {
+          "id": "jun-2012",
+          "session": "June 2012",
+          "pages": 2,
+          "duration": "2 hours",
+          "maximumMarks": 50,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202012/SOSS/MAPC/MPCE-033.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "04b217b3afc9e7a8fd65a3485a341490e62b0e5c06b2285a1ce23834b329e14d",
+          "instructions": "Answer any five questions. All questions carry equal marks. Answer each question in about 500 words.",
+          "questionMarks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "topics": [
+            [
+              1,
+              "Definition and relevance of organisational development",
+              "b1u1"
+            ],
+            [
+              2,
+              "Participative management explained",
+              "b1u4"
+            ],
+            [
+              3,
+              "Role of managers in participation and empowerment",
+              "b2u1"
+            ],
+            [
+              4,
+              "Organisational learning concept and strategies",
+              "b2u3"
+            ],
+            [
+              5,
+              "Normative re-educative strategy for change",
+              "b2u4"
+            ],
+            [
+              6,
+              "Initial diagnosis within the stages of OD",
+              "b3u1"
+            ],
+            [
+              7,
+              "Models of organisational change",
+              "b3u3"
+            ],
+            [
+              8,
+              "Programme evaluation models",
+              "b3u4"
+            ],
+            [
+              9,
+              "Classification of interventions by target groups",
+              "b4u3"
+            ],
+            [
+              10,
+              "Characteristics of mentoring",
+              "b4u4"
+            ]
+          ],
+          "format": "Any 5 of 10"
         }
       ],
       "paperPractice": {
@@ -8299,7 +16172,8 @@ window.COURSEWORK = {
             ]
           }
         ]
-      }
+      },
+      "existingAnalysis": "MPCE%20033%20-%20Organisational%20Development/MPCE033_PYQ_Analysis.html"
     },
     {
       "code": "MPCE-046",
@@ -8782,6 +16656,93 @@ window.COURSEWORK = {
       ],
       "papers": [
         {
+          "id": "jun-2026",
+          "session": "June 2026",
+          "pages": 3,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e3973a8e983d48effee25a0a8f2dd116d98920ac02f34bc0b0494ba6d3fb42d3",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10).",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Emotion, mood and affect; managing emotions",
+              "b2u6"
+            ],
+            [
+              2,
+              "Mindfulness and mindfulness-based interventions",
+              "b3u11"
+            ],
+            [
+              3,
+              "Diathesis-stress model; stress-management strategies",
+              "b5u15"
+            ],
+            [
+              4,
+              "VIA classification of strengths and virtues",
+              "b1u4"
+            ],
+            [
+              5,
+              "Self- versus interpersonal forgiveness; determinants of self-forgiveness",
+              "b1u5"
+            ],
+            [
+              6,
+              "Indian perspective on happiness",
+              "b2u7"
+            ],
+            [
+              7,
+              "Hope and Snyder’s model of hope",
+              "b3u10"
+            ],
+            [
+              8,
+              "Components of positive schooling; interventions in schools",
+              "b4u12"
+            ],
+            [
+              9,
+              "Meaningful work",
+              "b4u14"
+            ],
+            [
+              10,
+              "Types of research design",
+              "b1u2"
+            ],
+            [
+              11,
+              "The challenge to sustainable happiness",
+              "b1u3"
+            ],
+            [
+              12,
+              "Circumplex model of family",
+              "b4u13"
+            ]
+          ]
+        },
+        {
           "id": "dec-2025",
           "session": "December 2025",
           "pages": 3,
@@ -8954,6 +16915,267 @@ window.COURSEWORK = {
               12,
               "Forgiveness and wellbeing",
               "b1u4"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2024",
+          "session": "June 2024",
+          "pages": 3,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202024/SOSS/MAPC/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "66789f2ebd36212e082431a6f8e273d32544b9943f7cfa2bdc6d2a0bced911ff",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10).",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Goals and types of research in psychology",
+              "b1u2"
+            ],
+            [
+              2,
+              "Self-concept versus self-esteem and self-efficacy",
+              "b3u8"
+            ],
+            [
+              3,
+              "Successful aging and positive psychology",
+              "b4u13"
+            ],
+            [
+              4,
+              "Character strengths; VIA classification",
+              "b1u4"
+            ],
+            [
+              5,
+              "Four waves of resilience research; theoretical models",
+              "b3u9"
+            ],
+            [
+              6,
+              "Approaches to optimism",
+              "b3u10"
+            ],
+            [
+              7,
+              "Positive schooling and applications in schools",
+              "b4u12"
+            ],
+            [
+              8,
+              "Cognitive and affective strategies for managing stress",
+              "b5u15"
+            ],
+            [
+              9,
+              "Broad categories of meditation",
+              "b5u16"
+            ],
+            [
+              10,
+              "Gunas and Svabhava",
+              "b1u3"
+            ],
+            [
+              11,
+              "Determinants of self-forgiveness",
+              "b1u5"
+            ],
+            [
+              12,
+              "Hedonic and eudaimonic perspectives of happiness",
+              "b2u7"
+            ]
+          ]
+        },
+        {
+          "id": "dec-2023",
+          "session": "December 2023",
+          "pages": 3,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20December%202023/SOSS/MAPC/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "59c69c56339469c3a045f488660b4c144d9ee57ebb3a9c32c715f9648e4d7923",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10).",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Types of mindset and well-being",
+              "b1u5"
+            ],
+            [
+              2,
+              "Emotion, mood and affect; managing emotions",
+              "b2u6"
+            ],
+            [
+              3,
+              "Concept and models of happiness",
+              "b2u7"
+            ],
+            [
+              4,
+              "Two waves of positive psychology compared",
+              "b1u1"
+            ],
+            [
+              5,
+              "Forgiveness and its role in well-being",
+              "b1u4"
+            ],
+            [
+              6,
+              "Snyder’s model of hope and its benefits",
+              "b3u10"
+            ],
+            [
+              7,
+              "Positive psychology interventions in the workplace",
+              "b4u14"
+            ],
+            [
+              8,
+              "Components of flow experience",
+              "b3u11"
+            ],
+            [
+              9,
+              "Main ideas in Patanjali’s Yogasutra",
+              "b5u16"
+            ],
+            [
+              10,
+              "Broaden-and-build theory of positive emotions",
+              "b2u6"
+            ],
+            [
+              11,
+              "Mindfulness in parenting",
+              "b4u12"
+            ],
+            [
+              12,
+              "Post-traumatic growth",
+              "b5u15"
+            ]
+          ]
+        },
+        {
+          "id": "jun-2023",
+          "session": "June 2023",
+          "pages": 2,
+          "duration": "3 hours",
+          "maximumMarks": 100,
+          "url": "https://webservices.ignou.ac.in/pre-question/Question%20Paper%20June%202023/SOSS/MAPC/MPCE-046.pdf",
+          "verifiedAt": "2026-12-01",
+          "sha256": "e8628978cb44267d4be13fb68279b1cbea356eb1dd29eec668be01741615c396",
+          "instructions": "All sections are compulsory. Section A: answer any two of three questions in about 600 words each (2 × 20 = 40). Section B: answer any five of six in about 250 words each (5 × 10 = 50). Section C: short notes on any two of three in about 100 words each (2 × 5 = 10). Section C prints only the section total (2 × 5 = 10), not a mark against each note.",
+          "questionMarks": [
+            20,
+            20,
+            20,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            5,
+            5,
+            5
+          ],
+          "topics": [
+            [
+              1,
+              "Positive psychology and other areas of psychology",
+              "b1u1"
+            ],
+            [
+              2,
+              "Strategies for managing stress",
+              "b5u15"
+            ],
+            [
+              3,
+              "Mindfulness and mindfulness-based interventions",
+              "b3u11"
+            ],
+            [
+              4,
+              "Indian and Western psychological perspectives",
+              "b1u3"
+            ],
+            [
+              5,
+              "Grit: characteristics and benefits",
+              "b1u5"
+            ],
+            [
+              6,
+              "Factors affecting happiness",
+              "b2u7"
+            ],
+            [
+              7,
+              "Positive psychology in the family context",
+              "b4u13"
+            ],
+            [
+              8,
+              "Psychological capital",
+              "b4u14"
+            ],
+            [
+              9,
+              "Positive psychology in close relationships",
+              "b4u13"
+            ],
+            [
+              10,
+              "Gratitude and well-being",
+              "b1u4"
+            ],
+            [
+              11,
+              "Emotional storytelling",
+              "b2u6"
+            ],
+            [
+              12,
+              "Benefits of optimism",
+              "b3u10"
             ]
           ]
         }
@@ -9148,7 +17370,8 @@ window.COURSEWORK = {
             ]
           }
         ]
-      }
+      },
+      "existingAnalysis": "MPCE%20046%20-%20Applied%20Positive%20Psychology/MPCE046_PYQ_Analysis.html"
     }
   ]
 };

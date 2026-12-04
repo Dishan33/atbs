@@ -224,6 +224,7 @@
           },
           "blocks": { "dir": "MPCE 031 - Organisational Behaviour/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
           "revisionSheets": { "kind": "fromNotes" },
+          "resources": { "analysis": "MPCE 031 - Organisational Behaviour/MPCE031_PYQ_Analysis.html" },
           "home": { "description": "Unit guides, concept flashcards, printable sheets, and source-linked practice.", "cta": "Open study desk" }
         },
         {
@@ -245,6 +246,7 @@
           },
           "blocks": { "dir": "MPCE 032 - Human Resource Development/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
           "revisionSheets": { "kind": "fromNotes" },
+          "resources": { "analysis": "MPCE 032 - Human Resource Development/MPCE032_PYQ_Analysis.html" },
           "home": { "description": "Unit guides, concept flashcards, printable sheets, and source-linked practice.", "cta": "Open study desk" }
         },
         {
@@ -266,6 +268,7 @@
           },
           "blocks": { "dir": "MPCE 033 - Organisational Development/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 4], [1, 4], [1, 4], [1, 4]] },
           "revisionSheets": { "kind": "fromNotes" },
+          "resources": { "analysis": "MPCE 033 - Organisational Development/MPCE033_PYQ_Analysis.html" },
           "home": { "description": "Unit guides, concept flashcards, printable sheets, and source-linked practice.", "cta": "Open study desk" }
         },
         {
@@ -331,6 +334,7 @@
           },
           "blocks": { "dir": "MPCE 046 - Applied Positive Psychology/Blocks (PDFs)", "pattern": "Block*.pdf", "units": [[1, 5], [6, 7], [8, 11], [12, 14], [15, 17]] },
           "revisionSheets": { "kind": "fromNotes" },
+          "resources": { "analysis": "MPCE 046 - Applied Positive Psychology/MPCE046_PYQ_Analysis.html" },
           "home": { "description": "Five blocks, 17 unit frameworks, 34 flashcards, revision sheets and verified 2025 paper maps.", "cta": "Open study desk" }
         }
       ]

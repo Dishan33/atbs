@@ -18,13 +18,14 @@ let topic='All',i=0,flip=false;const fs=document.getElementById('filters'),theme
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../../supabase-client.js"></script>
-<script src="../../app-auth.js"></script>
-<script src="../../study-progress.js"></script>
-<script>window.initFlashcardProgress?.({course:"m004",mount:document.querySelector("#card")});</script>
+<script defer src="../../supabase-client.js"></script>
+<script defer src="../../app-auth.js"></script>
+<script defer src="../../study-progress.js"></script>
+<script>(window.mapcInit = window.mapcInit || []).push(function () {
+window.initFlashcardProgress?.({course:"m004",mount:document.querySelector("#card")});
+});</script>
 <script>
 document.getElementById('shuffle').onclick=()=>{for(let n=deck.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[deck[n],deck[j]]=[deck[j],deck[n]];}i=0;draw();};
 document.getElementById('reset').onclick=()=>{deck=cards.slice();i=0;draw();};
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,button,[contenteditable]'))return;if(e.key==='ArrowLeft'){e.preventDefault();prev.click();}if(e.key==='ArrowRight'){e.preventDefault();next.click();}if(e.key.toLowerCase()==='s'){e.preventDefault();document.getElementById('shuffle').click();}if(e.key===' '&&e.target!==card){e.preventDefault();card.click();}});
-</script><script src="../../flashcard-format.js"></script></body></html>
+</script><script defer src="../../flashcard-format.js"></script></body></html>

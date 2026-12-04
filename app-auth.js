@@ -232,13 +232,26 @@
     } catch (err) { console.warn('[MapcAuth] auth listener unavailable', err); }
   }
 
+  // Runs cb once the page has loaded and the main thread is idle, so the
+  // optional account library never competes with first paint.
+  function whenIdle(cb) {
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 200));
+    if (document.readyState === 'complete') idle();
+    else addEventListener('load', idle, { once: true });
+  }
+
   async function bootstrap() {
     if (hasClient()) { await connect(); return; }
-    // No library on this page. Only fetch it now if this browser has a saved
-    // session to restore; everyone else gets it on demand from the login dialog.
+    // Pages never include the library. Fetch it (after load, at idle time) only
+    // if this browser has a saved session to restore; everyone else gets it on
+    // demand from the login dialog. Until then the visitor is treated as signed out
+    // for display, and progress keeps saving on this device.
     if (window.MapcSupabase?.hasSavedSession?.()) {
-      const client = await ensureClient();
-      if (client) return;
+      whenIdle(async () => {
+        const client = await ensureClient();
+        if (!client) { ready = true; notify(); }
+      });
+      return;
     }
     ready = true;
     notify();

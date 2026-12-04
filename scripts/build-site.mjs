@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './build-registry.mjs';
 import { courseIndex, describe, applySeo, sitemap, urlFor, ORIGIN } from './seo.mjs';
 import { isSearchable, searchEntry } from './search-index.mjs';
+import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -57,23 +58,28 @@ await collect('coursework/assignments');
 await collect('coursework/assignment-guides');
 await collect('assets');
 
-const SUPABASE_LIBRARY = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-
 // Shared scripts every page needs, in dependency order. Pages that already load
-// some of them keep their own tags; the rest are appended with `defer`, which
-// keeps their relative order and runs them after the page's own scripts.
-function addSharedScripts(html, prefix) {
-  const hasLibrary = html.includes(SUPABASE_LIBRARY);
-  const ownClient = html.match(/<script\b[^>]*\bsrc="[^"]*supabase-client\.js"[^>]*><\/script>/i);
-  // Match the page's own client tag: if it is deferred (coursework.html, all scripts external),
-  // defer the library too so execution order is unchanged and parsing is not blocked.
-  if (ownClient && !hasLibrary) html = html.replace(ownClient[0], `<script${/\bdefer\b/i.test(ownClient[0]) ? ' defer' : ''} src="${SUPABASE_LIBRARY}"></script>${ownClient[0]}`);
-  const wanted = [];
-  if (!ownClient && !hasLibrary) wanted.push(SUPABASE_LIBRARY);
-  for (const name of ['supabase-client.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js']) if (!html.includes(name)) wanted.push(`${prefix}${name}`);
-  if (!wanted.length) return html;
-  return html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${wanted.map(src => `<script defer src="${src}"></script>`).join('')}</body>`);
+// some of them keep their own tags; the rest are appended. Every external script
+// is made `defer` (keeps relative order, never blocks first paint), the supabase-js
+// CDN tag is removed (supabase-client.js loads it on demand), and inline
+// study-progress init calls are queued to run after study-progress.js.
+const addSharedScripts = (html, prefix) => normaliseScripts(html, prefix);
+
+// Both Inter files used by assets/css/tokens.css, preloaded with the same URL the CSS resolves to.
+const FONT_FILES = ['inter-latin-400.woff2', 'inter-latin-600.woff2'];
+const fontPreload = (prefix, name) => `<link rel="preload" href="${prefix}assets/fonts/${name}" as="font" type="font/woff2" crossorigin>`;
+function ensureFontPreloads(html, prefix) {
+  const first = html.match(/<link\b[^>]*\brel=["']preload["'][^>]*inter-latin-400\.woff2[^>]*>/i);
+  if (!first) return html;
+  const missing = FONT_FILES.filter(name => !new RegExp(`rel=["']preload["'][^>]*${name.replace('.', '\\.')}`).test(html));
+  return missing.length ? html.replace(first[0], first[0] + missing.map(name => fontPreload(prefix, name)).join('')) : html;
 }
+
+// Root-relative so it works at any depth on every host (igknow.com, *.vercel.app).
+const FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
+const ensureFavicon = html => (/<link\b[^>]*\brel=["'](?:shortcut )?icon["']/i.test(html) ? html : html.replace(/<\/head>/i, `${FAVICON}</head>`));
+
+const ensureAnalytics = html => (html.includes('/_vercel/insights/script.js') ? html : html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${VERCEL_ANALYTICS}</body>`));
 
 const idOf = tag => tag.match(/\sid\s*=\s*(["'])(.*?)\1/i)?.[2];
 const withId = (tag, id) => tag.replace(/^<([a-z][\w-]*)/i, `<$1 id="${id}"`);
@@ -148,9 +154,12 @@ for (const file of files) {
   if (file.endsWith('.html')) {
     let html = bytes.toString();
     const depth = file.split('/').length - 1;
-    const prefix = '../'.repeat(depth);
-    const headAssets = `<link rel="preload" href="${prefix}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${prefix}assets/css/tokens.css"><link rel="stylesheet" href="${prefix}assets/css/components.css">`;
+    // 404.html is served for missing URLs at any depth, so its assets must be root-relative.
+    const prefix = file === '404.html' ? '/' : '../'.repeat(depth);
+    const headAssets = `${FONT_FILES.map(name => fontPreload(prefix, name)).join('')}<link rel="stylesheet" href="${prefix}assets/css/tokens.css"><link rel="stylesheet" href="${prefix}assets/css/components.css">`;
     if (!html.includes('assets/css/tokens.css')) html = html.replace(/<\/head>/i, `${headAssets}</head>`);
+    html = ensureFontPreloads(html, prefix);
+    html = ensureFavicon(html);
     html = addSharedScripts(html, prefix);
     html = ensureSkipLink(html);
     // SEO: unique title/description, canonical, social cards, JSON-LD, footer disclaimer.
@@ -163,12 +172,86 @@ for (const file of files) {
     if (meta.description.length < 70 || meta.description.length > 160) throw new Error(`SEO: description length ${meta.description.length} on ${file}`);
     if (!meta.noindex && !meta.legacy) indexable.push(urlFor(file));
     html = applySeo(html, meta);
+    html = ensureAnalytics(html);
     if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));
     bytes = Buffer.from(html);
   }
   if (/\.(html|js|json|md|txt|css)$/.test(file)) bytes = Buffer.from(rewriteBlobLinks(bytes.toString(), file));
   contents.set(file, bytes);
 }
+
+// Content-hashed URLs for first-party JS and CSS. vercel.json serves *.js and *.css
+// as immutable, which is safe only because every reference carries ?v=<hash of the
+// built file>: HTML <script src>/<link href>, and quoted paths inside shipped JS
+// (for example course-dashboard.js loading course-panel.css). Any existing ?v= is
+// replaced, so re-running the build on its own output gives the same result.
+const VERSIONED = /\.(?:js|css)$/;
+const versionedTarget = (from, ref) => {
+  if (!ref || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(ref)) return null;
+  try {
+    const url = new URL(ref.replaceAll('&amp;', '&'), `https://release.invalid/${from}`);
+    const target = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+    return VERSIONED.test(target) && included.has(target) ? target : null;
+  } catch {
+    return null;
+  }
+};
+const JS_PATH_LITERAL = /(["'`])([^"'`\s?#]+\.(?:js|css))(\?v=[^"'`]*)?\1/g;
+const ASSET_ATTR = /(\s(?:src|href)\s*=\s*)(["'])([^"']*)\2/gi;
+const versions = new Map();
+const inProgress = new Set();
+function versionOf(file) {
+  if (versions.has(file)) return versions.get(file);
+  if (inProgress.has(file)) throw new Error(`Circular JS/CSS reference involving ${file}`);
+  inProgress.add(file);
+  let bytes = contents.get(file);
+  if (file.endsWith('.js')) {
+    bytes = Buffer.from(bytes.toString().replace(JS_PATH_LITERAL, (all, quote, ref) => {
+      const target = versionedTarget(file, ref);
+      return target ? `${quote}${ref}?v=${versionOf(target)}${quote}` : all;
+    }));
+    contents.set(file, bytes);
+  } else if (/@import\b/.test(bytes.toString())) {
+    throw new Error(`${file}: @import is not versioned; link the stylesheet from HTML instead`);
+  }
+  const version = createHash('sha1').update(bytes).digest('hex').slice(0, 10);
+  inProgress.delete(file);
+  versions.set(file, version);
+  return version;
+}
+for (const file of files) if (VERSIONED.test(file)) versionOf(file);
+for (const [file, bytes] of contents) {
+  if (!file.endsWith('.html')) continue;
+  const html = bytes.toString().replace(/<(?:script|link)\b[^>]*>/gi, tag => tag.replace(ASSET_ATTR, (all, attr, quote, ref) => {
+    const target = versionedTarget(file, ref);
+    return target ? `${attr}${quote}${ref.replace(/[?#].*$/, '')}?v=${versions.get(target)}${quote}` : all;
+  }));
+  contents.set(file, Buffer.from(html));
+}
+
+// Release checks for the performance rules above; any failure stops the build.
+const perfProblems = [];
+for (const [file, bytes] of contents) {
+  const text = bytes.toString();
+  if (file.endsWith('.js')) {
+    for (const [, , ref, query] of text.matchAll(JS_PATH_LITERAL)) {
+      const target = versionedTarget(file, ref);
+      if (target && query !== `?v=${versions.get(target)}`) perfProblems.push(`${file}: unversioned reference to ${ref}`);
+    }
+  }
+  if (!file.endsWith('.html')) continue;
+  if (text.includes(SUPABASE_LIBRARY)) perfProblems.push(`${file}: includes the supabase-js library tag`);
+  for (const tag of text.match(/<(?:script|link)\b[^>]*>/gi) || []) {
+    for (const [, , , ref] of tag.matchAll(ASSET_ATTR)) {
+      const target = versionedTarget(file, ref);
+      if (target && !ref.endsWith(`?v=${versions.get(target)}`)) perfProblems.push(`${file}: unversioned ${ref}`);
+    }
+    if (/^<script\b/i.test(tag) && /\ssrc\s*=/i.test(tag) && !/\b(?:defer|async)\b/i.test(tag) && !/\btype\s*=\s*["']module["']/i.test(tag)) perfProblems.push(`${file}: render-blocking ${tag}`);
+  }
+  if ((text.match(/\/_vercel\/insights\/script\.js/g) || []).length !== 1) perfProblems.push(`${file}: Vercel Web Analytics snippet missing or repeated`);
+  if (!/<link\b[^>]*\brel=["'](?:shortcut )?icon["']/i.test(text)) perfProblems.push(`${file}: no favicon link`);
+}
+if (perfProblems.length) throw new Error(`Performance checks failed:\n${perfProblems.slice(0, 20).join('\n')}${perfProblems.length > 20 ? `\n… and ${perfProblems.length - 20} more` : ''}`);
 
 // Check links against the release allowlist, not the development checkout.
 // Only public study files belong in the portable output.
@@ -177,6 +260,7 @@ function checkLink(value, from = 'index.html') {
   if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return;
   const url = new URL(link, `https://release.invalid/${from}`);
   const target = decodeURIComponent(url.pathname).slice(1) || 'index.html';
+  if (target.startsWith('_vercel/')) return; // Platform routes (Web Analytics), served by Vercel.
   if (!included.has(target)) throw new Error(`Release link missing: ${from} → ${target}`);
 }
 

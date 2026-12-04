@@ -714,10 +714,11 @@ body h1.page-title{font-size:var(--text-xl,1.05rem)}
 </ol>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../supabase-client.js"></script>
-<script src="../app-auth.js"></script>
-<script src="../study-progress.js"></script>
-<script>var m003N=[...document.querySelectorAll(".ans")];window.initStudyProgress?.({course:"m003",keys:m003N.map((_,i)=>"ans-"+(i+1)),targets:()=>m003N});</script>
+<script defer src="../supabase-client.js"></script>
+<script defer src="../app-auth.js"></script>
+<script defer src="../study-progress.js"></script>
+<script>(window.mapcInit = window.mapcInit || []).push(function () {
+var m003N=[...document.querySelectorAll(".ans")];window.initStudyProgress?.({course:"m003",keys:m003N.map((_,i)=>"ans-"+(i+1)),targets:()=>m003N});
+});</script>
 </body>
 </html>

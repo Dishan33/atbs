@@ -291,4 +291,14 @@
       }
     });
   };
+
+  // This file loads with `defer`, after the page's inline scripts. Pages queue
+  // their init calls with (window.mapcInit = window.mapcInit || []).push(fn);
+  // they run here, in order, before later deferred scripts such as common-chrome.js.
+  const run = fn => {
+    try { fn(); } catch (err) { if (window.reportError) reportError(err); else setTimeout(() => { throw err; }); }
+  };
+  const queued = Array.isArray(window.mapcInit) ? window.mapcInit : [];
+  window.mapcInit = { push: (...fns) => fns.forEach(run) };
+  queued.forEach(run);
 })();
