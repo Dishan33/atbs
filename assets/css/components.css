@@ -212,3 +212,4 @@ body .ct-tools li:hover a{color:var(--accent)!important}
   body .ct-tools li:has(a:focus-visible){border-color:var(--accent);outline:3px solid var(--focus);outline-offset:2px}
   body .ct-tools a:focus-visible{outline:none!important}
 }
+.site-footer .site-legal{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.5rem}.site-footer .site-legal a{color:var(--text-2)!important;display:inline-block;padding:.35rem 0;text-decoration:underline;text-underline-offset:.15em}.site-footer .site-legal a:hover{color:var(--text)!important}

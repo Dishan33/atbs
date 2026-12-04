@@ -2,7 +2,7 @@
 
 ## Hosting target
 
-On 17 October 2026 the user asked to resume Vercel deployment, superseding the earlier Convex-only hosting instruction. The existing target is `dishan33/ignou` (`prj_SyvQljk3EMMuQAhbk2WR8SARC0b3`), team `team_tOzaZ10ANtzsN8wSKIsI0F1M`, linked to `Dishan33/atbs`. Its production alias is https://ignou-seven.vercel.app/.
+The canonical site address is https://igknow.com/. The older Vercel project and its `ignou-seven.vercel.app` address are historical hosting details; neither is the canonical URL.
 
 The connector could list projects but returned an access error on project inspection. The authenticated Vercel CLI successfully inspected the intended project. Current source is the local `coursework-completion` working tree based on `0a4b0b6`, including uncommitted coursework changes; do not describe this release as that unchanged commit.
 
@@ -15,7 +15,7 @@ npm run release
 python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
 ```
 
-The source checker needs Python with `pypdf`. The ordinary Node build packages already-generated content and checks local links against its public allowlist. `npm run release` produces `release/ignou-coursework.zip` and its SHA-256 checksum. Public output contains 116 HTML pages, 150 PDFs, 20 assignment guides and 161 prescribed-unit links. Account saving is unavailable.
+The source checker needs Python with `pypdf`. The ordinary Node build packages already-generated content and checks local links against its public allowlist. `npm run release` produces `release/ignou-coursework.zip` and its SHA-256 checksum. Public output contains generated study pages, PDFs, assignment guides and prescribed-unit links. An optional email-and-password account can sync revision progress; see [the privacy policy](privacy.html).
 
 ## Vercel publishing
 

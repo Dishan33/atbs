@@ -120,5 +120,12 @@ body{margin:0;background:var(--bg,#fbfbfa);color:var(--text,#161616);font:400 1r
   sort.addEventListener('change',apply); apply();
 })();
 </script>
+<script defer src="../supabase-client.js"></script>
+<script defer src="../app-auth.js"></script>
+<script defer src="../study-progress.js"></script>
+<script>(window.mapcInit = window.mapcInit || []).push(function () {
+var rows=[].slice.call(document.querySelectorAll("#unit-table tbody tr")).sort(function(a,b){return a.dataset.order-b.dataset.order;});
+window.initStudyProgress?.({course:"m001",keys:rows.map(function(r){return "pyq-unit-"+r.dataset.order;}),targets:function(){return rows.map(function(r){return r.cells[0];});}});
+});</script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 // Static SEO audit over dist: titles, descriptions, canonicals, dups, JSON-LD, sitemap coverage, lang, img alt, disclaimer.
 import fs from 'fs'; import path from 'path';
 const root = process.argv[2] || new URL('../dist', import.meta.url).pathname;
+const ORIGIN = (JSON.parse(fs.readFileSync(new URL('../data/programmes.json', import.meta.url), 'utf8')).site?.canonicalOrigin || 'https://igknow.com').replace(/\/+$/, '') + '/';
 const pages=[]; (function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f); if(fs.statSync(p).isDirectory()) walk(p); else if(f.endsWith('.html') && !/ \d\.html$/.test(f)) pages.push(path.relative(root,p));}})(root);
 const strip = h => h.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
 const crossCanon=new Set();
@@ -11,8 +12,8 @@ for(const p of pages){
   const t=(head.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]?.trim(); if(!t) res.noTitle.push(p); else (titles[t]=titles[t]||[]).push(p);
   const d=(head.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)||[])[1]?.trim(); if(!d) res.noDesc.push(p); else (descs[d]=descs[d]||[]).push(p);
   const c=(head.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i)||[])[1];
-  const expect='https://ignou-seven.vercel.app/'+(p==='index.html'?'':p.split('/').map(encodeURIComponent).join('/'));
-  if(!c) res.noCanon.push(p); else if(c!==expect && p!=='404.html'){ const tgt=decodeURIComponent(c.replace('https://ignou-seven.vercel.app/',''))||'index.html'; if(fs.existsSync(path.join(root,tgt))) crossCanon.add(p); else res.badCanon.push(p+' -> '+c);}
+  const expect=ORIGIN+(p==='index.html'?'':p.split('/').map(encodeURIComponent).join('/'));
+  if(!c) res.noCanon.push(p); else if(c!==expect && p!=='404.html'){ const tgt=decodeURIComponent(c.replace(ORIGIN,''))||'index.html'; if(fs.existsSync(path.join(root,tgt))) crossCanon.add(p); else res.badCanon.push(p+' -> '+c);}
   if(!/og:title/.test(head)||!/twitter:card/.test(head)) res.noOg.push(p);
   if(!/<html\b[^>]*\blang=["']en/i.test(h)) res.noLang.push(p);
   for(const m of strip(h).matchAll(/<img\b[^>]*>/gi)) if(!/\balt\s*=/.test(m[0])) {res.imgNoAlt.push(p);break;}
@@ -21,7 +22,7 @@ for(const p of pages){
 }
 const dupT=Object.entries(titles).filter(([k,v])=>v.length>1), dupD=Object.entries(descs).filter(([k,v])=>v.length>1);
 let sm={}; try{const s=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'); const locs=[...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]); const set=new Set(locs);
- const missing=pages.filter(p=>p!=='404.html'&&!crossCanon.has(p)).filter(p=>!set.has('https://ignou-seven.vercel.app/'+(p==='index.html'?'':p.split('/').map(encodeURIComponent).join('/'))));
+ const missing=pages.filter(p=>p!=='404.html'&&!crossCanon.has(p)).filter(p=>!set.has(ORIGIN+(p==='index.html'?'':p.split('/').map(encodeURIComponent).join('/'))));
  sm={urls:locs.length,missing:missing.length,missingList:missing.slice(0,10)};}catch(e){sm={error:e.message};}
 let robots=''; try{robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');}catch{}
 console.log(JSON.stringify({pages:res.pages, crossCanonical:crossCanon.size, missingTitle:res.noTitle.length, missingDesc:res.noDesc.length, missingCanonical:res.noCanon.length, wrongCanonical:res.badCanon.length, missingOgTwitter:res.noOg.length, dupTitles:dupT.length, dupDescs:dupD.length, noLang:res.noLang.length, imgNoAlt:res.imgNoAlt.length, noDisclaimer:res.noDisclaimer.length, jsonLdBlocks:ldCount, jsonLdTypes:ldTypes, jsonLdErrors:res.ldErr.length, sitemap:sm, robots},null,1));

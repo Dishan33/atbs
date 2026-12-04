@@ -66,7 +66,7 @@
   if (skipTarget && !skipTarget.hasAttribute('tabindex')) skipTarget.tabIndex = -1;
   // The build writes a static footer (data-site-footer) into every page so the
   // disclaimer is in the HTML; reuse it rather than rendering a second one.
-  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p>';
+  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
   const siteFooter = () => {
     let footer = document.querySelector('footer[data-site-footer]');
     if (!footer) { footer = document.createElement('footer'); footer.className = 'site-footer'; footer.dataset.siteFooter = ''; footer.innerHTML = footerHtml; }

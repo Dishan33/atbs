@@ -246,9 +246,17 @@
     });
   };
 
-  // Total PYQ Analysis priority topics per course (the homepage revision checklist).
-  // Keep in sync with each course's PYQ Analysis #priority-table row count.
-  const PYQ_TOPIC_TOTALS = { m003: 24, m004: 12, m005: 21, m006: 17 };
+  // PYQ Analysis revision items per course (the homepage revision checklist): key prefix and count.
+  // MPC-004/005/006 key their #priority-table rows pyq-<n>; the unit-table PYQ pages
+  // (scripts/build_pyq_analysis.py) key their unit rows pyq-unit-<n>. Keep the counts in sync
+  // with those row counts. Only keys of the current scheme are counted, so older keys saved by
+  // a previous version of a page never inflate the total.
+  const PYQ_TOPICS = { m001: ['pyq-unit-', 16], m003: ['pyq-unit-', 16], m004: ['pyq-', 12], m005: ['pyq-', 21], m006: ['pyq-', 17] };
+  const isPyqKey = (course, key) => {
+    const [prefix, total] = PYQ_TOPICS[course] || [];
+    const n = prefix && key.startsWith(prefix) ? Number(key.slice(prefix.length)) : NaN;
+    return Number.isInteger(n) && n >= 1 && n <= total;
+  };
 
   window.initHomeProgress = () => {
     const nodes = [...document.querySelectorAll('[data-progress]')];
@@ -256,8 +264,8 @@
     const paint = (byCourse, source) => {
       nodes.forEach(node => {
         const course = node.dataset.progress;
-        const total = PYQ_TOPIC_TOTALS[course];
-        const topics = Object.entries(byCourse[course] || {}).filter(([key]) => key.startsWith('pyq-')).map(([, row]) => row);
+        const total = PYQ_TOPICS[course]?.[1];
+        const topics = Object.entries(byCourse[course] || {}).filter(([key]) => isPyqKey(course, key)).map(([, row]) => row);
         const ignored = topics.filter(row => row.status === 'ignored').length;
         const done = topics.filter(row => row.status === 'done').length;
         const tracked = Object.values(byCourse[course] || {}).filter(row => row.status && row.status !== 'not-started' && row.status !== 'ignored');

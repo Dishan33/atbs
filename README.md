@@ -28,7 +28,9 @@ Open [the local coursework map](http://127.0.0.1:8766/coursework.html). The buil
 
 ## Accounts and publishing
 
-The user restored Vercel hosting on 17 October 2026. The verified target is `dishan33/ignou`, connected to `Dishan33/atbs`, with the existing production address https://ignou-seven.vercel.app/. Account saving remains unavailable; old integration scripts are inactive and no account data has been migrated.
+Canonical site address: https://igknow.com/. The older Vercel addresses are hosting aliases and are not the canonical URLs. The site includes an optional email-and-password account for syncing revision progress; see [the privacy policy](privacy.html).
+
+To verify the site in Google Search Console, set `googleSiteVerification` in the `site` object in `data/programmes.json`, or set the `GOOGLE_SITE_VERIFICATION` environment variable while building. The build emits the verification meta tag on the home page only when the value is non-empty. Leave it empty when no verification token is available.
 
 `vercel.json` builds only the public release. Six large official books are fetched from eGyanKosh during the cloud build and checked against the reviewed SHA-256 hashes. `scripts/prepare-vercel.mjs` prepares a smaller upload from the public file allowlist, excluding private notes and credentials. `npm run deploy` stages the build, verifies its remote fingerprint, then promotes the exact matching release. See [DEPLOYMENT.md](DEPLOYMENT.md) for details and the current outcome.
 
