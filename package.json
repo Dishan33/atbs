@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-site.mjs",
-    "generate": "node scripts/build-registry.mjs && sh scripts/py.sh scripts/build_coursework.py && sh scripts/py.sh scripts/build_course_pages.py && node scripts/site-stats.mjs && node scripts/build-landing.mjs && sh scripts/py.sh scripts/check_coursework.py",
+    "generate": "node scripts/build-registry.mjs && sh scripts/py.sh scripts/build_coursework.py && sh scripts/py.sh scripts/build_course_pages.py && node scripts/site-stats.mjs && node scripts/build-landing.mjs && sh scripts/py.sh scripts/check_coursework.py && node scripts/check-programmes.mjs",
     "release": "npm run build && sh scripts/py.sh scripts/package_release.py",
     "deploy": "npm run build && node scripts/prepare-vercel.mjs && node scripts/deploy-vercel.mjs"
   }

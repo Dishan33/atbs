@@ -50,5 +50,6 @@ python3 scripts/build_coursework.py
 python3 scripts/build_course_pages.py
 python3 scripts/check_coursework.py
 node scripts/build-site.mjs
-node /tmp/atbs-pw/audit.mjs   # with dist served on :8799
+node scripts/check-programmes.mjs dist   # BAPCH/MAEG pages vs their structure files
+node ~/atbs-wt/_tools/audit390.mjs dist   # 390px audit (Playwright, kept outside the repo)
 ```

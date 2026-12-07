@@ -1,0 +1,866 @@
+{
+ "programme": "MAEG",
+ "sources": {
+  "programmePage": "https://www.ignou.ac.in/schools/programme/maeg",
+  "programmeGuidePdf": "https://www.ignou.ac.in/viewFile/SOH/programmeguide/MAEGPROGRAMME-GUIDE.pdf",
+  "egyankoshCommunity": "https://egyankosh.ac.in/handle/123456789/21556"
+ },
+ "courses": [
+  {
+   "code": "MEG-01",
+   "title": "British Poetry",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21560",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Orientation for the study of poetry & The Medieval Poet Chaucer"
+    },
+    {
+     "block": "2",
+     "title": "The Renaissance Poet Edmund Spenser"
+    },
+    {
+     "block": "3",
+     "title": "The Metaphysical Poets: Donne, Herbert & Marvell"
+    },
+    {
+     "block": "4",
+     "title": "The Late Renaissance Poet John Milton"
+    },
+    {
+     "block": "5",
+     "title": "The Neoclassical Poets: Dryden and Pope"
+    },
+    {
+     "block": "6",
+     "title": "The Romantic Poets-I: Blake, Wordsworth & Coleridge"
+    },
+    {
+     "block": "7",
+     "title": "The Romantic Poets-II: Shelley and Keats"
+    },
+    {
+     "block": "8",
+     "title": "The Victorian Poets"
+    },
+    {
+     "block": "9",
+     "title": "The Modernist Poets: W.B. Yeats and T.S. Eliot"
+    },
+    {
+     "block": "10",
+     "title": "Modernist and Postmodernist Poets: Dylan Thomas. Philip Larkin, and Sylvia Plath, ‘A Symposium’ and ‘Essays and Evaluations’"
+    }
+   ]
+  },
+  {
+   "code": "MEG-02",
+   "title": "British Drama",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21561",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Christopher Marlowe: Doctor Faustus"
+    },
+    {
+     "block": "2",
+     "title": "William Shakespeare: A Midsummer Night’s Dream"
+    },
+    {
+     "block": "3",
+     "title": "William Shakespeare: Hamlet"
+    },
+    {
+     "block": "4",
+     "title": "Ben Jonson: The Alchemist"
+    },
+    {
+     "block": "5",
+     "title": "J.M. Synge: The Playboy of the Western World"
+    },
+    {
+     "block": "6",
+     "title": "Bernard Shaw: Pygmalion"
+    },
+    {
+     "block": "7",
+     "title": "T.S. Eliot: Murder in the Cathedral"
+    },
+    {
+     "block": "8",
+     "title": "John Osborne: Look Back in Anger"
+    },
+    {
+     "block": "9",
+     "title": "Samuel Beckett: Waiting for Godot"
+    }
+   ]
+  },
+  {
+   "code": "MEG-03",
+   "title": "British Novel",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21562",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Henry Fielding: Tom Jones"
+    },
+    {
+     "block": "2",
+     "title": "Jane Austen: Pride and Prejudice"
+    },
+    {
+     "block": "3",
+     "title": "Emily Brontë: Wuthering Heights"
+    },
+    {
+     "block": "4",
+     "title": "Charles Dickens: Great Expectations"
+    },
+    {
+     "block": "5",
+     "title": "George Eliot: Middlemarch"
+    },
+    {
+     "block": "6",
+     "title": "Joseph Conrad: Heart of Darkness"
+    },
+    {
+     "block": "7",
+     "title": "James Joyce: A Portrait of the Artist as a Young Man"
+    },
+    {
+     "block": "8",
+     "title": "E.M. Forster: A Passage to India"
+    },
+    {
+     "block": "9",
+     "title": "Muriel Spark: The Prime of Miss Jean Brodie"
+    }
+   ]
+  },
+  {
+   "code": "MEG-04",
+   "title": "Aspects of Language",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21563",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "What is language?"
+    },
+    {
+     "block": "2",
+     "title": "History of English Language"
+    },
+    {
+     "block": "3",
+     "title": "Phonetics and Phonology-1"
+    },
+    {
+     "block": "3a",
+     "title": "Phonetics and Phonology-2"
+    },
+    {
+     "block": "4",
+     "title": "English Morphology"
+    },
+    {
+     "block": "5",
+     "title": "English Syntax"
+    },
+    {
+     "block": "6",
+     "title": "Language in Use-1"
+    },
+    {
+     "block": "7",
+     "title": "Language in Use-2"
+    },
+    {
+     "block": "8",
+     "title": "The spread of English"
+    },
+    {
+     "block": "9",
+     "title": "Stylistics"
+    }
+   ]
+  },
+  {
+   "code": "MEG-05",
+   "title": "Literary Criticism and Theory",
+   "credits": 8,
+   "year": 1,
+   "compulsory": true,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21564",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "An Introduction"
+    },
+    {
+     "block": "2",
+     "title": "Classical Criticism: Plato, Aristotle"
+    },
+    {
+     "block": "3",
+     "title": "Romantic Criticism: Preface to Lyrical Ballads, Biographia Literaria, A Defence of Poetry"
+    },
+    {
+     "block": "4",
+     "title": "New Criticism: Richards, Eliot, Leavis, Ransom, Brooks, Wimsatt"
+    },
+    {
+     "block": "5",
+     "title": "Marxist View of Literature"
+    },
+    {
+     "block": "6",
+     "title": "Feminist Theories: Wollstonecraft, Woolf, Beauvoir, Showalter"
+    },
+    {
+     "block": "7",
+     "title": "Deconstruction"
+    },
+    {
+     "block": "8",
+     "title": "Contemporary Literary Theory: Freud, Lacan, Said, Spivak, Bhabha"
+    }
+   ]
+  },
+  {
+   "code": "MEG-06",
+   "title": "American Literature",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21657",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Contexts of American Literature: The Puritans and the Enlightenment"
+    },
+    {
+     "block": "2",
+     "title": "American Fiction-I: The Scarlet Letter"
+    },
+    {
+     "block": "3",
+     "title": "American Fiction-II: Huckleberry Finn"
+    },
+    {
+     "block": "4",
+     "title": "American Prose"
+    },
+    {
+     "block": "5",
+     "title": "American Poetry-I: Walt Whitman, Emily Dickinson"
+    },
+    {
+     "block": "6",
+     "title": "American Poetry-II: Frost, Stevens, William Carlos, Pound, Rich"
+    },
+    {
+     "block": "7",
+     "title": "American Short Story: A Clean Well-Lighted Place. The Bear"
+    },
+    {
+     "block": "8",
+     "title": "American Drama: The Hairy Ape, Death of a Salesman"
+    },
+    {
+     "block": "9",
+     "title": "Toni Morrison: The Bluest Eye"
+    }
+   ]
+  },
+  {
+   "code": "MEG-07",
+   "title": "Indian English Literature",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21658",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Non-Fictional Prose"
+    },
+    {
+     "block": "2",
+     "title": "Mulk Raj Anand: Untouchable"
+    },
+    {
+     "block": "3",
+     "title": "Raja Rao: Kanthapura"
+    },
+    {
+     "block": "4",
+     "title": "Anita Desai: Clear Light of Day"
+    },
+    {
+     "block": "5",
+     "title": "Salman Rushdie: Midnight’s Children"
+    },
+    {
+     "block": "6",
+     "title": "Short Stories"
+    },
+    {
+     "block": "7",
+     "title": "Poetry"
+    },
+    {
+     "block": "8",
+     "title": "Mahesh Dattani: Tara"
+    }
+   ]
+  },
+  {
+   "code": "MEG-08",
+   "title": "New Literatures in English",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21661",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Introduction"
+    },
+    {
+     "block": "2",
+     "title": "Ngugi Wa Thiong’o: A Grain of Wheat"
+    },
+    {
+     "block": "3",
+     "title": "Wole Soyinka: A Dance of the Forests"
+    },
+    {
+     "block": "4",
+     "title": "Bapsi Sidhwa: Ice-Candy Man"
+    },
+    {
+     "block": "5",
+     "title": "V.S. Naipaul: A House for Mr Biswas"
+    },
+    {
+     "block": "6",
+     "title": "Derek Walcott and Edward Brathwaite: Caribbean Poetry"
+    },
+    {
+     "block": "7",
+     "title": "Patrick White: The Solid Mandala"
+    },
+    {
+     "block": "8",
+     "title": "Margaret Laurence: The Stone Angel"
+    }
+   ]
+  },
+  {
+   "code": "MEG-09",
+   "title": "Australian Literature",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21662",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "An Introduction to Australian Literature"
+    },
+    {
+     "block": "2",
+     "title": "Nineteenth-Century Australian Poetry"
+    },
+    {
+     "block": "3",
+     "title": "Introduction to Short Fiction"
+    },
+    {
+     "block": "4",
+     "title": "Modern Australian Poetry (1901-1970)"
+    },
+    {
+     "block": "5",
+     "title": "Patrick White: Voss"
+    },
+    {
+     "block": "6",
+     "title": "Contemporary Australian Poetry (1970 onwards)"
+    },
+    {
+     "block": "7",
+     "title": "David Malouf: Remembering Babylon"
+    },
+    {
+     "block": "8",
+     "title": "David Williamson: The Removalists"
+    }
+   ]
+  },
+  {
+   "code": "MEG-10",
+   "title": "English Studies in India",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21665",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Institutionalisation of English Studies in India"
+    },
+    {
+     "block": "2",
+     "title": "Beginnings of Indian English Writing"
+    },
+    {
+     "block": "3",
+     "title": "Beginnings of Indian English Novel"
+    },
+    {
+     "block": "4",
+     "title": "Different Englishers"
+    },
+    {
+     "block": "5",
+     "title": "Problems of Teaching and Learning English Literature"
+    },
+    {
+     "block": "6",
+     "title": "Questioning the ‘Canon’"
+    },
+    {
+     "block": "7",
+     "title": "Evaluations of Canons in Indian English Writing"
+    },
+    {
+     "block": "8",
+     "title": "Decolonising the Mind"
+    }
+   ]
+  },
+  {
+   "code": "MEG-11",
+   "title": "American Novel",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21667",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "James F. Cooper: The Last of the Mohicans"
+    },
+    {
+     "block": "2",
+     "title": "Theodore Dreiser: Sister Carrie"
+    },
+    {
+     "block": "3",
+     "title": "F. Scott Fitzgerald: The Great Gatsby"
+    },
+    {
+     "block": "4",
+     "title": "William Faulkner: Light in August"
+    },
+    {
+     "block": "5",
+     "title": "Henry Miller: Black Spring"
+    },
+    {
+     "block": "6",
+     "title": "J.D. Salinger: Catcher in The Rye"
+    },
+    {
+     "block": "7",
+     "title": "John Barth: Floating Opera"
+    },
+    {
+     "block": "8",
+     "title": "Scott Momaday: A House Made of Dawn"
+    },
+    {
+     "block": "9",
+     "title": "Alice Walker: The Colour Purple"
+    }
+   ]
+  },
+  {
+   "code": "MEG-12",
+   "title": "A Survey Course in 20th Century Canadian Literature",
+   "credits": 8,
+   "year": 1,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/21669",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Contexts of Canadian Writing"
+    },
+    {
+     "block": "2",
+     "title": "Canadian Poetry"
+    },
+    {
+     "block": "3",
+     "title": "Surfacing by Margaret Atwood"
+    },
+    {
+     "block": "4",
+     "title": "The Tin Flute by Gabrielle Roy"
+    },
+    {
+     "block": "5",
+     "title": "The English Patient by Michael Ondaatje"
+    },
+    {
+     "block": "6",
+     "title": "The Canadian Short Story"
+    },
+    {
+     "block": "7",
+     "title": "The Ecstasy of Rita Joe by George Ryga"
+    },
+    {
+     "block": "8",
+     "title": "development of Canadian criticism"
+    }
+   ]
+  },
+  {
+   "code": "MEG-13",
+   "title": "Writings from Margins",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/52244",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Theory, culture and history of Dalits"
+    },
+    {
+     "block": "2",
+     "title": "Fiction and autobiographical writing"
+    },
+    {
+     "block": "3",
+     "title": "Poetry"
+    },
+    {
+     "block": "4",
+     "title": "Drama and short fiction"
+    },
+    {
+     "block": "5",
+     "title": "Theory, culture and the history of tribals"
+    },
+    {
+     "block": "6",
+     "title": "Oral Narratives"
+    },
+    {
+     "block": "7",
+     "title": "Fiction and Autobiography"
+    },
+    {
+     "block": "8",
+     "title": "Poetry, Drama and Short Fiction"
+    }
+   ]
+  },
+  {
+   "code": "MEG-14",
+   "title": "Contemporary Indian Literature in English Translation",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/39654",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Background Studies"
+    },
+    {
+     "block": "2",
+     "title": "Samskara: U. R. Anantha Murthy"
+    },
+    {
+     "block": "3",
+     "title": "Tamas: Bhisham Sahni"
+    },
+    {
+     "block": "4",
+     "title": "Short Story-I"
+    },
+    {
+     "block": "5",
+     "title": "Short Story-Il"
+    },
+    {
+     "block": "6",
+     "title": "Indian Poetry"
+    },
+    {
+     "block": "7",
+     "title": "Tughlaq: Girish Karnad"
+    },
+    {
+     "block": "8",
+     "title": "Non-Fictional Prose"
+    }
+   ]
+  },
+  {
+   "code": "MEG-15",
+   "title": "Comparative Literature: Theory and Practice",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/48622",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Introduction"
+    },
+    {
+     "block": "2",
+     "title": "Comparative Indian Literature-I"
+    },
+    {
+     "block": "3",
+     "title": "Comparative Indian Literature-Il"
+    },
+    {
+     "block": "4",
+     "title": "Comparative World Literature-I"
+    },
+    {
+     "block": "5",
+     "title": "Comparative World Literature-Il"
+    },
+    {
+     "block": "6",
+     "title": "Literature and Culture: Exchanges and Negotiations-I"
+    },
+    {
+     "block": "7",
+     "title": "Literature and Culture: Exchanges and Negotiations-Il"
+    }
+   ]
+  },
+  {
+   "code": "MEG-16",
+   "title": "Indian Folk Literature",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/48227",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Folk Literature and Language: Research and Pedagogy"
+    },
+    {
+     "block": "2",
+     "title": "Identity and Hybridity: Kshetra and Desha"
+    },
+    {
+     "block": "3",
+     "title": "Folk Literature: Sources, Characteristics, Classifications and Functions"
+    },
+    {
+     "block": "4",
+     "title": "Folktales of India: Motifs, Modes and Mores"
+    },
+    {
+     "block": "5",
+     "title": "Folk Poetry"
+    },
+    {
+     "block": "6",
+     "title": "Folk in Contemporary Indian Fiction"
+    },
+    {
+     "block": "7",
+     "title": "Folk Theatre"
+    }
+   ]
+  },
+  {
+   "code": "MEG-17",
+   "title": "American Drama",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/81868",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "American Drama: An Introduction"
+    },
+    {
+     "block": "2",
+     "title": "Musicals and Farce"
+    },
+    {
+     "block": "3",
+     "title": "Naturalism/Realism"
+    },
+    {
+     "block": "4",
+     "title": "The Twentieth Century Poetic Drama"
+    },
+    {
+     "block": "5",
+     "title": "Absurd Drama"
+    },
+    {
+     "block": "6",
+     "title": "Expressionism"
+    },
+    {
+     "block": "7",
+     "title": "Avant-gardism"
+    }
+   ]
+  },
+  {
+   "code": "MEG-18",
+   "title": "American Poetry",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/81911",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "An Introduction to American Poetry: Themes and Issues"
+    },
+    {
+     "block": "2",
+     "title": "Eighteenth and the Nineteenth Century-I"
+    },
+    {
+     "block": "3",
+     "title": "Eighteen and the Nineteenth Century-II"
+    },
+    {
+     "block": "4",
+     "title": "Early Twentieth Century"
+    },
+    {
+     "block": "5",
+     "title": "Mid Twentieth Century"
+    },
+    {
+     "block": "6",
+     "title": "Late Twentieth Century"
+    },
+    {
+     "block": "7",
+     "title": "Contemporary Poetry"
+    }
+   ]
+  },
+  {
+   "code": "MEG-19",
+   "title": "Australian Novel",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86984",
+   "blocks": [
+    {
+     "block": "1",
+     "title": "The Australian Novel: The Beginnings"
+    },
+    {
+     "block": "2",
+     "title": "From Colony to Federation"
+    },
+    {
+     "block": "3",
+     "title": "New Directions"
+    },
+    {
+     "block": "4",
+     "title": "War Novels"
+    },
+    {
+     "block": "5",
+     "title": "Fiction by Indigenous Writers"
+    },
+    {
+     "block": "6",
+     "title": "Multicultural Writing"
+    },
+    {
+     "block": "7",
+     "title": "Contemporary Novel (1)"
+    },
+    {
+     "block": "7",
+     "title": "Contemporary Novel (2)"
+    }
+   ]
+  },
+  {
+   "code": "MEG-20",
+   "title": "Creative Writing in English",
+   "credits": 8,
+   "year": 2,
+   "compulsory": false,
+   "egyankoshUrl": null,
+   "blocks": [
+    {
+     "block": "1",
+     "title": "Foundations of Creative Writings"
+    },
+    {
+     "block": "2",
+     "title": "Narrative Structure and Dramatic Form"
+    },
+    {
+     "block": "3",
+     "title": "Workshop and Writing Practice (Theoretical Framework)"
+    },
+    {
+     "block": "4",
+     "title": "Creative Writing"
+    },
+    {
+     "block": "5",
+     "title": "Dramatic And Screenwriting"
+    },
+    {
+     "block": "6",
+     "title": "Writing For Children And Young Adults"
+    },
+    {
+     "block": "7",
+     "title": "Writing For Digital Media"
+    },
+    {
+     "block": "8",
+     "title": "Creative Writing And Social Justice"
+    }
+   ]
+  }
+ ]
+}

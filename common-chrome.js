@@ -18,13 +18,28 @@
   header.innerHTML = '<a class="site-brand" href="/">IGNOU Study Library</a><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu"><nav class="site-nav" aria-label="Main navigation"><a href="/mapc/">MAPC courses</a><a href="/coursework.html">Coursework</a><a href="/assignments.html">Assignments</a><a href="/practical-work.html">Practical work</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>';
   const menuToggle = header.querySelector('.site-menu-toggle');
   const menu = header.querySelector('.site-menu');
-  // Course switcher: a disclosure listing the programme's courses from the registry.
+  // Programmes (course-registry.js): MAPC courses have dashboards (IGNOU_COURSES); structure-only
+  // programmes (BAPCH, MAEG) live in their own folder and list their course pages.
+  const programmes = window.IGNOU_PROGRAMMES || [];
+  const currentProgramme = programmes.find(p => p.folder && pagePath.startsWith(`/${p.folder}/`)) || null;
+  // Coursework, assignments and practical work cover MAPC only: leave them out of BAPCH/MEG pages.
+  if (currentProgramme) header.querySelectorAll('.site-nav a[href="/coursework.html"],.site-nav a[href="/assignments.html"],.site-nav a[href="/practical-work.html"]').forEach(link => link.remove());
+  // Course switcher: a disclosure listing the programmes, then the current programme's courses.
   const registry = window.IGNOU_COURSES || [];
   let closeCourses = () => {};
   if (registry.length) {
     const wrap = document.createElement('div');
     wrap.className = 'site-courses';
-    wrap.innerHTML = `<button class="site-courses-toggle" type="button" aria-expanded="false" aria-controls="site-courses-menu">Courses</button><ul class="site-courses-menu" id="site-courses-menu" hidden>${registry.map(item => `<li><a href="/${esc(item.path)}"${course && course[0] === item.code ? ' aria-current="page"' : ''}><span class="site-courses-code">${esc(item.code)}</span> ${esc(item.name)}</a></li>`).join('')}</ul>`;
+    const here = decodeURIComponent(location.pathname);
+    const programmeItems = programmes.map(p => {
+      const current = currentProgramme ? p.code === currentProgramme.code : !p.folder;
+      const home = `/${p.home}`;
+      return `<li><a href="${esc(home)}"${current && (here === home || here === `${home}index.html`) ? ' aria-current="page"' : ''}>${esc(p.name)}</a></li>`;
+    }).join('');
+    const listed = currentProgramme ? (currentProgramme.courses || []) : registry;
+    const courseItems = listed.map(item => `<li><a href="/${esc(item.path)}"${(currentProgramme ? here === decodeURIComponent(`/${item.path}`) : course && course[0] === item.code) ? ' aria-current="page"' : ''}><span class="site-courses-code">${esc(item.code)}</span> ${esc(item.name)}</a></li>`).join('');
+    const courseLabel = `${(currentProgramme || programmes.find(p => !p.folder))?.name || 'Programme'} courses`;
+    wrap.innerHTML = `<button class="site-courses-toggle" type="button" aria-expanded="false" aria-controls="site-courses-menu">Courses</button><div class="site-courses-menu" id="site-courses-menu" hidden>${programmes.length > 1 ? `<p class="site-courses-heading" id="site-courses-programmes">Programmes</p><ul aria-labelledby="site-courses-programmes">${programmeItems}</ul><p class="site-courses-heading" id="site-courses-list">${esc(courseLabel)}</p>` : ''}<ul${programmes.length > 1 ? ' aria-labelledby="site-courses-list"' : ''}>${courseItems}</ul></div>`;
     header.querySelector('.site-brand').after(wrap);
     const coursesToggle = wrap.querySelector('.site-courses-toggle');
     const coursesMenu = wrap.querySelector('.site-courses-menu');
@@ -38,7 +53,7 @@
     document.addEventListener('click', event => { if (!wrap.contains(event.target)) closeCourses(); });
     wrap.addEventListener('focusout', event => { if (event.relatedTarget && !wrap.contains(event.relatedTarget)) closeCourses(); });
   }
-  setupSearch(header, menuToggle, registry, esc);
+  setupSearch(header, menuToggle, [...registry, ...programmes.flatMap(p => p.courses || [])], esc);
   menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menu.hidden = !open; if (open) closeCourses(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded','false'); menu.hidden = true; menuToggle.focus(); } });
   menu.hidden = matchMedia('(max-width: 640px)').matches;
@@ -66,7 +81,7 @@
   if (skipTarget && !skipTarget.hasAttribute('tabindex')) skipTarget.tabIndex = -1;
   // The build writes a static footer (data-site-footer) into every page so the
   // disclaimer is in the HTML; reuse it rather than rendering a second one.
-  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
+  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p><nav class="site-programmes" aria-label="Programmes"><a href="/mapc/">MA Psychology (MAPC)</a><a href="/ba-psychology/">BA Psychology Honours (BAPCH)</a><a href="/ma-english/">MA English (MEG)</a></nav><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
   const siteFooter = () => {
     let footer = document.querySelector('footer[data-site-footer]');
     if (!footer) { footer = document.createElement('footer'); footer.className = 'site-footer'; footer.dataset.siteFooter = ''; footer.innerHTML = footerHtml; }
@@ -102,9 +117,10 @@
 
   // Embedded panels are recorded by their parent dashboard instead.
   if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: pageTitle(document.title), time: Date.now() })); } catch {} }
-  // MAPC course list (/mapc/, body.home-page): "Continue where you left off" above the cards.
-  // The landing page at / (body.landing-page) has no course cards and no resume card.
-  if (document.body.classList.contains('home-page')) {
+  // "Continue where you left off" tracks MAPC courses, so it belongs on the MAPC course list
+  // (/mapc/, body.home-page) only: not on the BAPCH/MEG hubs (body.programme-hub) and not on
+  // the landing page at / (body.landing-page), which has no course cards.
+  if (document.body.classList.contains('home-page') && !document.body.classList.contains('programme-hub')) {
     const main = document.querySelector('main');
     const registryCards = [...document.querySelectorAll('.course[href]')];
     if (main && registryCards.length) {

@@ -1,0 +1,1729 @@
+{
+ "programme": "BAPCH",
+ "sources": {
+  "programmePage": "https://www.ignou.ac.in/schools/programme/BAPCH",
+  "egyankoshCommunity": "https://egyankosh.ac.in/handle/123456789/57590",
+  "coreCourses": "https://egyankosh.ac.in/handle/123456789/57592",
+  "dse": "https://egyankosh.ac.in/handle/123456789/86631",
+  "programmeGuide2020": "https://egyankosh.ac.in/handle/123456789/61343",
+  "programmeGuidePdf": "https://egyankosh.ac.in/bitstream/123456789/61343/2/Programme%20Guide%20Psychology%20Honours-%20Sandeep%20Maini%20COE.pdf"
+ },
+ "courses": [
+  {
+   "code": "BPCC-101",
+   "title": "Introduction to Psychology",
+   "semester": 1,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61368",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Introduction to Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61372",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Origin of psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61377"
+      },
+      {
+       "unit": 2,
+       "title": "Nature and scope of  psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61378"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Perception",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61373",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Perception : meaning, laws, perceptual constancies and factors affecting perception",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61380"
+      },
+      {
+       "unit": 4,
+       "title": "Perception: types and errors of perception",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61381"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Thinking and Language",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61374",
+     "units": [
+      {
+       "unit": 5,
+       "title": "Thinking and language",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61383"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Learning and Memory",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61375",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Learning",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61385"
+      },
+      {
+       "unit": 7,
+       "title": "Memory",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61386"
+      }
+     ]
+    },
+    {
+     "block": 5,
+     "title": "Motivation and Emotion",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61376",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Motivation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61398"
+      },
+      {
+       "unit": 9,
+       "title": "Emotion",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61389"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-102",
+   "title": "Biopsychology",
+   "semester": 1,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61391",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Introduction to Biopsychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61392",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Biopsychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61405"
+      },
+      {
+       "unit": 2,
+       "title": "Neuron and Nerve Impulse",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61406"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "The Nervous System",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61393",
+     "units": [
+      {
+       "unit": 3,
+       "title": "The Central Nervous System",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61408"
+      },
+      {
+       "unit": 4,
+       "title": "The Peripheral Nervous System",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61409"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Brain lateralization",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61394",
+     "units": [
+      {
+       "unit": 5,
+       "title": "Hemispheric Specialization",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61412"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Glands and Behaviour",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61395",
+     "units": [
+      {
+       "unit": 6,
+       "title": "The Endocrine System",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/61414"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-103",
+   "title": "Psychology of Individual Differences",
+   "semester": 2,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65100",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Individual Differences",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65108",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Personality and individual dfferences",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65115"
+      },
+      {
+       "unit": 2,
+       "title": "Assessment of personality",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65116"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Intelligence and Aptitude",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65109",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Concept of intelligence and emotional intelligence",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65119"
+      },
+      {
+       "unit": 4,
+       "title": "Theories of intelligence",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65121"
+      },
+      {
+       "unit": 5,
+       "title": "Assessment of intelligence",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65122"
+      },
+      {
+       "unit": 6,
+       "title": "Aptitude: concept and measurement",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65123"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Indian Thoughts in Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65110",
+     "units": [
+      {
+       "unit": 7,
+       "title": "Differences between Indian and western psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/68804"
+      },
+      {
+       "unit": 8,
+       "title": "Concept of self in Indian thought",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65127"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Motivation and Creativity",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65111",
+     "units": [
+      {
+       "unit": 9,
+       "title": "Motivation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65129"
+      },
+      {
+       "unit": 10,
+       "title": "Creativity",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65131"
+      }
+     ]
+    },
+    {
+     "block": 5,
+     "title": "Guidelines for Practical",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65112",
+     "units": []
+    }
+   ]
+  },
+  {
+   "code": "BPCC-104",
+   "title": "Statistical Methods for Psychological Research-I",
+   "semester": 2,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65167",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Introduction",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65171",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to statistics",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65177"
+      },
+      {
+       "unit": 2,
+       "title": "Data organisation and graphical representation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65178"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Measures of Central Tendency and Variability",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65172",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Introduction to measures of central tendency",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65182"
+      },
+      {
+       "unit": 4,
+       "title": "Introduction to measures of variability",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65183"
+      },
+      {
+       "unit": 5,
+       "title": "Computation of measures of variability",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65184"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Correlation",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65173",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Correlation: an introduction",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65186"
+      },
+      {
+       "unit": 7,
+       "title": "Computation of coefficient of correlation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65187"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Normal Probability Distribution",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65174",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Normal probability distribution",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/65190"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-105",
+   "title": "Psychological Research",
+   "semester": 3,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73573",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Scientific Research and Empirical Methods in Behavioural Research",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73574",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Definition and Goals of Psychological Research",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73576"
+      },
+      {
+       "unit": 2,
+       "title": "Problem and Hypothesis",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73577"
+      },
+      {
+       "unit": 3,
+       "title": "Constructs and Variables",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73578"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Quantitative and Qualitative Research Methods",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73579",
+     "units": [
+      {
+       "unit": 4,
+       "title": "Quantitative Research Method",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73581"
+      },
+      {
+       "unit": 5,
+       "title": "Qualitative Research Method",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73582"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Population and Sampling",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73583",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Population and Sampling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73585"
+      },
+      {
+       "unit": 7,
+       "title": "Sampling Techniques",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73586"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Methods of Data Collection",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73587",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Methods of Data Collection: Quantitative and Qualitative",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73589"
+      },
+      {
+       "unit": 9,
+       "title": "Introduction to test construction",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73590"
+      },
+      {
+       "unit": 10,
+       "title": "Preparation of research proposal and research report writing",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/73591"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-106",
+   "title": "Development of Psychological Thought",
+   "semester": 3,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72467",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Psychological Perspectives",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72468",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Historical and Philosophical Context",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72470"
+      },
+      {
+       "unit": 2,
+       "title": "Contributions to Early Modern Psychology: Hermann Helmholtz, Gustav Fechner, Wilhelm Wundt, William James",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72472"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Early Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72473",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Associationism",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72477"
+      },
+      {
+       "unit": 4,
+       "title": "Structuralism",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72479"
+      },
+      {
+       "unit": 5,
+       "title": "Functionalism",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72480"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "The Psychodynamic Approach",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72481",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Psychoanalysis",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72483"
+      },
+      {
+       "unit": 7,
+       "title": "Neo-Freudians",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72484"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "The Behavioural and Humanistic Perspectives",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72485",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Behaviourism",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72487"
+      },
+      {
+       "unit": 9,
+       "title": "Neo-Behaviourism",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72488"
+      },
+      {
+       "unit": 10,
+       "title": "Gestalt Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72489"
+      },
+      {
+       "unit": 11,
+       "title": "Humanistic- Existential Psychology (The Third-Force Movement)",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72490"
+      }
+     ]
+    },
+    {
+     "block": 5,
+     "title": "Trends and Debates in Modern Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72491",
+     "units": [
+      {
+       "unit": 12,
+       "title": "Current Trends in Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72495"
+      },
+      {
+       "unit": 13,
+       "title": "Issues and Debates in Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72497"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-107",
+   "title": "Social Psychology",
+   "semester": 3,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72621",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Introduction to Social Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72622",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Social Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72624"
+      },
+      {
+       "unit": 2,
+       "title": "Theories of Social Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72625"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Self in Social Context Self",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72626",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Self and Its Processes",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72628"
+      },
+      {
+       "unit": 4,
+       "title": "Self in Social Context",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72629"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Social Cognition",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72630",
+     "units": [
+      {
+       "unit": 5,
+       "title": "Social Cognition: Understanding Social Behaviour- I",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72632"
+      },
+      {
+       "unit": 6,
+       "title": "Social Cognition: Understanding Social Behaviour- II",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72633"
+      },
+      {
+       "unit": 7,
+       "title": "Attitude and Attitude Change",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72634"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Social Influence",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72635",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Social Influence",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72637"
+      },
+      {
+       "unit": 9,
+       "title": "Aggression and Social Influence",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72638"
+      },
+      {
+       "unit": 10,
+       "title": "Interpersonal Attraction and Pro-Social Behaviour",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72639"
+      }
+     ]
+    },
+    {
+     "block": 5,
+     "title": "Group Dynamics",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72640",
+     "units": [
+      {
+       "unit": 11,
+       "title": "Group Processes",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72642"
+      },
+      {
+       "unit": 12,
+       "title": "Leader and Leadership",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/72643"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-108",
+   "title": "Statistical Methods for Psychological Research-II",
+   "semester": 4,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79639",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Inferential Statistics: an Introduction",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79640",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to inferential statistics",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79646"
+      },
+      {
+       "unit": 2,
+       "title": "Introduction to Parametric and Non-Parametric Statistics",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79649"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Parametric Statistics",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79641",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Test of Significance of Difference between Two Means",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79661"
+      },
+      {
+       "unit": 4,
+       "title": "Test of Significance of Difference between More then Two Means",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79665"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Non-Parametric Statistics",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79642",
+     "units": [
+      {
+       "unit": 5,
+       "title": "Chi-square",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79667"
+      },
+      {
+       "unit": 6,
+       "title": "Computation of Chi-square",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79668"
+      },
+      {
+       "unit": 7,
+       "title": "Mann Whitney U test",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79670"
+      },
+      {
+       "unit": 8,
+       "title": "Median Test",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79672"
+      },
+      {
+       "unit": 9,
+       "title": "Kruskal-Wallis Analysis of Variance",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79673"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Statistical Package for Social Sciences",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79643",
+     "units": [
+      {
+       "unit": 10,
+       "title": "Introduction to Statistical Package for Social Sciences (SPSS)",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79678"
+      },
+      {
+       "unit": 11,
+       "title": "Computation of Descriptive Statistics using SPSS",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79679"
+      },
+      {
+       "unit": 12,
+       "title": "Computation of Parametric and Non-parametric Statistics using SPSS",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79681"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-109",
+   "title": "Developmental Psychology",
+   "semester": 4,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79104",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Overview and Perspectives in Human Development",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79106",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Human Development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79111"
+      },
+      {
+       "unit": 2,
+       "title": "Perspectives on Human Development I:  Psychosocial and Psychodynamic;  Developmental Task Theory",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79113"
+      },
+      {
+       "unit": 3,
+       "title": "Perspectives on Human Development II:  Cognitive Perspective",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79117"
+      },
+      {
+       "unit": 4,
+       "title": "Perspectives on Human Development  III- Humanistic; Ethological & Evolutionary;  Bioecological and Life Course Theory",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79118"
+      },
+      {
+       "unit": 5,
+       "title": "Stages in lifespan development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79121"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Domains of Human Development",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79105",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Physical and Perceptual Development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79124"
+      },
+      {
+       "unit": 7,
+       "title": "Cognitive Development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79125"
+      },
+      {
+       "unit": 8,
+       "title": "Language Development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79126"
+      },
+      {
+       "unit": 9,
+       "title": "Domains of Human Development- Moral and Social Development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79127"
+      },
+      {
+       "unit": 10,
+       "title": "Emotional Development and Emotional  Relationships",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79128"
+      },
+      {
+       "unit": 11,
+       "title": "Development of Self, Identity and  Gender",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79129"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Practical Issues",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79107",
+     "units": [
+      {
+       "unit": 12,
+       "title": "Social Structure and Development in  the Indian Context",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79131"
+      },
+      {
+       "unit": 13,
+       "title": "Social Problems in Schools",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79132"
+      },
+      {
+       "unit": 14,
+       "title": "Prosocial Tendencies and Antisocial  Behaviour in Childhood",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79135"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Applied Human Development",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79108",
+     "units": [
+      {
+       "unit": 15,
+       "title": "Developmental Psychopathology-I",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79138"
+      },
+      {
+       "unit": 16,
+       "title": "Developmental Psychopathology-II",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79139"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-110",
+   "title": "Applied Social Psychology",
+   "semester": 4,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79675",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Applied Social Psychology: An Introduction",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79677",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Applied Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79682"
+      },
+      {
+       "unit": 2,
+       "title": "Methodological Approaches in Applied Social Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79683"
+      },
+      {
+       "unit": 3,
+       "title": "Qualitative Research in Applied Social Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79684"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Intervention and Evaluation",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79685",
+     "units": [
+      {
+       "unit": 4,
+       "title": "Social Issues and Problems",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79687"
+      },
+      {
+       "unit": 5,
+       "title": "Intervention and Evaluation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79688"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Application of Social Psychology-I",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79689",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Application of Social Psychology to Environment and Diversity",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79691"
+      },
+      {
+       "unit": 7,
+       "title": "Application of Social Psychology to Community and Legal system",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79692"
+      },
+      {
+       "unit": 8,
+       "title": "Application of Social Psychology to Political Behaviour",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79693"
+      },
+      {
+       "unit": 9,
+       "title": "Application of Social Psychology to Consumer Behaviour",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79694"
+      },
+      {
+       "unit": 10,
+       "title": "Application of Social Psychology to Work Settings",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79695"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Application of Social Psychology-II",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79696",
+     "units": [
+      {
+       "unit": 11,
+       "title": "Application of Social Psychology to Education and Classroom",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79698"
+      },
+      {
+       "unit": 12,
+       "title": "Application of Social Psychology to Sports",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79699"
+      },
+      {
+       "unit": 13,
+       "title": "Application of Social Psychology to Social Media",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79700"
+      },
+      {
+       "unit": 14,
+       "title": "Application of Social Psychology to Health, Mental Health and Wellbeing.",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79701"
+      }
+     ]
+    },
+    {
+     "block": 5,
+     "title": "Practical",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/79702",
+     "units": []
+    }
+   ]
+  },
+  {
+   "code": "BPCC-111",
+   "title": "Understanding Psychological Disorders",
+   "semester": 5,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86710",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Psychological Disorders: An Introduction",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86711",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Psychological Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86713"
+      },
+      {
+       "unit": 2,
+       "title": "Theoretical Perspectives on Psychopathology I",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86718"
+      },
+      {
+       "unit": 3,
+       "title": "Theoretical Perspectives on Psychopathology II",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86719"
+      },
+      {
+       "unit": 4,
+       "title": "Assessment of Psychopathology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86720"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Disorders of Childhood",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86714",
+     "units": [
+      {
+       "unit": 5,
+       "title": "Common Childhood Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86721"
+      },
+      {
+       "unit": 6,
+       "title": "Autism Spectrum Disorder and Attention Deficit Hyperactivity Disorder",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86722"
+      },
+      {
+       "unit": 7,
+       "title": "Intellectual Disability and Specific Learning Disorder",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86723"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Mental Disorders-I",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86716",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Anxiety Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86724"
+      },
+      {
+       "unit": 9,
+       "title": "Obsessive Compulsive and Related Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86725"
+      },
+      {
+       "unit": 10,
+       "title": "Dissociative Disorders and Somatic Symptom Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86726"
+      },
+      {
+       "unit": 11,
+       "title": "Feeding and Eating Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86727"
+      },
+      {
+       "unit": 12,
+       "title": "Stress, Trauma and Psychopathology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86728"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-112",
+   "title": "Organizational Behaviour",
+   "semester": 5,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82470",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Introduction to Organizational Behaviour (OB)",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82471",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Organizational Behavior",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82473"
+      },
+      {
+       "unit": 2,
+       "title": "Emerging Trends in Organizational Behavior",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82474"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Individual Level Processes",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82475",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Work Attitudes",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82477"
+      },
+      {
+       "unit": 4,
+       "title": "Work Values",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82478"
+      },
+      {
+       "unit": 5,
+       "title": "Work Motivation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82479"
+      },
+      {
+       "unit": 6,
+       "title": "Stress and Wellbeing at the Work Place",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82480"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Interpersonal Processes",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82482",
+     "units": [
+      {
+       "unit": 7,
+       "title": "Communication",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82484"
+      },
+      {
+       "unit": 8,
+       "title": "Power and Politics",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82485"
+      },
+      {
+       "unit": 9,
+       "title": "Leadership",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82486"
+      },
+      {
+       "unit": 10,
+       "title": "Organizational Culture",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82487"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Organizational Processes",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82488",
+     "units": [
+      {
+       "unit": 11,
+       "title": "Organizational Change",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82490"
+      },
+      {
+       "unit": 12,
+       "title": "organizational Development",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82491"
+      },
+      {
+       "unit": 13,
+       "title": "Positive Organizational Behavior",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/82492"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-113",
+   "title": "Understanding and Dealing with Psychological Disorders",
+   "semester": 6,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89821",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Mental Disorders-II",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89822",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Schizophrenia",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89825"
+      },
+      {
+       "unit": 2,
+       "title": "Mood Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89826"
+      },
+      {
+       "unit": 3,
+       "title": "Personality Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89827"
+      },
+      {
+       "unit": 4,
+       "title": "Substance Use Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89828"
+      },
+      {
+       "unit": 5,
+       "title": "Sexual Disorders and Gender Dysphoria",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89829"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Treatment of Mental Disorders",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89830",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Introduction to Treatment of Mental Disorders",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89834"
+      },
+      {
+       "unit": 7,
+       "title": "Introduction to Psychological Treatment",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89835"
+      },
+      {
+       "unit": 8,
+       "title": "Short Term Psychotherapies",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89836"
+      },
+      {
+       "unit": 9,
+       "title": "Behavioural and Cognitive Therapies",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89837"
+      },
+      {
+       "unit": 10,
+       "title": "Humanistic and Existential Therapies",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89838"
+      },
+      {
+       "unit": 11,
+       "title": "Other Therapies",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89839"
+      },
+      {
+       "unit": 12,
+       "title": "Group and Family Therapies",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89840"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCC-114",
+   "title": "Counselling Psychology",
+   "semester": 6,
+   "credits": 6,
+   "type": "core",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88489",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Introduction to Counselling Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88496",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Counselling Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88521"
+      },
+      {
+       "unit": 2,
+       "title": "Counselling Process",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88522"
+      },
+      {
+       "unit": 3,
+       "title": "Assessment in Counselling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88523"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Theoretical Approaches and Related Therapies",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88501",
+     "units": [
+      {
+       "unit": 4,
+       "title": "Theoretical Approaches to Counselling and Related Therapies I: Psychodynamic Approach",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88524"
+      },
+      {
+       "unit": 5,
+       "title": "Theoretical Approaches to Counselling and Related Therapies II: Existential-Humanistic Approach",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88525"
+      },
+      {
+       "unit": 6,
+       "title": "Theoretical Approaches to Counselling and Related Therapies III: Cognitive and Behavioural Approach",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88526"
+      },
+      {
+       "unit": 7,
+       "title": "Theoretical Approaches to Counselling and Related Therapies IV: Post-Modern Approaches",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88527"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Counselling Skills and Techniques",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88503",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Counselling Skills and Techniques I",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88528"
+      },
+      {
+       "unit": 9,
+       "title": "Counselling Skills and Techniques II: Music Therapy, Art Therapy and Play Therapy",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88529"
+      },
+      {
+       "unit": 10,
+       "title": "Counselling Skills and Techniques III: Dance and Movement Therapy, Drama Therapy",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88530"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Areas of Application of Counselling",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88508",
+     "units": [
+      {
+       "unit": 11,
+       "title": "Child and Adolescent Counselling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88531"
+      },
+      {
+       "unit": 12,
+       "title": "School and Career Counselling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88532"
+      },
+      {
+       "unit": 13,
+       "title": "Couple and Family Counselling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88533"
+      },
+      {
+       "unit": 14,
+       "title": "Counselling at Workplace",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88534"
+      },
+      {
+       "unit": 15,
+       "title": "Counselling for Special Population",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88535"
+      }
+     ]
+    },
+    {
+     "block": 5,
+     "title": "Contemporary Trends",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88512",
+     "units": [
+      {
+       "unit": 16,
+       "title": "Indian Approaches to Counselling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88538"
+      },
+      {
+       "unit": 17,
+       "title": "Counselling and Technology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88540"
+      }
+     ]
+    },
+    {
+     "block": 6,
+     "title": "Guidelines for Practical",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88518",
+     "units": []
+    }
+   ]
+  },
+  {
+   "code": "BPCE-141",
+   "title": "Positive Psychology",
+   "semester": 5,
+   "credits": 6,
+   "type": "dse",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86633",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Positive Psychology: An Introduction",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86634",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Positive Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86642"
+      },
+      {
+       "unit": 2,
+       "title": "Eastern and Western Perspectives on Positive Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86643"
+      },
+      {
+       "unit": 3,
+       "title": "Positive Psychology and Indian Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86644"
+      },
+      {
+       "unit": 4,
+       "title": "Character Strengths and Virtues: Interpersonal Strengths and Well-Being",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86645"
+      },
+      {
+       "unit": 5,
+       "title": "Character Strengths and Virtues: Interpersonal Strengths and Well-Being",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86646"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Positive Emotional States and Processes",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86636",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Positive Affect and Positive Emotions",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86647"
+      },
+      {
+       "unit": 7,
+       "title": "Happiness",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86648"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Positive Cognitive States and Processes",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86638",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Self and Related Concepts",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86649"
+      },
+      {
+       "unit": 9,
+       "title": "Resilience",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86650"
+      },
+      {
+       "unit": 10,
+       "title": "Optimism and Hope",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86651"
+      },
+      {
+       "unit": 11,
+       "title": "Flow and Mindfulness",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86652"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Applications of Positive Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86640",
+     "units": [
+      {
+       "unit": 12,
+       "title": "Stress Management and Post Traumatic Growth",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86653"
+      },
+      {
+       "unit": 13,
+       "title": "Yoga and Meditation",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86654"
+      },
+      {
+       "unit": 14,
+       "title": "Applications of Positive Psychology in Everyday Life-I",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86655"
+      },
+      {
+       "unit": 15,
+       "title": "Applications of Positive Psychology in Everyday Life-II",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86656"
+      },
+      {
+       "unit": 16,
+       "title": "Applications of Positive Psychology in Everyday Life-III",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/86657"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCE-142",
+   "title": "Forensic Psychology",
+   "semester": 6,
+   "credits": 6,
+   "type": "dse",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89864",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "Forensic Psychology : An Introduction",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89865",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Introduction to Forensic Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89883"
+      },
+      {
+       "unit": 2,
+       "title": "Role and Functions of Forensic Pstchologist",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89885"
+      },
+      {
+       "unit": 3,
+       "title": "Assessment and Evaluation in Forensic Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89887"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Criminal Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89866",
+     "units": [
+      {
+       "unit": 4,
+       "title": "Introduction to Criminal Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89891"
+      },
+      {
+       "unit": 5,
+       "title": "Theories Applied to Criminal Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89892"
+      },
+      {
+       "unit": 6,
+       "title": "Offender Typologies and Criminal Profiling",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89893"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Police, Investigative and Correctional Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89867",
+     "units": [
+      {
+       "unit": 7,
+       "title": "Police Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89897"
+      },
+      {
+       "unit": 8,
+       "title": "Investigative Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89898"
+      },
+      {
+       "unit": 9,
+       "title": "Eye-witness and Witness Protection",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89899"
+      },
+      {
+       "unit": 10,
+       "title": "Correctional Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89901"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Areas of Application of Forensic Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89869",
+     "units": [
+      {
+       "unit": 11,
+       "title": "Applications of Forensic Psychology in Civil and Criminal Proceedings",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89909"
+      },
+      {
+       "unit": 12,
+       "title": "Forensic Psychology and Child Related Issues",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89910"
+      },
+      {
+       "unit": 13,
+       "title": "Juvenile Delinquency",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89911"
+      },
+      {
+       "unit": 14,
+       "title": "Psychopathology of Homicide",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89912"
+      },
+      {
+       "unit": 15,
+       "title": "Dynamics of Serial Killings",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89913"
+      },
+      {
+       "unit": 16,
+       "title": "Public Policy and Forensic Psychology",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/89914"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCE-143",
+   "title": "Environmental Psychology",
+   "semester": 5,
+   "credits": 6,
+   "type": "dse",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87626",
+   "blocks": [
+    {
+     "block": 1,
+     "title": "An Introduction to Environmental Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87627",
+     "units": [
+      {
+       "unit": 1,
+       "title": "Environmental Psychology Overview",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87636"
+      },
+      {
+       "unit": 2,
+       "title": "Human and Environmental Transactions",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87637"
+      }
+     ]
+    },
+    {
+     "block": 2,
+     "title": "Environment-Behaviour Relationship",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87629",
+     "units": [
+      {
+       "unit": 3,
+       "title": "Theories of Environment-Behaviour Relationship",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87638"
+      },
+      {
+       "unit": 4,
+       "title": "Environmental Perception and Cognition",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87639"
+      },
+      {
+       "unit": 5,
+       "title": "Territoriality, Personal Space and Community Design",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87640"
+      }
+     ]
+    },
+    {
+     "block": 3,
+     "title": "Areas of Application of Environmental Psychology",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87631",
+     "units": [
+      {
+       "unit": 6,
+       "title": "Environment and Health",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87641"
+      },
+      {
+       "unit": 7,
+       "title": "Disasters, Toxic Hazards, and Pollution",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87642"
+      }
+     ]
+    },
+    {
+     "block": 4,
+     "title": "Environmental Psychology and Sustainable Living",
+     "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87634",
+     "units": [
+      {
+       "unit": 8,
+       "title": "Effects of Urban Life",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87643"
+      },
+      {
+       "unit": 9,
+       "title": "Architecture Design and Engineering for Human Behaviour",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87644"
+      },
+      {
+       "unit": 10,
+       "title": "Global Warming and Climate Change",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87645"
+      },
+      {
+       "unit": 11,
+       "title": "Climate Change and Pro- Environmental Behaviour",
+       "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/87646"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "BPCE-144",
+   "title": "Dissertation",
+   "semester": 6,
+   "credits": 6,
+   "type": "dse",
+   "egyankoshUrl": "https://egyankosh.ac.in/handle/123456789/88903",
+   "blocks": [],
+   "note": "eGyanKosh lists this only as \"Handbook on Dissertation\" (no blocks/units)."
+  }
+ ]
+}

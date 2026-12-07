@@ -59,5 +59,17 @@
       "value": 41,
       "source": "coursework-data.js: entries of courses[].blocks (prescribed IGNOU blocks)."
     }
+  },
+  "programmeHubs": {
+    "BAPCH": {
+      "value": 18,
+      "hub": "ba-psychology/index.html",
+      "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html)."
+    },
+    "MAEG": {
+      "value": 20,
+      "hub": "ma-english/index.html",
+      "source": "data/programmes/meg-structure.json: entries of courses[] whose page ma-english/<code>.html exists (hub ma-english/index.html)."
+    }
   }
 }

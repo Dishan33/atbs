@@ -21,19 +21,22 @@ const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt
 const href = file => esc(encodeURI(file).replaceAll('&', '%26'));
 const num = n => Number(n).toLocaleString('en-IN');
 
-export const loadStats = () => JSON.parse(readFileSync(path.join(root, STATS_PATH), 'utf8')).stats;
+// MAPC counts (`stats`) plus course-page counts of the structure-only hubs (`hubs`).
+export const loadStats = () => {
+  const data = JSON.parse(readFileSync(path.join(root, STATS_PATH), 'utf8'));
+  return { ...data.stats, hubs: data.programmeHubs };
+};
 
-// Programme cards. A card with `href: null` renders as a plain, non-focusable
-// "Coming soon" card (no link, no tabindex). MERGE-TIME SWITCH: when the programme
-// hubs from the `programmes` branch ship, set BAPCH to href: 'ba-psychology/' and
-// MEG to href: 'ma-english/' (hubs at /ba-psychology/ and /ma-english/), replace
-// their `status` with the line to show (e.g. the course count) and `cta`, then run
-// `node scripts/build-landing.mjs`. Nothing else needs to change; the build's link
-// check fails if a hub path does not exist in the release.
+// Programme cards. `href: null` would render a plain, non-focusable "Coming soon"
+// card (no link, no tabindex). BAPCH and MEG were switched on when the programmes
+// branch merged: their hubs (/ba-psychology/, /ma-english/) hold course outlines and
+// study planners only, so their status lines say so. Course counts come from
+// data/site-stats.json (programmeHubs, keyed by registry code: BAPCH, MAEG).
+const outlineNote = 'Notes and revision tools are not available yet.';
 export const PROGRAMMES = [
-  { code: 'MAPC', name: 'MA Psychology', href: 'mapc/', status: stats => `${stats.studyDesks.value} course study desks and ${stats.preparationPages.value} practical, internship and project preparation pages.`, cta: 'Open MAPC courses' },
-  { code: 'BAPCH', name: 'BA Psychology', href: null /* 'ba-psychology/' */, status: () => 'Coming soon' },
-  { code: 'MEG', name: 'MA English', href: null /* 'ma-english/' */, status: () => 'Coming soon' },
+  { code: 'MAPC', name: 'MA Psychology', href: 'mapc/', status: stats => `${stats.studyDesks.value} course study desks with flashcards, revision sheets, unit pages and past-paper analysis, plus ${stats.preparationPages.value} practical, internship and project preparation pages.`, cta: 'Open MAPC courses' },
+  { code: 'BAPCH', name: 'BA Psychology Honours', href: 'ba-psychology/', status: stats => `Course outlines for ${stats.hubs.BAPCH.value} courses, semester by semester: each course’s official blocks and units, linked to eGyanKosh, and a study planner. ${outlineNote}`, cta: 'Open BAPCH course outlines' },
+  { code: 'MEG', name: 'MA English', href: 'ma-english/', status: stats => `Course outlines for ${stats.hubs.MAEG.value} courses in Year 1 and Year 2: block titles from the official Programme Guide, eGyanKosh links and a study planner. ${outlineNote}`, cta: 'Open MEG course outlines' },
 ];
 
 // One array for the visible FAQ and the FAQPage JSON-LD. Answers are HTML; the
@@ -45,13 +48,13 @@ export function landingFaq(stats = loadStats()) {
     ['Is this an official IGNOU website?',
       'No. It is an independent study aid, not affiliated with or endorsed by IGNOU. Always check official IGNOU sources for the syllabus, exam dates, fees and assignment rules, and submit your assignments the way IGNOU tells you to.'],
     ['Do you provide solved assignments?',
-      'No. The site does not provide solved or ready-to-submit assignments. The <a href="assignments.html">assignments page</a> links to the official IGNOU assignment booklets and helps you plan your own answers from the prescribed reading. IGNOU treats copied assignments as misconduct.'],
+      'No. The site does not provide solved or ready-to-submit assignments. For MAPC courses, the <a href="assignments.html">assignments page</a> links to the official IGNOU assignment booklets and helps you plan your own answers from the prescribed reading. IGNOU treats copied assignments as misconduct.'],
     ['Does this replace the IGNOU study material?',
-      'No. It is built around the official IGNOU blocks: every course lists its prescribed blocks and units, and every unit page links to the unit in the block PDF. Read the blocks, then use the flashcards, revision sheets and past-paper analysis to revise.'],
+      'No. It is built around the official IGNOU study material. Every MAPC course lists its prescribed blocks and units, and every MAPC unit page links to the unit in the block PDF. BAPCH and MEG course pages link to the study material on eGyanKosh. Read the blocks first, then use the site to plan and revise.'],
     ['Do I need an account?',
-      'No. Your revision progress is saved in your browser. An optional account only syncs your progress and notes across devices. See the <a href="privacy.html">privacy policy</a> for what is stored.'],
+      'No. Your revision progress is saved in your browser. An optional account only syncs your MAPC revision progress and notes across devices. See the <a href="privacy.html">privacy policy</a> for what is stored.'],
     ['Which programmes are covered?',
-      `IGNOU MA Psychology (MAPC): ${stats.studyDesks.value} course study desks covering the Year 1 core courses and the Year 2 Industrial and Organisational Psychology courses. BA Psychology (BAPCH) and MA English (MEG) are coming soon.`],
+      `IGNOU MA Psychology (MAPC): ${stats.studyDesks.value} course study desks with flashcards, revision sheets, unit pages and past-paper analysis, covering the Year 1 core courses and the Year 2 Industrial and Organisational Psychology courses. BA Psychology Honours (BAPCH, ${stats.hubs.BAPCH.value} courses) and MA English (MEG, ${stats.hubs.MAEG.value} courses): course outlines with the official blocks and a study planner for each course. Notes and revision tools for BAPCH and MEG are not available yet.`],
   ].map(([question, answer]) => ({ question, answer }));
 }
 
@@ -81,19 +84,19 @@ export function renderLanding(stats = loadStats()) {
   const sheetsPerBlock = s.revisionSheets.value === s.blocks.value;
   const inside = [
     ['cards', 'Flashcards',
-      `${num(s.flashcards.value)} flashcards across ${s.flashcards.courses} courses. Try to recall the answer, then check it.`,
+      `${num(s.flashcards.value)} flashcards across ${s.flashcards.courses} MAPC courses. Try to recall the answer, then check it.`,
       'MPC 003 - Personality/Flashcards & Notes/MPC003_Flashcards.html', 'Try the MPC-003 deck'],
     ['sheet', 'Revision sheets',
-      `${num(s.revisionSheets.value)} one-page revision sheets${sheetsPerBlock ? ', one for every prescribed block' : ''} across ${s.revisionSheets.courses} courses, for a quick review before the exam.`,
+      `${num(s.revisionSheets.value)} one-page revision sheets${sheetsPerBlock ? ', one for every prescribed block' : ''} across ${s.revisionSheets.courses} MAPC courses, for a quick review before the exam.`,
       'MPC 004 - Social Psychology/Cheat Sheets/MPC004_Block1_Revision.html', 'See an MPC-004 sheet'],
     ['chart', 'Past-paper (PYQ) analysis',
-      `PYQ analysis for ${s.pyqAnalysisPages.value} courses shows which topics past papers ask about, so you know what to revise first. For ${papers.courses} courses, ${num(papers.value)} verified question papers (${esc(papers.first)} to ${esc(papers.last)}) are mapped to topics and units.`,
+      `PYQ analysis for ${s.pyqAnalysisPages.value} MAPC courses shows which topics past papers ask about, so you know what to revise first. For ${papers.courses} courses, ${num(papers.value)} verified question papers (${esc(papers.first)} to ${esc(papers.last)}) are mapped to topics and units.`,
       'MPC 003 - Personality/MPC003_PYQ_Analysis.html', 'See the MPC-003 analysis'],
     ['unit', 'Unit pages',
-      `${num(s.unitPages.value)} unit pages for the ${s.blocks.value} prescribed blocks, each with the unit’s objectives and a link to the unit in the official block PDF, plus study notes and practice questions where available.`,
+      `${num(s.unitPages.value)} MAPC unit pages for the ${s.blocks.value} prescribed blocks, each with the unit’s objectives and a link to the unit in the official block PDF, plus study notes and practice questions where available.`,
       'MPC 001 - Cognitive Psychology/units/block-1-unit-1.html', 'Open an MPC-001 unit'],
     ['answer', 'Answer frameworks',
-      `Answer banks for ${s.answerBanks.value} courses show how to structure exam answers to past questions.`,
+      `Answer banks for ${s.answerBanks.value} MAPC courses show how to structure exam answers to past questions.`,
       'MPC 005 - Research Methods/MPC005_PYQ_Answer_Bank.html', 'See the MPC-005 answer bank'],
     ['check', 'Progress tracking',
       'Mark flashcards and past-paper topics as revised. Your progress is saved in your browser and shows on the MAPC course list.',
@@ -133,17 +136,18 @@ export function renderLanding(stats = loadStats()) {
 <body class="landing-page">
   <main id="main" class="lp">
     <section class="lp-hero" aria-labelledby="lp-title">
-      <p class="lp-eyebrow">IGNOU MAPC · MA Psychology</p>
+      <p class="lp-eyebrow">IGNOU MAPC · BAPCH · MEG</p>
       <h1 id="lp-title">Free exam revision for IGNOU MA Psychology (MAPC)</h1>
-      <p class="lp-lede">Flashcards, one-page revision sheets, unit pages and past-paper (PYQ) analysis for ${s.studyDesks.value} MAPC courses, built around the prescribed IGNOU blocks.</p>
+      <p class="lp-lede">Flashcards, one-page revision sheets, unit pages and past-paper (PYQ) analysis for ${s.studyDesks.value} MAPC courses, built around the prescribed IGNOU blocks. New: course outlines and study planners for <a href="ba-psychology/">BA Psychology Honours (BAPCH)</a> and <a href="ma-english/">MA English (MEG)</a>.</p>
       <p class="lp-actions"><a class="lp-button lp-primary" href="mapc/">Start studying MAPC</a><a class="lp-button" href="#inside">See what’s inside</a></p>
       <p class="lp-trust">Free. No sign-up needed. Independent study aid. Not affiliated with or endorsed by IGNOU.</p>
-      <ul class="lp-facts" aria-label="In the library">${facts}</ul>
+      <p class="lp-facts-label" id="lp-facts-label">In the MA Psychology (MAPC) library</p>
+      <ul class="lp-facts" aria-labelledby="lp-facts-label">${facts}</ul>
     </section>
 
     <section class="lp-section" id="inside" aria-labelledby="inside-title">
       <h2 id="inside-title">What’s inside</h2>
-      <p class="lp-intro">Organised by course, block and unit, following the prescribed IGNOU blocks.</p>
+      <p class="lp-intro">For MA Psychology (MAPC), organised by course, block and unit, following the prescribed IGNOU blocks. The counts below are MAPC only.</p>
       <ul class="lp-grid lp-features">
 ${insideHtml}
       </ul>
@@ -159,16 +163,16 @@ ${programmeHtml}
     <section class="lp-section" id="how" aria-labelledby="how-title">
       <h2 id="how-title">How it works</h2>
       <ol class="lp-grid lp-steps">
-        <li><h3>Pick your course</h3><p>Open the <a href="mapc/">MAPC course list</a> and choose a course to see its blocks, units and study tools.</p></li>
-        <li><h3>Study and revise</h3><p>Read the unit pages alongside the official blocks, test yourself with flashcards, review the revision sheets and check which topics past papers ask about.</p></li>
-        <li><h3>Track what you have covered</h3><p>Mark flashcards and past-paper topics as revised, and pick up where you left off from the course list.</p></li>
+        <li><h3>Pick your course</h3><p>Open your programme (<a href="mapc/">MAPC</a>, <a href="ba-psychology/">BAPCH</a> or <a href="ma-english/">MEG</a>) and choose a course to see its blocks and units.</p></li>
+        <li><h3>Study and revise</h3><p>Read the official blocks. For MAPC courses, also use the unit pages, test yourself with flashcards, review the revision sheets and check which topics past papers ask about.</p></li>
+        <li><h3>Track what you have covered</h3><p>On MAPC courses, mark flashcards and past-paper topics as revised and pick up where you left off. On BAPCH and MEG course pages, tick each block in the checklist when you finish reading it.</p></li>
       </ol>
     </section>
 
     <section class="lp-section lp-free" id="free" aria-labelledby="free-title">
       <h2 id="free-title">Free to use. Signing in is optional.</h2>
       <p>Every study page is free and works without an account.</p>
-      <p>Your revision progress is saved in this browser on this device. If you want it on your other devices too, you can create an optional account with your name, email address and a password. Signing in then syncs your revision progress and notes across devices. Read the <a href="privacy.html">privacy policy</a> for what is stored.</p>
+      <p>Your revision progress is saved in this browser on this device. If you want it on your other devices too, you can create an optional account with your name, email address and a password. Signing in then syncs your MAPC revision progress and notes across devices. Block checklist ticks on BAPCH and MEG course pages stay in this browser only. Read the <a href="privacy.html">privacy policy</a> for what is stored.</p>
     </section>
 
     <section class="lp-section" id="faq" aria-labelledby="faq-title">

@@ -46,3 +46,13 @@
 .ct-check summary { cursor: pointer; font-size: var(--text-sm); color: var(--text-2); }
 .ct-check summary:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
 @media print { .ct-toc, .ct-pager, .ct-crumbs { display: none; } }
+/* Structure-only course pages (BAPCH, MEG): block checklist, practical blocks. */
+.ct-practical { border-left: 2px solid var(--line-strong, var(--line)); padding-left: var(--space-3, .75rem); color: var(--text-2); font-size: var(--text-sm); }
+.ct-checklist { list-style: none; padding: 0; margin: var(--space-2, .5rem) 0; }
+.ct-checklist li { border-bottom: 1px solid var(--line); display: flex; gap: var(--space-3, .75rem); align-items: flex-start; padding: var(--space-2, .5rem) 0; }
+.ct-checklist li:last-child { border-bottom: 0; }
+.ct-checklist input { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; accent-color: var(--accent); }
+.ct-checklist label { min-width: 0; cursor: pointer; }
+.ct-empty > :first-child { margin-top: 0; }
+.ct-empty > :last-child { margin-bottom: 0; }
+@media print { .ct-print { display: none !important; } .print-checklist .programme-course :is(.ct-section:not(#planner), .ct-head .ct-toc, .site-header, .site-footer, .site-reader-tools, .site-crumb-bar) { display: none !important; } }

@@ -44,6 +44,10 @@
     }
   ],
   "redirects": [
+    { "source": "/bapch", "destination": "/ba-psychology/", "permanent": false },
+    { "source": "/bapch/:path*", "destination": "/ba-psychology/:path*", "permanent": false },
+    { "source": "/meg", "destination": "/ma-english/", "permanent": false },
+    { "source": "/meg/:path*", "destination": "/ma-english/:path*", "permanent": false },
     {
       "source": "/favicon.ico",
       "destination": "/favicon.svg",

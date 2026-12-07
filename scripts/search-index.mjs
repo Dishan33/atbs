@@ -26,8 +26,8 @@ export function searchEntry(file, html, meta, courses) {
   const guide = file.match(/^coursework\/assignment-guides\/([A-Z]+-\d+)-/);
   const course = courses.byFolder.get(file.split('/')[0]) || (guide && courses.byCode.get(guide[1]));
   const h1 = text(body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
-  const short = meta.title.replace(` | ${SITE}`, '');
-  const entry = { t: unit && h1 ? h1 : short, c: course?.code || TOP_LEVEL[file] || '' };
+  const short = meta.title.replace(` | ${meta.siteName || SITE}`, '');
+  const entry = { t: unit && h1 ? h1 : short, c: meta.courseCode || course?.code || TOP_LEVEL[file] || '' };
   if (unit) entry.u = `Block ${unit[1]} Unit ${unit[2]}`;
   else if (block && /Cheat Sheets\//.test(file)) entry.u = `Block ${block[1]}`;
   const seen = new Set([entry.t.toLowerCase()]);
