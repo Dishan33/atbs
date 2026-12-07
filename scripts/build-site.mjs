@@ -11,7 +11,7 @@ import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scr
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 const assets = [
-  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html',
+  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html',
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg',
@@ -75,7 +75,7 @@ function ensureFontPreloads(html, prefix) {
   return missing.length ? html.replace(first[0], first[0] + missing.map(name => fontPreload(prefix, name)).join('')) : html;
 }
 
-// Root-relative so it works at any depth on every host (igknow.com, *.vercel.app).
+// Root-relative so it works at any depth on every host.
 const FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
 const ensureFavicon = html => (/<link\b[^>]*\brel=["'](?:shortcut )?icon["']/i.test(html) ? html : html.replace(/<\/head>/i, `${FAVICON}</head>`));
 

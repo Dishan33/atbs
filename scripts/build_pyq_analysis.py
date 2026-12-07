@@ -23,11 +23,11 @@ ROOT = Path(__file__).resolve().parents[1]
 LANE = ROOT / '_lane_papers'
 
 COURSES = {
-    'MPC-003': dict(folder='MPC 003 - Personality', file='MPC003_PYQ_Analysis.html', dash='MPC003_Dashboard.html',
+    'MPC-003': dict(folder='MPC 003 - Personality', file='MPC003_PYQ_Analysis.html', dash='MPC003_Dashboard.html', key='m003',
                     extra='Practise writing answers in the <a href="MPC003_PYQ_Answers.html">MPC-003 answer bank</a>.'),
-    'MPCE-031': dict(folder='MPCE 031 - Organisational Behaviour', file='MPCE031_PYQ_Analysis.html', dash='MPCE031_Dashboard.html'),
-    'MPCE-032': dict(folder='MPCE 032 - Human Resource Development', file='MPCE032_PYQ_Analysis.html', dash='MPCE032_Dashboard.html'),
-    'MPCE-033': dict(folder='MPCE 033 - Organisational Development', file='MPCE033_PYQ_Analysis.html', dash='MPCE033_Dashboard.html'),
+    'MPCE-031': dict(folder='MPCE 031 - Organisational Behaviour', file='MPCE031_PYQ_Analysis.html', dash='MPCE031_Dashboard.html', key='mpce031'),
+    'MPCE-032': dict(folder='MPCE 032 - Human Resource Development', file='MPCE032_PYQ_Analysis.html', dash='MPCE032_Dashboard.html', key='mpce032'),
+    'MPCE-033': dict(folder='MPCE 033 - Organisational Development', file='MPCE033_PYQ_Analysis.html', dash='MPCE033_Dashboard.html', key='mpce033'),
 }
 # Papers whose topic maps were hand-reviewed earlier (labels and units kept as they are).
 REVIEWED = {('MPCE-031', 'dec-2023'), ('MPCE-031', 'jun-2025'), ('MPCE-032', 'dec-2023'), ('MPCE-032', 'jun-2025'),
@@ -676,6 +676,19 @@ CSS = (ROOT / 'MPC 001 - Cognitive Psychology' / 'MPC001_PYQ_Analysis.html').rea
 JS = (ROOT / 'MPC 001 - Cognitive Psychology' / 'MPC001_PYQ_Analysis.html').read_text().split('<script>', 1)[1].split('</script>', 1)[0]
 
 
+# "Your revision" status block (study-progress.js), as on the MPC-004/005/006 PYQ pages: one revision
+# status and note per unit row, keyed by syllabus order so re-sorting the table never changes a key.
+# study-progress.js is deferred, so the init call is queued on window.mapcInit (see scripts/page-scripts.mjs).
+def progress_scripts(course_key):
+    return ('<script defer src="../supabase-client.js"></script>\n'
+            '<script defer src="../app-auth.js"></script>\n'
+            '<script defer src="../study-progress.js"></script>\n'
+            '<script>(window.mapcInit = window.mapcInit || []).push(function () {\n'
+            'var rows=[].slice.call(document.querySelectorAll("#unit-table tbody tr")).sort(function(a,b){return a.dataset.order-b.dataset.order;});\n'
+            f'window.initStudyProgress?.({{course:"{course_key}",keys:rows.map(function(r){{return "pyq-unit-"+r.dataset.order;}}),targets:function(){{return rows.map(function(r){{return r.cells[0];}});}}}});\n'
+            '});</script>\n')
+
+
 def all_sessions(first, last):
     out = []
     y, m = first
@@ -869,7 +882,7 @@ def page(code, cfg, title, papers, missing):
 <div class="table-wrap"><table><thead><tr><th scope="col">Session</th><th scope="col" class="num">Pages</th><th scope="col">Format</th><th scope="col" class="num">Questions</th><th scope="col" class="num">Mapped</th><th scope="col">Official PDF</th><th scope="col">SHA-256 (first 12)</th></tr></thead><tbody>{src_rows}</tbody></table></div>
 </main>
 <script>{JS}</script>
-</body>
+{progress_scripts(cfg['key'])}</body>
 </html>
 '''
     (ROOT / cfg['folder'] / cfg['file']).write_text(html)

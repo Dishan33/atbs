@@ -3,7 +3,8 @@
   "schemaVersion": 1,
   "site": {
     "name": "IGNOU Study Library",
-    "canonicalOrigin": "https://ignou-seven.vercel.app"
+    "canonicalOrigin": "https://igknow.com",
+    "googleSiteVerification": ""
   },
   "programmes": [
     {

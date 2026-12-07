@@ -28,7 +28,7 @@ for (const key of ['id', 'files', 'htmlPages', 'pdfFiles', 'bytes']) {
 console.log(`Verified release ${actual.id}: ${actual.htmlPages} pages and ${actual.pdfFiles} PDFs.`);
 vercel(['promote', url, '--yes']);
 await writeFile(path.join(root, 'release/deployment.json'), JSON.stringify({
-  release: actual.id, deployment: url, production: 'https://ignou-seven.vercel.app', project: link.projectId,
+  release: actual.id, deployment: url, production: 'https://igknow.com', project: link.projectId,
   verifiedAt: new Date().toISOString(), source: 'Local working tree; not a new Git commit',
 }, null, 2) + '\n');
-console.log('Promoted checked release to https://ignou-seven.vercel.app');
+console.log('Promoted checked release; canonical site: https://igknow.com');

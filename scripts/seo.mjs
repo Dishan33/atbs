@@ -1,9 +1,19 @@
 // SEO post-processing for every HTML page in the release (used by build-site.mjs).
 // Titles and descriptions are derived only from the registry, the file path and
 // the page's own <h1>; hand-made top-level pages use the explicit overrides below.
-export const ORIGIN = 'https://ignou-seven.vercel.app';
+import { readFileSync } from 'node:fs';
+
+// Canonical origin and site settings live in data/programmes.json ("site").
+const SITE_CONFIG = JSON.parse(readFileSync(new URL('../data/programmes.json', import.meta.url), 'utf8')).site || {};
+export const ORIGIN = String(SITE_CONFIG.canonicalOrigin || 'https://igknow.com').replace(/\/+$/, '');
+// Google Search Console HTML-tag verification token, emitted on the home page only and only when set:
+// GOOGLE_SITE_VERIFICATION in the build environment wins over site.googleSiteVerification.
+export const GOOGLE_SITE_VERIFICATION = String(process.env.GOOGLE_SITE_VERIFICATION || SITE_CONFIG.googleSiteVerification || '').trim();
 export const SITE = 'IGNOU MAPC Study Library';
 export const DISCLAIMER = 'Independent study aid. Not affiliated with IGNOU.';
+// Footer on every page (common-chrome.js keeps a matching fallback). Root-relative links work at any depth.
+export const LEGAL_LINKS = [['/privacy.html', 'Privacy'], ['/terms.html', 'Terms'], ['/refunds.html', 'Refunds']];
+export const SITE_FOOTER = `<footer class="site-footer" data-site-footer><p>IGNOU Study Library · ${DISCLAIMER}</p><nav class="site-legal" aria-label="Legal">${LEGAL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></footer>`;
 const PROVIDER = { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University (IGNOU)', sameAs: 'https://www.ignou.ac.in' };
 
 const OVERRIDES = {
@@ -15,6 +25,9 @@ const OVERRIDES = {
   'statistics-evidence.html': ['MPC-006 Statistics: past-paper question evidence', 'Which MPC-006 Statistics in Psychology topics appear in past question papers, grouped by topic with the questions behind each count.'],
   'statistics-worked.html': ['MPC-006 Statistics: worked calculations', 'Step-by-step worked calculations for MPC-006 Statistics in Psychology: descriptive statistics, standard scores, correlation and regression.'],
   'positive-psychology.html': ['MPCE-046 Applied Positive Psychology: link to the study desk', 'Older address for the MPCE-046 Applied Positive Psychology study desk in the IGNOU MAPC Study Library; it forwards to the course page.'],
+  'privacy.html': ['Privacy policy', 'What the IGNOU MAPC Study Library collects, why, how long it is kept, and how to access, correct or erase your data under India\'s DPDP Act.'],
+  'terms.html': ['Terms of use', 'Terms of use for the IGNOU MAPC Study Library, an independent study aid not affiliated with IGNOU. No solved assignments; check official sources.'],
+  'refunds.html': ['Refunds policy', 'Refunds policy for the IGNOU MAPC Study Library. The site is free and sells no paid products at present, so there is nothing to refund.'],
   'coursework/templates/assignment-plan.html': ['Assignment answer plan (printable template)', 'Printable assignment answer plan template for IGNOU MAPC learners: outline each question before writing the full answer.'],
   'coursework/templates/internship-log.html': ['Internship activity log (printable template)', 'Printable internship activity log template for IGNOU MAPC learners to record dates, activities and reflections.'],
   'coursework/templates/practical-record.html': ['Practical planning and reflection (printable template)', 'Printable template for planning and reflecting on MAPC practical work: aim, method, observations and reflection notes.'],
@@ -63,6 +76,7 @@ export function describe(file, html, courses) {
   if (OVERRIDES[file]) {
     [result.title, result.description] = OVERRIDES[file];
     if (file !== 'index.html') result.title += ` | ${SITE}`;
+    if (file === 'index.html' && GOOGLE_SITE_VERIFICATION) result.googleSiteVerification = GOOGLE_SITE_VERIFICATION;
     if (file === 'index.html') result.jsonld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE, url: `${ORIGIN}/`, description: result.description });
     return result;
   }
@@ -138,7 +152,7 @@ export function describe(file, html, courses) {
 
 const REMOVE = [
   /<title\b[^>]*>[\s\S]*?<\/title>\s*/gi,
-  /<meta\b(?=[^>]*\bname\s*=\s*["'](?:description|robots|twitter:[\w:]+)["'])[^>]*>\s*/gi,
+  /<meta\b(?=[^>]*\bname\s*=\s*["'](?:description|robots|google-site-verification|twitter:[\w:]+)["'])[^>]*>\s*/gi,
   /<meta\b(?=[^>]*\bproperty\s*=\s*["']og:[\w:]+["'])[^>]*>\s*/gi,
   /<link\b(?=[^>]*\brel\s*=\s*["']canonical["'])[^>]*>\s*/gi,
 ];
@@ -150,6 +164,7 @@ export function applySeo(html, meta) {
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
     meta.noindex ? '<meta name="robots" content="noindex">' : '',
+    meta.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(meta.googleSiteVerification)}">` : '',
     `<link rel="canonical" href="${meta.canonical}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${SITE}">`,
@@ -172,7 +187,7 @@ export function applySeo(html, meta) {
   // Images: decorative unless the page labels them; never leave alt missing.
   html = html.replace(/<img\b(?![^>]*\balt\s*=)[^>]*>/gi, tag => tag.replace(/^<img\b/i, '<img alt=""'));
   // Static disclaimer so crawlers see it; common-chrome.js adopts this footer instead of adding its own.
-  if (!/data-site-footer/.test(html)) html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<footer class="site-footer" data-site-footer><p>IGNOU Study Library · ${DISCLAIMER}</p></footer></body>`);
+  if (!/data-site-footer/.test(html)) html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${SITE_FOOTER}</body>`);
   return html;
 }
 

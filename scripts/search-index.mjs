@@ -4,7 +4,7 @@
 import { SITE, text } from './seo.mjs';
 
 // Top-level tool pages worth finding; everything else at the root is skipped.
-const TOP_LEVEL = { 'coursework.html': '', 'assignments.html': '', 'practical-work.html': '', 'statistics-evidence.html': 'MPC-006', 'statistics-worked.html': 'MPC-006' };
+const TOP_LEVEL = { 'coursework.html': '', 'assignments.html': '', 'practical-work.html': '', 'statistics-evidence.html': 'MPC-006', 'statistics-worked.html': 'MPC-006', 'privacy.html': '', 'terms.html': '', 'refunds.html': '' };
 // Section headings every unit page shares add nothing to search.
 const GENERIC = new Set(['summary', 'key terms', 'worked example', 'common mistake', 'revision sheet', 'practice questions', 'self-test', 'contents', 'on this page', 'sources', 'study tools', 'past paper questions mapped to this unit']);
 const MAX_HEADINGS = 12;
