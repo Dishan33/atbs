@@ -326,3 +326,16 @@ body .site-footer :is(.site-programmes,.site-legal) a:hover{color:var(--text)!im
 body .site-footer .site-footer-brand{align-items:center;color:var(--text)!important;display:inline-flex;min-height:var(--tap)}
 @media(min-width:720px){body .site-footer{padding-inline:max(32px,calc((100% - 1120px)/2 + 32px))}}
 @media(prefers-reduced-motion:reduce){body .logo .logo-dot{animation:none!important}}
+/* Tap targets: every control and stand-alone link is at least 44x44 CSS px (links inside a sentence excepted). */
+body .site-footer :is(.site-programmes,.site-legal) a{justify-content:center;min-width:var(--tap)}
+body :is(.programme-picker,.hero-links) a{align-items:center;display:inline-flex;min-height:var(--tap)}
+body .ct-toc a{align-items:center;display:inline-flex;min-height:var(--tap)}
+body .ct-tools a{align-items:center;display:flex;min-height:var(--tap)}
+body :is(.ct-units,.ct-links,.ct-block-meta,.ct-pager,.ct-go,.source-row) a{align-items:center;display:inline-flex;min-height:var(--tap)}
+body .ct-pager a{display:flex}
+body .ct-table a{align-items:center;display:inline-flex;justify-content:center;min-height:var(--tap);min-width:var(--tap)}
+body .ct-checklist label{align-items:center;cursor:pointer;display:flex;gap:var(--s3);min-height:var(--tap)}
+body .ct-checklist input{height:22px;width:22px}
+body:where(:not(.landing-page)) :is(button,select,.btn,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){min-height:var(--tap)}
+body:where(:not(.landing-page)) summary{min-height:var(--tap)}
+body .pq summary{padding-block:.6rem}
