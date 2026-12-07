@@ -2,7 +2,7 @@
   "$comment": "Source of truth for programmes and courses. See docs/ADDING_A_PROGRAMME.md. After editing run: node scripts/build-registry.mjs && python3 scripts/build_coursework.py && python3 scripts/build_dashboards.py. Never add credits, dates or titles that are not stated in an official source present in this repository; cite it in *Source fields.",
   "schemaVersion": 1,
   "site": {
-    "name": "IGNOU Study Library",
+    "name": "igknow",
     "canonicalOrigin": "https://igknow.com",
     "googleSiteVerification": ""
   },
@@ -18,7 +18,7 @@
       "homePage": "mapc/index.html",
       "navLabel": "All MAPC courses",
       "page": {
-        "title": "IGNOU MAPC Study Library",
+        "title": "IGNOU MAPC courses · igknow",
         "eyebrow": "IGNOU MAPC",
         "headingHtml": "Study your MAPC courses.",
         "introHtml": "Course materials, revision tools and progress in one place.",

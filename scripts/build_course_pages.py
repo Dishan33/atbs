@@ -152,8 +152,7 @@ def page(prefix, title, description, body, crumbs, extra_head='', main_class='ct
 <title>{q(title)}</title>
 <meta name="description" content="{q(description)}">
 <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{prefix}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{prefix}assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{prefix}assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/css/tokens.css"><link rel="stylesheet" href="{prefix}assets/css/components.css">
 <link rel="stylesheet" href="{prefix}assets/css/course-template.css?v={CSS_VERSION}">{extra_head}
 </head><body class="course-template">

@@ -1,7 +1,29 @@
-/* Two Inter files. Each face covers a weight range, so every font-weight in use resolves to a real file with no synthetic bold: 100–500 (incl. 500) render with the 400 file; 600–900 (incl. 650, 700, 800) render with the 600 file. Preloaded by the build. */
-@font-face{font-family:Inter;src:url('../fonts/inter-latin-400.woff2') format('woff2');font-style:normal;font-weight:100 500;font-display:swap}
-@font-face{font-family:Inter;src:url('../fonts/inter-latin-600.woff2') format('woff2');font-style:normal;font-weight:600 900;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--surface:#fafafa;--surface-2:#f5f5f5;--text:#111;--text-2:#454545;--text-3:#686868;--line:#e5e5e5;--line-strong:#c9c9c9;--accent:#1746a2;--accent-hover:#12377f;--accent-soft:#edf2fc;--focus:#1746a2;--success:#1d5c37;--danger:#9d2525;--font:'Inter',Arial,sans-serif;--text-xs:.78rem;--text-sm:.9rem;--text-md:1.0625rem;--text-lg:1.25rem;--text-xl:1.5rem;--text-2xl:1.875rem;--text-3xl:2rem;--leading:1.6;--measure:72ch;--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-7:1.75rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--section-gap:var(--space-10);--measure-wide:800px;--control-size:36px;--popover-bg:var(--bg);--chip-bg:transparent;--chip-border:var(--line);--track:var(--surface-2);--radius-sm:3px;--radius-md:6px;--radius-lg:8px;--shadow:none;--z-header:20;--z-toast:40;--motion-fast:120ms;--motion-normal:180ms}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111;--surface:#181818;--surface-2:#222;--text:#f5f5f5;--text-2:#d0d0d0;--text-3:#aaa;--line:#343434;--line-strong:#525252;--accent:#8fb2ff;--accent-hover:#b6cbff;--accent-soft:#1b2942;--focus:#a9c2ff;--success:#a7d8b4;--danger:#ffaaaa}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#111;--surface:#181818;--surface-2:#222;--text:#f5f5f5;--text-2:#d0d0d0;--text-3:#aaa;--line:#343434;--line-strong:#525252;--accent:#8fb2ff;--accent-hover:#b6cbff;--accent-soft:#1b2942;--focus:#a9c2ff;--success:#a7d8b4;--danger:#ffaaaa}
-/* Milestone 6: dark values for new element tokens (popover, chips, progress track) are derived from --bg/--line/--surface-2 above, so they follow every theme. */
+/* igknow brand tokens (brand v1, 7 Dec 2026) plus the site's layout tokens. One variable font file (Bricolage Grotesque, weights 400–700), preloaded by the build.
+   Colour roles: --primary = ink teal (links, buttons, focus); --accent = marigold, decoration only, never text on light backgrounds (use --accent-text). */
+@font-face{font-family:"Bricolage Grotesque";src:url("../fonts/bricolage-grotesque-var-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+/* Metric-matched fallback: first paint uses a local font with ~zero layout shift when the web font swaps in. */
+@font-face{font-family:"igknow fallback";src:local("Arial"),local("Roboto"),local("Helvetica Neue"),local("Helvetica");size-adjust:103%;ascent-override:90%;descent-override:26%;line-gap-override:0%}
+:root{color-scheme:light;
+--brand-teal:#0F5A52;--brand-marigold:#F2A93B;--brand-paper:#FAF6EE;--brand-ink:#10201E;
+--bg:#FAF6EE;--surface:#FFFFFF;--surface-2:#F3EDE1;--line:#E5DCCB;--line-strong:#CDBFA6;
+--text:#10201E;--text-2:#47524F;--text-3:#5C6764;
+--primary:#0F5A52;--primary-hover:#0B4640;--primary-soft:#E4F1EE;--on-primary:#FFFFFF;
+--accent:#F2A93B;--accent-soft:#FCEBCB;--accent-text:#8A5300;--on-accent:#10201E;
+--success:#23704A;--success-soft:#E2F2E8;--warning:#8A5300;--warning-soft:#FCEBCB;--danger:#B3261E;--danger-soft:#FBE5E3;--info:#0F5A52;
+--focus:#0F5A52;--brand-dot:#F2A93B;
+--font:"Bricolage Grotesque","igknow fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--fs-display:2.75rem;--lh-display:1.02;--ls-display:-.035em;--fs-h2:1.75rem;--lh-h2:1.1;--ls-h2:-.025em;--fs-h3:1.1875rem;--lh-h3:1.25;--fs-lede:1.125rem;--lh-lede:1.5;--fs-body:1rem;--lh-body:1.6;--fs-sm:.875rem;--lh-sm:1.5;--fs-xs:.8125rem;--lh-xs:1.4;--fs-stat:2.5rem;--lh-stat:1;
+--w-regular:400;--w-strong:650;--w-display:700;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+--r-xs:6px;--r-sm:10px;--r-md:14px;--r-lg:20px;--r-pill:999px;--bw:1px;--tilt:-3deg;--tilt-dot:-14deg;
+--e1:0 1px 0 rgb(16 32 30/.04),0 2px 6px -2px rgb(16 32 30/.08);--e2:0 1px 0 rgb(16 32 30/.05),0 18px 40px -18px rgb(16 32 30/.28);
+--t-fast:140ms;--t-base:220ms;--ease:cubic-bezier(.2,.7,.2,1);--tap:44px;
+/* Site layout tokens (app pages). */
+--text-xs:.78rem;--text-sm:.9rem;--text-md:1.0625rem;--text-lg:1.25rem;--text-xl:1.5rem;--text-2xl:1.875rem;--text-3xl:2rem;--leading:1.6;--measure:72ch;
+--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-7:1.75rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--section-gap:var(--space-10);--measure-wide:800px;
+--control-size:36px;--popover-bg:var(--bg);--chip-bg:transparent;--chip-border:var(--line);--track:var(--surface-2);
+--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--shadow:none;--z-header:20;--z-toast:40;--motion-fast:140ms;--motion-normal:220ms}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B1514;--surface:#111E1C;--surface-2:#172725;--line:#243634;--line-strong:#3A4F4C;--text:#F3EFE6;--text-2:#B8C2BE;--text-3:#98A4A0;--primary:#5BC7B3;--primary-hover:#86D9C9;--primary-soft:#133430;--on-primary:#0B1514;--accent:#F5B651;--accent-soft:#3A2C12;--accent-text:#F5B651;--on-accent:#10201E;--success:#7FD3A0;--success-soft:#14301F;--warning:#F5B651;--warning-soft:#3A2C12;--danger:#FF8A80;--danger-soft:#3A1715;--info:#5BC7B3;--focus:#86D9C9;--brand-dot:#F5B651;--e1:0 1px 0 rgb(0 0 0/.3),0 2px 6px -2px rgb(0 0 0/.5);--e2:0 1px 0 rgb(0 0 0/.4),0 18px 40px -18px rgb(0 0 0/.8)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1514;--surface:#111E1C;--surface-2:#172725;--line:#243634;--line-strong:#3A4F4C;--text:#F3EFE6;--text-2:#B8C2BE;--text-3:#98A4A0;--primary:#5BC7B3;--primary-hover:#86D9C9;--primary-soft:#133430;--on-primary:#0B1514;--accent:#F5B651;--accent-soft:#3A2C12;--accent-text:#F5B651;--on-accent:#10201E;--success:#7FD3A0;--success-soft:#14301F;--warning:#F5B651;--warning-soft:#3A2C12;--danger:#FF8A80;--danger-soft:#3A1715;--info:#5BC7B3;--focus:#86D9C9;--brand-dot:#F5B651;--e1:0 1px 0 rgb(0 0 0/.3),0 2px 6px -2px rgb(0 0 0/.5);--e2:0 1px 0 rgb(0 0 0/.4),0 18px 40px -18px rgb(0 0 0/.8)}
+@media(min-width:720px){:root{--fs-display:3.5rem;--fs-h2:2.25rem;--fs-lede:1.1875rem;--fs-stat:3rem}}
+@media(min-width:1080px){:root{--fs-display:4.5rem;--fs-h2:2.5rem;--fs-lede:1.25rem;--fs-stat:3.5rem}}

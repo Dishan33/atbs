@@ -17,7 +17,7 @@ for(const p of pages){
   if(!/og:title/.test(head)||!/twitter:card/.test(head)) res.noOg.push(p);
   if(!/<html\b[^>]*\blang=["']en/i.test(h)) res.noLang.push(p);
   for(const m of strip(h).matchAll(/<img\b[^>]*>/gi)) if(!/\balt\s*=/.test(m[0])) {res.imgNoAlt.push(p);break;}
-  if(!/Not affiliated with IGNOU/i.test(strip(h))) res.noDisclaimer.push(p);
+  if(!/Not affiliated with (?:or endorsed by )?IGNOU/i.test(strip(h))) res.noDisclaimer.push(p);
   for(const m of h.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){ try{const j=JSON.parse(m[1]); ldCount++; for(const x of [].concat(j['@graph']||j)) ldTypes[x['@type']]=(ldTypes[x['@type']]||0)+1;}catch(e){res.ldErr.push(p+': '+e.message);} }
 }
 const dupT=Object.entries(titles).filter(([k,v])=>v.length>1), dupD=Object.entries(descs).filter(([k,v])=>v.length>1);

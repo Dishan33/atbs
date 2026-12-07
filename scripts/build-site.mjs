@@ -16,13 +16,13 @@ const assets = [
   'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'mapc/index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html',
   'common-chrome.js',
   'course-registry.js',
-  'favicon.svg',
+  'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
   'supabase-client.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',
 ];
-const extensions = new Set(['.html', '.css', '.js', '.pdf', '.svg', '.png', '.woff2', '.txt']);
+const extensions = new Set(['.html', '.css', '.js', '.pdf', '.svg', '.png', '.jpg', '.webp', '.woff2', '.txt']);
 // iCloud conflict copies ("name 2.html", "Block4_Unit-3 2.pdf") are never release files.
 const ICLOUD_DUPE = / \d+(\.[a-z0-9]+)$/i;
 const sourceDupes = [];
@@ -47,6 +47,14 @@ if (stale.length) throw new Error(`Out of date with ${REGISTRY_PATH}: ${stale.jo
 // The landing page's numbers are counted from the repository (scripts/site-stats.mjs).
 if (!(await statsUpToDate())) throw new Error(`${STATS_PATH} is out of date. Run node scripts/site-stats.mjs && node scripts/build-landing.mjs`);
 if (renderLanding() !== await readFile(path.join(root, LANDING_PATH), 'utf8')) throw new Error(`${LANDING_PATH} (landing page) is out of date. Run node scripts/build-landing.mjs`);
+// The header wordmark is inlined in common-chrome.js and in the landing page; keep both in step with the brand file.
+{
+  const paths = (await readFile(path.join(root, 'assets/igknow-wordmark-inline.svg'), 'utf8')).match(/\sd="[^"]+"/g);
+  for (const file of ['common-chrome.js', LANDING_PATH]) {
+    const text = await readFile(path.join(root, file), 'utf8');
+    if (!paths.every(d => text.includes(d))) throw new Error(`${file}: the inline igknow wordmark differs from assets/igknow-wordmark-inline.svg`);
+  }
+}
 const registeredFolders = courseFolders(registry);
 const topLevel = new Set((await readdir(root, { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name));
 for (const folder of registeredFolders) {
@@ -70,19 +78,24 @@ await collect('assets');
 // study-progress init calls are queued to run after study-progress.js.
 const addSharedScripts = (html, prefix) => normaliseScripts(html, prefix);
 
-// Both Inter files used by assets/css/tokens.css, preloaded with the same URL the CSS resolves to.
-const FONT_FILES = ['inter-latin-400.woff2', 'inter-latin-600.woff2'];
+// The one brand font file (assets/css/tokens.css), preloaded with the same URL the CSS resolves to.
+// Older pages and generators may still carry preloads of the retired Inter files; those are removed.
+const FONT_FILES = ['bricolage-grotesque-var-latin.woff2'];
 const fontPreload = (prefix, name) => `<link rel="preload" href="${prefix}assets/fonts/${name}" as="font" type="font/woff2" crossorigin>`;
+const OLD_FONT_PRELOAD = /<link\b[^>]*\brel=["']preload["'][^>]*inter-latin-\d+\.woff2[^>]*>\s*/gi;
 function ensureFontPreloads(html, prefix) {
-  const first = html.match(/<link\b[^>]*\brel=["']preload["'][^>]*inter-latin-400\.woff2[^>]*>/i);
-  if (!first) return html;
-  const missing = FONT_FILES.filter(name => !new RegExp(`rel=["']preload["'][^>]*${name.replace('.', '\\.')}`).test(html));
-  return missing.length ? html.replace(first[0], first[0] + missing.map(name => fontPreload(prefix, name)).join('')) : html;
+  const hadPreload = /inter-latin-\d+\.woff2/i.test(html) || FONT_FILES.some(name => html.includes(name));
+  html = html.replace(OLD_FONT_PRELOAD, '');
+  if (!hadPreload) return html;
+  const missing = FONT_FILES.filter(name => !new RegExp(`rel=["']preload["'][^>]*${name.replaceAll('.', '\\.')}`).test(html));
+  return missing.length ? html.replace(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>|<\/head>/i, m => missing.map(name => fontPreload(prefix, name)).join('') + m) : html;
 }
 
-// Root-relative so it works at any depth on every host.
-const FAVICON = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
-const ensureFavicon = html => (/<link\b[^>]*\brel=["'](?:shortcut )?icon["']/i.test(html) ? html : html.replace(/<\/head>/i, `${FAVICON}</head>`));
+// Favicons, manifest and theme colour on every page (brand/icons). Root-relative so they work at
+// any depth on every host. Any existing icon/manifest/theme-color tags are replaced by this set.
+const ICON_TAGS = '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1514" media="(prefers-color-scheme: dark)">';
+const OLD_ICON_TAGS = /<link\b[^>]*\brel=["'](?:shortcut icon|icon|apple-touch-icon|manifest)["'][^>]*>\s*|<meta\b[^>]*\bname=["']theme-color["'][^>]*>\s*/gi;
+const ensureFavicon = html => html.replace(OLD_ICON_TAGS, '').replace(/<\/head>/i, `${ICON_TAGS}</head>`);
 
 const ensureAnalytics = html => (html.includes('/_vercel/insights/script.js') ? html : html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${VERCEL_ANALYTICS}</body>`));
 

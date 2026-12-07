@@ -25,7 +25,7 @@
       ]
     },
     {
-      "source": "/assets/(.*)\\.(svg|png)",
+      "source": "/assets/(.*)\\.(svg|png|webp|jpg)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -48,11 +48,6 @@
     { "source": "/bapch/:path*", "destination": "/ba-psychology/:path*", "permanent": false },
     { "source": "/meg", "destination": "/ma-english/", "permanent": false },
     { "source": "/meg/:path*", "destination": "/ma-english/:path*", "permanent": false },
-    {
-      "source": "/favicon.ico",
-      "destination": "/favicon.svg",
-      "statusCode": 301
-    },
     {
       "source": "/:path(.*031.*)/Block-4.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-031/block-4.pdf",
