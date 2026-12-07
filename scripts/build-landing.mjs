@@ -48,7 +48,7 @@ export function landingFaq(stats = loadStats()) {
     ['Is this an official IGNOU website?',
       'No. It is an independent study aid, not affiliated with or endorsed by IGNOU. Always check official IGNOU sources for the syllabus, exam dates, fees and assignment rules, and submit your assignments the way IGNOU tells you to.'],
     ['Do you provide solved assignments?',
-      'No. The site does not provide solved or ready-to-submit assignments. For MAPC courses, the <a href="assignments.html">assignments page</a> links to the official IGNOU assignment booklets and helps you plan your own answers from the prescribed reading. IGNOU treats copied assignments as misconduct.'],
+      'No. The site does not provide solved or ready-to-submit assignments. For MAPC courses, the <a href="assignments.html">assignments page</a> links to the official IGNOU assignment booklets and helps you plan your own answers from the prescribed reading.'],
     ['Does this replace the IGNOU study material?',
       'No. It is built around the official IGNOU study material. Every MAPC course lists its prescribed blocks and units, and every MAPC unit page links to the unit in the block PDF. BAPCH and MEG course pages link to the study material on eGyanKosh. Read the blocks first, then use the site to plan and revise.'],
     ['Do I need an account?',
