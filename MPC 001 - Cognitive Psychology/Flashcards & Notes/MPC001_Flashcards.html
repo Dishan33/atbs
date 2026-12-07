@@ -6,22 +6,22 @@
 <title>MPC 001 — Revision Flashcards</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --card-bg: #1e293b;
-    --card-front: #1e293b;
-    --card-back: #0f172b;
-    --accent: #3b82f6;
-    --accent-light: #60a5fa;
-    --text: #e2e8f0;
-    --text-muted: #94a3b8;
-    --text-bright: #f8fafc;
-    --border: #334155;
+
+    --card-bg: var(--surface-2);
+    --card-front: var(--surface-2);
+    --card-back:var(--surface-2);
+    --accent:var(--primary);
+    --accent-light: var(--primary);
+
+    --text-muted: var(--text-2);
+    --text-bright:var(--text);
+    --border:var(--line);
     --success: #22c55e;
-    --tag-bg: #1e3a5f;
-    --tag-text: #93c5fd;
+    --tag-bg: var(--surface-2);
+    --tag-text: var(--primary);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height:100vh; }
+  body { font-family:var(--font); background: var(--bg); color: var(--text); min-height:100vh; }
 
   /* Top bar */
   .topbar { background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -34,7 +34,7 @@
   .theme-select:focus { outline: none; border-color: var(--primary); }
 
   /* Buttons */
-  .btn { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.875rem; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+  .btn { background: var(--primary); color: var(--surface); border: none; padding: 8px 16px; border-radius: 8px; font-size: 0.875rem; cursor: pointer; font-weight: 600; transition: background 0.2s; }
   .btn:hover { background: var(--accent-light); }
   .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
   .btn-outline:hover { border-color: var(--primary); color: var(--accent-light); }
@@ -82,7 +82,7 @@
 
   /* Keyboard hints */
   .kbd-hints { text-align: center; color: var(--text-muted); font-size: 0.75rem; margin-top: 16px; }
-  kbd { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.7rem; font-family: inherit; margin: 0 2px; }
+  kbd { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-size: 0.7rem; font-family:var(--font); margin: 0 2px; }
 
   /* Responsive */
   @media (max-width: 600px) {

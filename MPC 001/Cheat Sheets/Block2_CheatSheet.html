@@ -7,22 +7,22 @@
 <style>
   @page { size: A4; margin: 8mm; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 6.5pt; line-height: 1.35; color: #1a1a1a; }
+  body { font-family:var(--font); font-size: 6.5pt; line-height: 1.35; color: #1a1a1a; }
   @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   .page { width: 100%; }
   h1 { font-size: 10pt; text-align: center; margin-bottom: 4px; color: #5b21b6; border-bottom: 2px solid #5b21b6; padding-bottom: 2px; }
-  h2 { font-size: 7.5pt; color: #fff; background: #5b21b6; padding: 2px 5px; margin: 4px 0 2px; border-radius: 2px; }
-  h3 { font-size: 7pt; color: #5b21b6; margin: 2px 0 1px; border-bottom: 1px solid #ccc; padding-bottom: 1px; }
+  h2 { font-size: 7.5pt; color: var(--surface); background: #5b21b6; padding: 2px 5px; margin: 4px 0 2px; border-radius: 2px; }
+  h3 { font-size: 7pt; color: #5b21b6; margin: 2px 0 1px; border-bottom: 1px solid var(--line); padding-bottom: 1px; }
   .cols { display: flex; gap: 8px; }
   .col { flex: 1; }
   table { width: 100%; border-collapse: collapse; margin: 2px 0; font-size: 6pt; }
-  th { background: #ede9fe; font-weight: 700; text-align: left; padding: 1px 3px; border: 1px solid #ccc; font-size: 6pt; }
-  td { padding: 1px 3px; border: 1px solid #ccc; vertical-align: top; }
+  th { background: #ede9fe; font-weight: 700; text-align: left; padding: 1px 3px; border: 1px solid var(--line); font-size: 6pt; }
+  td { padding: 1px 3px; border: 1px solid var(--line); vertical-align: top; }
   b { color: #5b21b6; }
   .tag { display: inline-block; background: #ede9fe; color: #5b21b6; padding: 0 3px; border-radius: 2px; font-size: 5.5pt; font-weight: 600; margin: 0 1px; }
   ul { margin: 1px 0 1px 10px; }
   li { margin-bottom: 1px; }
-  .footer { text-align: center; font-size: 5.5pt; color: #999; margin-top: 4px; border-top: 1px solid #ddd; padding-top: 2px; }
+  .footer { text-align: center; font-size: 5.5pt; color: #999; margin-top: 4px; border-top: 1px solid var(--line); padding-top: 2px; }
 </style>
 </head>
 <body>
