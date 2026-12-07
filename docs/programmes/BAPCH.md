@@ -14,6 +14,7 @@ Researched 7 Dec 2026 (IST).
 | Total programme credits | 148 (14 core + 4 DSE + 2 AECC + 2 SEC + 4 GE, per the guide) | Programme Guide (2020 edition), §3.4 |
 | Duration | Minimum 3 years, maximum 6 years (guide: 36–72 months on the programme page) | Programme Guide §3.1; ignou.ac.in programme page |
 | Medium | English and Hindi | ignou.ac.in programme page; Programme Guide §3.2 |
+| Study effort | 1 credit = 30 hours of study; 6-credit course = 180 hours | Programme Guide (2020 edition), §3.3 and the paragraph on study hours |
 | Evaluation | Assignments (continuous evaluation) carry 30% weightage, Term End Examination 70%; at least 35% (grade D) needed in both | Programme Guide (2020 edition), §7 |
 | Term End Examinations | Held twice a year, June and December | Programme Guide (2020 edition) |
 | Programme coordinator (as published) | Dr. Monika Mishra, SOSS, monikamisra@ignou.ac.in | ignou.ac.in programme page |
@@ -465,5 +466,6 @@ _No blocks/units published on eGyanKosh (eGyanKosh lists this only as "Handbook 
 - The ignou.ac.in programme page also lists BPCE-145 Counselling Psychology, BPCS-183 Emotional Intelligence and BPCS-188 Applications of Social Psychology, and eGyanKosh has BPCG-171/172, BPCS-183 and others (generic/skill courses). They are not in the guide's 14 core + 4 DSE structure, so they are **not** included. Revisit if IGNOU confirms them as BAPCH courses.
 - BPCE-144 Dissertation has no blocks or units, only a handbook item on eGyanKosh; the page shows an honest "coming soon" with the source link.
 - Block 5 of BPCC-103, Block 5 of BPCC-110 and Block 6 of BPCC-114 are practical guidelines with no units listed.
+- BPCE-141 Block 1 has two units with the same title on eGyanKosh (Unit 4 and Unit 5: "Character Strengths and Virtues: Interpersonal Strengths and Well-Being"). Kept as published; check the SLM before relying on the Unit 5 title.
 - Unit lists reflect eGyanKosh as crawled on 7 Dec 2026; titles are reproduced as published (some use lowercase or have typos, e.g. "Pstchologist").
 - No PYQs, solved assignments or SLM PDFs are included. No exam-hour, marks-split or date information beyond the 30/70 weightage, since it is not in a current official source we could read.

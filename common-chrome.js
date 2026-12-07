@@ -81,7 +81,7 @@
   if (skipTarget && !skipTarget.hasAttribute('tabindex')) skipTarget.tabIndex = -1;
   // The build writes a static footer (data-site-footer) into every page so the
   // disclaimer is in the HTML; reuse it rather than rendering a second one.
-  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p><nav class="site-programmes" aria-label="Programmes"><a href="/index.html">MA Psychology (MAPC)</a><a href="/bapch/">BA Psychology Honours (BAPCH)</a><a href="/meg/">MA English (MEG)</a></nav><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
+  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p><nav class="site-programmes" aria-label="Programmes"><a href="/index.html">MA Psychology (MAPC)</a><a href="/ba-psychology/">BA Psychology Honours (BAPCH)</a><a href="/ma-english/">MA English (MEG)</a></nav><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
   const siteFooter = () => {
     let footer = document.querySelector('footer[data-site-footer]');
     if (!footer) { footer = document.createElement('footer'); footer.className = 'site-footer'; footer.dataset.siteFooter = ''; footer.innerHTML = footerHtml; }

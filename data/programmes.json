@@ -348,15 +348,15 @@
       "title": "Bachelor of Arts (Honours) Psychology",
       "school": "School of Social Sciences",
       "officialUrl": "https://www.ignou.ac.in/schools/programme/BAPCH",
-      "folder": "bapch",
-      "homePage": "bapch/index.html",
+      "folder": "ba-psychology",
+      "homePage": "ba-psychology/index.html",
       "navLabel": "All BAPCH courses",
       "structure": "data/programmes/bapch-structure.json",
       "sources": {
         "programmePage": { "label": "IGNOU BAPCH programme page (ignou.ac.in)", "short": "Programme page", "url": "https://www.ignou.ac.in/schools/programme/BAPCH" },
         "programmeGuidePdf": {
           "label": "BAPCH Programme Guide, 2020 edition (PDF on eGyanKosh)",
-          "short": "Programme Guide (2020)",
+          "short": "Programme Guide (2020 edition)",
           "url": "https://egyankosh.ac.in/bitstream/123456789/61343/2/Programme%20Guide%20Psychology%20Honours-%20Sandeep%20Maini%20COE.pdf"
         },
         "coreCourses": { "label": "BAPCH core courses on eGyanKosh", "url": "https://egyankosh.ac.in/handle/123456789/57592" },
@@ -366,6 +366,7 @@
       "creditsSource": "programmeGuidePdf",
       "hoursPerCredit": 30,
       "hoursSources": ["programmeGuidePdf"],
+      "hoursSourceNote": "§3.3 and the paragraph on study hours",
       "evaluationNote": {
         "text": "Evaluation: assignments (continuous evaluation) carry 30% of the marks and the term-end examination 70%. Term-end examinations are held in June and December.",
         "sources": ["programmeGuidePdf"]
@@ -397,7 +398,7 @@
           "value": "Assignments 30%, term-end examination 70%. Term-end examinations are held in June and December.",
           "sources": ["programmeGuidePdf"]
         },
-        { "label": "Study time", "value": "One credit is 30 hours of study, so each 6-credit course is about 180 hours.", "sources": ["programmeGuidePdf"] }
+        { "label": "Study time", "value": "One credit is 30 hours of study, so each 6-credit course is about 180 hours.", "sources": ["programmeGuidePdf"], "sourceNote": "§3.3 and the paragraph on study hours" }
       ],
       "structureNote": "The full programme is 148 credits. Besides the courses listed here it includes ability enhancement, skill enhancement and generic elective courses from other disciplines, which this site does not cover. The only programme guide on eGyanKosh is the 2020 edition: confirm current rules with IGNOU.",
       "status": {
@@ -427,8 +428,8 @@
       "title": "Master of Arts (English)",
       "school": "School of Humanities",
       "officialUrl": "https://www.ignou.ac.in/schools/programme/maeg",
-      "folder": "meg",
-      "homePage": "meg/index.html",
+      "folder": "ma-english",
+      "homePage": "ma-english/index.html",
       "navLabel": "All MEG courses",
       "structure": "data/programmes/meg-structure.json",
       "sources": {
@@ -462,7 +463,7 @@
         },
         {
           "label": "Duration",
-          "value": "Minimum 2 years, maximum 5 years, as stated in the Programme Guide. The programme page gives 24 to 48 months, so confirm the maximum with IGNOU.",
+          "value": "Minimum 2 years.",
           "sources": ["programmeGuidePdf", "programmePage"]
         },
         { "label": "Medium", "value": "English.", "sources": ["programmePage"] },

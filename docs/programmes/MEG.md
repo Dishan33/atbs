@@ -11,7 +11,7 @@ Researched 7 Dec 2026 (IST).
 | Programme | MAEG — Master of Arts (English), ODL, School of Humanities; 80 credits | [Programme Guide](https://www.ignou.ac.in/viewFile/SOH/programmeguide/MAEGPROGRAMME-GUIDE.pdf); [ignou.ac.in programme page](https://www.ignou.ac.in/schools/programme/maeg) |
 | Structure | Year 1: MEG-05 (compulsory) plus any four of the Year 1 list; Year 2: any five of the Year 2 list. 10 courses × 8 credits = 80 | Programme Guide, course table |
 | Eligibility | Bachelor's degree in any subject | Programme Guide §4.2 |
-| Duration | Minimum 2 years, maximum 5 years (guide); programme page says 24–48 months | Programme Guide §4.3; ignou.ac.in programme page — **sources disagree on the maximum; not shown on site** |
+| Duration | Minimum 2 years, maximum 5 years (guide); programme page says 24–48 months | Programme Guide §4.3; ignou.ac.in programme page — **sources agree on the minimum (2 years / 24 months), which is the only duration shown on site; they disagree on the maximum, which is not shown** |
 | Credits | One credit = 30 study hours; 8 credits = 240 hours | Programme Guide §4.6 |
 | Sessions | July and January; term-end exams June and December | Programme Guide, p.3 |
 | Medium | English | ignou.ac.in programme page |
@@ -22,30 +22,30 @@ The guide does **not** state the assignment/term-end weightage or pass marks for
 
 ## Courses (20)
 
-| Code | Title | Year | Credits | Blocks | eGyanKosh SLM |
-|---|---|---|---|---|---|
-| MEG-01 | British Poetry | 1 | 8 | 10 | [link](https://egyankosh.ac.in/handle/123456789/21560) |
-| MEG-02 | British Drama | 1 | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21561) |
-| MEG-03 | British Novel | 1 | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21562) |
-| MEG-04 | Aspects of Language | 2 | 8 | 10 | [link](https://egyankosh.ac.in/handle/123456789/21563) |
-| MEG-05 | Literary Criticism and Theory (Compulsory) | 1 (compulsory) | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21564) |
-| MEG-06 | American Literature | 1 | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21657) |
-| MEG-07 | Indian English Literature | 1 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21658) |
-| MEG-08 | New Literatures in English | 1 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21661) |
-| MEG-09 | Australian Literature | 1 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21662) |
-| MEG-10 | English Studies in India, Elective | 2 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21665) |
-| MEG-11 | American Novel | 2 | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21667) |
-| MEG-12 | A Survey Course in 20th Century Canadian Literature | 1 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21669) |
-| MEG-13 | Writings from Margins | 2 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/52244) |
-| MEG-14 | Contemporary Indian Literature in English Translation | 2 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/39654) |
-| MEG-15 | Comparative Literature: Theory and Practice | 2 | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/48622) |
-| MEG-16 | Indian Folk Literature | 2 | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/48227) |
-| MEG-17 | American Drama | 2 | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/81868) |
-| MEG-18 | American Poetry | 2 | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/81911) |
-| MEG-19 | Australian Novel | 2 | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/86984) |
-| MEG-20 | Creative Writing in English | 2 | 8 | 8 | not on eGyanKosh yet |
+| Code | Title | Year | Compulsory | Credits | Blocks | eGyanKosh SLM |
+|---|---|---|---|---|---|---|
+| MEG-01 | British Poetry | 1 |  | 8 | 10 | [link](https://egyankosh.ac.in/handle/123456789/21560) |
+| MEG-02 | British Drama | 1 |  | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21561) |
+| MEG-03 | British Novel | 1 |  | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21562) |
+| MEG-04 | Aspects of Language | 2 |  | 8 | 10 | [link](https://egyankosh.ac.in/handle/123456789/21563) |
+| MEG-05 | Literary Criticism and Theory | 1 | Yes | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21564) |
+| MEG-06 | American Literature | 1 |  | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21657) |
+| MEG-07 | Indian English Literature | 1 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21658) |
+| MEG-08 | New Literatures in English | 1 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21661) |
+| MEG-09 | Australian Literature | 1 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21662) |
+| MEG-10 | English Studies in India | 2 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21665) |
+| MEG-11 | American Novel | 2 |  | 8 | 9 | [link](https://egyankosh.ac.in/handle/123456789/21667) |
+| MEG-12 | A Survey Course in 20th Century Canadian Literature | 1 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/21669) |
+| MEG-13 | Writings from Margins | 2 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/52244) |
+| MEG-14 | Contemporary Indian Literature in English Translation | 2 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/39654) |
+| MEG-15 | Comparative Literature: Theory and Practice | 2 |  | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/48622) |
+| MEG-16 | Indian Folk Literature | 2 |  | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/48227) |
+| MEG-17 | American Drama | 2 |  | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/81868) |
+| MEG-18 | American Poetry | 2 |  | 8 | 7 | [link](https://egyankosh.ac.in/handle/123456789/81911) |
+| MEG-19 | Australian Novel | 2 |  | 8 | 8 | [link](https://egyankosh.ac.in/handle/123456789/86984) |
+| MEG-20 | Creative Writing in English | 2 |  | 8 | 8 | not on eGyanKosh yet |
 
-Year 1 (9 courses offered): MEG-01, 02, 03, 05, 06, 07, 08, 09, 12. Year 2 (11 courses offered): MEG-04, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20.
+Titles are bare (no "(Compulsory)" or ", Elective" suffix); MEG-05 is the only compulsory course (Compulsory column above). Year 1 (9 courses offered): MEG-01, 02, 03, 05, 06, 07, 08, 09, 12. Year 2 (11 courses offered): MEG-04, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20.
 
 ## Block structure (from the Programme Guide §4.7)
 
@@ -107,7 +107,9 @@ Source: [Programme Guide](https://www.ignou.ac.in/viewFile/SOH/programmeguide/MA
 - Block 8 — The spread of English
 - Block 9 — Stylistics
 
-### MEG-05 Literary Criticism and Theory (Compulsory)
+### MEG-05 Literary Criticism and Theory
+
+Compulsory in Year 1 (the only compulsory course; `"compulsory": true` in the structure JSON).
 
 Source: [Programme Guide](https://www.ignou.ac.in/viewFile/SOH/programmeguide/MAEGPROGRAMME-GUIDE.pdf); [eGyanKosh](https://egyankosh.ac.in/handle/123456789/21564)
 
@@ -173,7 +175,7 @@ Source: [Programme Guide](https://www.ignou.ac.in/viewFile/SOH/programmeguide/MA
 - Block 7 — David Malouf: Remembering Babylon
 - Block 8 — David Williamson: The Removalists
 
-### MEG-10 English Studies in India, Elective
+### MEG-10 English Studies in India
 
 Source: [Programme Guide](https://www.ignou.ac.in/viewFile/SOH/programmeguide/MAEGPROGRAMME-GUIDE.pdf); [eGyanKosh](https://egyankosh.ac.in/handle/123456789/21665)
 

@@ -96,7 +96,9 @@ export function programmePicker(registry, current, fromFile) {
   if (registry.programmes.length < 2) return '';
   const links = registry.programmes.map(p => {
     const here = p.code === current.code;
-    return `<a href="${escapeHtml(relativeHref(fromFile, pageUrl(p.homePage)))}"${here ? ' aria-current="page"' : ''}>${escapeHtml(p.shortName ?? p.code)}</a>`;
+    // MAPC (index.html) is linked as the site root.
+    const href = p.homePage === 'index.html' ? '/' : relativeHref(fromFile, pageUrl(p.homePage));
+    return `<a href="${escapeHtml(href)}"${here ? ' aria-current="page"' : ''}>${escapeHtml(p.shortName ?? p.code)}</a>`;
   });
   return `    <nav class="programme-picker" aria-label="Programmes">${links.join('')}</nav>`;
 }
@@ -104,7 +106,7 @@ export function programmePicker(registry, current, fromFile) {
 // Extra hub sections (facts before the course groups, status and sources after).
 export function hubFacts(programme) {
   if (!programme.facts?.length) return [];
-  const rows = programme.facts.map(f => `<div><dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)} <span class="fact-source">Source: ${sourceLinks(programme, f.sources)}</span></dd></div>`);
+  const rows = programme.facts.map(f => `<div><dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)} <span class="fact-source">Source: ${sourceLinks(programme, f.sources)}${f.sourceNote ? `, ${escapeHtml(f.sourceNote)}` : ''}</span></dd></div>`);
   return [
     '    <section class="programme-facts" aria-labelledby="programme-facts-h">',
     '    <h2 class="label" id="programme-facts-h">Programme at a glance</h2>',
@@ -249,7 +251,7 @@ export function renderCoursePage(programme, course) {
   body += section('blocks', 'Blocks and units', course.blockList.length ? renderBlocks(programme, course)
     : `<p class="ct-empty">No blocks or units are published for ${escapeHtml(course.code)} on eGyanKosh${course.note ? ` (${escapeHtml(course.note.replace(/\.+$/, ''))})` : ''}.</p>`);
   // Planner
-  let planner = `<p>IGNOU counts one credit as ${programme.hoursPerCredit} hours of study, so this ${course.credits}-credit course means about <strong>${hours} hours</strong> of study in total. <span class="ct-note">Source: ${sourceLinks(programme, programme.hoursSources)}</span></p>`;
+  let planner = `<p>IGNOU counts one credit as ${programme.hoursPerCredit} hours of study, so this ${course.credits}-credit course means about <strong>${hours} hours</strong> of study in total. <span class="ct-note">Source: ${sourceLinks(programme, programme.hoursSources)}${programme.hoursSourceNote ? `, ${escapeHtml(programme.hoursSourceNote)}` : ''}</span></p>`;
   if (programme.evaluationNote) planner += `<p>${escapeHtml(programme.evaluationNote.text)} <span class="ct-note">Source: ${sourceLinks(programme, programme.evaluationNote.sources)}</span></p>`;
   planner += renderChecklist(programme, course);
   body += section('planner', 'Study planner', planner);

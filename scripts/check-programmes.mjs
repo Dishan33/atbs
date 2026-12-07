@@ -15,8 +15,8 @@ import { tidyTitle } from './programme-pages.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = process.argv[2] ? path.resolve(process.argv[2]) : null;
 const PROGRAMMES = [
-  { code: 'BAPCH', folder: 'bapch', structure: 'data/programmes/bapch-structure.json', notes: 'docs/programmes/BAPCH.md', courses: 18, units: true },
-  { code: 'MAEG', folder: 'meg', structure: 'data/programmes/meg-structure.json', notes: 'docs/programmes/MEG.md', courses: 20, units: false },
+  { code: 'BAPCH', folder: 'ba-psychology', structure: 'data/programmes/bapch-structure.json', notes: 'docs/programmes/BAPCH.md', courses: 18, units: true },
+  { code: 'MAEG', folder: 'ma-english', structure: 'data/programmes/meg-structure.json', notes: 'docs/programmes/MEG.md', courses: 20, units: false },
 ];
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);

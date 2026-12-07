@@ -15,7 +15,7 @@ export const DISCLAIMER = 'Independent study aid. Not affiliated with IGNOU.';
 // Footer on every page (common-chrome.js keeps a matching fallback). Root-relative links work at any depth.
 export const LEGAL_LINKS = [['/privacy.html', 'Privacy'], ['/terms.html', 'Terms'], ['/refunds.html', 'Refunds']];
 // Programme links in the footer (common-chrome.js keeps the same list in its fallback footer).
-export const PROGRAMME_LINKS = [['/index.html', 'MA Psychology (MAPC)'], ['/bapch/', 'BA Psychology Honours (BAPCH)'], ['/meg/', 'MA English (MEG)']];
+export const PROGRAMME_LINKS = [['/index.html', 'MA Psychology (MAPC)'], ['/ba-psychology/', 'BA Psychology Honours (BAPCH)'], ['/ma-english/', 'MA English (MEG)']];
 export const SITE_FOOTER = `<footer class="site-footer" data-site-footer><p>IGNOU Study Library · ${DISCLAIMER}</p><nav class="site-programmes" aria-label="Programmes">${PROGRAMME_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav><nav class="site-legal" aria-label="Legal">${LEGAL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></footer>`;
 const PROVIDER = { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University (IGNOU)', sameAs: 'https://www.ignou.ac.in' };
 
@@ -47,7 +47,7 @@ const LEGACY_COPIES = {
   'Second Exam/Flashcards & Notes/Lifespan_Themes_and_Timeline.html': 'MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Themes_and_Timeline.html',
 };
 
-// Folder index pages (bapch/index.html) are canonical at the folder URL (/bapch/).
+// Folder index pages (ba-psychology/index.html) are canonical at the folder URL (/ba-psychology/).
 export const urlFor = file => `${ORIGIN}/${file === 'index.html' ? '' : pageUrl(file).split('/').map(encodeURIComponent).join('/')}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', middot: '·', rsquo: '’', lsquo: '‘', hellip: '…' };

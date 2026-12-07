@@ -79,206 +79,206 @@ window.IGNOU_PROGRAMMES = [
   {
     "code": "BAPCH",
     "name": "BA Psychology Honours (BAPCH)",
-    "home": "bapch/",
-    "folder": "bapch",
+    "home": "ba-psychology/",
+    "folder": "ba-psychology",
     "courses": [
       {
         "code": "BPCC-101",
         "name": "Introduction to Psychology",
-        "path": "bapch/bpcc-101.html"
+        "path": "ba-psychology/bpcc-101.html"
       },
       {
         "code": "BPCC-102",
         "name": "Biopsychology",
-        "path": "bapch/bpcc-102.html"
+        "path": "ba-psychology/bpcc-102.html"
       },
       {
         "code": "BPCC-103",
         "name": "Psychology of Individual Differences",
-        "path": "bapch/bpcc-103.html"
+        "path": "ba-psychology/bpcc-103.html"
       },
       {
         "code": "BPCC-104",
         "name": "Statistical Methods for Psychological Research-I",
-        "path": "bapch/bpcc-104.html"
+        "path": "ba-psychology/bpcc-104.html"
       },
       {
         "code": "BPCC-105",
         "name": "Psychological Research",
-        "path": "bapch/bpcc-105.html"
+        "path": "ba-psychology/bpcc-105.html"
       },
       {
         "code": "BPCC-106",
         "name": "Development of Psychological Thought",
-        "path": "bapch/bpcc-106.html"
+        "path": "ba-psychology/bpcc-106.html"
       },
       {
         "code": "BPCC-107",
         "name": "Social Psychology",
-        "path": "bapch/bpcc-107.html"
+        "path": "ba-psychology/bpcc-107.html"
       },
       {
         "code": "BPCC-108",
         "name": "Statistical Methods for Psychological Research-II",
-        "path": "bapch/bpcc-108.html"
+        "path": "ba-psychology/bpcc-108.html"
       },
       {
         "code": "BPCC-109",
         "name": "Developmental Psychology",
-        "path": "bapch/bpcc-109.html"
+        "path": "ba-psychology/bpcc-109.html"
       },
       {
         "code": "BPCC-110",
         "name": "Applied Social Psychology",
-        "path": "bapch/bpcc-110.html"
+        "path": "ba-psychology/bpcc-110.html"
       },
       {
         "code": "BPCC-111",
         "name": "Understanding Psychological Disorders",
-        "path": "bapch/bpcc-111.html"
+        "path": "ba-psychology/bpcc-111.html"
       },
       {
         "code": "BPCC-112",
         "name": "Organizational Behaviour",
-        "path": "bapch/bpcc-112.html"
+        "path": "ba-psychology/bpcc-112.html"
       },
       {
         "code": "BPCC-113",
         "name": "Understanding and Dealing with Psychological Disorders",
-        "path": "bapch/bpcc-113.html"
+        "path": "ba-psychology/bpcc-113.html"
       },
       {
         "code": "BPCC-114",
         "name": "Counselling Psychology",
-        "path": "bapch/bpcc-114.html"
+        "path": "ba-psychology/bpcc-114.html"
       },
       {
         "code": "BPCE-141",
         "name": "Positive Psychology",
-        "path": "bapch/bpce-141.html"
+        "path": "ba-psychology/bpce-141.html"
       },
       {
         "code": "BPCE-142",
         "name": "Forensic Psychology",
-        "path": "bapch/bpce-142.html"
+        "path": "ba-psychology/bpce-142.html"
       },
       {
         "code": "BPCE-143",
         "name": "Environmental Psychology",
-        "path": "bapch/bpce-143.html"
+        "path": "ba-psychology/bpce-143.html"
       },
       {
         "code": "BPCE-144",
         "name": "Dissertation",
-        "path": "bapch/bpce-144.html"
+        "path": "ba-psychology/bpce-144.html"
       }
     ]
   },
   {
     "code": "MAEG",
     "name": "MA English (MEG)",
-    "home": "meg/",
-    "folder": "meg",
+    "home": "ma-english/",
+    "folder": "ma-english",
     "courses": [
       {
         "code": "MEG-01",
         "name": "British Poetry",
-        "path": "meg/meg-01.html"
+        "path": "ma-english/meg-01.html"
       },
       {
         "code": "MEG-02",
         "name": "British Drama",
-        "path": "meg/meg-02.html"
+        "path": "ma-english/meg-02.html"
       },
       {
         "code": "MEG-03",
         "name": "British Novel",
-        "path": "meg/meg-03.html"
+        "path": "ma-english/meg-03.html"
       },
       {
         "code": "MEG-04",
         "name": "Aspects of Language",
-        "path": "meg/meg-04.html"
+        "path": "ma-english/meg-04.html"
       },
       {
         "code": "MEG-05",
-        "name": "Literary Criticism and Theory (Compulsory)",
-        "path": "meg/meg-05.html"
+        "name": "Literary Criticism and Theory",
+        "path": "ma-english/meg-05.html"
       },
       {
         "code": "MEG-06",
         "name": "American Literature",
-        "path": "meg/meg-06.html"
+        "path": "ma-english/meg-06.html"
       },
       {
         "code": "MEG-07",
         "name": "Indian English Literature",
-        "path": "meg/meg-07.html"
+        "path": "ma-english/meg-07.html"
       },
       {
         "code": "MEG-08",
         "name": "New Literatures in English",
-        "path": "meg/meg-08.html"
+        "path": "ma-english/meg-08.html"
       },
       {
         "code": "MEG-09",
         "name": "Australian Literature",
-        "path": "meg/meg-09.html"
+        "path": "ma-english/meg-09.html"
       },
       {
         "code": "MEG-10",
-        "name": "English Studies in India, Elective",
-        "path": "meg/meg-10.html"
+        "name": "English Studies in India",
+        "path": "ma-english/meg-10.html"
       },
       {
         "code": "MEG-11",
         "name": "American Novel",
-        "path": "meg/meg-11.html"
+        "path": "ma-english/meg-11.html"
       },
       {
         "code": "MEG-12",
         "name": "A Survey Course in 20th Century Canadian Literature",
-        "path": "meg/meg-12.html"
+        "path": "ma-english/meg-12.html"
       },
       {
         "code": "MEG-13",
         "name": "Writings from Margins",
-        "path": "meg/meg-13.html"
+        "path": "ma-english/meg-13.html"
       },
       {
         "code": "MEG-14",
         "name": "Contemporary Indian Literature in English Translation",
-        "path": "meg/meg-14.html"
+        "path": "ma-english/meg-14.html"
       },
       {
         "code": "MEG-15",
         "name": "Comparative Literature: Theory and Practice",
-        "path": "meg/meg-15.html"
+        "path": "ma-english/meg-15.html"
       },
       {
         "code": "MEG-16",
         "name": "Indian Folk Literature",
-        "path": "meg/meg-16.html"
+        "path": "ma-english/meg-16.html"
       },
       {
         "code": "MEG-17",
         "name": "American Drama",
-        "path": "meg/meg-17.html"
+        "path": "ma-english/meg-17.html"
       },
       {
         "code": "MEG-18",
         "name": "American Poetry",
-        "path": "meg/meg-18.html"
+        "path": "ma-english/meg-18.html"
       },
       {
         "code": "MEG-19",
         "name": "Australian Novel",
-        "path": "meg/meg-19.html"
+        "path": "ma-english/meg-19.html"
       },
       {
         "code": "MEG-20",
         "name": "Creative Writing in English",
-        "path": "meg/meg-20.html"
+        "path": "ma-english/meg-20.html"
       }
     ]
   }

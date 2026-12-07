@@ -200,7 +200,7 @@
   },
   {
    "code": "MEG-05",
-   "title": "Literary Criticism and Theory (Compulsory)",
+   "title": "Literary Criticism and Theory",
    "credits": 8,
    "year": 1,
    "compulsory": true,
@@ -414,7 +414,7 @@
   },
   {
    "code": "MEG-10",
-   "title": "English Studies in India, Elective",
+   "title": "English Studies in India",
    "credits": 8,
    "year": 2,
    "compulsory": false,

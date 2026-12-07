@@ -89,7 +89,7 @@ function courseCard(course, fromFile) {
   return `      <a class="course" href="${escapeHtml(href)}"><small>${escapeHtml(label)}</small><h3>${escapeHtml(course.cardTitle)}</h3><p>${escapeHtml(course.home.description)}</p>${progress}<span>${escapeHtml(course.home.cta)}</span></a>`;
 }
 
-// `registry` adds the programme picker; programme pages outside the root pass their own file.
+// `registry` adds the programme picker (programme hubs only; index.html is rendered without it).
 export function renderHomeRegion(programme, registry = null) {
   const { page } = programme;
   const fromFile = programme.homePage;
@@ -121,11 +121,11 @@ function replaceRegion(source, start, end, body, file) {
 }
 
 export function renderHome(registry, html) {
-  // Single-programme home page for now; a programme picker is milestone work.
+  // MAPC home region only, without the programme picker (the picker is on the programme hubs).
   const programme = registry.programmes.find(p => p.homePage === 'index.html');
   if (!programme) throw new Error('No programme owns index.html');
   const titled = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(programme.page.title)}</title>`);
-  return replaceRegion(titled, HOME_START, HOME_END, `\n${renderHomeRegion(programme, registry)}\n    `, 'index.html');
+  return replaceRegion(titled, HOME_START, HOME_END, `\n${renderHomeRegion(programme)}\n    `, 'index.html');
 }
 
 export function renderCourseNav(registry, js) {
