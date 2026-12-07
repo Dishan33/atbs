@@ -6,12 +6,14 @@ import { createHash } from 'node:crypto';
 import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './build-registry.mjs';
 import { courseIndex, describe, applySeo, sitemap, urlFor, ORIGIN } from './seo.mjs';
 import { isSearchable, searchEntry } from './search-index.mjs';
+import { statsUpToDate, STATS_PATH } from './site-stats.mjs';
+import { renderLanding, LANDING_PATH } from './build-landing.mjs';
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 const assets = [
-  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html',
+  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'mapc/index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html',
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg',
@@ -42,6 +44,9 @@ async function collect(directory) {
 const registry = await loadRegistry();
 const stale = await staleOutputs(registry);
 if (stale.length) throw new Error(`Out of date with ${REGISTRY_PATH}: ${stale.join(', ')}. Run node scripts/build-registry.mjs`);
+// The landing page's numbers are counted from the repository (scripts/site-stats.mjs).
+if (!(await statsUpToDate())) throw new Error(`${STATS_PATH} is out of date. Run node scripts/site-stats.mjs && node scripts/build-landing.mjs`);
+if (renderLanding() !== await readFile(path.join(root, LANDING_PATH), 'utf8')) throw new Error(`${LANDING_PATH} (landing page) is out of date. Run node scripts/build-landing.mjs`);
 const registeredFolders = courseFolders(registry);
 const topLevel = new Set((await readdir(root, { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name));
 for (const folder of registeredFolders) {
@@ -259,7 +264,8 @@ function checkLink(value, from = 'index.html') {
   const link = value.replaceAll('&amp;', '&');
   if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return;
   const url = new URL(link, `https://release.invalid/${from}`);
-  const target = decodeURIComponent(url.pathname).slice(1) || 'index.html';
+  let target = decodeURIComponent(url.pathname).slice(1) || 'index.html';
+  if (target.endsWith('/')) target += 'index.html'; // folder URLs (/mapc/) serve their index.html
   if (target.startsWith('_vercel/')) return; // Platform routes (Web Analytics), served by Vercel.
   if (!included.has(target)) throw new Error(`Release link missing: ${from} → ${target}`);
 }

@@ -1,5 +1,5 @@
 // Programme/course registry: load + validate data/programmes.json and render
-// the registry-owned regions of index.html and course-nav.js.
+// the registry-owned regions of mapc/index.html (the MAPC course list) and course-nav.js.
 //
 //   node scripts/build-registry.mjs          rewrite the generated regions
 //   node scripts/build-registry.mjs --check  fail if they are out of date
@@ -60,14 +60,21 @@ export const allCourses = registry => registry.programmes.flatMap(p => p.courses
 export const courseFolders = registry => allCourses(registry).flatMap(c => [c.folder, ...(c.legacyFolders ?? [])]).filter(Boolean);
 
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+// Folder index pages are linked and canonical at their folder URL: mapc/index.html -> mapc/.
+export const pageUrl = file => file === 'index.html' ? 'index.html' : file.replace(/(^|\/)index\.html$/, '$1');
+// The MAPC course list (formerly the site home). The site home, index.html, is the
+// landing page written by scripts/build-landing.mjs.
+export const MAPC_HOME = 'mapc/index.html';
+
 // Encode a repository path as a relative URL, keeping any #fragment.
 export function encodePath(value) {
   const [file, fragment] = value.split('#');
   return encodeURI(file) + (fragment ? `#${fragment}` : '');
 }
 
-function courseCard(course) {
-  const href = encodePath(course.dashboard ?? course.href);
+// `prefix` is '../' per folder level of the page the card is rendered into.
+function courseCard(course, prefix = '') {
+  const href = prefix + encodePath(course.dashboard ?? course.href);
   const label = course.badge ? `${course.code} · ${course.badge}` : course.code;
   const progress = course.home.progressKey ? `<div class="course-progress" data-progress="${escapeHtml(course.home.progressKey)}" aria-live="polite"></div>` : '';
   return `      <a class="course" href="${escapeHtml(href)}"><small>${escapeHtml(label)}</small><h3>${escapeHtml(course.cardTitle)}</h3><p>${escapeHtml(course.home.description)}</p>${progress}<span>${escapeHtml(course.home.cta)}</span></a>`;
@@ -75,6 +82,7 @@ function courseCard(course) {
 
 export function renderHomeRegion(programme) {
   const { page } = programme;
+  const prefix = '../'.repeat(programme.homePage.split('/').length - 1);
   const lines = [
     `    <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>`,
     `    <h1>${page.headingHtml}</h1>`,
@@ -87,7 +95,7 @@ export function renderHomeRegion(programme) {
     if (!courses.length) continue;
     lines.push(`    <h2 class="label">${escapeHtml(group.label)}</h2>`);
     lines.push(`    <section class="courses" aria-label="${escapeHtml(group.ariaLabel ?? group.label)}">`);
-    lines.push(...courses.map(courseCard));
+    lines.push(...courses.map(course => courseCard(course, prefix)));
     lines.push('    </section>');
   }
   return lines.join('\n');
@@ -100,23 +108,23 @@ function replaceRegion(source, start, end, body, file) {
 }
 
 export function renderHome(registry, html) {
-  // Single-programme home page for now; a programme picker is milestone work.
-  const programme = registry.programmes.find(p => p.homePage === 'index.html');
-  if (!programme) throw new Error('No programme owns index.html');
+  // MAPC course list at /mapc/ (the site home at / is the landing page).
+  const programme = registry.programmes.find(p => p.homePage === MAPC_HOME);
+  if (!programme) throw new Error(`No programme owns ${MAPC_HOME}`);
   const titled = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(programme.page.title)}</title>`);
-  return replaceRegion(titled, HOME_START, HOME_END, `\n${renderHomeRegion(programme)}\n    `, 'index.html');
+  return replaceRegion(titled, HOME_START, HOME_END, `\n${renderHomeRegion(programme)}\n    `, MAPC_HOME);
 }
 
 export function renderCourseNav(registry, js) {
   const programmes = registry.programmes.map(p => {
     const courses = p.courses.filter(c => c.dashboard).map(c => `        { code: ${JSON.stringify(c.code)}, name: ${JSON.stringify(c.shortTitle ?? c.title)}, path: ${JSON.stringify(encodePath(c.dashboard))} }`);
-    return `    {\n      code: ${JSON.stringify(p.code)},\n      home: ${JSON.stringify(p.homePage)},\n      label: ${JSON.stringify(p.navLabel)},\n      courses: [\n${courses.join(',\n')}\n      ]\n    }`;
+    return `    {\n      code: ${JSON.stringify(p.code)},\n      home: ${JSON.stringify(pageUrl(p.homePage))},\n      label: ${JSON.stringify(p.navLabel)},\n      courses: [\n${courses.join(',\n')}\n      ]\n    }`;
   });
   return replaceRegion(js, NAV_START, NAV_END, `[\n${programmes.join(',\n')}\n  ]`, 'course-nav.js');
 }
 
 export const GENERATED = [
-  ['index.html', renderHome],
+  [MAPC_HOME, renderHome],
   ['course-nav.js', renderCourseNav],
   ['course-registry.js', (registry) => `window.IGNOU_COURSES = ${JSON.stringify(allCourses(registry).filter(c => c.dashboard).map(c => ({ code: c.code, key: c.home?.progressKey ?? c.slug, folder: c.folder, path: encodePath(c.dashboard), name: c.shortTitle ?? c.title })), null, 2)};\n`],
 ];

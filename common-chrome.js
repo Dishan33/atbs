@@ -15,7 +15,7 @@
 
   const header = document.createElement('header');
   header.className = 'site-header';
-  header.innerHTML = '<a class="site-brand" href="/index.html">IGNOU Study Library</a><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu"><nav class="site-nav" aria-label="Main navigation"><a href="/index.html">Library</a><a href="/coursework.html">Coursework</a><a href="/assignments.html">Assignments</a><a href="/practical-work.html">Practical work</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>';
+  header.innerHTML = '<a class="site-brand" href="/">IGNOU Study Library</a><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu"><nav class="site-nav" aria-label="Main navigation"><a href="/mapc/">MAPC courses</a><a href="/coursework.html">Coursework</a><a href="/assignments.html">Assignments</a><a href="/practical-work.html">Practical work</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>';
   const menuToggle = header.querySelector('.site-menu-toggle');
   const menu = header.querySelector('.site-menu');
   // Course switcher: a disclosure listing the programme's courses from the registry.
@@ -102,7 +102,9 @@
 
   // Embedded panels are recorded by their parent dashboard instead.
   if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: pageTitle(document.title), time: Date.now() })); } catch {} }
-  if (location.pathname.endsWith('/index.html') || location.pathname === '/') {
+  // MAPC course list (/mapc/, body.home-page): "Continue where you left off" above the cards.
+  // The landing page at / (body.landing-page) has no course cards and no resume card.
+  if (document.body.classList.contains('home-page')) {
     const main = document.querySelector('main');
     const registryCards = [...document.querySelectorAll('.course[href]')];
     if (main && registryCards.length) {
@@ -200,7 +202,7 @@
     addEventListener('load', retry);
   }
 
-  if (!document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
+  if (!document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !document.body.classList.contains('landing-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
     const main=document.querySelector('main') || document.body;
     const progress=document.createElement('div'); progress.className='site-reading-progress'; progress.setAttribute('aria-hidden','true'); document.body.append(progress);
     const update=()=>{ const max=document.documentElement.scrollHeight-innerHeight; progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):1})`; };

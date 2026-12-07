@@ -1,7 +1,7 @@
 // Build-time site search index (dist/search-index.json), read by common-chrome.js.
 // Entries come from the final HTML of indexable pages only; short keys keep it small:
 // t title, c course code, u block/unit label, h headings, k key terms, s summary, url.
-import { SITE, text } from './seo.mjs';
+import { SITE, text, urlFor, ORIGIN } from './seo.mjs';
 
 // Top-level tool pages worth finding; everything else at the root is skipped.
 const TOP_LEVEL = { 'coursework.html': '', 'assignments.html': '', 'practical-work.html': '', 'statistics-evidence.html': 'MPC-006', 'statistics-worked.html': 'MPC-006', 'privacy.html': '', 'terms.html': '', 'refunds.html': '' };
@@ -47,6 +47,6 @@ export function searchEntry(file, html, meta, courses) {
   // Unit pages: the opening summary paragraph says more than the templated description.
   const lead = unit && text(body.match(/<section\b[^>]*id="summary"[^>]*>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
   entry.s = cap(lead || meta.description, 200);
-  entry.url = '/' + file.split('/').map(encodeURIComponent).join('/');
+  entry.url = urlFor(file).slice(ORIGIN.length); // folder index pages: /mapc/
   return entry;
 }

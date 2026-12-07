@@ -14,7 +14,7 @@
       "titleSource": { "path": "coursework/handbooks/MPCE035-Handbook-2018.pdf", "page": 1 },
       "school": "School of Social Sciences",
       "officialUrl": "https://www.ignou.ac.in/schools/programme/MAPC",
-      "homePage": "index.html",
+      "homePage": "mapc/index.html",
       "navLabel": "All MAPC courses",
       "page": {
         "title": "IGNOU MAPC Study Library",
@@ -23,8 +23,8 @@
         "introHtml": "Course materials, revision tools and progress in one place.",
         "introNote": "Free to use. Sign in to sync your progress across devices.",
         "linksHtml": [
-          "<a href=\"coursework.html\">Coursework map</a>",
-          "<a href=\"assignments.html\">Assignments</a>"
+          "<a href=\"../coursework.html\">Coursework map</a>",
+          "<a href=\"../assignments.html\">Assignments</a>"
         ]
       },
       "groups": [

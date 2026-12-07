@@ -253,10 +253,15 @@ def course_context(reg, cat):
     return ctx
 
 
+def home_url(programme):
+    """Programme course list as a folder URL (mapc/index.html -> mapc/), like build-registry.mjs pageUrl."""
+    return re.sub(r'(^|/)index\.html$', r'\1', programme['homePage'])
+
+
 def render_course(ctx, programme):
     reg, cat, code = ctx['reg'], ctx['cat'], ctx['code']
     prefix = '../'
-    home = prefix + programme['homePage']
+    home = prefix + home_url(programme)
     title = reg['title']
     intro = reg.get('dashboardCopy', {}).get('intro', '')
     facts = [f'Year {reg["year"]}'] if reg.get('year') else []
@@ -420,7 +425,7 @@ def render_unit(ctx, unit, programme, course_href):
         body += f'<nav class="ct-pager" aria-label="Units">{"".join(pn)}</nav>'
     desc = f'{code} Block {unit["block"]} Unit {unit["unit"]}: {title}. ' + ('Summary, key terms, practice and source.' if has_notes else 'Source link and related study tools.')
     return page(prefix, f'{code} · Unit {unit["unit"]}: {title} · {SITE}', desc, body,
-                [(programme['code'], prefix + programme['homePage']), (code, f'../{course_href}#block-{unit["block"]}'), (f'Unit {unit["unit"]}', None)])
+                [(programme['code'], prefix + home_url(programme)), (code, f'../{course_href}#block-{unit["block"]}'), (f'Unit {unit["unit"]}', None)])
 
 
 GAP_SECTIONS = [
