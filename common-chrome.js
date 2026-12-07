@@ -266,7 +266,7 @@
     if (embedded) return;
     const names = Object.fromEntries(registry.map(item => [item.code, item.name]));
     const trigger = document.createElement('button');
-    trigger.type = 'button'; trigger.className = 'site-search-trigger'; trigger.setAttribute('aria-label', 'Search'); trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.type = 'button'; trigger.className = 'site-search-trigger'; trigger.setAttribute('aria-label', 'Search the library'); trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.innerHTML = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="site-search-label">Search</span><kbd class="site-search-kbd" aria-hidden="true">/</kbd>';
     header.insertBefore(trigger, before);
     const dialog = document.createElement('dialog');

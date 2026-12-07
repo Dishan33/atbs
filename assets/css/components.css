@@ -1,4 +1,4 @@
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;overflow-x:hidden}
 body{margin:0;background:var(--bg)!important;color:var(--text)!important;font:400 var(--text-md)/var(--leading) var(--font)!important;min-height:100vh;overflow-x:hidden}
 body,body:where(:not(.landing-page)) *{font-family:var(--font)!important;box-shadow:none!important;text-shadow:none!important;background-image:none!important}
@@ -293,7 +293,9 @@ body .site-header .site-courses-menu a[aria-current] .site-courses-code{color:in
 body .site-header :is(.nav-md,.nav-lg,.site-search-label,.site-search-kbd){display:none!important}
 body .site-header .site-menu{background:var(--bg)!important;background-color:var(--bg)!important;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;left:0;padding:var(--s2) max(20px,calc((100% - 1120px)/2 + 20px)) var(--s3);position:absolute;right:0;top:100%;z-index:var(--z-header)}
 body .site-header .site-menu :is(a,button){justify-content:flex-start;width:100%}
-body .site-header .site-menu .site-account{justify-content:center;margin-top:var(--s1)}
+/* Menu panel (below 1080px): nav links first, then the two controls, set apart by a hairline. */
+body .site-header .site-menu .theme-toggle{border-top:1px solid var(--line)!important;border-radius:0!important;margin-top:var(--s2);text-align:left}
+body .site-header .site-menu .site-account{color:var(--primary)!important;justify-content:flex-start;text-align:left}
 @media(max-width:719px){
   body .site-header .site-courses{position:static}
   body .site-header .site-courses-menu{left:12px;min-width:0;right:12px}
@@ -312,6 +314,7 @@ body .site-header .site-menu .site-account{justify-content:center;margin-top:var
   body .site-header .site-menu,body .site-header .site-menu[hidden]{background:transparent!important;background-color:transparent!important;border:0;display:flex!important;flex-direction:row;padding:0;position:static}
   body .site-header .site-menu :is(a,button){width:auto}
   body .site-header .site-menu .site-account{margin:0 0 0 var(--s1)}
+  body .site-header .site-menu .theme-toggle{border-radius:var(--r-sm)!important;border-top:0!important;margin-top:0}
 }
 /* Search dialog controls: own styles so they work where the legacy button/input rules are off (landing). */
 body .site-search-dialog :is(.site-search-close,.site-search-input){background-color:var(--surface)!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-sm)!important;color:var(--text)!important;font-family:var(--font)!important;min-height:var(--tap)}
