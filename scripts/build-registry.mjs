@@ -6,9 +6,10 @@
 //
 // scripts/build-site.mjs imports this module, uses the registry for its course
 // folder allowlist and refuses to build when the generated regions are stale.
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { expandStructure, programmePages, renderHubPage, renderCoursePage, programmePicker, hubFacts, hubFooter, relativeHref, pageUrl } from './programme-pages.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const REGISTRY_PATH = 'data/programmes.json';
@@ -20,6 +21,8 @@ const NAV_END = '/* registry:end */';
 
 export async function loadRegistry() {
   const registry = JSON.parse(await readFile(path.join(root, REGISTRY_PATH), 'utf8'));
+  // Structure-only programmes (BAPCH, MAEG) list their courses in data/programmes/*-structure.json.
+  registry.programmes = registry.programmes.map(p => expandStructure(p, root));
   validateRegistry(registry);
   return registry;
 }
@@ -33,10 +36,16 @@ export function validateRegistry(registry) {
     for (const key of ['code', 'slug', 'title', 'homePage', 'navLabel', 'page', 'groups', 'courses']) if (!programme[key]) fail(`${programme.code ?? '?'} is missing ${key}`);
     if (slugs.has(programme.slug)) fail(`duplicate slug ${programme.slug}`);
     slugs.add(programme.slug);
+    if (programme.folder) {
+      if (folders.has(programme.folder)) fail(`folder ${programme.folder} is registered twice`);
+      folders.add(programme.folder);
+      if (!programme.homePage.startsWith(`${programme.folder}/`)) fail(`${programme.code} homePage must live in its folder`);
+    }
     const groups = new Set(programme.groups.map(g => g.id));
     for (const course of programme.courses) {
       const id = `${programme.code}/${course.code}`;
-      for (const key of ['code', 'slug', 'title', 'cardTitle', 'year', 'group', 'type', 'home']) if (course[key] === undefined) fail(`${id} is missing ${key}`);
+      for (const key of ['code', 'slug', 'title', 'cardTitle', 'group', 'type', 'home']) if (course[key] === undefined) fail(`${id} is missing ${key}`);
+      if (course.year === undefined && course.semester === undefined) fail(`${id} is missing year (or semester)`);
       if (codes.has(course.code)) fail(`duplicate course code ${course.code}`);
       if (slugs.has(course.slug)) fail(`duplicate slug ${course.slug}`);
       codes.add(course.code); slugs.add(course.slug);
@@ -45,7 +54,13 @@ export function validateRegistry(registry) {
       if (!course.dashboard === !course.href) fail(`${id} needs exactly one of dashboard or href`);
       if (course.dashboard && !course.dashboard.startsWith(`${course.folder}/`)) fail(`${id} dashboard must live in its folder`);
       if (course.blocks && !course.folder) fail(`${id} has blocks but no folder`);
-      if (course.credits !== undefined && !course.creditsSource?.path) fail(`${id} states credits without creditsSource`);
+      // Credits need a source: a PDF in the repo (checked by check_coursework.py) or, for
+      // structure-only courses, the official URL recorded in the programme's sources.
+      if (course.credits !== undefined && !(course.creditsSource?.path || (course.structureOnly && course.creditsSource?.url))) fail(`${id} states credits without creditsSource`);
+      if (course.structureOnly) {
+        if (!programme.folder || !course.href?.startsWith(`${programme.folder}/`)) fail(`${id} structure-only page must live in ${programme.folder}/`);
+        if (course.blocks || course.dashboard || course.folder) fail(`${id} is structure-only: no blocks, dashboard or folder`);
+      }
       for (const folder of [course.folder, ...(course.legacyFolders ?? [])].filter(Boolean)) {
         if (folders.has(folder)) fail(`folder ${folder} is registered twice`);
         folders.add(folder);
@@ -57,7 +72,7 @@ export function validateRegistry(registry) {
 export const allCourses = registry => registry.programmes.flatMap(p => p.courses.map(c => ({ ...c, programme: p.code })));
 
 // Every top-level folder that holds course material, including legacy aliases.
-export const courseFolders = registry => allCourses(registry).flatMap(c => [c.folder, ...(c.legacyFolders ?? [])]).filter(Boolean);
+export const courseFolders = registry => [...allCourses(registry).flatMap(c => [c.folder, ...(c.legacyFolders ?? [])]), ...registry.programmes.map(p => p.folder)].filter(Boolean);
 
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 // Encode a repository path as a relative URL, keeping any #fragment.
@@ -66,16 +81,21 @@ export function encodePath(value) {
   return encodeURI(file) + (fragment ? `#${fragment}` : '');
 }
 
-function courseCard(course) {
-  const href = encodePath(course.dashboard ?? course.href);
+function courseCard(course, fromFile) {
+  const target = course.dashboard ?? course.href;
+  const href = fromFile.includes('/') ? relativeHref(fromFile, target) : encodePath(target);
   const label = course.badge ? `${course.code} · ${course.badge}` : course.code;
   const progress = course.home.progressKey ? `<div class="course-progress" data-progress="${escapeHtml(course.home.progressKey)}" aria-live="polite"></div>` : '';
   return `      <a class="course" href="${escapeHtml(href)}"><small>${escapeHtml(label)}</small><h3>${escapeHtml(course.cardTitle)}</h3><p>${escapeHtml(course.home.description)}</p>${progress}<span>${escapeHtml(course.home.cta)}</span></a>`;
 }
 
-export function renderHomeRegion(programme) {
+// `registry` adds the programme picker; programme pages outside the root pass their own file.
+export function renderHomeRegion(programme, registry = null) {
   const { page } = programme;
+  const fromFile = programme.homePage;
+  const picker = registry ? programmePicker(registry, programme, fromFile) : '';
   const lines = [
+    ...(picker ? [picker] : []),
     `    <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>`,
     `    <h1>${page.headingHtml}</h1>`,
     `    <p class="intro">${page.introHtml}</p>`,
@@ -87,9 +107,10 @@ export function renderHomeRegion(programme) {
     if (!courses.length) continue;
     lines.push(`    <h2 class="label">${escapeHtml(group.label)}</h2>`);
     lines.push(`    <section class="courses" aria-label="${escapeHtml(group.ariaLabel ?? group.label)}">`);
-    lines.push(...courses.map(courseCard));
+    lines.push(...courses.map(c => courseCard(c, fromFile)));
     lines.push('    </section>');
   }
+  lines.push(...hubFacts(programme), ...hubFooter(programme));
   return lines.join('\n');
 }
 
@@ -104,11 +125,12 @@ export function renderHome(registry, html) {
   const programme = registry.programmes.find(p => p.homePage === 'index.html');
   if (!programme) throw new Error('No programme owns index.html');
   const titled = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(programme.page.title)}</title>`);
-  return replaceRegion(titled, HOME_START, HOME_END, `\n${renderHomeRegion(programme)}\n    `, 'index.html');
+  return replaceRegion(titled, HOME_START, HOME_END, `\n${renderHomeRegion(programme, registry)}\n    `, 'index.html');
 }
 
 export function renderCourseNav(registry, js) {
-  const programmes = registry.programmes.map(p => {
+  // Dashboard switcher: only programmes with course dashboards (structure-only programmes have none).
+  const programmes = registry.programmes.filter(p => p.courses.some(c => c.dashboard)).map(p => {
     const courses = p.courses.filter(c => c.dashboard).map(c => `        { code: ${JSON.stringify(c.code)}, name: ${JSON.stringify(c.shortTitle ?? c.title)}, path: ${JSON.stringify(encodePath(c.dashboard))} }`);
     return `    {\n      code: ${JSON.stringify(p.code)},\n      home: ${JSON.stringify(p.homePage)},\n      label: ${JSON.stringify(p.navLabel)},\n      courses: [\n${courses.join(',\n')}\n      ]\n    }`;
   });
@@ -118,13 +140,22 @@ export function renderCourseNav(registry, js) {
 export const GENERATED = [
   ['index.html', renderHome],
   ['course-nav.js', renderCourseNav],
-  ['course-registry.js', (registry) => `window.IGNOU_COURSES = ${JSON.stringify(allCourses(registry).filter(c => c.dashboard).map(c => ({ code: c.code, key: c.home?.progressKey ?? c.slug, folder: c.folder, path: encodePath(c.dashboard), name: c.shortTitle ?? c.title })), null, 2)};\n`],
+  ['course-registry.js', (registry) => `window.IGNOU_COURSES = ${JSON.stringify(allCourses(registry).filter(c => c.dashboard).map(c => ({ code: c.code, key: c.home?.progressKey ?? c.slug, folder: c.folder, path: encodePath(c.dashboard), name: c.shortTitle ?? c.title })), null, 2)};\n`
+    // Programme switcher in the site header (common-chrome.js). Structure-only programmes list their course pages.
+    + `window.IGNOU_PROGRAMMES = ${JSON.stringify(registry.programmes.map(p => ({ code: p.code, name: p.shortName ?? p.code, home: pageUrl(p.homePage), ...(p.folder ? { folder: p.folder } : {}), ...(p.structure ? { courses: p.courses.map(c => ({ code: c.code, name: c.title, path: encodeURI(c.href) })) } : {}) })), null, 2)};\n`],
 ];
+
+// Static outputs plus one hub page and one page per course for each structure-only programme.
+export function generatedOutputs(registry) {
+  const pages = programmePages(registry).map(([file, programme, course]) => [file,
+    () => course ? renderCoursePage(programme, course) : renderHubPage(programme, renderHomeRegion(programme, registry))]);
+  return [...GENERATED, ...pages];
+}
 
 // Returns the files whose committed contents differ from the registry output.
 export async function staleOutputs(registry) {
   const stale = [];
-  for (const [file, render] of GENERATED) {
+  for (const [file, render] of generatedOutputs(registry)) {
     let current = '';
     try { current = await readFile(path.join(root, file), 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (render(registry, current) !== current) stale.push(file);
@@ -139,15 +170,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (stale.length) { console.error(`Out of date with ${REGISTRY_PATH}: ${stale.join(', ')}. Run node scripts/build-registry.mjs`); process.exit(1); }
     console.log('Registry outputs are up to date.');
   } else {
-    for (const [file, render] of GENERATED) {
+    const outputs = generatedOutputs(registry);
+    for (const [file, render] of outputs) {
       const target = path.join(root, file);
       let current = '';
       try { current = await readFile(target, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
       const next = render(registry, current);
-      if (next !== current) await writeFile(target, next);
-      console.log(`${next === current ? 'Unchanged' : 'Updated'} ${file}`);
+      if (next !== current) { await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, next); }
+      if (!file.includes('/') || next !== current) console.log(`${next === current ? 'Unchanged' : 'Updated'} ${file}`);
     }
+    console.log(`Programme pages: ${programmePages(registry).length} generated file(s) checked.`);
     const courses = allCourses(registry);
-    console.log(`Registry: ${registry.programmes.length} programme(s), ${courses.length} courses (${courses.filter(c => c.blocks).length} with prescribed blocks).`);
+    console.log(`Registry: ${registry.programmes.length} programme(s), ${courses.length} courses (${courses.filter(c => c.blocks).length} with prescribed blocks, ${courses.filter(c => c.structureOnly).length} structure-only).`);
   }
 }

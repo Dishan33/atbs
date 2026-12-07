@@ -259,7 +259,8 @@ function checkLink(value, from = 'index.html') {
   const link = value.replaceAll('&amp;', '&');
   if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) return;
   const url = new URL(link, `https://release.invalid/${from}`);
-  const target = decodeURIComponent(url.pathname).slice(1) || 'index.html';
+  let target = decodeURIComponent(url.pathname).slice(1) || 'index.html';
+  if (target.endsWith('/')) target += 'index.html'; // folder URLs (/bapch/) serve their index.html
   if (target.startsWith('_vercel/')) return; // Platform routes (Web Analytics), served by Vercel.
   if (!included.has(target)) throw new Error(`Release link missing: ${from} → ${target}`);
 }

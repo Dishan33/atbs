@@ -2,6 +2,7 @@
 // Titles and descriptions are derived only from the registry, the file path and
 // the page's own <h1>; hand-made top-level pages use the explicit overrides below.
 import { readFileSync } from 'node:fs';
+import { programmePages, programmePageMeta, pageUrl, SITE_NAME } from './programme-pages.mjs';
 
 // Canonical origin and site settings live in data/programmes.json ("site").
 const SITE_CONFIG = JSON.parse(readFileSync(new URL('../data/programmes.json', import.meta.url), 'utf8')).site || {};
@@ -13,7 +14,9 @@ export const SITE = 'IGNOU MAPC Study Library';
 export const DISCLAIMER = 'Independent study aid. Not affiliated with IGNOU.';
 // Footer on every page (common-chrome.js keeps a matching fallback). Root-relative links work at any depth.
 export const LEGAL_LINKS = [['/privacy.html', 'Privacy'], ['/terms.html', 'Terms'], ['/refunds.html', 'Refunds']];
-export const SITE_FOOTER = `<footer class="site-footer" data-site-footer><p>IGNOU Study Library · ${DISCLAIMER}</p><nav class="site-legal" aria-label="Legal">${LEGAL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></footer>`;
+// Programme links in the footer (common-chrome.js keeps the same list in its fallback footer).
+export const PROGRAMME_LINKS = [['/index.html', 'MA Psychology (MAPC)'], ['/bapch/', 'BA Psychology Honours (BAPCH)'], ['/meg/', 'MA English (MEG)']];
+export const SITE_FOOTER = `<footer class="site-footer" data-site-footer><p>IGNOU Study Library · ${DISCLAIMER}</p><nav class="site-programmes" aria-label="Programmes">${PROGRAMME_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav><nav class="site-legal" aria-label="Legal">${LEGAL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></footer>`;
 const PROVIDER = { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University (IGNOU)', sameAs: 'https://www.ignou.ac.in' };
 
 const OVERRIDES = {
@@ -44,7 +47,8 @@ const LEGACY_COPIES = {
   'Second Exam/Flashcards & Notes/Lifespan_Themes_and_Timeline.html': 'MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Themes_and_Timeline.html',
 };
 
-export const urlFor = file => `${ORIGIN}/${file === 'index.html' ? '' : file.split('/').map(encodeURIComponent).join('/')}`;
+// Folder index pages (bapch/index.html) are canonical at the folder URL (/bapch/).
+export const urlFor = file => `${ORIGIN}/${file === 'index.html' ? '' : pageUrl(file).split('/').map(encodeURIComponent).join('/')}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', middot: '·', rsquo: '’', lsquo: '‘', hellip: '…' };
 const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
@@ -57,7 +61,20 @@ export function courseIndex(registry) {
     byCode.set(c.code, c);
     for (const f of [c.folder, ...(c.legacyFolders || [])]) if (f) byFolder.set(f, c);
   }
-  return { byFolder, byCode };
+  // Hub and course pages of structure-only programmes (scripts/programme-pages.mjs).
+  const pages = new Map(programmePages(registry).map(([file, programme, course]) => [file, { programme, course }]));
+  return { byFolder, byCode, pages };
+}
+
+function describeProgrammePage(file, { programme, course }) {
+  const { title, description } = programmePageMeta(programme, course);
+  const canonical = urlFor(file);
+  const hub = { name: programme.shortName, item: urlFor(programme.homePage) };
+  const items = [{ name: 'Home', item: `${ORIGIN}/` }, hub];
+  if (course) items.push({ name: `${course.code}: ${course.title}`, item: canonical });
+  const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) }];
+  if (course) jsonld.push({ '@context': 'https://schema.org', '@type': 'Course', name: `${course.code}: ${course.title}`, courseCode: course.code, numberOfCredits: course.credits, description: `Independent study aid for the IGNOU ${programme.code} course ${course.code} ${course.title}: official block structure, sources and a study planner. Not affiliated with IGNOU.`, url: canonical, provider: PROVIDER });
+  return { title, description, canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: !!course, courseCode: course?.code ?? programme.code };
 }
 
 function existingDescription(html) {
@@ -72,6 +89,8 @@ export function describe(file, html, courses) {
   const base = file.split('/').pop();
   const canonicalFile = LEGACY_COPIES[file] || file;
   const redirectStub = file === 'positive-psychology.html';
+  const programmePage = courses.pages?.get(file);
+  if (programmePage) return describeProgrammePage(file, programmePage);
   const result = { canonical: urlFor(canonicalFile), noindex: file === '404.html' || redirectStub, jsonld: [], legacy: !!LEGACY_COPIES[file] };
   if (OVERRIDES[file]) {
     [result.title, result.description] = OVERRIDES[file];
@@ -167,7 +186,7 @@ export function applySeo(html, meta) {
     meta.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(meta.googleSiteVerification)}">` : '',
     `<link rel="canonical" href="${meta.canonical}">`,
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="${SITE}">`,
+    `<meta property="og:site_name" content="${esc(meta.siteName || SITE)}">`,
     `<meta property="og:title" content="${esc(meta.title)}">`,
     `<meta property="og:description" content="${esc(meta.description)}">`,
     `<meta property="og:url" content="${meta.canonical}">`,

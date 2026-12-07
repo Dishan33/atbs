@@ -1,7 +1,7 @@
 // Build-time site search index (dist/search-index.json), read by common-chrome.js.
 // Entries come from the final HTML of indexable pages only; short keys keep it small:
 // t title, c course code, u block/unit label, h headings, k key terms, s summary, url.
-import { SITE, text } from './seo.mjs';
+import { SITE, text, urlFor, ORIGIN } from './seo.mjs';
 
 // Top-level tool pages worth finding; everything else at the root is skipped.
 const TOP_LEVEL = { 'coursework.html': '', 'assignments.html': '', 'practical-work.html': '', 'statistics-evidence.html': 'MPC-006', 'statistics-worked.html': 'MPC-006', 'privacy.html': '', 'terms.html': '', 'refunds.html': '' };
@@ -26,8 +26,8 @@ export function searchEntry(file, html, meta, courses) {
   const guide = file.match(/^coursework\/assignment-guides\/([A-Z]+-\d+)-/);
   const course = courses.byFolder.get(file.split('/')[0]) || (guide && courses.byCode.get(guide[1]));
   const h1 = text(body.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
-  const short = meta.title.replace(` | ${SITE}`, '');
-  const entry = { t: unit && h1 ? h1 : short, c: course?.code || TOP_LEVEL[file] || '' };
+  const short = meta.title.replace(` | ${meta.siteName || SITE}`, '');
+  const entry = { t: unit && h1 ? h1 : short, c: meta.courseCode || course?.code || TOP_LEVEL[file] || '' };
   if (unit) entry.u = `Block ${unit[1]} Unit ${unit[2]}`;
   else if (block && /Cheat Sheets\//.test(file)) entry.u = `Block ${block[1]}`;
   const seen = new Set([entry.t.toLowerCase()]);
@@ -47,6 +47,6 @@ export function searchEntry(file, html, meta, courses) {
   // Unit pages: the opening summary paragraph says more than the templated description.
   const lead = unit && text(body.match(/<section\b[^>]*id="summary"[^>]*>[\s\S]*?<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '');
   entry.s = cap(lead || meta.description, 200);
-  entry.url = '/' + file.split('/').map(encodeURIComponent).join('/');
+  entry.url = file === 'index.html' ? '/index.html' : urlFor(file).slice(ORIGIN.length);
   return entry;
 }

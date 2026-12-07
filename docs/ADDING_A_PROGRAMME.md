@@ -1,6 +1,6 @@
 # Adding a programme or course
 
-`data/programmes.json` is the single source of truth for programmes (MAPC today) and their courses. These all read it:
+`data/programmes.json` is the single source of truth for programmes (MAPC, BAPCH, MAEG) and their courses. Structure-only programmes (BAPCH, MAEG) keep their course list in a separate structure file that the registry points to (see [Structure-only programmes](#structure-only-programmes-bapch-maeg)). These all read it:
 
 | Consumer | What it takes from the registry |
 | --- | --- |
@@ -10,7 +10,9 @@
 | `scripts/build_course_pages.py` | Reads the registry plus `coursework-data.js` and `coursework/assignment-*.json`. Writes the **course page** at each `dashboard` path (when `dashboardGenerated`), **unit pages** at `<folder>/units/block-<b>-unit-<n>.html`, and the gap report `docs/COURSE_GAPS.md`. Uses `dashboardCopy.intro`, `dashboardExtras` (linked as study tools) and `resources`. Old `?view=` dashboard deep links are forwarded to the matching tool. Quality bar: `docs/CONTENT_CHECKLIST.md`. |
 | `scripts/build_dashboards.py` | **Superseded** by `build_course_pages.py`. Running it restores the legacy tabbed dashboard shells at the same paths. Don't run both: whichever runs last wins. |
 | `scripts/check_coursework.py` | Checks that registry order matches the catalogue, unit counts match `blocks.units`, every registered path/folder exists, and each stated credit value appears on its cited PDF page. |
-| `scripts/prepare-vercel.mjs` | Copies the registry and its renderer into the Vercel upload so the cloud build can run. |
+| `scripts/programme-pages.mjs` | Expands structure-only programmes from their structure file and renders their hub page and one course page per course. Imported by `build-registry.mjs` (the pages are part of its generated outputs and of `--check`) and by `seo.mjs` (titles, descriptions, JSON-LD). |
+| `scripts/check-programmes.mjs` | Checks the generated BAPCH/MAEG pages against the structure files: course, block and unit counts and order, titles, checklist rows, and that every egyankosh.ac.in / ignou.ac.in URL comes from the structure file or `docs/programmes/*.md`. Run `node scripts/check-programmes.mjs dist` to check the build too. |
+| `scripts/prepare-vercel.mjs` | Copies the registry and its renderer (including `programme-pages.mjs` and the structure files) into the Vercel upload so the cloud build can run. |
 
 ## Content rules
 
@@ -60,8 +62,8 @@ Course:
 
 1. Add content folders as above. Folder names must be unique across the registry.
 2. Append a programme object to `programmes` with its own `groups` and `courses`. Set `homePage` to the programme's landing page.
-3. Current limitation: `build-registry.mjs` only renders `index.html`, for the programme whose `homePage` is `index.html`. A second programme needs its own landing page (or a programme picker on `index.html`). That is planned milestone work. Generate the page with the same `renderHomeRegion(programme)` function and add it to `GENERATED` and the `build-site.mjs` asset list. `course-nav.js` already handles several programmes: each dashboard's switcher lists only its own programme's courses and links to that programme's `homePage`.
-4. `coursework.html`, `assignments.html`, `practical-work.html` and `coursework.js` still contain MAPC-specific copy. Generalise them when the second programme lands.
+3. Give it a `folder` and a `homePage` inside that folder (`bapch/index.html`). Hub pages are rendered with the same `renderHomeRegion(programme, registry)` as the MAPC home region, and every home/hub page gets the programme picker. `index.html` stays MAPC's home page.
+4. `coursework.html`, `assignments.html`, `practical-work.html` and `coursework.js` cover MAPC only and now say so. On BAPCH/MEG pages the header hides those three links.
 5. Run the commands above.
 
 ## Legacy folder aliases: decision record (milestone 1)
@@ -89,3 +91,21 @@ If you collapse them later, do it in a dedicated change: move with `git mv`, add
 - MPCE-036's title is recorded as "Project" from site usage. Its handbook is only linked externally, so no credits are recorded.
 - Programme key dates: not available.
 - With `pypdf` 7.2, `build_coursework.py` extracts cleaner unit titles for about 10 units (e.g. "PA VLOV" becomes "PAVLOV"). The committed `coursework-data.js` keeps the earlier extraction. Regenerating it will change those titles. That is a content-visible change for a separate review.
+
+## Structure-only programmes (BAPCH, MAEG)
+
+BAPCH and MAEG have no block PDFs, catalogue entries or unit pages in the repo. Their course facts live in one place each:
+
+- `data/programmes/bapch-structure.json`, `data/programmes/meg-structure.json`: the researched official structure (codes, titles, semester/year, credits, compulsory flag, blocks, BAPCH units, eGyanKosh URLs). Research notes, sources and cautions: `docs/programmes/BAPCH.md`, `docs/programmes/MEG.md`. Change facts there, with a source, never in the generated pages.
+- `data/programmes.json` holds only programme-level data for them: `folder`, `homePage`, `structure` (path to the file above), `shortName` (picker/menu label), `sources` (id → `label`, `short`, `url`), `creditsSource` (a source id), `hoursPerCredit` + `hoursSources`, `evaluationNote` (BAPCH only), `courseSources`, `courseSourceNote`, `page` (eyebrow, heading, intro, links, plus `metaTitle`/`metaDescription`), `facts[]` (label, value, source ids), `structureNote`, `status` (now/later lists, dated disclaimer), `sourceRow`, `groups` (`semester-N` or `year-N`) and an empty `courses` array. Every fact shown on a hub cites a source id.
+
+`loadRegistry()` expands each structure file into registry courses marked `structureOnly: true`, with `href` = `<folder>/<code>.html`, `credits` + `creditsSource.url`, and `semester` (BAPCH) or `year` (MAEG). Validation allows `semester` instead of `year`, accepts a URL `creditsSource` only for structure-only courses, and forbids `blocks`/`dashboard`/`folder` on them. They have no `dashboard`, so they stay out of `course-nav.js`, `IGNOU_COURSES`, the coursework catalogue, `check_coursework.py` and `docs/COURSE_GAPS.md` (which covers catalogued courses only).
+
+Outputs (all from `node scripts/build-registry.mjs`, all covered by `--check`):
+
+- `<folder>/index.html`: hub. Canonical URL is the folder (`https://igknow.com/bapch/`); `seo.mjs` `urlFor()`, the sitemap, `audit-seo.mjs` and the build's link check treat `folder/` as `folder/index.html`.
+- `<folder>/<code>.html`: course page: facts, blocks (BAPCH: units in order, linked to eGyanKosh; practical blocks without units are labelled as practical blocks; MAEG: guide block titles as published, including MEG-04 "Block 3a" and MEG-19's two "Block 7"), study hours (credits × `hoursPerCredit`), a block checklist saved only in `localStorage` (`ignou-block-checklist-v1`, no account sync) with a print button, a "Coming soon" panel and official sources. Titles are tidied for display only (whitespace, leading "Block-N"/"Unit-N", first-letter case); wording and spelling stay as published.
+- `course-registry.js` also defines `window.IGNOU_PROGRAMMES` for the header's programme/course menu in `common-chrome.js`.
+
+To add notes or tools to one of these courses later, it has to become a catalogued course (folder with official block PDFs, `blocks`, `dashboard`), or the page renderer has to learn to link the new material. Don't add placeholder content.
+

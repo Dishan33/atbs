@@ -1,0 +1,324 @@
+// Structure-only programmes (BAPCH, MAEG): course list, hub pages and course pages.
+//
+// A programme in data/programmes.json with a `structure` field gets its courses from
+// that file (data/programmes/<slug>-structure.json, the researched official structure;
+// see docs/programmes/). Those courses have no block PDFs, no coursework catalogue
+// entry and no unit pages: they are marked `structureOnly` and link (`href`) to a
+// course page generated here. build-registry.mjs adds every page to its GENERATED
+// outputs, so `node scripts/build-registry.mjs --check` covers them.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const SITE_NAME = 'IGNOU Study Library';
+export const DISCLAIMER = 'Independent study aid. Not affiliated with IGNOU.';
+const NEW_TAB = '<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span>';
+const fit = (s, max) => s.length <= max ? s : s.slice(0, max - 1).replace(/[\s,;:·—–-]+\S*$/, '') + '…';
+
+// Display clean-up only: collapse whitespace, drop a leading "Block-N"/"Unit-N" label
+// (the number is shown separately) and capitalise the first letter. Spelling and
+// wording stay exactly as published.
+export function tidyTitle(value) {
+  let title = String(value).replace(/\s+/g, ' ').trim();
+  title = title.replace(/^(?:block|unit)[\s-]*\d+[a-z]?\s*[:.\-–—]?\s+/i, '');
+  return title.charAt(0).toUpperCase() + title.slice(1);
+}
+
+// A link URL for a generated file: folder index pages are addressed as the folder.
+export const pageUrl = file => file === 'index.html' ? 'index.html' : file.replace(/(^|\/)index\.html$/, '$1');
+
+// Relative href from one generated file to another registry path (root-relative, unencoded).
+export function relativeHref(fromFile, target) {
+  const fromDir = path.posix.dirname(fromFile);
+  const [file, hash] = target.split('#');
+  let rel = path.posix.relative(fromDir === '.' ? '' : fromDir, file) || '';
+  if (file.endsWith('/') && rel && !rel.endsWith('/')) rel += '/';
+  if (!rel) rel = './';
+  return encodeURI(rel) + (hash ? `#${hash}` : '');
+}
+
+const isStructureCourse = course => !!course.structureOnly;
+
+// Read programme.structure and build registry course objects from it.
+export function expandStructure(programme, root) {
+  if (!programme.structure) return programme;
+  const data = JSON.parse(readFileSync(path.join(root, programme.structure), 'utf8'));
+  if (data.programme !== programme.code) throw new Error(`${programme.structure}: programme ${data.programme} does not match ${programme.code}`);
+  const courses = data.courses.map(source => {
+    const code = source.code;
+    const slug = code.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const blocks = source.blocks || [];
+    const units = blocks.reduce((n, b) => n + (b.units?.length || 0), 0);
+    const semester = source.semester;
+    const year = source.year;
+    const group = semester ? `semester-${semester}` : `year-${year}`;
+    const dse = source.type === 'dse';
+    const compulsory = source.compulsory === true;
+    let description;
+    if (!blocks.length) description = `${source.credits} credits · no blocks published on eGyanKosh`;
+    else if (programme.slug === 'meg') description = `${source.credits} credits · ${blocks.length} blocks${source.egyankoshUrl ? '' : ' · no eGyanKosh material yet'}`;
+    else description = `${source.credits} credits · ${blocks.length} blocks · ${units} units`;
+    return {
+      code, slug,
+      title: source.title,
+      cardTitle: source.title,
+      ...(dse ? { badge: 'DSE' } : compulsory ? { badge: 'Compulsory' } : {}),
+      ...(semester ? { semester } : {}),
+      ...(year ? { year } : {}),
+      group,
+      type: dse ? 'elective' : (compulsory || source.type === 'core') ? 'core' : 'elective',
+      structureOnly: true,
+      href: `${programme.folder}/${code.toLowerCase()}.html`,
+      credits: source.credits,
+      creditsSource: { url: programme.sources[programme.creditsSource].url, label: programme.sources[programme.creditsSource].label },
+      egyankoshUrl: source.egyankoshUrl ?? null,
+      ...(source.note ? { note: source.note } : {}),
+      compulsory,
+      blockList: blocks,
+      home: { description, cta: 'Open course page' },
+    };
+  });
+  return { ...programme, courses };
+}
+
+// ---------- shared bits ----------
+
+// Inline citations use a source's `short` label; lists use the full `label`.
+function sourceLinks(programme, ids, short = true) {
+  return ids.map(id => {
+    const s = programme.sources[id];
+    if (!s) throw new Error(`${programme.code}: unknown source ${id}`);
+    return `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(short && s.short ? s.short : s.label)}${NEW_TAB}</a>`;
+  }).join('; ');
+}
+
+export function programmePicker(registry, current, fromFile) {
+  if (registry.programmes.length < 2) return '';
+  const links = registry.programmes.map(p => {
+    const here = p.code === current.code;
+    return `<a href="${escapeHtml(relativeHref(fromFile, pageUrl(p.homePage)))}"${here ? ' aria-current="page"' : ''}>${escapeHtml(p.shortName ?? p.code)}</a>`;
+  });
+  return `    <nav class="programme-picker" aria-label="Programmes">${links.join('')}</nav>`;
+}
+
+// Extra hub sections (facts before the course groups, status and sources after).
+export function hubFacts(programme) {
+  if (!programme.facts?.length) return [];
+  const rows = programme.facts.map(f => `<div><dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)} <span class="fact-source">Source: ${sourceLinks(programme, f.sources)}</span></dd></div>`);
+  return [
+    '    <section class="programme-facts" aria-labelledby="programme-facts-h">',
+    '    <h2 class="label" id="programme-facts-h">Programme at a glance</h2>',
+    `    <dl class="facts">${rows.join('')}</dl>`,
+    ...(programme.structureNote ? [`    <p class="programme-note">${escapeHtml(programme.structureNote)}</p>`] : []),
+    '    </section>',
+  ];
+}
+
+export function hubFooter(programme) {
+  if (!programme.status) return [];
+  const list = items => `<ul>${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+  return [
+    '    <section class="programme-status" aria-labelledby="programme-status-h">',
+    '    <h2 class="label" id="programme-status-h">What is here now, and what is coming</h2>',
+    `    <div class="status-grid"><div class="card"><h3>Here now</h3>${list(programme.status.now)}</div><div class="card"><h3>Coming later</h3>${list(programme.status.later)}</div></div>`,
+    '    </section>',
+    '    <section class="programme-sources" aria-labelledby="programme-sources-h">',
+    '    <h2 class="label" id="programme-sources-h">Sources</h2>',
+    `    <ul class="source-row">${programme.sourceRow.map(id => `<li>${sourceLinks(programme, [id], false)}</li>`).join('')}</ul>`,
+    `    <p class="programme-note">${escapeHtml(programme.status.disclaimer)} ${DISCLAIMER}</p>`,
+    '    </section>',
+  ];
+}
+
+// ---------- hub page ----------
+
+const HUB_START = '<!-- registry:start · generated by scripts/build-registry.mjs from data/programmes.json; edit the data, not this block -->';
+const HUB_END = '<!-- registry:end -->';
+
+export function renderHubPage(programme, region) {
+  const meta = programmePageMeta(programme);
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>${escapeHtml(meta.title)}</title>
+  <meta name="description" content="${escapeHtml(meta.description)}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="home-page programme-hub">
+  <main>
+    ${HUB_START}
+${region}
+    ${HUB_END}
+  </main>
+</body>
+</html>
+`;
+}
+
+// ---------- course page ----------
+
+function courseFacts(programme, course) {
+  const facts = [];
+  if (course.semester) facts.push(`Semester ${course.semester}`);
+  if (course.year) facts.push(`Year ${course.year}`);
+  if (programme.slug === 'bapch') facts.push(course.badge === 'DSE' ? 'Discipline Specific Elective' : 'Core course');
+  else facts.push(course.compulsory ? 'Compulsory' : `Optional: choose from the Year ${course.year} list`);
+  facts.push(`${course.credits} credits`);
+  const blocks = course.blockList.length;
+  if (blocks) facts.push(`${blocks} blocks`);
+  const units = course.blockList.reduce((n, b) => n + (b.units?.length || 0), 0);
+  if (units) facts.push(`${units} units`);
+  return facts;
+}
+
+// Block anchors: "block-3a"; a repeated label (MEG-19 has two "Block 7") gets "-2".
+function blockIds(blocks) {
+  const seen = new Map();
+  return blocks.map(b => {
+    const base = `block-${String(b.block).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+    const n = (seen.get(base) || 0) + 1;
+    seen.set(base, n);
+    return n === 1 ? base : `${base}-${n}`;
+  });
+}
+
+const isPracticalBlock = b => !b.units?.length && /practical/i.test(b.title);
+
+function renderBlocks(programme, course) {
+  const ids = blockIds(course.blockList);
+  if (programme.slug === 'meg') {
+    const items = course.blockList.map((b, i) => `<li id="${ids[i]}"><span class="ct-unit-no">Block ${escapeHtml(b.block)}</span> ${escapeHtml(tidyTitle(b.title))}</li>`).join('');
+    return `<p>Block titles as listed in the MAEG Programme Guide. The guide does not list units, so none are shown here.</p>${course.egyankoshUrl ? `<p class="ct-block-meta"><a href="${escapeHtml(course.egyankoshUrl)}" target="_blank" rel="noopener">${escapeHtml(course.code)} study material on eGyanKosh${NEW_TAB}</a></p>` : ''}<ol class="ct-units ct-block-list">${items}</ol>`;
+  }
+  return course.blockList.map((b, i) => {
+    const heading = `<h3 id="${ids[i]}-h">Block ${escapeHtml(b.block)}: ${escapeHtml(tidyTitle(b.title))}</h3>`;
+    const meta = b.egyankoshUrl ? `<p class="ct-block-meta"><a href="${escapeHtml(b.egyankoshUrl)}" target="_blank" rel="noopener">Block ${escapeHtml(b.block)} on eGyanKosh${NEW_TAB}</a></p>` : '';
+    let inner;
+    if (b.units?.length) {
+      inner = `<ol class="ct-units">${b.units.map(u => {
+        const label = `<span class="ct-unit-no">Unit ${escapeHtml(u.unit)}</span> ${escapeHtml(tidyTitle(u.title))}`;
+        return `<li>${u.egyankoshUrl ? `<a href="${escapeHtml(u.egyankoshUrl)}" target="_blank" rel="noopener">${label}${NEW_TAB}</a>` : label}</li>`;
+      }).join('')}</ol>`;
+    } else if (isPracticalBlock(b)) {
+      inner = '<p class="ct-practical">Practical block: guidelines for the practical component. eGyanKosh lists no units for this block.</p>';
+    } else {
+      inner = '<p class="ct-note">eGyanKosh lists no units for this block.</p>';
+    }
+    return `<section class="ct-block" id="${ids[i]}" aria-labelledby="${ids[i]}-h">${heading}${meta}${inner}</section>`;
+  }).join('');
+}
+
+function renderChecklist(programme, course) {
+  if (!course.blockList.length) return '';
+  const ids = blockIds(course.blockList);
+  const items = course.blockList.map((b, i) => {
+    const units = b.units?.length ? ` (${b.units.length} unit${b.units.length > 1 ? 's' : ''})` : isPracticalBlock(b) ? ' (practical)' : '';
+    const id = `check-${ids[i]}`;
+    return `<li><input type="checkbox" id="${id}" data-key="${ids[i]}"><label for="${id}">Block ${escapeHtml(b.block)}: ${escapeHtml(tidyTitle(b.title))}${units}</label></li>`;
+  }).join('');
+  return `<h3>Block checklist</h3><p class="ct-note">Tick a block when you have finished reading it. Ticks are saved only in this browser on this device. Nothing is sent anywhere.</p><ul class="ct-checklist" data-checklist="${escapeHtml(course.slug)}">${items}</ul><p><button type="button" class="ct-print" hidden>Print this checklist</button></p>`;
+}
+
+// Inline, dependency-free: restores and saves ticks in localStorage under one key.
+const CHECKLIST_SCRIPT = '<script>(()=>{const list=document.querySelector("[data-checklist]");if(!list)return;const KEY="ignou-block-checklist-v1",id=list.dataset.checklist;let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{}const mine=all[id]||{};list.querySelectorAll("input[data-key]").forEach(box=>{box.checked=!!mine[box.dataset.key];box.addEventListener("change",()=>{let next={};try{next=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{}const row=next[id]||{};if(box.checked)row[box.dataset.key]=1;else delete row[box.dataset.key];next[id]=row;try{localStorage.setItem(KEY,JSON.stringify(next))}catch{}})});const print=document.querySelector(".ct-print");if(print){print.hidden=false;const root=document.documentElement;addEventListener("afterprint",()=>root.classList.remove("print-checklist"));print.addEventListener("click",()=>{root.classList.add("print-checklist");window.print()})}})();</script>';
+
+export function renderCoursePage(programme, course) {
+  const meta = programmePageMeta(programme, course);
+  const file = course.href;
+  const hub = relativeHref(file, pageUrl(programme.homePage));
+  const facts = courseFacts(programme, course);
+  const hours = course.credits * programme.hoursPerCredit;
+  const toc = [['overview', 'Overview'], ['blocks', 'Blocks and units'], ['planner', 'Study planner'], ['coming-soon', 'Coming soon'], ['sources', 'Official sources']];
+  let body = '';
+  // Overview
+  let overview;
+  if (!course.blockList.length) {
+    overview = `<p>${escapeHtml(course.code)} ${escapeHtml(course.title)} has no blocks or units on eGyanKosh. ${course.note ? escapeHtml(course.note) + ' ' : ''}Open the eGyanKosh page below for what IGNOU has published for this course.</p>`;
+  } else if (programme.slug === 'meg') {
+    overview = `<p>This page lists the blocks of ${escapeHtml(course.code)} as published in the MAEG Programme Guide${course.egyankoshUrl ? ', with a link to the official study material on eGyanKosh' : ''}.</p>`;
+    if (!course.egyankoshUrl) overview += `<p class="ct-empty">No study material (SLM) for ${escapeHtml(course.code)} is on eGyanKosh yet. The block titles below come from the Programme Guide only.</p>`;
+  } else {
+    overview = `<p>This page lists the blocks and units of ${escapeHtml(course.code)} as published on eGyanKosh, IGNOU's official repository of study material. Each block and unit links to its eGyanKosh page.</p>`;
+  }
+  if (programme.slug === 'meg') overview += `<p>${course.compulsory ? `${escapeHtml(course.code)} is the compulsory course in Year 1.` : `In Year ${course.year} you choose ${course.year === 1 ? 'any four courses from the Year 1 list, alongside the compulsory MEG-05' : 'any five courses from the Year 2 list'}.`} <span class="ct-note">Source: ${sourceLinks(programme, ['programmeGuidePdf'])}</span></p>`;
+  body += section('overview', 'Overview', overview);
+  // Blocks
+  body += section('blocks', 'Blocks and units', course.blockList.length ? renderBlocks(programme, course)
+    : `<p class="ct-empty">No blocks or units are published for ${escapeHtml(course.code)} on eGyanKosh${course.note ? ` (${escapeHtml(course.note.replace(/\.+$/, ''))})` : ''}.</p>`);
+  // Planner
+  let planner = `<p>IGNOU counts one credit as ${programme.hoursPerCredit} hours of study, so this ${course.credits}-credit course means about <strong>${hours} hours</strong> of study in total. <span class="ct-note">Source: ${sourceLinks(programme, programme.hoursSources)}</span></p>`;
+  if (programme.evaluationNote) planner += `<p>${escapeHtml(programme.evaluationNote.text)} <span class="ct-note">Source: ${sourceLinks(programme, programme.evaluationNote.sources)}</span></p>`;
+  planner += renderChecklist(programme, course);
+  body += section('planner', 'Study planner', planner);
+  // Coming soon
+  body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>Study notes, flashcards, revision sheets, past-paper analysis and assignment guides for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Until then, read the official material linked on this page and check assignments and exam notices on ignou.ac.in.</p></div>`);
+  // Sources
+  const sources = [];
+  if (course.egyankoshUrl) sources.push(`<li><a href="${escapeHtml(course.egyankoshUrl)}" target="_blank" rel="noopener">${escapeHtml(course.code)} on eGyanKosh${NEW_TAB}</a> <span class="ct-note">official study material${programme.slug === 'bapch' ? ' (blocks and units)' : ''}</span></li>`);
+  else sources.push(`<li>${escapeHtml(course.code)}: no eGyanKosh course page yet.</li>`);
+  for (const id of programme.courseSources) {
+    const s = programme.sources[id];
+    sources.push(`<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.label)}${NEW_TAB}</a></li>`);
+  }
+  body += section('sources', 'Official sources', `<ul class="ct-links">${sources.join('')}</ul><p class="ct-note">${escapeHtml(programme.courseSourceNote)} ${DISCLAIMER}</p>`);
+
+  const tocHtml = `<nav class="ct-toc" aria-label="On this page"><ul>${toc.map(([id, label]) => `<li><a href="#${id}">${escapeHtml(label)}</a></li>`).join('')}</ul></nav>`;
+  const head = `<header class="ct-head"><p class="ct-kicker">${escapeHtml(programme.code)} · ${escapeHtml(course.code)}</p><h1>${escapeHtml(course.title)}</h1><p class="ct-facts">${escapeHtml(facts.join(' · '))}</p>${tocHtml}</header>`;
+  const crumbs = `<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="${escapeHtml(hub)}">${escapeHtml(programme.code)}</a> <span aria-hidden="true">/</span> <span aria-current="page">${escapeHtml(course.code)}</span></nav>`;
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(meta.title)}</title>
+<meta name="description" content="${escapeHtml(meta.description)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/course-template.css">
+</head><body class="course-template programme-course">
+<main id="content" class="ct-main ct-wide">
+${crumbs}
+${head}
+${body}</main>
+${course.blockList.length ? CHECKLIST_SCRIPT : ''}
+</body></html>
+`;
+}
+
+function section(id, heading, inner) {
+  return `<section class="ct-section" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${escapeHtml(heading)}</h2>${inner}</section>\n`;
+}
+
+// Title, description and JSON-LD inputs for a hub (course omitted) or a course page.
+// Used by the generator (<title>, <meta description>) and by scripts/seo.mjs.
+export function programmePageMeta(programme, course) {
+  if (!course) {
+    return {
+      title: `${programme.page.metaTitle} | ${SITE_NAME}`,
+      description: fit(programme.page.metaDescription, 160),
+    };
+  }
+  const where = course.semester ? `semester ${course.semester}` : `year ${course.year}`;
+  const what = programme.slug === 'meg' ? 'official block list' : course.blockList.length ? 'official blocks and units' : 'official course status';
+  let description = `IGNOU ${course.code} ${course.title} (${programme.code}, ${where}): ${what}, eGyanKosh links and a ${course.credits * programme.hoursPerCredit}-hour study planner.`;
+  if (description.length > 160) description = `IGNOU ${course.code} ${course.title} (${programme.code}): ${what}, eGyanKosh links and a study planner.`;
+  return {
+    title: `${course.code} ${course.title}: ${programme.code} course outline | ${SITE_NAME}`,
+    description: fit(description, 160),
+  };
+}
+
+// Every generated file for structure-only programmes: [file, programme, course?].
+export function programmePages(registry) {
+  const pages = [];
+  for (const programme of registry.programmes) {
+    if (!programme.structure) continue;
+    pages.push([programme.homePage, programme, null]);
+    for (const course of programme.courses.filter(isStructureCourse)) pages.push([course.href, programme, course]);
+  }
+  return pages;
+}
+
+export { SITE_NAME, HUB_START, HUB_END };

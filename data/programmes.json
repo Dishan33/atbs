@@ -10,6 +10,7 @@
     {
       "code": "MAPC",
       "slug": "mapc",
+      "shortName": "MA Psychology (MAPC)",
       "title": "Master’s Degree Programme in Psychology",
       "titleSource": { "path": "coursework/handbooks/MPCE035-Handbook-2018.pdf", "page": 1 },
       "school": "School of Social Sciences",
@@ -339,6 +340,150 @@
           "home": { "description": "Five blocks, 17 unit frameworks, 34 flashcards, revision sheets and verified 2025 paper maps.", "cta": "Open study desk" }
         }
       ]
+    },
+    {
+      "code": "BAPCH",
+      "slug": "bapch",
+      "shortName": "BA Psychology Honours (BAPCH)",
+      "title": "Bachelor of Arts (Honours) Psychology",
+      "school": "School of Social Sciences",
+      "officialUrl": "https://www.ignou.ac.in/schools/programme/BAPCH",
+      "folder": "bapch",
+      "homePage": "bapch/index.html",
+      "navLabel": "All BAPCH courses",
+      "structure": "data/programmes/bapch-structure.json",
+      "sources": {
+        "programmePage": { "label": "IGNOU BAPCH programme page (ignou.ac.in)", "short": "Programme page", "url": "https://www.ignou.ac.in/schools/programme/BAPCH" },
+        "programmeGuidePdf": {
+          "label": "BAPCH Programme Guide, 2020 edition (PDF on eGyanKosh)",
+          "short": "Programme Guide (2020)",
+          "url": "https://egyankosh.ac.in/bitstream/123456789/61343/2/Programme%20Guide%20Psychology%20Honours-%20Sandeep%20Maini%20COE.pdf"
+        },
+        "coreCourses": { "label": "BAPCH core courses on eGyanKosh", "url": "https://egyankosh.ac.in/handle/123456789/57592" },
+        "dse": { "label": "BAPCH discipline specific electives on eGyanKosh", "url": "https://egyankosh.ac.in/handle/123456789/86631" },
+        "egyankoshCommunity": { "label": "BAPCH on eGyanKosh", "url": "https://egyankosh.ac.in/handle/123456789/57590" }
+      },
+      "creditsSource": "programmeGuidePdf",
+      "hoursPerCredit": 30,
+      "hoursSources": ["programmeGuidePdf"],
+      "evaluationNote": {
+        "text": "Evaluation: assignments (continuous evaluation) carry 30% of the marks and the term-end examination 70%. Term-end examinations are held in June and December.",
+        "sources": ["programmeGuidePdf"]
+      },
+      "courseSources": ["programmePage", "programmeGuidePdf"],
+      "courseSourceNote": "Block and unit titles are reproduced as eGyanKosh lists them (some use lower case or contain typos). Check ignou.ac.in for current rules and notices.",
+      "page": {
+        "metaTitle": "BA (Honours) Psychology (BAPCH): course list and block structure",
+        "metaDescription": "IGNOU BAPCH BA (Honours) Psychology: the 14 core and 4 discipline-specific elective courses by semester, with official blocks, units and sources.",
+        "eyebrow": "IGNOU BAPCH · School of Social Sciences",
+        "headingHtml": "BA (Honours) Psychology",
+        "introHtml": "Every BAPCH core and discipline-specific elective course, semester by semester, with the official blocks and units from eGyanKosh.",
+        "introNote": "New on this site: course outlines and study planners. Notes and revision tools are not available yet.",
+        "linksHtml": [
+          "<a href=\"https://www.ignou.ac.in/schools/programme/BAPCH\" target=\"_blank\" rel=\"noopener\">Official programme page<span class=\"visually-hidden\"> (opens in a new tab)</span><span class=\"ct-ext\" aria-hidden=\"true\"> ↗</span></a>",
+          "<a href=\"https://egyankosh.ac.in/handle/123456789/57590\" target=\"_blank\" rel=\"noopener\">Study material on eGyanKosh<span class=\"visually-hidden\"> (opens in a new tab)</span><span class=\"ct-ext\" aria-hidden=\"true\"> ↗</span></a>"
+        ]
+      },
+      "facts": [
+        {
+          "label": "Courses covered here",
+          "value": "14 core courses (BPCC-101 to BPCC-114) and 4 discipline specific electives (BPCE-141 to BPCE-144), each of 6 credits, over six semesters.",
+          "sources": ["programmePage", "programmeGuidePdf"]
+        },
+        { "label": "Duration", "value": "Minimum 3 years, maximum 6 years.", "sources": ["programmeGuidePdf", "programmePage"] },
+        { "label": "Medium", "value": "English and Hindi.", "sources": ["programmePage", "programmeGuidePdf"] },
+        {
+          "label": "Evaluation",
+          "value": "Assignments 30%, term-end examination 70%. Term-end examinations are held in June and December.",
+          "sources": ["programmeGuidePdf"]
+        },
+        { "label": "Study time", "value": "One credit is 30 hours of study, so each 6-credit course is about 180 hours.", "sources": ["programmeGuidePdf"] }
+      ],
+      "structureNote": "The full programme is 148 credits. Besides the courses listed here it includes ability enhancement, skill enhancement and generic elective courses from other disciplines, which this site does not cover. The only programme guide on eGyanKosh is the 2020 edition: confirm current rules with IGNOU.",
+      "status": {
+        "now": [
+          "The official course list for semesters 1 to 6.",
+          "Each course's blocks and units, linked to eGyanKosh.",
+          "A study-hours figure and a block checklist on every course page."
+        ],
+        "later": ["Study notes, flashcards and revision sheets.", "Past-paper analysis and assignment guides.", "Nothing is added until it can be built from official sources."],
+        "disclaimer": "Course lists, blocks and units come from IGNOU's programme page, the Programme Guide and eGyanKosh, as listed on 7 December 2026."
+      },
+      "sourceRow": ["programmePage", "programmeGuidePdf", "coreCourses", "dse"],
+      "groups": [
+        { "id": "semester-1", "label": "Semester 1", "ariaLabel": "Semester 1 courses" },
+        { "id": "semester-2", "label": "Semester 2", "ariaLabel": "Semester 2 courses" },
+        { "id": "semester-3", "label": "Semester 3", "ariaLabel": "Semester 3 courses" },
+        { "id": "semester-4", "label": "Semester 4", "ariaLabel": "Semester 4 courses" },
+        { "id": "semester-5", "label": "Semester 5", "ariaLabel": "Semester 5 courses" },
+        { "id": "semester-6", "label": "Semester 6", "ariaLabel": "Semester 6 courses" }
+      ],
+      "courses": []
+    },
+    {
+      "code": "MAEG",
+      "slug": "meg",
+      "shortName": "MA English (MEG)",
+      "title": "Master of Arts (English)",
+      "school": "School of Humanities",
+      "officialUrl": "https://www.ignou.ac.in/schools/programme/maeg",
+      "folder": "meg",
+      "homePage": "meg/index.html",
+      "navLabel": "All MEG courses",
+      "structure": "data/programmes/meg-structure.json",
+      "sources": {
+        "programmePage": { "label": "IGNOU MAEG programme page (ignou.ac.in)", "short": "Programme page", "url": "https://www.ignou.ac.in/schools/programme/maeg" },
+        "programmeGuidePdf": { "label": "MAEG Programme Guide (PDF on ignou.ac.in)", "short": "Programme Guide", "url": "https://www.ignou.ac.in/viewFile/SOH/programmeguide/MAEGPROGRAMME-GUIDE.pdf" },
+        "egyankoshCommunity": { "label": "Master of Arts (English) (MEG) on eGyanKosh", "url": "https://egyankosh.ac.in/handle/123456789/21556" }
+      },
+      "creditsSource": "programmeGuidePdf",
+      "hoursPerCredit": 30,
+      "hoursSources": ["programmeGuidePdf"],
+      "courseSources": ["programmeGuidePdf", "programmePage"],
+      "courseSourceNote": "Block titles are reproduced as the Programme Guide lists them; eGyanKosh titles for older courses can differ slightly in wording. Check ignou.ac.in for current rules and notices.",
+      "page": {
+        "metaTitle": "MA English (MAEG, MEG courses): course list and block structure",
+        "metaDescription": "IGNOU MA English (MAEG): all 20 MEG courses by year, the compulsory MEG-05, official block titles from the Programme Guide and eGyanKosh links.",
+        "eyebrow": "IGNOU MAEG · School of Humanities",
+        "headingHtml": "MA English",
+        "introHtml": "All MEG courses offered in Year 1 and Year 2, with the block titles from the official Programme Guide and links to the study material on eGyanKosh.",
+        "introNote": "New on this site: course outlines and study planners. Notes and revision tools are not available yet.",
+        "linksHtml": [
+          "<a href=\"https://www.ignou.ac.in/schools/programme/maeg\" target=\"_blank\" rel=\"noopener\">Official programme page<span class=\"visually-hidden\"> (opens in a new tab)</span><span class=\"ct-ext\" aria-hidden=\"true\"> ↗</span></a>",
+          "<a href=\"https://egyankosh.ac.in/handle/123456789/21556\" target=\"_blank\" rel=\"noopener\">Study material on eGyanKosh<span class=\"visually-hidden\"> (opens in a new tab)</span><span class=\"ct-ext\" aria-hidden=\"true\"> ↗</span></a>"
+        ]
+      },
+      "facts": [
+        { "label": "Credits", "value": "80 credits: 10 courses of 8 credits each.", "sources": ["programmeGuidePdf"] },
+        {
+          "label": "Structure",
+          "value": "Year 1: MEG-05 (compulsory) plus any four courses from the Year 1 list. Year 2: any five courses from the Year 2 list.",
+          "sources": ["programmeGuidePdf"]
+        },
+        {
+          "label": "Duration",
+          "value": "Minimum 2 years, maximum 5 years, as stated in the Programme Guide. The programme page gives 24 to 48 months, so confirm the maximum with IGNOU.",
+          "sources": ["programmeGuidePdf", "programmePage"]
+        },
+        { "label": "Medium", "value": "English.", "sources": ["programmePage"] },
+        { "label": "Study time", "value": "One credit is 30 hours of study, so each 8-credit course is about 240 hours.", "sources": ["programmeGuidePdf"] }
+      ],
+      "structureNote": "The Programme Guide does not state the assignment and term-end weightage or the pass marks for MAEG, so they are not shown here. Check with IGNOU.",
+      "status": {
+        "now": [
+          "The official course list for Year 1 and Year 2.",
+          "Each course's block titles from the Programme Guide, with a link to its eGyanKosh study material.",
+          "A study-hours figure and a block checklist on every course page."
+        ],
+        "later": ["Study notes, flashcards and revision sheets.", "Past-paper analysis and assignment guides.", "Nothing is added until it can be built from official sources."],
+        "disclaimer": "Course lists and block titles come from IGNOU's MAEG Programme Guide, the programme page and eGyanKosh, as listed on 7 December 2026."
+      },
+      "sourceRow": ["programmePage", "programmeGuidePdf", "egyankoshCommunity"],
+      "groups": [
+        { "id": "year-1", "label": "Year 1 · MEG-05 (compulsory) plus any four", "ariaLabel": "Year 1 courses" },
+        { "id": "year-2", "label": "Year 2 · any five", "ariaLabel": "Year 2 courses" }
+      ],
+      "courses": []
     }
   ]
 }
