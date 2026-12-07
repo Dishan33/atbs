@@ -97,7 +97,16 @@ export function computeStats() {
   const analysis = mapc.courses.filter(c => c.resources?.analysis && exists(c.resources.analysis));
   const answers = mapc.courses.filter(c => c.resources?.answers && exists(c.resources.answers));
 
-  const papers = catalogue.courses.flatMap(c => (c.papers || []).filter(p => p.topics?.length).map(p => ({ code: c.code, session: p.session })));
+  const papers = catalogue.courses.flatMap(c => (c.papers || []).filter(p => p.topics?.length).map(p => ({ code: c.code, session: p.session, units: new Set(p.topics.map(t => t[2]).filter(Boolean)) })));
+  // Per course: verified papers, and for each unit the number of those papers that asked it
+  // (a topic row is [question, label, unit id]; null units are unmapped).
+  const papersPerCourse = {};
+  for (const p of papers) {
+    const row = papersPerCourse[p.code] ||= { papers: 0, units: {} };
+    row.papers++;
+    for (const u of p.units) row.units[u] = (row.units[u] || 0) + 1;
+  }
+  for (const row of Object.values(papersPerCourse)) row.units = Object.fromEntries(Object.entries(row.units).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));
   const ordered = [...papers].sort((a, b) => sessionDate(a.session) - sessionDate(b.session));
 
   const unitPages = desks.flatMap(c => {
@@ -138,7 +147,8 @@ export function computeStats() {
         courses: new Set(papers.map(p => p.code)).size,
         first: ordered[0]?.session ?? null,
         last: ordered.at(-1)?.session ?? null,
-        source: 'coursework-data.js: courses[].papers records with a non-empty `topics` map (verified question papers mapped to topics); first/last are the earliest and latest `session`.',
+        perCourse: papersPerCourse,
+        source: 'coursework-data.js: courses[].papers records with a non-empty `topics` map (verified question papers mapped to topics); first/last are the earliest and latest `session`; perCourse counts each course\'s papers and, per unit id (third field of a topic row), the papers with at least one question mapped to that unit.',
       },
       answerBanks: { value: answers.length, source: 'data/programmes.json: MAPC courses whose `resources.answers` page exists.' },
       unitPages: { value: unitPages.length, source: '<course folder>/units/block-<b>-unit-<n>.html files for MAPC study-desk courses; must equal the units catalogued in coursework-data.js.' },

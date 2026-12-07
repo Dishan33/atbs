@@ -45,7 +45,156 @@
       "courses": 7,
       "first": "December 2011",
       "last": "June 2026",
-      "source": "coursework-data.js: courses[].papers records with a non-empty `topics` map (verified question papers mapped to topics); first/last are the earliest and latest `session`."
+      "perCourse": {
+        "MPC-001": {
+          "papers": 26,
+          "units": {
+            "b1u1": 20,
+            "b1u2": 21,
+            "b1u3": 13,
+            "b1u4": 14,
+            "b2u1": 12,
+            "b2u2": 19,
+            "b2u3": 14,
+            "b2u4": 19,
+            "b3u1": 18,
+            "b3u2": 9,
+            "b3u3": 14,
+            "b3u4": 19,
+            "b4u1": 2,
+            "b4u2": 18,
+            "b4u3": 10,
+            "b4u4": 14
+          }
+        },
+        "MPC-002": {
+          "papers": 25,
+          "units": {
+            "b1u1": 22,
+            "b1u2": 15,
+            "b1u3": 22,
+            "b1u4": 11,
+            "b2u1": 6,
+            "b2u2": 21,
+            "b2u3": 10,
+            "b2u4": 19,
+            "b3u1": 1,
+            "b3u2": 14,
+            "b3u3": 20,
+            "b3u4": 13,
+            "b4u2": 15,
+            "b4u3": 24,
+            "b4u4": 12
+          }
+        },
+        "MPC-003": {
+          "papers": 26,
+          "units": {
+            "b1u1": 20,
+            "b1u2": 10,
+            "b1u3": 5,
+            "b1u4": 16,
+            "b2u1": 20,
+            "b2u2": 20,
+            "b2u3": 15,
+            "b2u4": 16,
+            "b3u1": 18,
+            "b3u2": 12,
+            "b3u3": 18,
+            "b3u4": 6,
+            "b4u1": 18,
+            "b4u2": 21,
+            "b4u3": 21,
+            "b4u4": 13
+          }
+        },
+        "MPCE-031": {
+          "papers": 25,
+          "units": {
+            "b1u1": 16,
+            "b1u2": 18,
+            "b1u3": 14,
+            "b1u4": 18,
+            "b2u1": 9,
+            "b2u2": 22,
+            "b2u3": 25,
+            "b2u4": 13,
+            "b3u1": 17,
+            "b3u2": 19,
+            "b3u3": 15,
+            "b3u4": 21,
+            "b4u1": 13,
+            "b4u2": 13,
+            "b4u3": 3,
+            "b4u4": 15
+          }
+        },
+        "MPCE-032": {
+          "papers": 23,
+          "units": {
+            "b1u1": 13,
+            "b1u2": 11,
+            "b1u3": 15,
+            "b1u4": 14,
+            "b2u1": 16,
+            "b2u2": 18,
+            "b2u3": 14,
+            "b2u4": 10,
+            "b3u1": 13,
+            "b3u2": 17,
+            "b3u3": 17,
+            "b3u4": 11,
+            "b4u1": 12,
+            "b4u2": 9,
+            "b4u3": 16,
+            "b4u4": 9
+          }
+        },
+        "MPCE-033": {
+          "papers": 24,
+          "units": {
+            "b1u1": 12,
+            "b1u2": 10,
+            "b1u3": 7,
+            "b1u4": 23,
+            "b2u1": 23,
+            "b2u2": 22,
+            "b2u3": 19,
+            "b2u4": 13,
+            "b3u1": 4,
+            "b3u2": 17,
+            "b3u3": 18,
+            "b3u4": 19,
+            "b4u1": 9,
+            "b4u2": 8,
+            "b4u3": 18,
+            "b4u4": 19
+          }
+        },
+        "MPCE-046": {
+          "papers": 6,
+          "units": {
+            "b1u1": 3,
+            "b1u2": 4,
+            "b1u3": 4,
+            "b1u4": 6,
+            "b1u5": 5,
+            "b2u6": 4,
+            "b2u7": 6,
+            "b3u8": 2,
+            "b3u9": 2,
+            "b3u10": 6,
+            "b3u11": 5,
+            "b4u12": 3,
+            "b4u13": 5,
+            "b4u14": 5,
+            "b5u15": 5,
+            "b5u16": 3,
+            "b5u17": 1
+          }
+        }
+      },
+      "source": "coursework-data.js: courses[].papers records with a non-empty `topics` map (verified question papers mapped to topics); first/last are the earliest and latest `session`; perCourse counts each course's papers and, per unit id (third field of a topic row), the papers with at least one question mapped to that unit."
     },
     "answerBanks": {
       "value": 4,

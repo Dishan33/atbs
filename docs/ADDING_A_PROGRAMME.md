@@ -30,6 +30,7 @@ Course:
 | --- | --- |
 | `code`, `slug`, `title` | Required. `title` is the catalogue/dashboard title. Codes and slugs must be unique across all programmes. |
 | `shortTitle`, `cardTitle`, `badge` | Course switcher label, home card heading, and an optional suffix after the code on the card (`Elective`, `Project route`). |
+| `landingTitle` | Short course name in the landing page's "Pick your course" list (MAPC study desks; falls back to `shortTitle`). |
 | `year`, `group`, `type` | `group` must be a programme group id. `type` is one of `core`, `specialisation`, `elective`, `practical`, `internship` or `project`. |
 | `specialisation` | Optional label. |
 | `dashboard` **or** `href` | Exactly one. A `dashboard` must sit inside `folder`. `href` is for courses without a dashboard (e.g. `practical-work.html#mpcl007`). |
