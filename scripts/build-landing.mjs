@@ -115,6 +115,11 @@ export function renderLanding(s = loadStats()) {
     [s.flashcards.value, 'flashcards'], [s.revisionSheets.value, 'revision sheets'], [s.unitPages.value, 'unit pages'], [papers.value, 'past papers'],
   ].map(([n, label]) => `        <li><strong>${num(n)}</strong><span>${label}</span></li>`).join('\n');
   const courseList = courses.map(c => `            <li><a href="/${href(c.href)}"><span class="code">${esc(c.code)}</span>${esc(c.name)}</a></li>`).join('\n');
+  // Past-paper analysis now also exists for some structure-only courses (data/site-stats.json programmeHubs).
+  const hubPyq = PROGRAMMES.filter(p => s.hubs[p.statsKey].pyqAnalysisPages).map(p => `${num(s.hubs[p.statsKey].pyqAnalysisPages.value)} ${esc(p.code)} courses`);
+  const outlinesNote = hubPyq.length
+    ? `Outlines list each course’s blocks and units, with a study planner. Flashcards and sheets are MAPC only; past-paper analysis covers MAPC and ${hubPyq.join(' and ')}.`
+    : 'Outlines list each course’s blocks and units, with a study planner. Flashcards, sheets and past papers are MAPC only.';
   const outlines = PROGRAMMES.map(p => `          <a class="prog prog-row" href="/${href(p.href)}"><span><b>${esc(p.name)}</b> <span class="code">${esc(p.code)}</span></span><span class="badge">Outlines · ${num(s.hubs[p.statsKey].value)} courses</span></a>`).join('\n');
   const faq = landingFaq().map(({ question, answer }) => `        <details><summary>${esc(question)}</summary><p>${answer}</p></details>`).join('\n');
   const meta = landingMeta(s);
@@ -197,7 +202,7 @@ ${courseList}
         </article>
         <div class="outlines">
 ${outlines}
-          <p class="note">Outlines list each course’s blocks and units, with a study planner. Flashcards, sheets and past papers are MAPC only.</p>
+          <p class="note">${outlinesNote}</p>
         </div>
       </div>
     </div>

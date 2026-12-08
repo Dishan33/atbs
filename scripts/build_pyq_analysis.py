@@ -1,6 +1,7 @@
-"""Build PYQ data (coursework/papers.json) and analysis pages for MPC-003, MPCE-031, MPCE-032 and MPCE-033.
+"""Build PYQ data (coursework/papers.json) and analysis pages for MPC-003, MPCE-031, MPCE-032 and MPCE-033,
+and (through scripts/pyq_bapch.py) for the BAPCH courses BPCC-101 to BPCC-104.
 
-Usage: python3 -I scripts/build_pyq_analysis.py
+Usage: python3 -I scripts/build_pyq_analysis.py [CODE ...]   (no codes: every course)
 
 Inputs (git-ignored, produced in lane/pyq2):
   _lane_papers/pyq2/<CODE>_final.json  verified papers with question text, units and model-written labels
@@ -22,6 +23,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pyq_layout  # noqa: E402
+import pyq_bapch as bapch  # noqa: E402  BAPCH courses (structure-only programme); see that module
 
 ROOT = Path(__file__).resolve().parents[1]
 LANE = ROOT / '_lane_papers'
@@ -899,15 +901,27 @@ def main():
     papers_all = json.loads(papers_path.read_text())
     registry = json.loads((ROOT / 'data/programmes.json').read_text())
     titles = {c['code']: c['title'] for prog in registry['programmes'] for c in prog['courses']}
+    only = set(sys.argv[1:])
     report = []
     for code, cfg in COURSES.items():
+        if only and code not in only:
+            continue
         final = json.loads((LANE / 'pyq2' / f'{code}_final.json').read_text())
         assert final['code'] == code
         papers_all[code] = build_papers(code, final, papers_all, report)
         info = page(code, cfg, titles[code], papers_all[code], final['missing'])
         print(code, info)
-    # Keep the key order stable: new course keys go after the existing ones they sort with.
-    order = sorted(papers_all, key=lambda c: (not c.startswith('MPC-'), c))
+    for code, cfg in bapch.COURSES.items():
+        if only and code not in only:
+            continue
+        final = json.loads((LANE / 'pyq2' / f'{code}_final.json').read_text())
+        assert final['code'] == code
+        papers_all[code] = bapch.build_papers(code, final, papers_all.get(code, []), sys.modules[__name__])
+        info = bapch.page(code, cfg, papers_all[code], final, sys.modules[__name__])
+        print(code, info)
+    # Keep the key order stable: new course keys go after the existing ones they sort with
+    # (MAPC core, MAPC electives, then BAPCH).
+    order = sorted(papers_all, key=lambda c: (c.startswith('BPC'), not c.startswith('MPC-'), c))
     papers_all = {c: papers_all[c] for c in order}
     papers_path.write_text(json.dumps(papers_all, indent=2, ensure_ascii=False) + '\n')
     print('\n'.join(report))
