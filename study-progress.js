@@ -144,14 +144,14 @@
     const refs = config.refs || {}, visual = config.visuals || {};
     let byKey = readLocal(course), source = 'device';
     const rows = [];
-    const paint = (node, box, status) => { node.dataset.revisionStatus = status; box.className = `study-item status-${status}`; box.querySelector('summary span').textContent = labels[status] || labels['not-started']; };
+    const paint = (node, box, status) => { node.dataset.revisionStatus = status; box.className = `study-item status-${status}`; box.querySelector('summary .study-state').textContent = labels[status] || labels['not-started']; };
     const targets = config.targets();
     targets.forEach((node, index) => {
       const key = config.keys[index] || `${course}-${index + 1}`;
       node.dataset.studyKey = key;
       node.dataset.course = course;
       const box = document.createElement('details');
-      box.innerHTML = `<summary><b>Revision status</b> · <span></span></summary><div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div>${refs[key] ? `<details class="study-source"><summary>Source in course material</summary><p>${refs[key]}</p></details>` : ''}${visual[key] || ''}`;
+      box.innerHTML = `<summary><b>Revision status</b><span class="study-sep"> · </span><span class="study-state"></span></summary><div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div>${refs[key] ? `<details class="study-source"><summary>Source in course material</summary><p>${refs[key]}</p></details>` : ''}${visual[key] || ''}`;
       const select = box.querySelector('select'), note = box.querySelector('textarea');
       const apply = () => {
         const item = byKey[key] || { status: 'not-started', note: '' };

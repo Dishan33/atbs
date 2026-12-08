@@ -12,7 +12,13 @@
     .priority-shell{margin-top:10px;overflow:hidden}.priority-meta{border-bottom:1px solid var(--border);padding:13px 14px 10px}.priority-meta p{color:var(--muted);font-size:.76rem;margin:5px 0 0}.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.heat,.legend-item{border-radius:999px;display:inline-flex;font-size:.65rem;font-weight:800;letter-spacing:.04em;line-height:1;padding:5px 7px;text-transform:uppercase;white-space:nowrap}.heat-very-high{background:rgba(239,68,68,.16);color:#fca5a5}.heat-high{background:rgba(249,115,22,.16);color:#fdba74}.heat-medium{background:rgba(234,179,8,.16);color:#fde047}.heat-low-medium{background:rgba(34,197,94,.16);color:#86efac}.heat-low{background:rgba(56,189,248,.16);color:var(--primary)}
     .analysis-toolbar{align-items:center;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:10px 14px}.filters{display:flex;gap:6px;overflow:auto;padding-bottom:1px}.filter-btn{background:transparent;border:1px solid var(--border);border-radius:999px;color:var(--muted);cursor:pointer;font:700 .66rem var(--font);letter-spacing:.03em;padding:7px 9px;white-space:nowrap}.filter-btn:hover,.filter-btn:focus-visible{border-color:var(--accent-light);color:var(--bright);outline:none}.filter-btn.active{background:var(--primary);border-color:var(--primary);color:var(--surface)}.sort-control{align-items:center;display:flex;gap:7px}.sort-control label{color:var(--muted);font-size:.68rem;font-weight:700;text-transform:uppercase}.sort-control select{background:var(--text);border:1px solid var(--border);border-radius:5px;color:var(--text);font:inherit;padding:6px 8px}.filter-summary{color:var(--muted);font-size:.7rem;margin:0;padding:0 14px 10px}.hit{color:var(--bright);font-size:1rem;font-weight:800;line-height:1}.hit small{color:var(--muted);display:block;font-size:.57rem;font-weight:700;letter-spacing:.04em;margin-top:2px;text-transform:uppercase}.band{border:1px solid var(--border);border-radius:4px;color:var(--muted);display:inline-block;font-size:.61rem;font-weight:800;line-height:1;margin:1px 1px 1px 0;padding:4px 5px}.band-10{border-color:rgba(239,68,68,.45);color:#fca5a5}.band-6{border-color:rgba(249,115,22,.45);color:#fdba74}.band-3{border-color:rgba(34,197,94,.45);color:#86efac}.dash{color:var(--text-2)}.topic b{color:var(--bright)}.insight{font-size:.8rem;margin:8px 0;padding:10px 14px}.insight b{color:var(--accent-light)}
     @media(max-width:720px){body{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:.72rem}th,td{padding:6px}.analysis-toolbar{align-items:stretch}.sort-control{justify-content:space-between;width:100%}.sort-control select{max-width:65%}}@media(max-width:480px){.cards{grid-template-columns:1fr}.priority-meta{padding:12px}.filters{margin:0 -2px}.priority-shell .table-wrap{overflow-x:auto}.priority-shell table{min-width:900px}}
-  </style>
+  
+/* pq-layout:start */
+.table-wrap[role=region]:focus-visible{outline:2px solid var(--primary,#0F5A52);outline-offset:2px}
+.table-wrap[role=region]{-webkit-overflow-scrolling:touch;background:linear-gradient(to left,var(--bg,#fbfbfa) 30%,rgba(255,255,255,0)) right center/2.5rem 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),rgba(0,0,0,0)) right center/.9rem 100% no-repeat scroll}
+@media print{.table-wrap[role=region]{background:none}}
+/* pq-layout:end */
+</style>
 </head>
 <body>
   <h1>MPC-005 PYQ Analysis (2011–2026) — Research Methods</h1>
@@ -26,7 +32,7 @@
   </div>
 
   <h2>Exam Format History</h2>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" role="region" aria-label="Exam Format History table" tabindex="0"><table>
     <tr><th>Period</th><th>Format</th><th>Revision implication</th></tr>
     <tr><td>2011 – Dec 2014</td><td>Five answers from ten broad questions; each answer carries 10 marks.</td><td>Prepare complete definition → explanation/types → example → conclusion frameworks.</td></tr>
     <tr><td>2015 – June 2026</td><td>Three sections: 2 × 10, 4 × 6 and 2 × 3 marks.</td><td>The same method is tested as a full answer, a comparison/steps answer, or a precise short note.</td></tr>
@@ -50,7 +56,7 @@
       <div class="sort-control"><label for="sort-topics">Order</label><select id="sort-topics"><option value="study">Answer-bank sequence</option><option value="heat">Heat: highest first</option><option value="hits">Hits: most asked first</option></select></div>
     </div>
     <p class="filter-summary" id="filter-summary" aria-live="polite">Showing all 21 topic families in Answer Bank sequence.</p>
-    <div class="table-wrap"><table id="priority-table">
+    <div class="table-wrap" role="region" aria-label="Heat, Hits &amp; Mark Bands table" tabindex="0"><table id="priority-table">
       <thead><tr><th>#</th><th>Topic / answer section</th><th>Hits</th><th>10 marks</th><th>6 marks</th><th>3 marks</th><th>Heat</th><th>PYQ forms and course-specific preparation</th></tr></thead>
       <tbody>
         <tr data-heat="very-high" data-hits="27" data-order="1"><td>1</td><td class="topic"><b>Research process, good research & objectivity</b></td><td><span class="hit">27<small>papers</small></span></td><td><span class="band band-10">10M</span></td><td><span class="band band-6">6M</span></td><td><span class="band band-3">3M</span></td><td><span class="heat heat-very-high">Very High</span></td><td>Steps of research process; importance of psychological research; research as science; criteria/objectives/qualities of good research; theory, hypothesis and paradigms; objectivity, researcher bias, placebo bias and post hoc fallacy.</td></tr>

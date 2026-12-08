@@ -18,6 +18,10 @@ import math
 import re
 from html import escape
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pyq_layout  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 LANE = ROOT / '_lane_papers'
@@ -885,7 +889,7 @@ def page(code, cfg, title, papers, missing):
 {progress_scripts(cfg['key'])}</body>
 </html>
 '''
-    (ROOT / cfg['folder'] / cfg['file']).write_text(html)
+    (ROOT / cfg['folder'] / cfg['file']).write_text(pyq_layout.apply(html))
     return dict(papers=n, first=short(chron[0]['id']), last=short(chron[-1]['id']), questions=total_q, mapped=mapped_q,
                 unmapped=len(unmapped), heat=counts)
 
