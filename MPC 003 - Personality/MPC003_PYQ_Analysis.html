@@ -7,7 +7,7 @@
 <meta name="description" content="MPC-003 Personality: Theories and Assessment: topic counts, mark bands and exam format history from 26 official IGNOU term-end papers, with every question linked to its source PDF.">
 <style>
 :root{--pq-max:1040px}
-body{margin:0;background:var(--bg,#fbfbfa);color:var(--text,#161616);font:400 1rem/1.6 var(--font,system-ui,sans-serif)}
+body{margin:0;background:var(--bg,#fbfbfa);color:var(--text,#161616);font:400 1rem/1.6 var(--font,var(--font))}
 .pq{max-width:var(--pq-max);margin:0 auto;padding:1.5rem 1rem 3rem}
 .pq h1{font-size:clamp(1.6rem,3vw,2rem);margin:.2rem 0 .6rem}
 .pq h2{font-size:1.25rem;margin:2.4rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line,#e4e4e0)}
@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg,#fbfbfa);color:var(--text,#161616);font:400 1r
 .pq .lead,.pq .note{color:var(--text-2,#45453f)!important;max-width:70ch}
 .pq .note{font-size:.9rem}
 .pq .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin:1.2rem 0}
-.pq .stat{border:1px solid var(--line,#e4e4e0);border-radius:var(--radius-md,8px);padding:.8rem;background:var(--surface,#fff)}
+.pq .stat{border:1px solid var(--line,#e4e4e0);border-radius:var(--radius-md,8px);padding:.8rem;background:var(--surface,var(--surface))}
 .pq .stat b{display:block;font-size:1.35rem;font-weight:600}
 .pq .stat span{font-size:.82rem;color:var(--text-2,#45453f)!important}
 .pq .table-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line,#e4e4e0);border-radius:var(--radius-md,8px);margin:.6rem 0}
@@ -26,16 +26,16 @@ body{margin:0;background:var(--bg,#fbfbfa);color:var(--text,#161616);font:400 1r
 .pq td.num,.pq th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pq caption{text-align:left;font-weight:600;padding:.5rem .6rem}
 .pq .chip{display:inline-block;border:1px solid var(--line-strong,#c9c9c3);border-radius:999px;padding:.05rem .5rem;font-size:.78rem;white-space:nowrap}
-.pq .chip.very-high,.pq .chip.high{border-color:var(--accent,#2f5bd3)!important;font-weight:600}
-.pq .chip.very-high{background:var(--accent-soft,#e8eefc)!important}
+.pq .chip.very-high,.pq .chip.high{border-color:var(--primary,#0F5A52)!important;font-weight:600}
+.pq .chip.very-high{background:var(--primary-soft,#E4F1EE)!important}
 .pq .bar{display:block;height:4px;background:var(--surface-2,#ecece8)!important;margin-top:.3rem;min-width:3rem}
-.pq .bar i{display:block;height:4px;background:var(--accent,#2f5bd3)!important}
+.pq .bar i{display:block;height:4px;background:var(--primary,#0F5A52)!important}
 .pq .toolbar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.8rem 0}
 .pq .filters{display:flex;flex-wrap:wrap;gap:.4rem}
 .pq .filters button{padding:.35rem .65rem;font-size:.85rem}
-.pq .filters button[aria-pressed=true]{border-color:var(--accent,#2f5bd3)!important;font-weight:600}
+.pq .filters button[aria-pressed=true]{border-color:var(--primary,#0F5A52)!important;font-weight:600}
 .pq .sort{display:flex;gap:.4rem;align-items:center;font-size:.85rem}
-.pq details summary{cursor:pointer;color:var(--accent,#2f5bd3)!important;font-size:.85rem}
+.pq details summary{cursor:pointer;color:var(--primary,#0F5A52)!important;font-size:.85rem}
 .pq details ul{margin:.4rem 0 .2rem;padding-left:1.1rem;font-size:.85rem}
 .pq details li{margin:.15rem 0}
 .pq .unit-title{font-weight:600}

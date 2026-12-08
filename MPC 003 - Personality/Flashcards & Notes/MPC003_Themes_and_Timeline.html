@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MPC-003 Assessment of Personality — Themes & Theories</title>
 <style>
-  :root{--bg:#0f172a;--surface:#1e293b;--surface-hover:#253347;--accent:#3b82f6;--accent-light:#60a5fa;--accent-glow:rgba(59,130,246,0.15);--purple:#a855f7;--green:#22c55e;--amber:#f59e0b;--rose:#f43f5e;--cyan:#06b6d4;--text:#e2e8f0;--text-muted:#94a3b8;--text-bright:#f8fafc;--border:#334155;}
+  :root{--surface-hover:var(--surface-2);--accent:var(--primary);--accent-light:var(--primary);--accent-glow:rgba(59,130,246,0.15);--purple:#a855f7;--green:#22c55e;--amber:#f59e0b;--rose:#f43f5e;--cyan:#06b6d4;--text-muted:var(--text-2);--text-bright:var(--text);--border:var(--line);}
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;}
   .hero{background:var(--surface);border-bottom:1px solid var(--border);padding:40px 24px;text-align:center;}
   .hero h1{font-size:2rem;font-weight:800;color:var(--text-bright);margin-bottom:8px;}
   .hero h1 span{background:var(--surface);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
   .hero p{color:var(--text-muted);font-size:1rem;}
   .search-wrap{max-width:520px;margin:20px auto 0;position:relative;}
   .search-wrap input{width:100%;padding:10px 16px 10px 40px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.9rem;}
-  .search-wrap input:focus{outline:none;border-color:var(--accent);}
+  .search-wrap input:focus{outline:none;border-color:var(--primary);}
   .search-wrap .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);}
   .container{max-width:1100px;margin:0 auto;padding:24px 16px;}
   .theme-section{margin-bottom:32px;}
@@ -28,7 +28,7 @@
   .theme-body{display:none;padding:16px 0;}
   .theme-section.open .theme-body{display:block;}
   .theory-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px;transition:border-color .2s;}
-  .theory-card:hover{border-color:var(--accent);}
+  .theory-card:hover{border-color:var(--primary);}
   .theory-name{font-size:1.05rem;font-weight:700;color:var(--text-bright);margin-bottom:4px;}
   .theory-meta{font-size:.8rem;color:var(--accent-light);margin-bottom:8px;}
   .theory-note{font-size:.875rem;color:var(--text);margin-bottom:8px;}

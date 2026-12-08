@@ -13,19 +13,44 @@
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
   } catch {}
 
+  // igknow wordmark (assets/igknow-wordmark-inline.svg; scripts/build-site.mjs checks this copy matches it).
+  const LOGO = '<svg class="logo" viewBox="2.9 -77.3 309.8 93.9" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M3.9 0V-52.5H18.3V0Z"/><path d="M45.6 15.6Q36.8 15.6 31.7 14.2Q26.5 12.8 24.4 10.4Q22.2 8 22.2 4.8Q22.2 0.5 25.7 -2.2Q29.2 -4.9 36 -6V-6.6Q30.7 -6.6 27.9 -8.2Q25 -9.8 25 -12.8Q25 -15.7 27.7 -17.9Q30.3 -20.1 36.4 -20.4V-21.1Q30.7 -22.3 27.5 -26.1Q24.3 -29.8 24.3 -35.5Q24.3 -40.7 27 -44.5Q29.7 -48.2 34.7 -50.4Q39.7 -52.5 46.8 -52.5H73V-41.2L55.1 -43.5V-42.6Q63 -41.5 65.9 -38.8Q68.8 -36 68.8 -32.2Q68.8 -28.3 66.6 -25.3Q64.3 -22.3 59.6 -20.6Q54.9 -18.9 47.8 -18.9Q45.7 -18.9 43.7 -19.1Q41.6 -19.3 40 -19.7Q37.7 -18.8 36.6 -17.9Q35.5 -17 35.5 -16.2Q35.5 -15.6 36.1 -15.3Q36.6 -15 37.6 -14.9Q38.5 -14.8 39.7 -14.8H55.6Q57.6 -14.8 60.7 -14.6Q63.8 -14.3 67 -13.1Q70.1 -11.9 72.2 -9.1Q74.3 -6.3 74.3 -1.1Q74.3 4.6 71.2 8.3Q68.1 12 61.8 13.8Q55.4 15.6 45.6 15.6ZM45.4 3Q52.4 3 55.9 2.5Q59.4 1.9 60.6 0.9Q61.8 -0.1 61.8 -1.4Q61.8 -3 60.9 -3.9Q60 -4.8 58.7 -5.2Q57.3 -5.6 55.9 -5.7Q54.5 -5.8 53.5 -5.8H40.2Q36.5 -4.5 35.2 -3.4Q33.8 -2.2 33.8 -0.7Q33.8 0.9 35.2 1.7Q36.7 2.5 39.3 2.8Q41.9 3 45.4 3ZM47.1 -27Q50.9 -27 53 -29.2Q55.1 -31.4 55.1 -35.1Q55.1 -38.9 52.9 -41.2Q50.7 -43.6 46.9 -43.6Q43.2 -43.6 41 -41.2Q38.7 -38.9 38.7 -35.2Q38.7 -32.7 39.7 -30.9Q40.7 -29 42.6 -28Q44.5 -27 47.1 -27Z"/><path d="M78.5 0V-69.5H92.6V-32.3Q96.2 -33.9 99.1 -36.2Q101.9 -38.6 104 -41.4Q106 -44.2 107.2 -47.1Q108.5 -49.9 109.2 -52.5H125.6Q124.6 -48.7 122.5 -45Q120.4 -41.2 117.3 -38Q114.2 -34.7 110.2 -32.1Q106.1 -29.5 101.3 -27.8V-27Q107.5 -27.9 111.6 -27.1Q115.6 -26.2 118 -24.1Q120.3 -22 121.6 -18.9Q122.9 -15.9 123.6 -12.2L126 0H110.4L109.2 -8.6Q108.7 -12.1 107.8 -15.1Q106.8 -18 104.4 -19.8Q102 -21.5 97.2 -21.5H92.6V0Z"/><path d="M130.2 0V-28.5L130.1 -52.5H142.5L142.1 -30.3H143Q143.6 -38.3 145.7 -43.5Q147.7 -48.7 151.5 -51.3Q155.2 -53.9 161 -53.9Q169.6 -53.9 173.9 -48.1Q178.2 -42.2 178.2 -30.4V0H163.8V-28.8Q163.8 -35.1 162 -38.2Q160.1 -41.3 156 -41.3Q152.5 -41.3 149.9 -38.9Q147.4 -36.5 146 -31.3Q144.6 -26.1 144.6 -17.6V0Z"/><path d="M208.6 1.4Q201.1 1.4 195.2 -1.6Q189.4 -4.7 186.2 -10.8Q182.9 -16.9 182.9 -26.2Q182.9 -35.7 186.3 -41.8Q189.7 -47.9 195.6 -50.9Q201.4 -53.9 208.7 -53.9Q216.3 -53.9 222.1 -50.9Q227.9 -47.8 231.2 -41.7Q234.4 -35.5 234.4 -26.2Q234.4 -16.6 231 -10.5Q227.6 -4.4 221.8 -1.5Q215.9 1.4 208.6 1.4ZM208.9 -9.4Q212.4 -9.4 214.8 -11.3Q217.2 -13.2 218.5 -16.8Q219.8 -20.4 219.8 -25.4Q219.8 -30.9 218.4 -34.7Q217 -38.4 214.4 -40.5Q211.9 -42.5 208.3 -42.5Q204.9 -42.5 202.4 -40.6Q200 -38.7 198.8 -35.1Q197.5 -31.4 197.5 -26.3Q197.5 -18.4 200.5 -13.9Q203.5 -9.4 208.9 -9.4Z"/><path d="M247.4 0 234.4 -52.5H249.7L257 -12.2H257.5L265.3 -52.5H281.4L289 -12.2H289.5L297.3 -52.5H311.7L298.8 0H279.9L273.3 -37.1H272.9L266.1 0Z"/></g><rect x="1.31" y="-71.4" width="19.58" height="19.58" rx="4.31" transform="rotate(-14 11.1 -61.61)" class="logo-dot" fill="#F2A93B"/></svg>';
   const header = document.createElement('header');
   header.className = 'site-header';
-  header.innerHTML = '<a class="site-brand" href="/index.html">IGNOU Study Library</a><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu"><nav class="site-nav" aria-label="Main navigation"><a href="/index.html">Library</a><a href="/coursework.html">Coursework</a><a href="/assignments.html">Assignments</a><a href="/practical-work.html">Practical work</a></nav><button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>';
+  // The nav shows Coursework/Assignments from 720px and Practical work from 1080px (.nav-md/.nav-lg);
+  // below those widths the Menu panel holds the same links (.menu-sm/.menu-md), plus theme and login.
+  const navLinks = [['/coursework.html', 'Coursework', 'sm'], ['/assignments.html', 'Assignments', 'sm'], ['/practical-work.html', 'Practical work', 'md']];
+  header.innerHTML = `<a class="site-brand" href="/" aria-label="igknow home">${LOGO}</a><nav class="site-nav" aria-label="Main navigation">${navLinks.map(([href, label, size]) => `<a class="nav-${size === 'sm' ? 'md' : 'lg'}" href="${href}">${label}</a>`).join('')}</nav><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu">${navLinks.map(([href, label, size]) => `<a class="menu-${size}" href="${href}">${label}</a>`).join('')}<button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>`;
+  header.querySelectorAll('.site-nav a,.site-menu a').forEach(link => { if (pagePath === link.getAttribute('href')) link.setAttribute('aria-current', 'page'); });
+  const landing = document.body.classList.contains('landing-page');
   const menuToggle = header.querySelector('.site-menu-toggle');
   const menu = header.querySelector('.site-menu');
-  // Course switcher: a disclosure listing the programme's courses from the registry.
+  // Programmes (course-registry.js): MAPC courses have dashboards (IGNOU_COURSES); structure-only
+  // programmes (BAPCH, MAEG) live in their own folder and list their course pages.
+  const programmes = window.IGNOU_PROGRAMMES || [];
+  const currentProgramme = programmes.find(p => p.folder && pagePath.startsWith(`/${p.folder}/`)) || null;
+  // Coursework, assignments and practical work cover MAPC only: leave them out of BAPCH/MEG pages.
+  if (currentProgramme) header.querySelectorAll('a[href="/coursework.html"],a[href="/assignments.html"],a[href="/practical-work.html"]').forEach(link => link.remove());
+  // Course switcher: a disclosure listing the programmes, then the current programme's courses.
   const registry = window.IGNOU_COURSES || [];
   let closeCourses = () => {};
-  if (registry.length) {
+  // Landing page: "Courses" jumps to its course picker (#courses) instead of opening the switcher.
+  if (landing && document.getElementById('courses')) {
+    header.querySelector('.site-nav').insertAdjacentHTML('afterbegin', '<a class="site-courses-link" href="#courses">Courses</a>');
+  } else if (registry.length) {
     const wrap = document.createElement('div');
     wrap.className = 'site-courses';
-    wrap.innerHTML = `<button class="site-courses-toggle" type="button" aria-expanded="false" aria-controls="site-courses-menu">Courses</button><ul class="site-courses-menu" id="site-courses-menu" hidden>${registry.map(item => `<li><a href="/${esc(item.path)}"${course && course[0] === item.code ? ' aria-current="page"' : ''}><span class="site-courses-code">${esc(item.code)}</span> ${esc(item.name)}</a></li>`).join('')}</ul>`;
-    header.querySelector('.site-brand').after(wrap);
+    const here = decodeURIComponent(location.pathname);
+    const programmeItems = programmes.map(p => {
+      const current = currentProgramme ? p.code === currentProgramme.code : !p.folder;
+      const home = `/${p.home}`;
+      return `<li><a href="${esc(home)}"${current && (here === home || here === `${home}index.html`) ? ' aria-current="page"' : ''}>${esc(p.name)}</a></li>`;
+    }).join('');
+    const listed = currentProgramme ? (currentProgramme.courses || []) : registry;
+    const courseItems = listed.map(item => `<li><a href="/${esc(item.path)}"${(currentProgramme ? here === decodeURIComponent(`/${item.path}`) : course && course[0] === item.code) ? ' aria-current="page"' : ''}><span class="site-courses-code">${esc(item.code)}</span> ${esc(item.name)}</a></li>`).join('');
+    const courseLabel = `${(currentProgramme || programmes.find(p => !p.folder))?.name || 'Programme'} courses`;
+    wrap.innerHTML = `<button class="site-courses-toggle" type="button" aria-expanded="false" aria-controls="site-courses-menu">Courses</button><div class="site-courses-menu" id="site-courses-menu" hidden>${programmes.length > 1 ? `<p class="site-courses-heading" id="site-courses-programmes">Programmes</p><ul aria-labelledby="site-courses-programmes">${programmeItems}</ul><p class="site-courses-heading" id="site-courses-list">${esc(courseLabel)}</p>` : ''}<ul${programmes.length > 1 ? ' aria-labelledby="site-courses-list"' : ''}>${courseItems}</ul></div>`;
+    header.querySelector('.site-nav').prepend(wrap);
     const coursesToggle = wrap.querySelector('.site-courses-toggle');
     const coursesMenu = wrap.querySelector('.site-courses-menu');
     closeCourses = (focus = false) => { if (coursesToggle.getAttribute('aria-expanded') !== 'true') return; coursesToggle.setAttribute('aria-expanded', 'false'); coursesMenu.hidden = true; if (focus) coursesToggle.focus(); };
@@ -38,18 +63,20 @@
     document.addEventListener('click', event => { if (!wrap.contains(event.target)) closeCourses(); });
     wrap.addEventListener('focusout', event => { if (event.relatedTarget && !wrap.contains(event.relatedTarget)) closeCourses(); });
   }
-  setupSearch(header, menuToggle, registry, esc);
+  setupSearch(header, menuToggle, [...registry, ...programmes.flatMap(p => p.courses || [])], esc);
   menuToggle.addEventListener('click', () => { const open = menuToggle.getAttribute('aria-expanded') !== 'true'; menuToggle.setAttribute('aria-expanded', String(open)); menu.hidden = !open; if (open) closeCourses(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded','false'); menu.hidden = true; menuToggle.focus(); } });
-  menu.hidden = matchMedia('(max-width: 640px)').matches;
-  matchMedia('(max-width: 640px)').addEventListener?.('change', event => { if (!event.matches) { menu.hidden = false; menuToggle.setAttribute('aria-expanded','false'); } else menu.hidden = menuToggle.getAttribute('aria-expanded') !== 'true'; });
+  menu.hidden = matchMedia('(max-width: 1079px)').matches;
+  matchMedia('(max-width: 1079px)').addEventListener?.('change', event => { if (!event.matches) { menu.hidden = false; menuToggle.setAttribute('aria-expanded','false'); } else menu.hidden = menuToggle.getAttribute('aria-expanded') !== 'true'; });
   const account = header.querySelector('.site-account');
   account.addEventListener('click', () => { const auth = window.MapcAuth; if (auth?.getUser()) auth.signOut(); else auth?.openAuthDialog('signin'); });
   const paintAccount = user => { account.textContent = user ? 'Log out' : 'Log in'; account.setAttribute('aria-label', user ? 'Log out of study profile' : 'Optional login to sync progress'); };
   window.MapcAuth?.whenReady(paintAccount);
   window.MapcAuth?.onChange?.(() => { if (window.MapcAuth.isReady()) paintAccount(window.MapcAuth.getUser()); });
   const theme = header.querySelector('.theme-toggle');
-  const paintTheme = () => { const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); theme.textContent = dark ? 'Light theme' : 'Dark theme'; theme.setAttribute('aria-pressed', String(dark)); };
+  const paintTheme = () => { const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); theme.textContent = dark ? 'Light theme' : 'Dark theme'; theme.setAttribute('aria-pressed', String(dark)); paintImages(); };
+  // Light/dark screenshots (<source data-theme-dark media="(prefers-color-scheme: dark)">) follow a manual theme choice too.
+  function paintImages() { const t = root.dataset.theme; document.querySelectorAll('source[data-theme-dark]').forEach(source => { source.media = t === 'dark' ? 'all' : t === 'light' ? 'not all' : '(prefers-color-scheme: dark)'; }); }
   theme.addEventListener('click', () => { const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); root.dataset.theme = dark ? 'light' : 'dark'; try { store.setItem('ignou-theme', root.dataset.theme); } catch {} document.querySelectorAll('iframe').forEach(frame=>{try{frame.contentDocument.documentElement.dataset.theme=root.dataset.theme}catch{}}); paintTheme(); });
   paintTheme();
 
@@ -66,7 +93,7 @@
   if (skipTarget && !skipTarget.hasAttribute('tabindex')) skipTarget.tabIndex = -1;
   // The build writes a static footer (data-site-footer) into every page so the
   // disclaimer is in the HTML; reuse it rather than rendering a second one.
-  const footerHtml = '<p>IGNOU Study Library · Independent study aid. Not affiliated with IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
+  const footerHtml = '<p>igknow · Independent study aid. Not affiliated with or endorsed by IGNOU.</p><nav class="site-programmes" aria-label="Programmes"><a href="/mapc/">MA Psychology (MAPC)</a><a href="/ba-psychology/">BA Psychology Honours (BAPCH)</a><a href="/ma-english/">MA English (MEG)</a></nav><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav>';
   const siteFooter = () => {
     let footer = document.querySelector('footer[data-site-footer]');
     if (!footer) { footer = document.createElement('footer'); footer.className = 'site-footer'; footer.dataset.siteFooter = ''; footer.innerHTML = footerHtml; }
@@ -77,7 +104,9 @@
     const desk = document.querySelector('.desk-shell');
     if (desk) desk.append(siteFooter());
   } else {
-    if (!embedded) skip.after(header);
+    // The landing page ships a static copy of the header (data-site-header) so the layout does not shift; swap it in place.
+    const staticHeader = document.querySelector('header[data-site-header]');
+    if (!embedded) { if (staticHeader) staticHeader.replaceWith(header); else skip.after(header); }
     if (!embedded) document.body.append(siteFooter());
     else document.querySelector('footer[data-site-footer]')?.remove();
   }
@@ -102,7 +131,10 @@
 
   // Embedded panels are recorded by their parent dashboard instead.
   if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: pageTitle(document.title), time: Date.now() })); } catch {} }
-  if (location.pathname.endsWith('/index.html') || location.pathname === '/') {
+  // "Continue where you left off" tracks MAPC courses, so it belongs on the MAPC course list
+  // (/mapc/, body.home-page) only: not on the BAPCH/MEG hubs (body.programme-hub) and not on
+  // the landing page at / (body.landing-page), which has no course cards.
+  if (document.body.classList.contains('home-page') && !document.body.classList.contains('programme-hub')) {
     const main = document.querySelector('main');
     const registryCards = [...document.querySelectorAll('.course[href]')];
     if (main && registryCards.length) {
@@ -200,7 +232,7 @@
     addEventListener('load', retry);
   }
 
-  if (!document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
+  if (!document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !document.body.classList.contains('landing-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
     const main=document.querySelector('main') || document.body;
     const progress=document.createElement('div'); progress.className='site-reading-progress'; progress.setAttribute('aria-hidden','true'); document.body.append(progress);
     const update=()=>{ const max=document.documentElement.scrollHeight-innerHeight; progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):1})`; };
@@ -234,7 +266,7 @@
     if (embedded) return;
     const names = Object.fromEntries(registry.map(item => [item.code, item.name]));
     const trigger = document.createElement('button');
-    trigger.type = 'button'; trigger.className = 'site-search-trigger'; trigger.setAttribute('aria-label', 'Search'); trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.type = 'button'; trigger.className = 'site-search-trigger'; trigger.setAttribute('aria-label', 'Search the library'); trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.innerHTML = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="site-search-label">Search</span><kbd class="site-search-kbd" aria-hidden="true">/</kbd>';
     header.insertBefore(trigger, before);
     const dialog = document.createElement('dialog');

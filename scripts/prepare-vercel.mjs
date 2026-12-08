@@ -24,7 +24,7 @@ async function copy(relative, sourceRoot) {
 const publicFiles = JSON.parse(await readFile(path.join(root, 'release/public-files.json')));
 for (const relative of publicFiles) if (!restored.has(relative)) await copy(relative, path.join(root, 'dist'));
 // build-site.mjs reads the course registry to find course folders.
-for (const file of ['scripts/build-site.mjs', 'scripts/build-registry.mjs', 'scripts/page-scripts.mjs', 'data/programmes.json', 'data/pdf-blob-map.json', 'vercel.json']) await copy(file, root);
+for (const file of ['scripts/build-site.mjs', 'scripts/build-registry.mjs', 'scripts/programme-pages.mjs', 'scripts/page-scripts.mjs', 'scripts/site-stats.mjs', 'scripts/build-landing.mjs', 'data/site-stats.json', 'data/programmes.json', 'data/programmes/bapch-structure.json', 'data/programmes/meg-structure.json', 'data/pdf-blob-map.json', 'vercel.json']) await copy(file, root);
 if (bytes >= 100_000_000) throw new Error(`Upload exceeds 100 MB: ${bytes}`);
 const project = JSON.parse(await readFile(path.join(root, '.vercel/project.json')));
 if (project.projectId !== 'prj_SyvQljk3EMMuQAhbk2WR8SARC0b3' || project.orgId !== 'team_tOzaZ10ANtzsN8wSKIsI0F1M') throw new Error('Unexpected Vercel target');

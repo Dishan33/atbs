@@ -39,7 +39,7 @@
         const destination = document.querySelector(`#panel-${mode} iframe`);
         if (destination && mode !== 'cheatsheets') { url.searchParams.set('embedded','1'); destination.src=url.href; }
         show(mode, true, url.hash);
-      } else if (url.pathname.endsWith('_Dashboard.html') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/coursework.html')) {
+      } else if (url.pathname.endsWith('_Dashboard.html') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/') || url.pathname.endsWith('/coursework.html')) {
         event.preventDefault(); window.location.href=url.href;
       }
     });

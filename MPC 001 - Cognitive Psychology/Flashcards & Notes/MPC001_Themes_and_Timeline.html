@@ -6,25 +6,25 @@
 <title>MPC 001 — Themes & Timeline</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-hover: #253347;
-    --accent: #3b82f6;
-    --accent-light: #60a5fa;
+
+
+    --surface-hover: var(--surface-2);
+    --accent:var(--primary);
+    --accent-light: var(--primary);
     --accent-glow: rgba(59,130,246,0.15);
     --purple: #a855f7;
     --green: #22c55e;
     --amber: #f59e0b;
     --rose: #f43f5e;
     --cyan: #06b6d4;
-    --text: #e2e8f0;
-    --text-muted: #94a3b8;
-    --text-bright: #f8fafc;
-    --border: #334155;
-    --border-light: #475569;
+
+    --text-muted: var(--text-2);
+    --text-bright:var(--text);
+    --border:var(--line);
+    --border-light: var(--text-2);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  body { font-family:var(--font); background: var(--bg); color: var(--text); line-height: 1.6; }
 
   /* Hero */
   .hero { background:var(--surface); border-bottom: 1px solid var(--border); padding: 40px 24px; text-align: center; }
@@ -35,14 +35,14 @@
   /* Search */
   .search-wrap { max-width: 520px; margin: 20px auto 0; position: relative; }
   .search-wrap input { width: 100%; padding: 10px 16px 10px 40px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 0.9rem; }
-  .search-wrap input:focus { outline: none; border-color: var(--accent); }
+  .search-wrap input:focus { outline: none; border-color: var(--primary); }
   .search-wrap .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem; }
 
   /* Nav tabs */
   .tab-bar { display: flex; justify-content: center; gap: 4px; padding: 16px 16px 0; flex-wrap: wrap; }
   .tab-btn { background: transparent; border: none; padding: 8px 16px; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
   .tab-btn:hover { color: var(--text); }
-  .tab-btn.active { color: var(--accent-light); border-bottom-color: var(--accent); }
+  .tab-btn.active { color: var(--accent-light); border-bottom-color: var(--primary); }
 
   /* Container */
   .container { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
@@ -63,7 +63,7 @@
 
   /* Theory card */
   .theory-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
-  .theory-card:hover { border-color: var(--accent); }
+  .theory-card:hover { border-color: var(--primary); }
   .theory-name { font-size: 1.05rem; font-weight: 700; color: var(--text-bright); margin-bottom: 4px; }
   .theory-meta { font-size: 0.8rem; color: var(--accent-light); margin-bottom: 10px; }
   .theory-note { font-size: 0.875rem; color: var(--text); margin-bottom: 10px; }
@@ -81,8 +81,8 @@
   .timeline { position: relative; padding-left: 40px; }
   .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background:var(--surface); }
   .tl-item { position: relative; margin-bottom: 16px; }
-  .tl-dot { position: absolute; left: -33px; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); z-index: 1; }
-  .tl-dot.memory { border-color: var(--accent); }
+  .tl-dot { position: absolute; left: -33px; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--primary); background: var(--bg); z-index: 1; }
+  .tl-dot.memory { border-color: var(--primary); }
   .tl-dot.intelligence { border-color: var(--purple); }
   .tl-dot.language { border-color: var(--green); }
   .tl-dot.creativity { border-color: var(--amber); }

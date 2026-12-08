@@ -152,8 +152,7 @@ def page(prefix, title, description, body, crumbs, extra_head='', main_class='ct
 <title>{q(title)}</title>
 <meta name="description" content="{q(description)}">
 <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{prefix}assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{prefix}assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{prefix}assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/css/tokens.css"><link rel="stylesheet" href="{prefix}assets/css/components.css">
 <link rel="stylesheet" href="{prefix}assets/css/course-template.css?v={CSS_VERSION}">{extra_head}
 </head><body class="course-template">
@@ -253,10 +252,15 @@ def course_context(reg, cat):
     return ctx
 
 
+def home_url(programme):
+    """Programme course list as a folder URL (mapc/index.html -> mapc/), like build-registry.mjs pageUrl."""
+    return re.sub(r'(^|/)index\.html$', r'\1', programme['homePage'])
+
+
 def render_course(ctx, programme):
     reg, cat, code = ctx['reg'], ctx['cat'], ctx['code']
     prefix = '../'
-    home = prefix + programme['homePage']
+    home = prefix + home_url(programme)
     title = reg['title']
     intro = reg.get('dashboardCopy', {}).get('intro', '')
     facts = [f'Year {reg["year"]}'] if reg.get('year') else []
@@ -383,7 +387,7 @@ def render_unit(ctx, unit, programme, course_href):
         body += section('pitfall', 'Common mistake', f'<p>{escape(unit["pitfall"])}</p>')
     if unit['block'] in ctx['sheets']:
         s = ctx['sheets'][unit['block']]
-        body += section('sheet', 'Revision sheet', f'<p><a href="{prefix}{q(s["path"])}">Block {unit["block"]} revision sheet</a></p>')
+        body += section('sheet', 'Revision sheet', f'<p class="ct-go"><a href="{prefix}{q(s["path"])}">Block {unit["block"]} revision sheet</a></p>')
     practice = ''
     if unit.get('question'):
         practice += f'<h3>Self-test</h3><p>{escape(unit["question"])}</p>'
@@ -395,15 +399,15 @@ def render_unit(ctx, unit, programme, course_href):
     if asg and ctx['assignment']:
         a = ctx['assignment']
         lis = ''.join(f'<li>Q{escape(str(x.get("id") or x.get("number", "")))}: {escape(x["topic"])}' + (f' <span class="ct-note">{x["marks"]} marks</span>' if x.get('marks') else '') + '</li>' for x in asg)
-        practice += f'<h3>Assignment {escape(a["sessionLabel"])}</h3><ul>{lis}</ul><p><a href="{prefix}{q(quote(a.get("guide") or a["path"]))}">Open the assignment guide</a></p>'
+        practice += f'<h3>Assignment {escape(a["sessionLabel"])}</h3><ul>{lis}</ul><p class="ct-go"><a href="{prefix}{q(quote(a.get("guide") or a["path"]))}">Open the assignment guide</a></p>'
     if practice:
         body += section('practice', 'Practice questions', practice)
     flash = next((h for l, h, n, e in ctx['tools'] if l == 'Flashcards'), None)
     if flash:
-        body += section('flashcards', 'Flashcards', f'<p><a href="{prefix}{q(flash)}">Open the {escape(code)} flashcards</a></p>')
+        body += section('flashcards', 'Flashcards', f'<p class="ct-go"><a href="{prefix}{q(flash)}">Open the {escape(code)} flashcards</a></p>')
     if not has_notes:
         body += '<p class="ct-empty">Unit notes are not yet available. Read the prescribed unit below.</p>\n'
-    cite = f'<p>IGNOU {escape(code)} {escape(reg["title"])}, Block {unit["block"]}, Unit {unit["unit"]} (“{escape(unit.get("sourceTitle") or title)}”), starting on page {unit.get("page", 1)} of the {block["pages"]}-page prescribed block.</p><p><a href="{prefix}{q(unit["source"])}" target="_blank" rel="noopener">Open the prescribed unit (PDF)</a></p>'
+    cite = f'<p>IGNOU {escape(code)} {escape(reg["title"])}, Block {unit["block"]}, Unit {unit["unit"]} (“{escape(unit.get("sourceTitle") or title)}”), starting on page {unit.get("page", 1)} of the {block["pages"]}-page prescribed block.</p><p class="ct-go"><a href="{prefix}{q(unit["source"])}" target="_blank" rel="noopener">Open the prescribed unit (PDF)</a></p>'
     if has_notes:
         cite += ('<p class="ct-note">The Summary, Key terms and other notes above are original study notes based on this unit, not official text.'
                  + (' Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.' if sec or obj else '') + '</p>')
@@ -420,7 +424,7 @@ def render_unit(ctx, unit, programme, course_href):
         body += f'<nav class="ct-pager" aria-label="Units">{"".join(pn)}</nav>'
     desc = f'{code} Block {unit["block"]} Unit {unit["unit"]}: {title}. ' + ('Summary, key terms, practice and source.' if has_notes else 'Source link and related study tools.')
     return page(prefix, f'{code} · Unit {unit["unit"]}: {title} · {SITE}', desc, body,
-                [(programme['code'], prefix + programme['homePage']), (code, f'../{course_href}#block-{unit["block"]}'), (f'Unit {unit["unit"]}', None)])
+                [(programme['code'], prefix + home_url(programme)), (code, f'../{course_href}#block-{unit["block"]}'), (f'Unit {unit["unit"]}', None)])
 
 
 GAP_SECTIONS = [
