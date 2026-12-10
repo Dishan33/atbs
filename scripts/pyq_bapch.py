@@ -57,6 +57,37 @@ def tidy(title):
     return t[:1].upper() + t[1:]
 
 
+def join_list(items, conj='and'):
+    if len(items) <= 1:
+        return ''.join(items)
+    return f'{", ".join(items[:-1])} {conj} {items[-1]}'
+
+
+def missing_lead_note(chron, missing, h):
+    """Describe where missing sessions sit relative to the included papers (chron, ascending)."""
+    if not missing:
+        return ''
+    first_id, last_id = chron[0]['id'], chron[-1]['id']
+    first_k, last_k = h.key(first_id), h.key(last_id)
+    before = [s for s in missing if h.key(s) < first_k]
+    after = [s for s in missing if h.key(s) > last_k]
+    between = []
+    for lo, hi in zip(chron, chron[1:]):
+        lo_k, hi_k = h.key(lo['id']), h.key(hi['id'])
+        gap = [s for s in missing if lo_k < h.key(s) < hi_k]
+        if gap:
+            between.append((gap, lo['id'], hi['id']))
+    assert len(before) + sum(len(g) for g, _, _ in between) + len(after) == len(missing)
+    clauses = []
+    if before:
+        clauses.append(f'for {join_list([h.long_(s) for s in before])} (before the earliest paper here, {h.long_(first_id)})')
+    for gap, lo_id, hi_id in between:
+        clauses.append(f'for {join_list([h.long_(s) for s in gap])} (between {h.long_(lo_id)} and {h.long_(hi_id)})')
+    if after:
+        clauses.append(f'for {join_list([h.long_(s) for s in after])} (after the last paper here, {h.long_(last_id)})')
+    return f' No official copy was found {join_list(clauses, "or")}, so this is not a complete run.'
+
+
 def course_structure(code):
     data = json.loads(STRUCTURE.read_text())
     course = next(c for c in data['courses'] if c['code'] == code)
@@ -247,11 +278,10 @@ def page(code, cfg, papers, final, h):
     assert set(missing) | {p['id'] for p in papers} == set(h.all_sessions(h.key(CHECKED_FROM), (2026, 6))), (code, 'sessions not accounted for')
     assert not set(missing) & {p['id'] for p in papers}
     before = [s for s in missing if h.key(s) < h.key(chron[0]['id'])]
-    within = [s for s in missing if h.key(s) > h.key(chron[0]['id'])]
     missing_text = ', '.join(h.long_(s) for s in missing) if missing else 'none'
     before_note = (f' No {code} paper was found for any session before {h.long_(chron[0]["id"])} ({h.long_(before[0])} onwards was searched), '
                    f'so {h.long_(chron[0]["id"])} is the earliest paper here; it may not be the first exam held.' if before else '')
-    within_note = (' The missing sessions after the first paper mean this is not a complete run.' if within else '')
+    gap_note = missing_lead_note(chron, missing, h)
     notes_html = ''.join(f'<li>{escape(v)}</li>' for v in final.get('notes', []))
     course_href = cfg['course']
 
@@ -272,7 +302,7 @@ def page(code, cfg, papers, final, h):
 <main id="main" class="pq">
 <p class="eyebrow">BAPCH · {code} · {escape(title)}</p>
 <h1>{code} past-paper analysis</h1>
-<p class="lead">Unit-by-unit counts from {n} official IGNOU term-end question papers, {h.short(chron[0]['id'])} to {h.short(chron[-1]['id'])}.{within_note} These counts describe past papers; they do not predict the next exam, and every unit stays on the syllabus.</p>
+<p class="lead">Unit-by-unit counts from {n} official IGNOU term-end question papers, {h.short(chron[0]['id'])} to {h.short(chron[-1]['id'])}.{gap_note} These counts describe past papers; they do not predict the next exam, and every unit stays on the syllabus.</p>
 <div class="stats">
 <div class="stat"><b>{n}</b><span>official papers (all “answer any five of eight”)</span></div>
 <div class="stat"><b>{total_q}</b><span>numbered questions read</span></div>
