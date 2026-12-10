@@ -14638,5 +14638,735 @@
       ],
       "format": "Any 5 of 8"
     }
+  ],
+  "BPCC-103": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "12ebc9c38efc3e7232bed9460cea5e79c2d373f9768604772fc7449aa1b0ec4c",
+      "instructions": "Attempt any five questions, ensuring at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Observation and interview in personality assessment",
+          "b1u2"
+        ],
+        [
+          2,
+          "Two main approaches to intelligence",
+          "b2u3"
+        ],
+        [
+          3,
+          "Guilford's structure of intellect theory",
+          "b2u4"
+        ],
+        [
+          4,
+          "Differences between Indian and Western psychology",
+          "b3u7"
+        ],
+        [
+          5,
+          "Self in relation to Indian family and culture",
+          "b3u8"
+        ],
+        [
+          6,
+          "Various theories of motivation",
+          "b4u9"
+        ],
+        [
+          7,
+          "Aspects and stages of creativity",
+          "b4u10"
+        ],
+        [
+          8,
+          "Short notes: Indian self perspective; group versus individual tests",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.5.6 Indian Perspective on Self and Personality); (b) is Unit 5 (5.4 Individual Tests, 5.5 Group Tests)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "b9e59c60526e0b4d1f18a588a946c9d4b21ccda435c6146641c82ece3c5436f9",
+      "instructions": "Attempt five questions in all, selecting at least two from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Meaning of personality; psychodynamic theories",
+          "b1u1"
+        ],
+        [
+          2,
+          "Concept and models of emotional intelligence",
+          "b2u3"
+        ],
+        [
+          3,
+          "Types of motivation; any three theories",
+          "b4u9"
+        ],
+        [
+          4,
+          "Enhancing individual potential through motivation",
+          "b4u9"
+        ],
+        [
+          5,
+          "Aptitude and related concepts",
+          "b2u6"
+        ],
+        [
+          6,
+          "Various approaches to creativity",
+          "b4u10"
+        ],
+        [
+          7,
+          "Ways to enhance creativity",
+          "b4u10"
+        ],
+        [
+          8,
+          "Short notes: properties of good test; triarchic theory",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.3.1 Properties of a Good Test; also summarised in Unit 5); (b) is Unit 4 (4.8 Sternberg's Triarchic Theory of Intelligence)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "7e2d48d36b7ce16fc56402a868e23f9e26804b029d1687e981f7894378f1a902",
+      "instructions": "Attempt any five out of the following eight questions, ensuring at least two from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Various methods of personality assessment",
+          "b1u2"
+        ],
+        [
+          2,
+          "Defining intelligence; nature and nurture influences",
+          "b2u3"
+        ],
+        [
+          3,
+          "Meaning, nature and scope of Indian psychology",
+          "b3u7"
+        ],
+        [
+          4,
+          "Types of motivation; enhancing intrinsic and extrinsic motivation",
+          "b4u9"
+        ],
+        [
+          5,
+          "Assessing and enhancing creativity",
+          "b4u10"
+        ],
+        [
+          6,
+          "Self-enhancement and its techniques",
+          "b4u9"
+        ],
+        [
+          7,
+          "Self, identity and self-concept in Western psychology",
+          "b3u8"
+        ],
+        [
+          8,
+          "Short notes: culture-fair tests; intelligence testing issues",
+          "b2u5"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "a8d4ef9553bfbb1ad25c8c63c4b2f70236c75b6e18b344467bcf44b4f2113fa8",
+      "instructions": "Attempt any five out of the eight questions, ensuring at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining personality; humanistic theories of personality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Sternberg's triarchic theory of intelligence",
+          "b2u4"
+        ],
+        [
+          3,
+          "Self, identity and self-concept in Indian psychology",
+          "b3u8"
+        ],
+        [
+          4,
+          "Aptitude versus intelligence, achievement and interest",
+          "b2u6"
+        ],
+        [
+          5,
+          "Various theories of motivation",
+          "b4u9"
+        ],
+        [
+          6,
+          "Approaches and correlates of creativity",
+          "b4u10"
+        ],
+        [
+          7,
+          "History of assessment of intelligence",
+          "b2u5"
+        ],
+        [
+          8,
+          "Short notes: projective techniques; self-regulation components",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5.7 Projective Techniques); (b) is Unit 9 (9.7 Self-regulation)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "c9a8ff1c66a843649b320be488f613d3e8ac7f760bdaea24c47507e8ef713305",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining personality; factors affecting individual differences",
+          "b1u1"
+        ],
+        [
+          2,
+          "Uses, advantages and limitations of aptitude tests",
+          "b2u6"
+        ],
+        [
+          3,
+          "Guilford's structure of intellect theory",
+          "b2u4"
+        ],
+        [
+          4,
+          "Self, identity and self-concept in Indian psychology",
+          "b3u8"
+        ],
+        [
+          5,
+          "Herzberg's two-factor and McClelland's acquired needs theories",
+          "b4u9"
+        ],
+        [
+          6,
+          "Nature and aspects of creativity",
+          "b4u10"
+        ],
+        [
+          7,
+          "Defining emotional intelligence and its models",
+          "b2u3"
+        ],
+        [
+          8,
+          "Short notes: defense mechanisms; properties of a good test",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.5.1 Psychodynamic Theory of Personality); (b) is Unit 2 (2.3.1 Properties of a Good Test; also summarised in Unit 5)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "c4d008b684a4b452d1356cea8a90528aef8983d4c16b24ce09aabbfbca204da8",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Psychodynamic theories of personality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Aptitude and its relationship with intelligence",
+          "b2u6"
+        ],
+        [
+          3,
+          "Sternberg's triarchic theory of intelligence",
+          "b2u4"
+        ],
+        [
+          4,
+          "Differences between Indian and Western psychology",
+          "b3u7"
+        ],
+        [
+          5,
+          "Self-enhancement and social comparison theory",
+          "b4u9"
+        ],
+        [
+          6,
+          "Various approaches to creativity",
+          "b4u10"
+        ],
+        [
+          7,
+          "Drive reduction and optimal arousal theories",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: Skinner's reinforcement schedule; five-factor theory",
+          "b1u1"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "eeb331645af1efb2efbabed994263723732ca06cadff4792c50446f540a68238",
+      "instructions": "Attempt five questions in all, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Properties of a good test; assessment ethics",
+          "b1u2"
+        ],
+        [
+          2,
+          "Gardner's theory of multiple intelligences",
+          "b2u4"
+        ],
+        [
+          3,
+          "Aptitude and related concepts",
+          "b2u6"
+        ],
+        [
+          4,
+          "Observation and interview in personality assessment",
+          "b1u2"
+        ],
+        [
+          5,
+          "Development of self and identity in Indian traditions",
+          "b3u8"
+        ],
+        [
+          6,
+          "Consciousness and states of consciousness",
+          "b3u7"
+        ],
+        [
+          7,
+          "Defining motivation and types of motivation",
+          "b4u9"
+        ],
+        [
+          8,
+          "Creativity in relation to intelligence and personality",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOSS/BDP/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "6566a34184f77de36d498cc9b3daf6ba8f1c08f790074493b2d4951d8c615724",
+      "instructions": "Attempt any five out of eight questions, ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Psychodynamic theory of personality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Guilford's structure of intellect theory",
+          "b2u4"
+        ],
+        [
+          3,
+          "Types of intelligence tests; issues in testing",
+          "b2u5"
+        ],
+        [
+          4,
+          "Emotional intelligence and Goleman's theory",
+          "b2u3"
+        ],
+        [
+          5,
+          "Atman, Purusha and Jiva in Indian thought",
+          "b3u8"
+        ],
+        [
+          6,
+          "Differences between Indian and Western psychology",
+          "b3u7"
+        ],
+        [
+          7,
+          "Drive reduction and optimal arousal theories",
+          "b4u9"
+        ],
+        [
+          8,
+          "Aspects and stages of creativity",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/SOSS/BDP/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "b345028c385d63dc0671b9f93fdba7b1d539248444dd20c35d7911641881396d",
+      "instructions": "Attempt any five questions, selecting at least two questions from each section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Humanistic theories of personality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Any two methods of personality assessment",
+          "b1u2"
+        ],
+        [
+          3,
+          "Guilford's structure of intellect theory",
+          "b2u4"
+        ],
+        [
+          4,
+          "Concept of aptitude; advantages and limitations of tests",
+          "b2u6"
+        ],
+        [
+          5,
+          "Differences between Indian and Western psychology",
+          "b3u7"
+        ],
+        [
+          6,
+          "Defining motivation; increasing intrinsic motivation",
+          "b4u9"
+        ],
+        [
+          7,
+          "Correlates of creativity",
+          "b4u10"
+        ],
+        [
+          8,
+          "Self, identity and self-concept in Indian psychology",
+          "b3u8"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOSS/BDP/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "89cc49d422df90c532f66bccb0fc3b50757f99eec2b5c8905523f0dbfa1ee10d",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Individual differences; Indian perspective on self and personality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Methods of personality assessment",
+          "b1u2"
+        ],
+        [
+          3,
+          "Influence of nature and nurture on intelligence",
+          "b2u3"
+        ],
+        [
+          4,
+          "Any two individual tests of intelligence",
+          "b2u5"
+        ],
+        [
+          5,
+          "Gardner's theory of multiple intelligences",
+          "b2u4"
+        ],
+        [
+          6,
+          "Nature and scope of Indian psychology",
+          "b3u7"
+        ],
+        [
+          7,
+          "Concept and types of motivation",
+          "b4u9"
+        ],
+        [
+          8,
+          "Stages and approaches to creativity",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2020",
+      "session": "December 2020",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202020/CBCS/BDPN/BPCC-103.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "6bce5bbf8622cf7446a4d8e8e03072ee149d7796e43e751c444ed37ea350cf9f",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining personality; five-factor theory of personality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Cognitive approaches to intelligence",
+          "b2u3"
+        ],
+        [
+          3,
+          "Individual versus group tests of intelligence",
+          "b2u5"
+        ],
+        [
+          4,
+          "Aptitude: definition, advantages and limitations",
+          "b2u6"
+        ],
+        [
+          5,
+          "Self-identity and self-concept in Western psychology",
+          "b3u8"
+        ],
+        [
+          6,
+          "Meaning and nature of Indian psychology",
+          "b3u7"
+        ],
+        [
+          7,
+          "Self-enhancement and its techniques",
+          "b4u9"
+        ],
+        [
+          8,
+          "Defining and assessing creativity",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }
