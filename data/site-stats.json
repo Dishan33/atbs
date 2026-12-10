@@ -213,7 +213,34 @@
     "BAPCH": {
       "value": 18,
       "hub": "ba-psychology/index.html",
-      "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html)."
+      "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html).",
+      "pyqAnalysisPages": {
+        "value": 1,
+        "source": "data/programmes/bapch-structure.json courses with verified papers in coursework/papers.json whose page ba-psychology/<code>-pyq.html exists."
+      },
+      "verifiedPapers": {
+        "value": 11,
+        "courses": 1,
+        "first": "December 2020",
+        "last": "June 2026",
+        "perCourse": {
+          "BPCC-101": {
+            "papers": 11,
+            "units": {
+              "b1u1": 6,
+              "b1u2": 4,
+              "b2u3": 9,
+              "b2u4": 5,
+              "b3u5": 11,
+              "b4u6": 10,
+              "b4u7": 10,
+              "b5u8": 9,
+              "b5u9": 9
+            }
+          }
+        },
+        "source": "coursework/papers.json: records of the BAPCH courses above (official papers, each with a topics map); first/last are the earliest and latest `session`; perCourse counts papers and, per unit id, the papers with at least one question mapped to that unit."
+      }
     },
     "MAEG": {
       "value": 20,

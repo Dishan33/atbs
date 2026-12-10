@@ -37,7 +37,6 @@ COURSES = {c: dict(file=f'{c.lower()}-pyq.html', course=f'{c.lower()}.html') for
 # First session looked for. BAPCH began after the June 2019 exams; earlier sessions were not searched.
 CHECKED_FROM = 'jun-2019'
 DOWNLOADED = '8 December 2026'
-NEW_TAB = '<span class="visually-hidden"> (opens in a new tab)</span>'
 UNMAPPED_TAG = {'spans': 'Spans units', 'uncertain': 'Uncertain', 'none': 'No unit'}
 
 
@@ -192,7 +191,8 @@ def page(code, cfg, papers, final, h):
         block_rows.append(f'<tr><td>Block {b}: {escape(btitle)}</td><td class="num">{hits} of {n}</td><td class="num">{qs}</td><td>{top}</td></tr>')
 
     def li(p, num, mk, label, tag=''):
-        return (f'<li>{tag}<a href="{escape(p["url"])}" target="_blank" rel="noopener">{h.short(p["id"])}{NEW_TAB}</a>'
+        s = h.short(p["id"])
+        return (f'<li>{tag}<a href="{escape(p["url"])}" target="_blank" rel="noopener" aria-label="{s} PDF (opens in a new tab)">{s}</a>'
                 f' · Q{num} · {mk} marks · {escape(label)}</li>')
 
     unit_rows = []
@@ -208,7 +208,7 @@ def page(code, cfg, papers, final, h):
                     if s['items'] else '<span class="muted">None in this set</span>')
         unit_rows.append(
             f'<tr data-heat="{heat}" data-hits="{s["hits"]}" data-questions="{s["q"]}" data-order="{order}" data-last="{lastk}">'
-            f'<td><span class="unit-code">Block {b} · Unit {u}</span><a class="unit-title" href="{escape(href)}" target="_blank" rel="noopener">{escape(utitle)}{NEW_TAB}</a>{evidence}</td>'
+            f'<td><span class="unit-code">Block {b} · Unit {u}</span><a class="unit-title" href="{escape(href)}" target="_blank" rel="noopener" aria-label="{escape(utitle)} (opens in a new tab)">{escape(utitle)}</a>{evidence}</td>'
             f'<td><span class="chip {heat}">{h.HEAT_LABEL[heat]}</span></td>'
             f'<td class="num">{s["hits"]} of {n}<span class="bar" aria-hidden="true"><i style="width:{pct}%"></i></span></td>'
             f'<td class="num">{s["q"]}</td>'
@@ -229,7 +229,7 @@ def page(code, cfg, papers, final, h):
     src_rows = ''.join(
         f'<tr><td>{escape(p["session"])}</td><td class="num">{p["pages"]}</td><td>{escape(p["format"])}</td>'
         f'<td class="num">{len(p["topics"])}</td><td class="num">{sum(1 for t in p["topics"] if t[2])}</td>'
-        f'<td class="break"><a href="{escape(p["url"])}" target="_blank" rel="noopener">{escape(p["url"])}{NEW_TAB}</a></td>'
+        f'<td class="break"><a href="{escape(p["url"])}" target="_blank" rel="noopener" aria-label="{escape(p["url"])} (opens in a new tab)">{escape(p["url"])}</a></td>'
         f'<td><code>{p["sha256"][:12]}</code></td></tr>' for p in papers)
 
     sessions = ', '.join(escape(p['session']) for p in chron)
@@ -253,6 +253,7 @@ def page(code, cfg, papers, final, h):
 <title>{code} PYQ Analysis</title>
 <meta name="description" content="{code} {escape(title)}: unit counts and exam format from {n} official IGNOU term-end papers ({h.short(chron[0]['id'])} to {h.short(chron[-1]['id'])}), each question linked to its PDF.">
 <style>{h.CSS}
+.pq .table-wrap{{position:relative}}
 .pq .tag{{display:inline-block;font-size:.75rem;font-weight:600;line-height:1.3;padding:.05rem .45rem;margin-right:.35rem;border-radius:999px;border:1px solid currentColor;color:var(--text-2,#45453f)}}
 .pq .tag-uncertain{{border-style:dashed}}
 </style>

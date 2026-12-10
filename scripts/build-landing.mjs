@@ -116,7 +116,10 @@ export function renderLanding(s = loadStats()) {
   ].map(([n, label]) => `        <li><strong>${num(n)}</strong><span>${label}</span></li>`).join('\n');
   const courseList = courses.map(c => `            <li><a href="/${href(c.href)}"><span class="code">${esc(c.code)}</span>${esc(c.name)}</a></li>`).join('\n');
   // Past-paper analysis now also exists for some structure-only courses (data/site-stats.json programmeHubs).
-  const hubPyq = PROGRAMMES.filter(p => s.hubs[p.statsKey].pyqAnalysisPages).map(p => `${num(s.hubs[p.statsKey].pyqAnalysisPages.value)} ${esc(p.code)} courses`);
+  const hubPyq = PROGRAMMES.filter(p => s.hubs[p.statsKey].pyqAnalysisPages).map(p => {
+    const n = s.hubs[p.statsKey].pyqAnalysisPages.value;
+    return `${num(n)} ${esc(p.code)} course${n === 1 ? '' : 's'}`;
+  });
   const outlinesNote = hubPyq.length
     ? `Outlines list each course’s blocks and units, with a study planner. Flashcards and sheets are MAPC only; past-paper analysis covers MAPC and ${hubPyq.join(' and ')}.`
     : 'Outlines list each course’s blocks and units, with a study planner. Flashcards, sheets and past papers are MAPC only.';

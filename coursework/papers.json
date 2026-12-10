@@ -13138,5 +13138,765 @@
         ]
       ]
     }
+  ],
+  "BPCC-101": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "d19d192848f8c5ff8c71fd5ab63b580a1791fc4ce68d5c9025d498992dd40ec1",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining psychology; psychology as a science",
+          "b1u1"
+        ],
+        [
+          2,
+          "Perception: stages and theoretical approaches",
+          "b2u3"
+        ],
+        [
+          3,
+          "Skinner's operant conditioning",
+          "b4u6"
+        ],
+        [
+          4,
+          "Short notes: latent and insight learning; digital learning",
+          "b4u6"
+        ],
+        [
+          5,
+          "Nature, scope and types of memory",
+          "b4u7"
+        ],
+        [
+          6,
+          "Theories of motivation",
+          "b5u8"
+        ],
+        [
+          7,
+          "James-Lange theory; measuring emotions",
+          "b5u9"
+        ],
+        [
+          8,
+          "Short notes: creative thinking stages; problem-solving barriers",
+          "b3u5"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "0796c81709f8723950e82fee7a4b1d58aee9748c570a70da55e2b201811823ec",
+      "instructions": "Attempt any five questions. Answer each question in about 300 words. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining psychology; characteristics of human behaviour",
+          "b1u1"
+        ],
+        [
+          2,
+          "Subfields of psychology",
+          "b1u2"
+        ],
+        [
+          3,
+          "Gestalt principles with examples",
+          "b2u3"
+        ],
+        [
+          4,
+          "Decision-making process and cognitive errors",
+          "b3u5"
+        ],
+        [
+          5,
+          "Everyday applications of memory; enhancing memory",
+          "b4u7"
+        ],
+        [
+          6,
+          "Concept, nature and types of motivation",
+          "b5u8"
+        ],
+        [
+          7,
+          "Emotion versus mood and feelings; types",
+          "b5u9"
+        ],
+        [
+          8,
+          "Short notes: language development; classical conditioning",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.7.1 Development of Language); (b) is Unit 6 (6.3.1 Classical Conditioning)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "16dadd9554723530db150543d2b7a20a03858b36c7311abab8e78a9d3b09e939",
+      "instructions": "Attempt any five questions. Answer each question in about 300 words. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining psychology; its scientific nature",
+          "b1u1"
+        ],
+        [
+          2,
+          "Laws of perceptual organisation",
+          "b2u3"
+        ],
+        [
+          3,
+          "The decision-making process",
+          "b3u5"
+        ],
+        [
+          4,
+          "Classical conditioning theory in detail",
+          "b4u6"
+        ],
+        [
+          5,
+          "Any four subfields of psychology",
+          "b1u2"
+        ],
+        [
+          6,
+          "Errors in perception and types of illusion",
+          "b2u4"
+        ],
+        [
+          7,
+          "Types of memory; strategies for enhancing memory",
+          "b4u7"
+        ],
+        [
+          8,
+          "Short notes: sensation; movement perception",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.3 Sensation); (b) is Unit 4 (4.3 Movement Perception)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "479485f17147ac09723cab2f0602253b423b17e779074da565fb4e7d965e6fac",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Perception: stages and theoretical approaches",
+          "b2u3"
+        ],
+        [
+          2,
+          "Creativity and stages of creative thinking",
+          "b3u5"
+        ],
+        [
+          3,
+          "Language development in infants and children",
+          "b3u5"
+        ],
+        [
+          4,
+          "Skinner's operant conditioning; reinforcement schedules",
+          "b4u6"
+        ],
+        [
+          5,
+          "Any two models of memory",
+          "b4u7"
+        ],
+        [
+          6,
+          "Any three theories of motivation",
+          "b5u8"
+        ],
+        [
+          7,
+          "Emotions: concept, components and functions",
+          "b5u9"
+        ],
+        [
+          8,
+          "Short notes: subfields of psychology; perceptual constancy",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.3.2 Subfields of Psychology); (b) is Unit 3 (3.6 Perceptual Constancy)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "487e3a85ae1b925529fc1a4e05a1056a3171298e2b7be1878186ba48f190365d",
+      "instructions": "Answer any five questions, ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining psychology; characteristics of science",
+          "b1u1"
+        ],
+        [
+          2,
+          "Perception processes, approaches and Gestalt principles",
+          "b2u3"
+        ],
+        [
+          3,
+          "Problem solving: concept, steps and barriers",
+          "b3u5"
+        ],
+        [
+          4,
+          "Theories of learning",
+          "b4u6"
+        ],
+        [
+          5,
+          "Nature, scope and types of memory",
+          "b4u7"
+        ],
+        [
+          6,
+          "Functions of motivational concepts; types of motivation",
+          "b5u8"
+        ],
+        [
+          7,
+          "Concept and types of emotions",
+          "b5u9"
+        ],
+        [
+          8,
+          "Theories of emotion",
+          "b5u9"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "405e447a4eb41b501df5e9eb6a3181aed3ddf8f678f27693c153e04be544914e",
+      "instructions": "Answer any five questions, ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Psychology defined, related fields and history",
+          null
+        ],
+        [
+          2,
+          "Stages and theoretical approaches of perception",
+          "b2u3"
+        ],
+        [
+          3,
+          "Size and movement perception",
+          "b2u4"
+        ],
+        [
+          4,
+          "Problem solving: steps and barriers",
+          "b3u5"
+        ],
+        [
+          5,
+          "Learning strategies; learning in the digital world",
+          "b4u6"
+        ],
+        [
+          6,
+          "Forgetting theories; everyday applications of memory",
+          "b4u7"
+        ],
+        [
+          7,
+          "Any three theories of motivation",
+          "b5u8"
+        ],
+        [
+          8,
+          "Emotion versus mood and feelings",
+          "b5u9"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "1": {
+          "kind": "spans",
+          "note": "Defining psychology and its history are Unit 1 (1.2, 1.3); its relationship with other fields is Unit 2 (2.2 Psychology: Its Relation to Other Fields/Sciences)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "b8042373c06fd1e3ec1b467519fe95c2032256a14c002e3c71292b2c6acbcf3b",
+      "instructions": "Answer any five questions, ensuring at least two from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Stages of perception and laws of organisation",
+          "b2u3"
+        ],
+        [
+          2,
+          "Process of thinking; stages of creative thinking",
+          "b3u5"
+        ],
+        [
+          3,
+          "Operant conditioning in learning",
+          "b4u6"
+        ],
+        [
+          4,
+          "Short notes: nature of behaviour; psychology in India",
+          null
+        ],
+        [
+          5,
+          "Memory enhancement strategies and everyday applications",
+          "b4u7"
+        ],
+        [
+          6,
+          "Theories of motivation",
+          "b5u8"
+        ],
+        [
+          7,
+          "Types, functions and components of emotion",
+          "b5u9"
+        ],
+        [
+          8,
+          "Short notes: types of illusion; decision-making errors",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.2.3 Nature and Characteristics of Behaviour); (b) is Unit 2 (2.4 Psychology in India: Traditional and Modern)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.6 Types of Illusion); (b) is Unit 5 (5.6.2 Cognitive Errors in Decision Making)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOSS/BDP/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "78e552b07b35739ed310d99dd0b478cd78b1e7438f3529d46a760b9879c84035",
+      "instructions": "Answer any five questions, ensuring at least two from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope of psychology",
+          "b1u2"
+        ],
+        [
+          2,
+          "Cues for judging depth and distance",
+          "b2u4"
+        ],
+        [
+          3,
+          "Components of language; language development in children",
+          "b3u5"
+        ],
+        [
+          4,
+          "Short notes: psychology as a science; attention in perception",
+          null
+        ],
+        [
+          5,
+          "Learning in a digital world; learning strategies",
+          "b4u6"
+        ],
+        [
+          6,
+          "Theories of emotions",
+          "b5u9"
+        ],
+        [
+          7,
+          "Functions of motivational concepts; types of motivation",
+          "b5u8"
+        ],
+        [
+          8,
+          "Short notes: history of psychology; perceptual constancy",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.4 Psychology: As a Science); (b) is Unit 3 (3.4 Role of Attention in Perception)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.3 Historical Development of Psychology); (b) is Unit 3 (3.6 Perceptual Constancy)"
+        }
+      }
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/SOSS/BDP/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "a0b822b015f866a78820bc14e5b0f44a2f41b3b56fe6d6852c997ca2f7b46355",
+      "instructions": "Answer any five questions, selecting at least two from each section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "History of psychology; nature of human behaviour",
+          "b1u1"
+        ],
+        [
+          2,
+          "Stages of perception and laws of organisation",
+          "b2u3"
+        ],
+        [
+          3,
+          "Concept, types and processes of thinking",
+          "b3u5"
+        ],
+        [
+          4,
+          "Language development in infants and children",
+          "b3u5"
+        ],
+        [
+          5,
+          "Types of memory; everyday applications of memory",
+          "b4u7"
+        ],
+        [
+          6,
+          "Types of emotions; components of emotional process",
+          "b5u9"
+        ],
+        [
+          7,
+          "Theory of classical conditioning",
+          "b4u6"
+        ],
+        [
+          8,
+          "Forgetting; strategies for enhancing memory",
+          "b4u7"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 3,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOSS/BDP/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "5ff9e1493c204be4d48829361e1e85efd15b3be23da75112f210295d2d1ed65a",
+      "instructions": "Answer any five questions, ensuring at least two from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Depth perception: monocular and binocular cues",
+          "b2u4"
+        ],
+        [
+          2,
+          "Short notes: sensation and attention in perception; psychology in India",
+          null
+        ],
+        [
+          3,
+          "Decision-making steps and cognitive errors",
+          "b3u5"
+        ],
+        [
+          4,
+          "Any two models of memory",
+          "b4u7"
+        ],
+        [
+          5,
+          "Herzberg's two-factor and drive reduction theories",
+          "b5u8"
+        ],
+        [
+          6,
+          "Ways to measure emotion",
+          "b5u9"
+        ],
+        [
+          7,
+          "Operant conditioning and schedules of reinforcement",
+          "b4u6"
+        ],
+        [
+          8,
+          "Short notes: psychology as a science; scope of psychology",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "2": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.3 Sensation, 3.4 Role of Attention in Perception); (b) is Unit 2 (2.4 Psychology in India: Traditional and Modern)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.4 Psychology: As a Science); (b) is Unit 2 (2.3 Nature and Scope of Psychology)"
+        }
+      }
+    },
+    {
+      "id": "dec-2020",
+      "session": "December 2020",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202020/CBCS/BDPN/BPCC-101.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "db6eb13b4d540b02f9cc59fa69d92208b4b6a2a409b02b882780d360ea5074a5",
+      "instructions": "Answer any five questions, ensuring at least two from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Characteristics that make psychology a science",
+          "b1u1"
+        ],
+        [
+          2,
+          "Nature and scope of psychology",
+          "b1u2"
+        ],
+        [
+          3,
+          "Laws of perceptual organisation",
+          "b2u3"
+        ],
+        [
+          4,
+          "Errors in perception and types of illusion",
+          "b2u4"
+        ],
+        [
+          5,
+          "Process of thinking; stages of creative thinking",
+          "b3u5"
+        ],
+        [
+          6,
+          "Nature, scope and types of memory",
+          "b4u7"
+        ],
+        [
+          7,
+          "Classical conditioning: theory and principles",
+          "b4u6"
+        ],
+        [
+          8,
+          "Theories of motivation",
+          "b5u8"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }
