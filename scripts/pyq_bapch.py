@@ -285,6 +285,9 @@ def page(code, cfg, papers, final, h):
     notes_html = ''.join(f'<li>{escape(v)}</li>' for v in final.get('notes', []))
     course_href = cfg['course']
 
+    # Phone side padding matches components.css `main:has(>.site-reader-tools)` (applied once
+    # common-chrome.js inserts the reader tools), so the text column keeps its width after first
+    # paint: the long BPCC-104 eyebrow otherwise re-wraps to a third line (layout shift 0.036).
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -296,6 +299,7 @@ def page(code, cfg, papers, final, h):
 .pq .table-wrap{{position:relative}}
 .pq .tag{{display:inline-block;font-size:.75rem;font-weight:600;line-height:1.3;padding:.05rem .45rem;margin-right:.35rem;border-radius:999px;border:1px solid currentColor;color:var(--text-2,#45453f)}}
 .pq .tag-uncertain{{border-style:dashed}}
+@media (max-width:640px){{.pq{{padding-left:clamp(1rem,4vw,3rem);padding-right:clamp(1rem,4vw,3rem)}}}}
 </style>
 </head>
 <body>
