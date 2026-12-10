@@ -15368,5 +15368,769 @@
       ],
       "format": "Any 5 of 8"
     }
+  ],
+  "BPCC-104": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 8,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "a117d55abdf5da7f71b91d9a2d8bfdbbd3c156f0a0b982b3478faac9e98716e2",
+      "instructions": "Answer any five questions, ensuring that you answer at least two from each Section. All questions carry equal marks. Answer each question in around 300 words (wherever applicable) each. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Inferential statistics; hypothesis testing steps",
+          "b1u1"
+        ],
+        [
+          2,
+          "Properties, uses and advantages of mean, median, mode",
+          "b2u3"
+        ],
+        [
+          3,
+          "Computing standard deviation for ungrouped data",
+          "b2u5"
+        ],
+        [
+          4,
+          "Computing Pearson's product-moment correlation",
+          "b3u7"
+        ],
+        [
+          5,
+          "Short notes: other correlation methods; quartile deviation",
+          null
+        ],
+        [
+          6,
+          "Percentile and percentile ranks: concept and computation",
+          "b1u2"
+        ],
+        [
+          7,
+          "Short notes: absolute/relative dispersion; linear/non-linear correlation",
+          null
+        ],
+        [
+          8,
+          "Importance and properties of normal distribution",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "5": {
+          "kind": "spans",
+          "note": "(a) is Unit 6 (6.4 Other Methods of Correlation); (b) is Unit 4 (4.3.2 The Quartile Deviation)"
+        },
+        "7": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.2.2 Absolute Dispersion and Relative Dispersion); (b) is Unit 6 (6.2 Concept of Correlation: linear and non-linear)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 10,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "c44edbc3367589b8df0e5ccc28b9439313c3260a2e80dedf851f8ab28763cc5b",
+      "instructions": "Answer five questions in all, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Limitations and misinterpretations; scales of measurement",
+          "b1u1"
+        ],
+        [
+          2,
+          "Categories of frequency distribution: grouped and ungrouped",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          4,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          5,
+          "Standard deviation: merits, limitations and computation",
+          null
+        ],
+        [
+          6,
+          "Short notes: Pearson's assumptions/computation; functions of variability",
+          null
+        ],
+        [
+          7,
+          "Properties, uses and limitations of correlation",
+          "b3u6"
+        ],
+        [
+          8,
+          "Concept, properties and uses of Z-score",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "5": {
+          "kind": "spans",
+          "note": "Merits and limitations of standard deviation are Unit 4 (4.3.4.1); computing standard deviation is Unit 5 (5.2.4.1)"
+        },
+        "6": {
+          "kind": "spans",
+          "note": "(a) is Unit 7 (7.2.1 Assumptions, 7.2.3 Computation of Pearson's Product Moment Correlation); (b) is Unit 4 (4.2.1 Functions of Variability)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 8,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "a0b00fbb5597232f4b6c4ae1212b3bb2fca1d991cfe74e7c1535ec06fa9cab45",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining statistics; role in research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Graphical representation of data with diagrams",
+          "b1u2"
+        ],
+        [
+          3,
+          "Short notes: percentile; variance",
+          null
+        ],
+        [
+          4,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          5,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          6,
+          "Short notes: average deviation; properties/uses of correlation",
+          null
+        ],
+        [
+          7,
+          "Constructing cumulative and cumulative percentage frequency distribution",
+          "b1u2"
+        ],
+        [
+          8,
+          "Divergence from normality with diagrams",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "3": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5 Percentile and Percentile Ranks); (b) is Unit 4 (4.3.5 Variance)"
+        },
+        "6": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.3.3 The Average Deviation or Mean Deviation); (b) is Unit 6 (6.3.1 Properties, 6.3.2 Uses of Correlation)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "5dc03653cb193a3ae45ae914af14fc55ebe4cb15006135ab972588e4c9ea7c6e",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Classification and tabulation of data with examples",
+          "b1u2"
+        ],
+        [
+          2,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          3,
+          "Standard deviation: merits, limitations and computation",
+          null
+        ],
+        [
+          4,
+          "Importance and properties of normal probability distribution",
+          "b4u8"
+        ],
+        [
+          5,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          6,
+          "Scales of measurement with examples",
+          "b1u1"
+        ],
+        [
+          7,
+          "Short notes: direction/magnitude of correlation; Pearson's assumptions",
+          null
+        ],
+        [
+          8,
+          "Steps in creating histogram and frequency polygon",
+          "b1u2"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "3": {
+          "kind": "spans",
+          "note": "Merits and limitations of standard deviation are Unit 4 (4.3.4.1); computing standard deviation is Unit 5 (5.2.4.1)"
+        },
+        "7": {
+          "kind": "spans",
+          "note": "(a) is Unit 6 (6.2.1 Direction and Magnitude of Correlation); (b) is Unit 7 (7.2.1 Assumptions of Pearson's Product Moment Correlation)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "a48274696b776f5f0eb0745e9303d34660aa0b06bf755de70028d079eeba49b5",
+      "instructions": "Attempt any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Role of statistics in research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Histogram and frequency polygon with diagrams",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing mean and standard deviation",
+          null
+        ],
+        [
+          4,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          5,
+          "Quartile deviation: definition and computation",
+          "b2u5"
+        ],
+        [
+          6,
+          "Concept and properties of correlation",
+          "b3u6"
+        ],
+        [
+          7,
+          "Divergence from normality with diagrams",
+          "b4u8"
+        ],
+        [
+          8,
+          "Hypothesis testing in inferential statistics",
+          "b1u1"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "3": {
+          "kind": "spans",
+          "note": "Computing mean is Unit 3 (3.5.1 Computation of Mean for Ungrouped Data); computing standard deviation is Unit 5 (5.2.4.1)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "0ddab55dbf6aafc8587aaf866e01e5fef0962ba25a635914fcaaf3db4bf6f3ef",
+      "instructions": "Answer any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Meaning and basic concepts in statistics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Classification and tabulation of data",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          4,
+          "Computing average deviation and standard deviation",
+          "b2u5"
+        ],
+        [
+          5,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          6,
+          "Concept, properties and uses of standard score",
+          "b4u8"
+        ],
+        [
+          7,
+          "Linear, non-linear and other correlation methods",
+          "b3u6"
+        ],
+        [
+          8,
+          "Quartile deviation: merits, limitations and uses",
+          "b2u4"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "53881100061c16dc889c7a5a39a342810819cdaa5523eea6a05078fc76d2550c",
+      "instructions": "Answer any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Descriptive and inferential statistics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          3,
+          "Computing range and standard deviation",
+          "b2u5"
+        ],
+        [
+          4,
+          "Steps in drawing a bar graph",
+          "b1u2"
+        ],
+        [
+          5,
+          "Concept and functions of variability",
+          "b2u4"
+        ],
+        [
+          6,
+          "Concept and other methods of correlation",
+          "b3u6"
+        ],
+        [
+          7,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          8,
+          "Divergence from normality with diagrams",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOSS/BDP/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "61851ede5febeb7b51b0c091b8f6b0db2bf1464ebe2665211b41389f35787f18",
+      "instructions": "Answer any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Scales of measurement with examples",
+          "b1u1"
+        ],
+        [
+          2,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          3,
+          "Computing range and standard deviation",
+          "b2u5"
+        ],
+        [
+          4,
+          "Construction of frequency distribution with example",
+          "b1u2"
+        ],
+        [
+          5,
+          "Variance, merits, demerits and coefficient of variance",
+          "b2u4"
+        ],
+        [
+          6,
+          "Properties, uses and limitations of correlation",
+          "b3u6"
+        ],
+        [
+          7,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          8,
+          "Standard scores: properties and uses of Z-scores",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/SOSS/BDP/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "73c3b6f5a59ca2ab7b33e707c037f9af51d02e62275cab98e1a205e317a368a1",
+      "instructions": "Answer any five questions, selecting at least two questions from each section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Descriptive and inferential statistics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Construction of frequency distribution",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          4,
+          "Absolute dispersion; computing standard deviation",
+          null
+        ],
+        [
+          5,
+          "Quartile deviation: merits, limitations and uses",
+          "b2u4"
+        ],
+        [
+          6,
+          "Concept and other methods of correlation",
+          "b3u6"
+        ],
+        [
+          7,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          8,
+          "Probability and related concepts",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "Absolute dispersion is Unit 4 (4.2.2 Absolute Dispersion and Relative Dispersion); computing standard deviation is Unit 5 (5.2.4.1)"
+        }
+      }
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOSS/BDP/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "c612cfe4fd4802f23b4cc26873e8eac6eadac38333c501a898e72dde235e146e",
+      "instructions": "Answer any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining statistics; scales of measurement",
+          "b1u1"
+        ],
+        [
+          2,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          3,
+          "Standard deviation: merits, limitations and computation",
+          null
+        ],
+        [
+          4,
+          "Any two types of graphs with diagrams",
+          "b1u2"
+        ],
+        [
+          5,
+          "Concept of variability; absolute and relative dispersion",
+          "b2u4"
+        ],
+        [
+          6,
+          "Properties, uses and limitations of correlation",
+          "b3u6"
+        ],
+        [
+          7,
+          "Computing Pearson's product-moment correlation",
+          "b3u7"
+        ],
+        [
+          8,
+          "Divergence from normality with diagrams",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "3": {
+          "kind": "spans",
+          "note": "Merits and limitations of standard deviation are Unit 4 (4.3.4.1); computing standard deviation is Unit 5 (5.2.4.1)"
+        }
+      }
+    },
+    {
+      "id": "dec-2020",
+      "session": "December 2020",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202020/CBCS/BDPN/BPCC-104.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "4b414ff8fee3c855a4afefd5d4ccba160d4ef3596656ee8d3b379b26fbe16853",
+      "instructions": "Answer any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in around 300 words. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining statistics and basic statistical concepts",
+          "b1u1"
+        ],
+        [
+          2,
+          "Computing mean, median and mode for ungrouped data",
+          "b2u3"
+        ],
+        [
+          3,
+          "Computing range and standard deviation",
+          "b2u5"
+        ],
+        [
+          4,
+          "Classification and tabulation of data",
+          "b1u2"
+        ],
+        [
+          5,
+          "Merits and limitations of quartile and average deviation",
+          "b2u4"
+        ],
+        [
+          6,
+          "The concept of correlation",
+          "b3u6"
+        ],
+        [
+          7,
+          "Computing Spearman's rank-order correlation (rho)",
+          "b3u7"
+        ],
+        [
+          8,
+          "Properties of the normal distribution curve",
+          "b4u8"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }
