@@ -215,12 +215,12 @@
       "hub": "ba-psychology/index.html",
       "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html).",
       "pyqAnalysisPages": {
-        "value": 1,
+        "value": 2,
         "source": "data/programmes/bapch-structure.json courses with verified papers in coursework/papers.json whose page ba-psychology/<code>-pyq.html exists."
       },
       "verifiedPapers": {
-        "value": 11,
-        "courses": 1,
+        "value": 22,
+        "courses": 2,
         "first": "December 2020",
         "last": "June 2026",
         "perCourse": {
@@ -236,6 +236,17 @@
               "b4u7": 10,
               "b5u8": 9,
               "b5u9": 9
+            }
+          },
+          "BPCC-102": {
+            "papers": 11,
+            "units": {
+              "b1u1": 11,
+              "b1u2": 11,
+              "b2u3": 11,
+              "b2u4": 9,
+              "b3u5": 11,
+              "b4u6": 11
             }
           }
         },

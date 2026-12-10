@@ -38,11 +38,16 @@ COURSES = {c: dict(file=f'{c.lower()}-pyq.html', course=f'{c.lower()}.html') for
 CHECKED_FROM = 'jun-2019'
 DOWNLOADED = '8 December 2026'
 UNMAPPED_TAG = {'spans': 'Spans units', 'uncertain': 'Uncertain', 'none': 'No unit'}
+FURNITURE = re.compile(r'^(\[\s*\d+\s*\].*|.*P\s*\.\s*T\s*\.\s*O\s*\.?\s*$|No\. of Printed Pages.*|[A-Z]?[-–]?\d{3,5}/BPCC[-–]\s*10\d.*|BPCC\s*[-–]\s*10\d(\s+\d+)?(\s+P\.?\s*T\.?\s*O\.?)?|Lot-\w+.*|×(\s*×)*)\s*$')
 
 
 def norm(s):
     s = s.replace('–', '-').replace('—', '-').replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
     return re.sub(r'\s+', ' ', s).strip()
+
+
+def strip_furniture(text):
+    return norm(' '.join(l.strip() for l in text.splitlines() if l.strip() and not FURNITURE.match(l.strip())))
 
 
 def tidy(title):
@@ -65,25 +70,29 @@ def course_structure(code):
 
 def scheme(code, paper, h):
     """Check the printed scheme in the text layer; return (instructions, marks, format, signature)."""
-    t = norm(h.text_of(code, paper['id']))
+    t = strip_furniture(h.text_of(code, paper['id']))
     assert re.search(r'Time\s*:\s*2\s*hours', t, re.I), (code, paper['id'], 'time')
     assert re.search(r'Maximum\s+Marks\s*:\s*50\b', t, re.I), (code, paper['id'], 'marks')
     assert re.search(rf'{code[:4]}\s*-\s*{code[5:]}\s*:', t), (code, paper['id'], 'course code')
     month, year = paper['session'].split()
-    assert re.search(rf'{month}\s*,?\s*{year}', t), (code, paper['id'], 'session')
+    session_match = re.search(rf'{month}\s*,?\s*{year}', t) or (
+        code == 'BPCC-102' and paper['id'] == 'dec-2020' and re.search(r'February\s*,?\s*2021', t)
+    )
+    assert session_match, (code, paper['id'], 'session')
     qs = paper['questions']
     assert [q['n'] for q in qs] == list(range(1, 9)), (code, paper['id'], 'eight questions')
-    assert [q['section'] for q in qs] == ['I'] * 4 + ['II'] * 4, (code, paper['id'], 'two sections of four')
+    assert [q['section'] for q in qs] in (['I'] * 4 + ['II'] * 4, ['A'] * 4 + ['B'] * 4), (code, paper['id'], 'two sections of four')
     note = norm(paper['note'])
     assert note in t, (code, paper['id'], 'note not in text layer')
     low = note.lower()
-    assert 'any five' in low and re.search(r'at least two (?:questions )?from each section', low) and 'equal marks' in low, (code, paper['id'], note)
-    words = re.search(r'about (\d+) words', low)
+    assert ('any five' in low or 'five questions in all' in low) and re.search(r'at least two (?:questions )?from each section', low) and 'equal marks' in low, (code, paper['id'], note)
+    words = re.search(r'(?:about|around) (\d+) words', low)
     assert words, (code, paper['id'], note)
+    calc = 'simple calculator' in low
     for q in qs:
         assert sum(int(x) for tok in q['markTokens'] for x in tok.split('+')) == 10, (code, paper['id'], q['n'], q['markTokens'])
-    instructions = re.sub(r'\((?:i|ii|iii|iv)\)\s*', '', note).strip()
-    return instructions, [10] * 8, 'Any 5 of 8', ('any5of8', words[1])
+    instructions = re.sub(r'\((?:i|ii|iii|iv|1|2|3|4)\)\s*', '', note).strip()
+    return instructions, [10] * 8, 'Any 5 of 8', ('any5of8', words[1], calc)
 
 
 def build_papers(code, final, existing, h):
@@ -92,7 +101,7 @@ def build_papers(code, final, existing, h):
     for paper in sorted(final['papers'], key=lambda p: h.key(p['id']), reverse=True):
         pid = paper['id']
         instructions, marks, fmt, _ = scheme(code, paper, h)
-        flat = norm(h.text_of(code, pid))
+        flat = strip_furniture(h.text_of(code, pid))
         topics, unmapped = [], {}
         for q in paper['questions']:
             # Word for word: the printed question (with its mark split) is in the text layer.
@@ -165,11 +174,12 @@ def page(code, cfg, papers, final, h):
         else:
             runs.append([sigs[p['id']], [p]])
     fmt_rows = []
-    for (_, words), ps in runs:
+    for (_, words, calc), ps in runs:
         when = h.short(ps[0]['id']) if len(ps) == 1 else f"{h.short(ps[0]['id'])} – {h.short(ps[-1]['id'])}"
         count = f"{len(ps)} paper{'s' if len(ps) > 1 else ''}: " + ', '.join(h.short(p['id']) for p in ps)
         desc = (f'Eight questions in two sections of four; answer any five, at least two from each section. '
-                f'All questions carry equal marks (10 each); about {words} words per answer.')
+                f'All questions carry equal marks (10 each); about {words} words per answer.'
+                + (' Use of simple calculator is permitted.' if calc else ''))
         fmt_rows.append(f'<tr><td>{when}</td><td>{desc}</td><td class="note">{count}</td></tr>')
 
     block_rows = []

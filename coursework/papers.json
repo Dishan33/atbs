@@ -13898,5 +13898,745 @@
       ],
       "format": "Any 5 of 8"
     }
+  ],
+  "BPCC-102": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "2de6e1c11eb7dbf55b17a39b96cab2752a5e090ee255ada6223235f0c828041e",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature, scope and research ethics in biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Structure of synapse; neurotransmitters and their functions",
+          "b1u2"
+        ],
+        [
+          3,
+          "Disorders of the central nervous system",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: spinal cord; forebrain",
+          "b2u3"
+        ],
+        [
+          5,
+          "Cranial nerves and spinal nerves",
+          "b2u4"
+        ],
+        [
+          6,
+          "Left and right hemispheres; brain lateralisation methods",
+          "b3u5"
+        ],
+        [
+          7,
+          "Pituitary and thyroid glands: structure and role",
+          "b4u6"
+        ],
+        [
+          8,
+          "Short notes: neuroplasticity; divisions in biopsychology",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5 Neuroplasticity); (b) is Unit 1 (1.3 Divisions in Biopsychology)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "70bc46196738868ffcac32bece917e4ea5cb81560a666278613af0fa18d42fa9",
+      "instructions": "Attempt five questions in all, selecting at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Any three methods to study biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Structure and functions of a neuron cell",
+          "b1u2"
+        ],
+        [
+          3,
+          "The peripheral nervous system",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: spinal cord functions; cerebral cortex lobes",
+          "b2u3"
+        ],
+        [
+          5,
+          "Pituitary and adrenal glands: structure and role",
+          "b4u6"
+        ],
+        [
+          6,
+          "Structure of synapse and synaptic transmission steps",
+          "b1u2"
+        ],
+        [
+          7,
+          "Left and right hemispheres and their differences",
+          "b3u5"
+        ],
+        [
+          8,
+          "Short notes: brain lateralization methods; autonomic nervous system",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.5 Methods to Study Brain Lateralisation); (b) is Unit 4 (4.4.2 Autonomic Nervous System)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "917298ff2c1232de1c6705801e9aff821d0ef5d3f33d9cab9a076a9ed3c8f077",
+      "instructions": "Attempt five questions in all, selecting at least two questions from each Section in about 300 words each. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Divisions of biopsychology; ablation and histological methods",
+          "b1u1"
+        ],
+        [
+          2,
+          "Structure and functions of a neuron",
+          "b1u2"
+        ],
+        [
+          3,
+          "Structure and functions of the brain",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: CNS disorders; somatic nervous system",
+          null
+        ],
+        [
+          5,
+          "Theory of cerebral dominance; left versus right hemispheres",
+          "b3u5"
+        ],
+        [
+          6,
+          "Structure, functions and role of endocrine glands",
+          "b4u6"
+        ],
+        [
+          7,
+          "Structure and functions of thyroid and parathyroid glands",
+          "b4u6"
+        ],
+        [
+          8,
+          "Short notes: cranial nerves; neurotransmitters",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.7 Disorders of the Central Nervous System); (b) is Unit 4 (4.4.1 Somatic Nervous System)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.2 Cranial Nerves); (b) is Unit 2 (2.4.4 Neurotransmitters)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 5,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "59fedc0b595e5bad00ac50f9d89403b25679b036adcd1114a2d4086049b282d3",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Main methods used to study biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Neurotransmitters, their functions and neuroplastic responses",
+          "b1u2"
+        ],
+        [
+          3,
+          "Structure and functions of the spinal cord",
+          "b2u3"
+        ],
+        [
+          4,
+          "Structure and functions of autonomic nervous system",
+          "b2u4"
+        ],
+        [
+          5,
+          "Functions of lobes of the cerebral cortex",
+          "b2u3"
+        ],
+        [
+          6,
+          "Split-brain in humans; Myers and Sperry experiment",
+          "b3u5"
+        ],
+        [
+          7,
+          "Functions and role of endocrine glands",
+          "b4u6"
+        ],
+        [
+          8,
+          "Short notes: brain lateralization methods; synapse structure",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.5 Methods to Study Brain Lateralisation); (b) is Unit 2 (2.4.1 Structure of a Synapse, 2.4.3 Importance of Synapse)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "cc07432d7c0b6edb00fc5113926c3d88b77e2b3bfe27ad4d877d1ba3c37ba5a3",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature, scope and divisions in biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Steps in synaptic transmission",
+          "b1u2"
+        ],
+        [
+          3,
+          "Structure and functions of the spinal cord",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: electrical stimulation; CNS disorders",
+          null
+        ],
+        [
+          5,
+          "The peripheral nervous system",
+          "b2u4"
+        ],
+        [
+          6,
+          "Cerebral lateralization of functions with examples",
+          "b3u5"
+        ],
+        [
+          7,
+          "Hormones and their functions",
+          "b4u6"
+        ],
+        [
+          8,
+          "Thyroid and parathyroid gland structure and role",
+          "b4u6"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.4.4 Electrical Stimulation); (b) is Unit 3 (3.7 Disorders of the Central Nervous System)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "007abdafbd608fb0d29867a73112a98fddba7f501feffecc2c8b1da231c667e9",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Neuroimaging methods to study biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Neuroplastic responses in neuroplasticity",
+          "b1u2"
+        ],
+        [
+          3,
+          "Structures of the forebrain",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: importance of synapse; neuron types",
+          "b1u2"
+        ],
+        [
+          5,
+          "Types of cranial nerves and their functions",
+          "b2u4"
+        ],
+        [
+          6,
+          "Impact of severing the corpus callosum",
+          "b3u5"
+        ],
+        [
+          7,
+          "Structure, functions and role of pituitary gland",
+          "b4u6"
+        ],
+        [
+          8,
+          "Hemispheric lateralization and methods to study it",
+          "b3u5"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "acf920aecedd624edf18a0f8871cafcdce74a9ed2816d45e72365720764e8758",
+      "instructions": "Answer any five questions, ensuring at least two from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Neuropsychological assessment in brain behaviour",
+          "b1u1"
+        ],
+        [
+          2,
+          "Types and functions of cerebral lobes",
+          "b2u3"
+        ],
+        [
+          3,
+          "Methods to study brain lateralisation",
+          "b3u5"
+        ],
+        [
+          4,
+          "Short notes: neural conduction; neuroplasticity",
+          "b1u2"
+        ],
+        [
+          5,
+          "Structure of synapse and synaptic transmission steps",
+          "b1u2"
+        ],
+        [
+          6,
+          "Sympathetic and parasympathetic division functions",
+          "b2u4"
+        ],
+        [
+          7,
+          "Structure of the adrenal gland",
+          "b4u6"
+        ],
+        [
+          8,
+          "Major disorders of central nervous system",
+          "b2u3"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/SOSS/BDP/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "09ea1c7c43493098a82b9842110579182100140ca0d383dfa093b820236afe3c",
+      "instructions": "Answer any five questions of the following, ensuring at least two from each section. All questions carry equal marks. Answer each question in around 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope of biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Parts and functions of the forebrain",
+          "b2u3"
+        ],
+        [
+          3,
+          "Somatic versus autonomic nervous system",
+          "b2u4"
+        ],
+        [
+          4,
+          "Myers and Sperry's split-brain experiment",
+          "b3u5"
+        ],
+        [
+          5,
+          "Structure and function of a neuron",
+          "b1u2"
+        ],
+        [
+          6,
+          "Structure of the pituitary gland",
+          "b4u6"
+        ],
+        [
+          7,
+          "Cranial nerves versus spinal nerves",
+          "b2u4"
+        ],
+        [
+          8,
+          "Short notes: neural conduction; synaptic transmission",
+          "b1u2"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/SOSS/BDP/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "2c1bf2fa1a16ff56e999a8a364cc2cebb85b0f10f2851bb32b96e7f1063df121",
+      "instructions": "Answer any five questions, selecting at least two from each section. All questions carry equal marks. Answer each question in around 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Neuropsychological assessment for cognitive functioning",
+          "b1u1"
+        ],
+        [
+          2,
+          "Neuron and process of neural conduction",
+          "b1u2"
+        ],
+        [
+          3,
+          "Structure and functions of the spinal cord",
+          "b2u3"
+        ],
+        [
+          4,
+          "Neuroplasticity of the brain",
+          "b1u2"
+        ],
+        [
+          5,
+          "Structure and functions of thyroid and parathyroid glands",
+          "b4u6"
+        ],
+        [
+          6,
+          "Functioning of the autonomic nervous system",
+          "b2u4"
+        ],
+        [
+          7,
+          "Nature and divisions of biopsychology",
+          "b1u1"
+        ],
+        [
+          8,
+          "Cerebral lateralization of functions",
+          "b3u5"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/SOSS/BDP/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "942b7a5cbd7115611a1f72fe9ef42ffb1e5c33eddbeaa6185ad787da2aedd24c",
+      "instructions": "Answer any five questions, selecting at least two from each section. All questions carry equal marks. Answer each question in around 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope of biopsychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Structure and functions of a neuron",
+          "b1u2"
+        ],
+        [
+          3,
+          "Lobes of the cerebral cortex",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: split-brain studies; brain lateralisation methods",
+          "b3u5"
+        ],
+        [
+          5,
+          "Hormones and functions of the pituitary gland",
+          "b4u6"
+        ],
+        [
+          6,
+          "Disorders of the central nervous system",
+          "b2u3"
+        ],
+        [
+          7,
+          "Ablation and histological methods to study brain",
+          "b1u1"
+        ],
+        [
+          8,
+          "Structure of synapse and synaptic transmission steps",
+          "b1u2"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2020",
+      "session": "December 2020",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202020/CBCS/BDPN/BPCC-102.pdf",
+      "verifiedAt": "2026-12-08",
+      "sha256": "024e7abcf6d33d3df502cf83cc830e5bf3e3a4a828f89406dff0d6e9e4ff0c0c",
+      "instructions": "Answer any five questions, selecting at least two from each section. All question carry equal marks. Answer each question in around 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Structure and functions of the spinal cord",
+          "b2u3"
+        ],
+        [
+          2,
+          "Types and functions of cranial nerves",
+          "b2u4"
+        ],
+        [
+          3,
+          "Differences between left and right hemispheres",
+          "b3u5"
+        ],
+        [
+          4,
+          "Short notes: neuroimaging techniques; electrical stimulation",
+          "b1u1"
+        ],
+        [
+          5,
+          "Major neurotransmitters and their functions",
+          "b1u2"
+        ],
+        [
+          6,
+          "Functions of the thyroid gland",
+          "b4u6"
+        ],
+        [
+          7,
+          "Effect of split-brain in humans",
+          "b3u5"
+        ],
+        [
+          8,
+          "Major divisions of biopsychology",
+          "b1u1"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }
