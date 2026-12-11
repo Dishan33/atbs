@@ -509,8 +509,10 @@ window.initStudyProgress?.({{course:"{course_key}",keys:rows.map(function(r){{re
         page = page.replace('</body>', progress + '\n</body>')
         legacy_pyq.write_text(page)
     # Phone-first layout of every PYQ analysis page with a unit table (unit table first on phones,
-    # desktop order kept); see scripts/pyq_layout.py. Idempotent.
-    for analysis in sorted(ROOT.glob('*/*_PYQ_Analysis.html')):
+    # desktop order kept); see scripts/pyq_layout.py. Idempotent. Also the structure-only programmes'
+    # PYQ pages (ba-psychology/bpcc-101-pyq.html ...), so a layout change reaches them without
+    # rebuilding them from the git-ignored _lane_papers inputs.
+    for analysis in sorted(ROOT.glob('*/*_PYQ_Analysis.html')) + sorted(ROOT.glob('*/*-pyq.html')):
         page = analysis.read_text()
         laid_out = pyq_layout.apply(page)
         if laid_out != page:

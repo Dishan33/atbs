@@ -70,8 +70,10 @@ export function expandStructure(programme, root) {
     const dse = source.type === 'dse';
     const compulsory = source.compulsory === true;
     let description;
-    if (!blocks.length) description = `${source.credits} credits · no blocks published on eGyanKosh`;
-    else if (programme.slug === 'meg') description = `${source.credits} credits · ${blocks.length} blocks${source.egyankoshUrl ? '' : ' · no eGyanKosh material yet'}`;
+    // Hub card line: keep it to one line on a 360 px phone (about 37 characters); see the
+    // body.programme-hub .course p rule in assets/css/components.css.
+    if (!blocks.length) description = `${source.credits} credits · no blocks on eGyanKosh`;
+    else if (programme.slug === 'meg') description = `${source.credits} credits · ${blocks.length} blocks${source.egyankoshUrl ? '' : ' · not on eGyanKosh'}`;
     else description = `${source.credits} credits · ${blocks.length} blocks · ${units} units`;
     const pyq = pyqInfo(programme, code, papers);
     if (pyq) description += ' · PYQs';
