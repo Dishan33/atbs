@@ -189,6 +189,8 @@ body.home-page .course>small{color:var(--text-3)!important;font-size:12px!import
 body.home-page .course h3{font-size:var(--text-md);font-weight:600;margin:0}
 body.home-page .course{min-width:0}
 body.home-page .course p{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Programme hubs (BA Psychology, MA English): the course line is facts, not a teaser, so it wraps rather than being cut off. */
+body.home-page.programme-hub .course p{white-space:normal}
 body.home-page .course>span{color:var(--primary)!important;font-size:var(--text-sm)!important;padding-top:var(--space-2)}
 body.home-page .course-progress{color:var(--text-2)!important;font-size:13px!important;margin-top:var(--space-2)}
 body.home-page .course-progress span{color:var(--text-2)!important}
