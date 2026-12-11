@@ -1,5 +1,5 @@
 """Build PYQ data (coursework/papers.json) and analysis pages for MPC-003, MPCE-031, MPCE-032 and MPCE-033,
-and (through scripts/pyq_bapch.py) for the BAPCH courses BPCC-101 to BPCC-104.
+and (through scripts/pyq_bapch.py) for the BAPCH courses BPCC-101 to BPCC-108.
 
 Usage: python3 -I scripts/build_pyq_analysis.py [CODE ...]   (no codes: every course)
 

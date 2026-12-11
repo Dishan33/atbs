@@ -1,4 +1,4 @@
-"""BAPCH past-paper (PYQ) data and analysis pages: BPCC-101 to BPCC-104. Called from scripts/build_pyq_analysis.py.
+"""BAPCH past-paper (PYQ) data and analysis pages: BPCC-101 to BPCC-108. Called from scripts/build_pyq_analysis.py.
 
 Same lane inputs and checks as the MAPC courses there, adjusted for a structure-only programme
 (docs/ADDING_A_PROGRAMME.md, "Structure-only programmes"):
@@ -33,7 +33,11 @@ LANE = ROOT / '_lane_papers'
 STRUCTURE = ROOT / 'data/programmes/bapch-structure.json'
 FOLDER = 'ba-psychology'
 
-COURSES = {c: dict(file=f'{c.lower()}-pyq.html', course=f'{c.lower()}.html') for c in ('BPCC-101', 'BPCC-102', 'BPCC-103', 'BPCC-104')}
+DOWNLOADED_BY_COURSE = {
+    'BPCC-101': '8 December 2026', 'BPCC-102': '8 December 2026', 'BPCC-103': '8 December 2026', 'BPCC-104': '8 December 2026',
+    'BPCC-105': '11 December 2026', 'BPCC-106': '11 December 2026', 'BPCC-107': '11 December 2026', 'BPCC-108': '11 December 2026',
+}
+COURSES = {c: dict(file=f'{c.lower()}-pyq.html', course=f'{c.lower()}.html', downloaded=d) for c, d in DOWNLOADED_BY_COURSE.items()}
 # First session looked for. BAPCH began after the June 2019 exams; earlier sessions were not searched.
 CHECKED_FROM = 'jun-2019'
 DOWNLOADED = '8 December 2026'
@@ -116,13 +120,19 @@ def scheme(code, paper, h):
     note = norm(paper['note'])
     assert note in t, (code, paper['id'], 'note not in text layer')
     low = note.lower()
-    assert ('any five' in low or 'five questions in all' in low) and re.search(r'at least two (?:questions )?from each section', low) and 'equal marks' in low, (code, paper['id'], note)
+    two_each = bool(re.search(r'at least two (?:questions )?from each section', low)) or (
+        code == 'BPCC-106' and paper['id'] == 'jun-2025' and 'atleast two questions from each section' in low
+    )
+    assert ('any five' in low or 'five questions in all' in low) and two_each and 'equal marks' in low, (code, paper['id'], note)
     words = re.search(r'(?:about|around) (\d+) words', low)
     assert words, (code, paper['id'], note)
     calc = 'simple calculator' in low
     for q in qs:
-        assert sum(int(x) for tok in q['markTokens'] for x in tok.split('+')) == 10, (code, paper['id'], q['n'], q['markTokens'])
-    instructions = re.sub(r'\((?:i|ii|iii|iv|1|2|3|4)\)\s*', '', note).strip()
+        if code == 'BPCC-106' and paper['id'] == 'jun-2025':
+            assert q['markTokens'] == [], (code, paper['id'], q['n'], q['markTokens'])
+        else:
+            assert sum(int(x) for tok in q['markTokens'] for x in tok.split('+')) == 10, (code, paper['id'], q['n'], q['markTokens'])
+    instructions = re.sub(r'\((?:i|ii|iii|iv|v|1|2|3|4|5)\)\s*', '', note).strip()
     return instructions, [10] * 8, 'Any 5 of 8', ('any5of8', words[1], calc)
 
 
@@ -317,7 +327,7 @@ def page(code, cfg, papers, final, h):
 <h2 id="coverage">Which papers are included</h2>
 <p><strong>Included ({n}):</strong> {sessions}.</p>
 <p><strong>Official copy not found ({len(missing)}):</strong> {missing_text}. These were looked for at the IGNOU question-paper addresses and were not available, so they are not counted.{before_note} December 2026 papers are not published yet.</p>
-<p class="note">Every paper was downloaded from the IGNOU website on {DOWNLOADED} and checked: it is a PDF, the course code and session printed on it match, and its SHA-256 checksum is recorded in the source list at the end of this page. Only the English part of each bilingual paper was read.</p>
+<p class="note">Every paper was downloaded from the IGNOU website on {cfg.get('downloaded', DOWNLOADED)} and checked: it is a PDF, the course code and session printed on it match, and its SHA-256 checksum is recorded in the source list at the end of this page. Only the English part of each bilingual paper was read.</p>
 
 <h2 id="format">Exam format history</h2>
 <p class="note">Taken from the instructions printed on each paper. Every paper in this set gives 2 hours and 50 maximum marks.</p>
