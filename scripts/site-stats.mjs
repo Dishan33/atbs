@@ -118,12 +118,35 @@ export function computeStats() {
 
   // Structure-only programmes (BAPCH, MAEG): courses listed in the programme's structure
   // file whose generated course page exists in the programme folder.
+  const allPapers = JSON.parse(read('coursework/papers.json'));
   const hubs = Object.fromEntries(registry.programmes.filter(p => p.structure).map(p => {
     const data = JSON.parse(read(p.structure));
     const pages = data.courses.filter(c => exists(`${p.folder}/${c.code.toLowerCase()}.html`));
     if (pages.length !== data.courses.length) throw new Error(`${p.code}: ${data.courses.length - pages.length} course page(s) missing in ${p.folder}/; run node scripts/build-registry.mjs`);
     if (!exists(p.homePage)) throw new Error(`${p.code}: hub page ${p.homePage} missing`);
-    return [p.code, { value: pages.length, hub: p.homePage, source: `${p.structure}: entries of courses[] whose page ${p.folder}/<code>.html exists (hub ${p.homePage}).` }];
+    const row = { value: pages.length, hub: p.homePage, source: `${p.structure}: entries of courses[] whose page ${p.folder}/<code>.html exists (hub ${p.homePage}).` };
+    // Past-paper analysis of the programme's courses: verified records in coursework/papers.json and the
+    // generated page ${p.folder}/<code>-pyq.html (scripts/pyq_bapch.py). Kept apart from the MAPC `stats`.
+    const withPapers = data.courses.filter(c => allPapers[c.code]?.length);
+    if (withPapers.length) {
+      const missingPages = withPapers.filter(c => !exists(`${p.folder}/${c.code.toLowerCase()}-pyq.html`));
+      if (missingPages.length) throw new Error(`${p.code}: past-paper page missing for ${missingPages.map(c => c.code).join(', ')}; run sh scripts/py.sh scripts/build_pyq_analysis.py`);
+      const list = withPapers.flatMap(c => allPapers[c.code].map(x => ({ code: c.code, session: x.session, units: new Set(x.topics.map(t => t[2]).filter(Boolean)) })));
+      const sorted = [...list].sort((a, b) => sessionDate(a.session) - sessionDate(b.session));
+      const perCourse = {};
+      for (const x of list) {
+        const r = perCourse[x.code] ||= { papers: 0, units: {} };
+        r.papers++;
+        for (const u of x.units) r.units[u] = (r.units[u] || 0) + 1;
+      }
+      for (const r of Object.values(perCourse)) r.units = Object.fromEntries(Object.entries(r.units).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true })));
+      row.pyqAnalysisPages = { value: withPapers.length, source: `${p.structure} courses with verified papers in coursework/papers.json whose page ${p.folder}/<code>-pyq.html exists.` };
+      row.verifiedPapers = {
+        value: list.length, courses: withPapers.length, first: sorted[0].session, last: sorted.at(-1).session, perCourse,
+        source: `coursework/papers.json: records of the ${p.code} courses above (official papers, each with a topics map); first/last are the earliest and latest \`session\`; perCourse counts papers and, per unit id, the papers with at least one question mapped to that unit.`,
+      };
+    }
+    return [p.code, row];
   }));
 
   return {
@@ -178,6 +201,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     try { current = await readFile(path.join(root, STATS_PATH), 'utf8'); } catch {}
     if (next !== current) await writeFile(path.join(root, STATS_PATH), next);
     const { stats, programmeHubs } = JSON.parse(next);
-    console.log(`${next === current ? 'Unchanged' : 'Updated'} ${STATS_PATH}: ${Object.entries(stats).map(([k, v]) => `${k}=${v.value}`).join(', ')}; hub course pages: ${Object.entries(programmeHubs).map(([k, v]) => `${k}=${v.value}`).join(', ')}`);
+    console.log(`${next === current ? 'Unchanged' : 'Updated'} ${STATS_PATH}: ${Object.entries(stats).map(([k, v]) => `${k}=${v.value}`).join(', ')}; hub course pages: ${Object.entries(programmeHubs).map(([k, v]) => `${k}=${v.value}${v.verifiedPapers ? ` (past papers ${v.verifiedPapers.value} for ${v.pyqAnalysisPages.value} courses)` : ''}`).join(', ')}`);
   }
 }

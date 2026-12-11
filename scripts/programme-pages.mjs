@@ -39,10 +39,25 @@ export function relativeHref(fromFile, target) {
 
 const isStructureCourse = course => !!course.structureOnly;
 
+// Past-paper (PYQ) analysis of a structure-only course: written by scripts/build_pyq_analysis.py
+// (scripts/pyq_bapch.py) to <folder>/<code>-pyq.html from the course's verified records in
+// coursework/papers.json. Returns null when the course has no verified papers.
+const SHORT_MONTH = { June: 'Jun', December: 'Dec' };
+const shortSession = session => session.replace(/^(\w+)/, m => SHORT_MONTH[m] ?? m);
+const sessionOrder = session => { const [m, y] = session.split(' '); return Number(y) * 12 + (m === 'June' ? 6 : 12); };
+export const pyqFile = (programme, code) => `${programme.folder}/${code.toLowerCase()}-pyq.html`;
+function pyqInfo(programme, code, papers) {
+  const list = papers[code];
+  if (!list?.length) return null;
+  const sessions = list.map(p => p.session).sort((a, b) => sessionOrder(a) - sessionOrder(b));
+  return { href: pyqFile(programme, code), papers: list.length, first: shortSession(sessions[0]), last: shortSession(sessions.at(-1)) };
+}
+
 // Read programme.structure and build registry course objects from it.
 export function expandStructure(programme, root) {
   if (!programme.structure) return programme;
   const data = JSON.parse(readFileSync(path.join(root, programme.structure), 'utf8'));
+  const papers = JSON.parse(readFileSync(path.join(root, 'coursework/papers.json'), 'utf8'));
   if (data.programme !== programme.code) throw new Error(`${programme.structure}: programme ${data.programme} does not match ${programme.code}`);
   const courses = data.courses.map(source => {
     const code = source.code;
@@ -58,6 +73,8 @@ export function expandStructure(programme, root) {
     if (!blocks.length) description = `${source.credits} credits · no blocks published on eGyanKosh`;
     else if (programme.slug === 'meg') description = `${source.credits} credits · ${blocks.length} blocks${source.egyankoshUrl ? '' : ' · no eGyanKosh material yet'}`;
     else description = `${source.credits} credits · ${blocks.length} blocks · ${units} units`;
+    const pyq = pyqInfo(programme, code, papers);
+    if (pyq) description += ' · PYQs';
     return {
       code, slug,
       title: source.title,
@@ -75,6 +92,7 @@ export function expandStructure(programme, root) {
       ...(source.note ? { note: source.note } : {}),
       compulsory,
       blockList: blocks,
+      pyq,
       home: { description, cta: 'Open course page' },
     };
   });
@@ -116,13 +134,17 @@ export function hubFacts(programme) {
   ];
 }
 
+const listCodes = codes => codes.length < 3 ? codes.join(' and ') : `${codes.slice(0, -1).join(', ')} and ${codes.at(-1)}`;
+
 export function hubFooter(programme) {
   if (!programme.status) return [];
   const list = items => `<ul>${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+  const withPyq = programme.courses.filter(c => c.pyq);
+  const now = [...programme.status.now, ...(withPyq.length ? [`Past-paper analysis for ${listCodes(withPyq.map(c => c.code))}, counted from official IGNOU term-end papers.`] : [])];
   return [
     '    <section class="programme-status" aria-labelledby="programme-status-h">',
     '    <h2 class="label" id="programme-status-h">What is here now, and what is coming</h2>',
-    `    <div class="status-grid"><div class="card"><h3>Here now</h3>${list(programme.status.now)}</div><div class="card"><h3>Coming later</h3>${list(programme.status.later)}</div></div>`,
+    `    <div class="status-grid"><div class="card"><h3>Here now</h3>${list(now)}</div><div class="card"><h3>Coming later</h3>${list(programme.status.later)}</div></div>`,
     '    </section>',
     '    <section class="programme-sources" aria-labelledby="programme-sources-h">',
     '    <h2 class="label" id="programme-sources-h">Sources</h2>',
@@ -233,7 +255,7 @@ export function renderCoursePage(programme, course) {
   const hub = relativeHref(file, pageUrl(programme.homePage));
   const facts = courseFacts(programme, course);
   const hours = course.credits * programme.hoursPerCredit;
-  const toc = [['overview', 'Overview'], ['blocks', 'Blocks and units'], ['planner', 'Study planner'], ['coming-soon', 'Coming soon'], ['sources', 'Official sources']];
+  const toc = [['overview', 'Overview'], ['blocks', 'Blocks and units'], ['planner', 'Study planner'], ...(course.pyq ? [['past-papers', 'Past-paper analysis']] : []), ['coming-soon', 'Coming soon'], ['sources', 'Official sources']];
   let body = '';
   // Overview
   let overview;
@@ -255,8 +277,15 @@ export function renderCoursePage(programme, course) {
   if (programme.evaluationNote) planner += `<p>${escapeHtml(programme.evaluationNote.text)} <span class="ct-note">Source: ${sourceLinks(programme, programme.evaluationNote.sources)}</span></p>`;
   planner += renderChecklist(programme, course);
   body += section('planner', 'Study planner', planner);
+  // Past-paper analysis (only when verified papers exist)
+  if (course.pyq) {
+    const { papers, first, last } = course.pyq;
+    const href = relativeHref(file, course.pyq.href);
+    body += section('past-papers', 'Past-paper analysis', `<p>Which units the term-end exams asked about, counted from ${papers} official IGNOU ${escapeHtml(course.code)} question papers (${escapeHtml(first)} to ${escapeHtml(last)}). Every question links to its official PDF, and sessions whose paper could not be found are listed.</p><p class="ct-cta"><a href="${escapeHtml(href)}">Open the ${escapeHtml(course.code)} past-paper analysis</a></p>`);
+  }
   // Coming soon
-  body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>Study notes, flashcards, revision sheets, past-paper analysis and assignment guides for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Until then, read the official material linked on this page and check assignments and exam notices on ignou.ac.in.</p></div>`);
+  const missing = course.pyq ? 'Study notes, flashcards, revision sheets and assignment guides' : 'Study notes, flashcards, revision sheets, past-paper analysis and assignment guides';
+  body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Until then, read the official material linked on this page and check assignments and exam notices on ignou.ac.in.</p></div>`);
   // Sources
   const sources = [];
   if (course.egyankoshUrl) sources.push(`<li><a href="${escapeHtml(course.egyankoshUrl)}" target="_blank" rel="noopener">${escapeHtml(course.code)} on eGyanKosh${NEW_TAB}</a> <span class="ct-note">official study material${programme.slug === 'bapch' ? ' (blocks and units)' : ''}</span></li>`);
@@ -309,6 +338,11 @@ export function programmePageMeta(programme, course) {
     title: `${course.code} ${course.title}: ${programme.code} course outline | ${SITE_NAME}`,
     description: fit(description, 160),
   };
+}
+
+// PYQ analysis pages of structure-only courses (written by scripts/build_pyq_analysis.py, not here): [file, programme, course].
+export function programmePyqPages(registry) {
+  return registry.programmes.filter(p => p.structure).flatMap(p => p.courses.filter(c => c.pyq).map(c => [c.pyq.href, p, c]));
 }
 
 // Every generated file for structure-only programmes: [file, programme, course?].

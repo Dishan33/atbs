@@ -2,6 +2,9 @@
 //
 //   node scripts/check-programmes.mjs [dist]
 //
+// Courses with verified papers in coursework/papers.json also get their past-paper analysis page
+// (<folder>/<code>-pyq.html) checked: one h1, every paper linked with its checksum, unit rows = the
+// structure file's units, a link back to the course page, and the course page links to it.
 // Reads data/programmes/*-structure.json directly (not through the registry code)
 // and checks every hub and course page in the repo (and in dist/ when given):
 // course counts, block and unit counts and order, titles, checklist rows, and
@@ -24,7 +27,11 @@ const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;
 const text = html => decode(html.replace(/<span class="visually-hidden">[\s\S]*?<\/span>|<span class="ct-ext"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 const officialHost = /^https?:\/\/(?:[a-z0-9-]+\.)*(?:egyankosh\.ac\.in|ignou\.ac\.in)\//i;
 
+// Verified past papers (coursework/papers.json): a structure-only course with records has a PYQ analysis
+// page <folder>/<code>-pyq.html (scripts/pyq_bapch.py); its official paper URLs are allowed on that page.
+const papers = JSON.parse(readFileSync(path.join(root, 'coursework/papers.json'), 'utf8'));
 const rows = [];
+const pyqRows = [];
 for (const prog of PROGRAMMES) {
   const data = JSON.parse(readFileSync(path.join(root, prog.structure), 'utf8'));
   const notes = readFileSync(path.join(root, prog.notes), 'utf8');
@@ -38,15 +45,16 @@ for (const prog of PROGRAMMES) {
     const dir = path.join(base, prog.folder);
     if (!existsSync(dir)) { fail(`${where}/${prog.folder}`, 'folder missing'); continue; }
     const files = readdirSync(dir).filter(f => f.endsWith('.html')).sort();
-    const expected = ['index.html', ...data.courses.map(c => `${c.code.toLowerCase()}.html`)].sort();
+    const withPyq = data.courses.filter(c => papers[c.code]?.length);
+    const expected = ['index.html', ...data.courses.map(c => `${c.code.toLowerCase()}.html`), ...withPyq.map(c => `${c.code.toLowerCase()}-pyq.html`)].sort();
     if (JSON.stringify(files) !== JSON.stringify(expected)) fail(`${where}/${prog.folder}`, `pages ${files.join(',')} != ${expected.join(',')}`);
     let urls = 0;
-    const checkUrls = (file, html) => {
+    const checkUrls = (file, html, extra = new Set()) => {
       for (const [, url] of html.matchAll(/\bhref="([^"]+)"/g)) {
         const u = decode(url);
         if (!officialHost.test(u)) continue;
         urls++;
-        if (!allowed.has(u)) fail(`${where}/${file}`, `URL not in structure JSON or docs: ${u}`);
+        if (!allowed.has(u) && !extra.has(u)) fail(`${where}/${file}`, `URL not in structure JSON, docs or coursework/papers.json: ${u}`);
       }
     };
     // Hub: one card per course, in the structure's group order, linking to the course page.
@@ -106,6 +114,29 @@ for (const prog of PROGRAMMES) {
       if (checks !== blocks.length) fail(`${where}/${file}`, `${checks} checklist rows, expected ${blocks.length}`);
       if (!blocks.length && !html.includes('No blocks or units are published')) fail(`${where}/${file}`, 'missing "no blocks" notice');
       if (!/Coming soon/.test(html)) fail(`${where}/${file}`, 'missing "Coming soon" panel');
+      // Past-paper analysis: linked from the course page only when the page and verified papers exist.
+      const list = papers[c.code] || [];
+      const pyqName = `${c.code.toLowerCase()}-pyq.html`;
+      const comingSoon = text(html.match(/<section class="ct-section" id="coming-soon"[\s\S]*?<\/section>/)?.[0] || '');
+      if (list.length) {
+        if (!html.includes(`<a href="${pyqName}">Open the ${c.code} past-paper analysis</a>`)) fail(`${where}/${file}`, `no link to ${pyqName}`);
+        if (/past-paper analysis/i.test(comingSoon)) fail(`${where}/${file}`, '"Coming soon" still lists past-paper analysis');
+        const pyqFile = `${prog.folder}/${pyqName}`;
+        const pyq = readFileSync(path.join(base, pyqFile), 'utf8');
+        const paperUrls = new Set(list.map(p => p.url));
+        checkUrls(pyqFile, pyq, paperUrls);
+        const h1s = [...pyq.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(m => text(m[1]));
+        if (h1s.length !== 1 || h1s[0] !== `${c.code} past-paper analysis`) fail(`${where}/${pyqFile}`, `h1 ${JSON.stringify(h1s)}`);
+        for (const p of list) {
+          if (!pyq.includes(`href="${p.url}"`)) fail(`${where}/${pyqFile}`, `paper ${p.id} not linked`);
+          if (!pyq.includes(`<code>${p.sha256.slice(0, 12)}</code>`)) fail(`${where}/${pyqFile}`, `paper ${p.id} checksum missing`);
+        }
+        const unitLinks = [...pyq.matchAll(/<a class="unit-title" href="([^"]+)"/g)].map(m => decode(m[1]));
+        const wantLinks = blocks.flatMap(b => (b.units || []).map(u => u.egyankoshUrl));
+        if (JSON.stringify(unitLinks) !== JSON.stringify(wantLinks)) fail(`${where}/${pyqFile}`, 'unit rows do not match the structure file units');
+        if (!pyq.includes(`href="${c.code.toLowerCase()}.html"`)) fail(`${where}/${pyqFile}`, 'no link back to the course page');
+        if (where === 'repo') pyqRows.push([c.code, list.length, list.reduce((n, p) => n + p.topics.length, 0), list.reduce((n, p) => n + p.topics.filter(t => t[2]).length, 0)]);
+      } else if (html.includes(pyqName)) fail(`${where}/${file}`, `links ${pyqName} without verified papers`);
       if (!/Not affiliated with IGNOU/.test(html)) fail(`${where}/${file}`, 'missing disclaimer');
       if (where === 'repo') rows.push([prog.code, c.code, blocks.length, blocksFound, unitsExpected, unitsFound, checks]);
     }
@@ -114,6 +145,10 @@ for (const prog of PROGRAMMES) {
 }
 console.log('\nProgramme  Course     Blocks(json/page)  Units(json/page)  Checklist');
 for (const [p, c, bj, bp, uj, up, ch] of rows) console.log(`${p.padEnd(10)} ${c.padEnd(10)} ${`${bj}/${bp}`.padEnd(18)} ${`${uj}/${up}`.padEnd(17)} ${ch}`);
+if (pyqRows.length) {
+  console.log('\nPast-paper analysis pages (coursework/papers.json): Course  Papers  Questions  Mapped');
+  for (const [c, n, q, m] of pyqRows) console.log(`  ${c.padEnd(10)} ${String(n).padEnd(7)} ${String(q).padEnd(10)} ${m}`);
+}
 const totals = rows.reduce((t, r) => ({ blocks: t.blocks + r[3], units: t.units + r[5] }), { blocks: 0, units: 0 });
 console.log(`\n${rows.length} course pages; ${totals.blocks} blocks; ${totals.units} units.`);
 if (errors.length) { console.error(`\nFAIL (${errors.length}):\n${errors.join('\n')}`); process.exit(1); }

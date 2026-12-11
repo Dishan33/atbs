@@ -2,7 +2,7 @@
 // Titles and descriptions are derived only from the registry, the file path and
 // the page's own <h1>; hand-made top-level pages use the explicit overrides below.
 import { readFileSync } from 'node:fs';
-import { programmePages, programmePageMeta, pageUrl, SITE_NAME } from './programme-pages.mjs';
+import { programmePages, programmePyqPages, programmePageMeta, pageUrl, SITE_NAME } from './programme-pages.mjs';
 import { MAPC_HOME } from './build-registry.mjs';
 import { landingFaq, faqJsonLd, landingMeta } from './build-landing.mjs';
 
@@ -72,7 +72,21 @@ export function courseIndex(registry) {
   }
   // Hub and course pages of structure-only programmes (scripts/programme-pages.mjs).
   const pages = new Map(programmePages(registry).map(([file, programme, course]) => [file, { programme, course }]));
+  // Past-paper analysis pages of structure-only courses (ba-psychology/<code>-pyq.html).
+  for (const [file, programme, course] of programmePyqPages(registry)) pages.set(file, { programme, course, pyq: true });
   return { byFolder, byCode, pages };
+}
+
+// A structure-only course's PYQ analysis page: title from the course, description from the page itself
+// (written by scripts/pyq_bapch.py from the verified paper count and session range).
+function describeProgrammePyqPage(file, html, { programme, course }) {
+  const canonical = urlFor(file);
+  const items = [{ name: 'Home', item: `${ORIGIN}/` }, { name: programme.shortName, item: urlFor(programme.homePage) },
+    { name: `${course.code}: ${course.title}`, item: urlFor(course.href) }, { name: 'Past-paper analysis', item: canonical }];
+  const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) }];
+  const description = existingDescription(html);
+  if (!description) throw new Error(`SEO: ${file} has no meta description`);
+  return { title: `${course.code} past-paper analysis: ${course.title} | ${SITE_NAME}`, description: fit(description, 160), canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: false, courseCode: course.code };
 }
 
 function describeProgrammePage(file, { programme, course }) {
@@ -99,6 +113,7 @@ export function describe(file, html, courses) {
   const canonicalFile = LEGACY_COPIES[file] || file;
   const redirectStub = file === 'positive-psychology.html';
   const programmePage = courses.pages?.get(file);
+  if (programmePage?.pyq) return describeProgrammePyqPage(file, html, programmePage);
   if (programmePage) return describeProgrammePage(file, programmePage);
   const result = { canonical: urlFor(canonicalFile), noindex: file === '404.html' || redirectStub, jsonld: [], legacy: !!LEGACY_COPIES[file] };
   if (OVERRIDES[file]) {

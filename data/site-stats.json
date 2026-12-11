@@ -213,7 +213,73 @@
     "BAPCH": {
       "value": 18,
       "hub": "ba-psychology/index.html",
-      "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html)."
+      "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html).",
+      "pyqAnalysisPages": {
+        "value": 4,
+        "source": "data/programmes/bapch-structure.json courses with verified papers in coursework/papers.json whose page ba-psychology/<code>-pyq.html exists."
+      },
+      "verifiedPapers": {
+        "value": 44,
+        "courses": 4,
+        "first": "December 2020",
+        "last": "June 2026",
+        "perCourse": {
+          "BPCC-101": {
+            "papers": 11,
+            "units": {
+              "b1u1": 6,
+              "b1u2": 4,
+              "b2u3": 9,
+              "b2u4": 5,
+              "b3u5": 11,
+              "b4u6": 10,
+              "b4u7": 10,
+              "b5u8": 9,
+              "b5u9": 9
+            }
+          },
+          "BPCC-102": {
+            "papers": 11,
+            "units": {
+              "b1u1": 11,
+              "b1u2": 11,
+              "b2u3": 11,
+              "b2u4": 9,
+              "b3u5": 11,
+              "b4u6": 11
+            }
+          },
+          "BPCC-103": {
+            "papers": 11,
+            "units": {
+              "b1u1": 8,
+              "b1u2": 5,
+              "b2u3": 7,
+              "b2u4": 8,
+              "b2u5": 5,
+              "b2u6": 7,
+              "b3u7": 8,
+              "b3u8": 8,
+              "b4u9": 11,
+              "b4u10": 11
+            }
+          },
+          "BPCC-104": {
+            "papers": 11,
+            "units": {
+              "b1u1": 11,
+              "b1u2": 11,
+              "b2u3": 10,
+              "b2u4": 6,
+              "b2u5": 6,
+              "b3u6": 8,
+              "b3u7": 11,
+              "b4u8": 11
+            }
+          }
+        },
+        "source": "coursework/papers.json: records of the BAPCH courses above (official papers, each with a topics map); first/last are the earliest and latest `session`; perCourse counts papers and, per unit id, the papers with at least one question mapped to that unit."
+      }
     },
     "MAEG": {
       "value": 20,
