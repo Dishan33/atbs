@@ -16132,5 +16132,2791 @@
       ],
       "format": "Any 5 of 8"
     }
+  ],
+  "BPCC-105": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "8e76bd85ed6fbdcf4382217631693ad24833c2b401f5f3fec8dd19bbd1ae4a3b",
+      "instructions": "Attempt any five questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Characteristics and ethical issues of psychological research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Sources and types of hypothesis",
+          "b1u2"
+        ],
+        [
+          3,
+          "Research design: elements, characteristics and types",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: laboratory, field experiments and studies; experimental designs",
+          "b2u4"
+        ],
+        [
+          5,
+          "Types and characteristics of qualitative research design",
+          "b2u5"
+        ],
+        [
+          6,
+          "Concept of sample and sample size criteria",
+          "b3u6"
+        ],
+        [
+          7,
+          "Types of reliability and validity",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: mix approach research method; types of population",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.10 Mix Approach Research Method); (b) is Unit 6 (6.2 Population in Context of Sampling: finite, infinite, existent, hypothetical)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "3466a4fc1f6626cdb1a80f2a464b5475020a18946d84b0fab6f295659e0ba9fe",
+      "instructions": "Attempt any five questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Characteristics of psychological research; steps in research process",
+          "b1u1"
+        ],
+        [
+          2,
+          "Quantitative research design; laboratory, field experiment and field study",
+          "b2u4"
+        ],
+        [
+          3,
+          "Sources, types and errors of hypothesis",
+          "b1u2"
+        ],
+        [
+          4,
+          "Short notes: qualitative versus quantitative methods; preparing a research proposal",
+          null
+        ],
+        [
+          5,
+          "Techniques used in sampling",
+          "b3u7"
+        ],
+        [
+          6,
+          "Qualitative methods of data collection",
+          "b4u8"
+        ],
+        [
+          7,
+          "Concept and types of reliability and validity",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: sample size; control groups and placebos",
+          "b3u6"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.7 Qualitative and Quantitative Research: A Comparison); (b) is Unit 10 (10.3 Preparing a Research Proposal)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "70855d0ce37c6cd2eda8dd458963003b9d4050b9534ec43f70655e5c0f78666b",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Sources, types and testing steps of hypothesis",
+          "b1u2"
+        ],
+        [
+          2,
+          "Types of variables with examples",
+          "b1u3"
+        ],
+        [
+          3,
+          "Characteristics and types of qualitative research design",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: laboratory, field experiments and field studies; quantitative strengths and limitations",
+          "b2u4"
+        ],
+        [
+          5,
+          "Sampling techniques and qualities of an ideal sample",
+          "b3u7"
+        ],
+        [
+          6,
+          "Quantitative methods of data collection",
+          "b4u8"
+        ],
+        [
+          7,
+          "Constructing standardized tests; concept and types of norms",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: population in sampling; experimental and control groups",
+          "b3u6"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "d47ff3448ddb8055dd1eed90daf462fccf011d4082d8576e91b2642ced38dd52",
+      "instructions": "Answer any five of the following questions. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Ethical issues in psychological research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Types of variables in psychological research",
+          "b1u3"
+        ],
+        [
+          3,
+          "Laboratory versus field experiments",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: identifying a research problem; null hypothesis",
+          "b1u2"
+        ],
+        [
+          5,
+          "Characteristics and key elements of qualitative research",
+          "b2u5"
+        ],
+        [
+          6,
+          "Probability versus non-probability sampling; multi-stage sampling",
+          "b3u7"
+        ],
+        [
+          7,
+          "Types of norms and test construction",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: one- and two-tailed tests; mix-approach research characteristics",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.6.2 One-tailed and Two-tailed Tests); (b) is Unit 5 (5.10.1 Characteristics of Mix Approach Research Method)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "43cbf25c1bdd2b9478417a08802b41cd05466f6bf6ac58c0b6d8a511dc4b19a8",
+      "instructions": "Attempt any five questions. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining research; characteristics and steps in research process",
+          "b1u1"
+        ],
+        [
+          2,
+          "Constructs and types of constructs",
+          "b1u3"
+        ],
+        [
+          3,
+          "Differences between experimental and non-experimental research design",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: deductive and inductive methods; types of research problem",
+          null
+        ],
+        [
+          5,
+          "Types of variables in psychological research",
+          "b1u3"
+        ],
+        [
+          6,
+          "Qualitative methods of data collection",
+          "b4u8"
+        ],
+        [
+          7,
+          "Validity and reliability; types of validity",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: errors in hypothesis testing; one- and two-tailed tests",
+          "b1u2"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.4 Deductive and Inductive Methods); (b) is Unit 2 (2.2.9 Types of Research Problem)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC%E2%80%93105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "7b03cd986e1d2a31ed80a6c34ec3367bffa6d4015ad69f430007bc3a44a08f7b",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Ethical issues in psychological research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Identifying a research problem; sources and types of hypothesis",
+          "b1u2"
+        ],
+        [
+          3,
+          "Quantitative research design: characteristics, strengths and limitations",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: field experiment versus field studies; qualitative research characteristics",
+          null
+        ],
+        [
+          5,
+          "Criteria involved in sampling",
+          "b3u6"
+        ],
+        [
+          6,
+          "Qualitative methods of data collection",
+          "b4u8"
+        ],
+        [
+          7,
+          "Types of validity and measuring reliability",
+          "b4u9"
+        ],
+        [
+          8,
+          "Short notes: characteristics of psychological research; independent and dependent variables",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.5 Laboratory Experiment and Field Experiment, distinguishing field studies); (b) is Unit 5 (5.5 Characteristics of Qualitative Research)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.2.2 Characteristics of Psychological Research); (b) is Unit 3 (3.3.2 Types of Variables: Independent and Dependent Variables)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "5762464789108b107d281e8d42e6d406393c06383aa02dc410fefc7cb1878d22",
+      "instructions": "Attempt any five of the following questions in about 300 words each, ensuring at least two questions from each section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Goals and steps in psychological research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Research design: elements, characteristics and types",
+          "b2u4"
+        ],
+        [
+          3,
+          "Types of experimental research design",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: types of qualitative research; simple random sampling",
+          null
+        ],
+        [
+          5,
+          "Non-probability sampling techniques",
+          "b3u7"
+        ],
+        [
+          6,
+          "Quantitative methods of data collection",
+          "b4u8"
+        ],
+        [
+          7,
+          "Format for writing a research report",
+          "b4u10"
+        ],
+        [
+          8,
+          "Short notes: errors in hypothesis testing; types of constructs",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.4 Types of Qualitative Research); (b) is Unit 7 (7.4.1.1 Simple Random Sampling)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.6.3 Errors in Hypothesis Testing); (b) is Unit 3 (3.4.1 Types of Constructs)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "4072bf86ff12d1d3fe7aeede915499c9c3c222dbabf1cfc6e3d210e4a09df5ed",
+      "instructions": "Attempt any five of the following questions in about 400 words each. Attempt at least two questions from each Section is compulsory. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Research problem: types, characteristics and importance",
+          "b1u2"
+        ],
+        [
+          2,
+          "Quantitative research design: types and characteristics",
+          "b2u4"
+        ],
+        [
+          3,
+          "Techniques of probability sampling",
+          "b3u7"
+        ],
+        [
+          4,
+          "Short notes: sampling bias; experimental versus control groups",
+          "b3u6"
+        ],
+        [
+          5,
+          "Format of a research report",
+          "b4u10"
+        ],
+        [
+          6,
+          "Steps in psychological research",
+          "b1u1"
+        ],
+        [
+          7,
+          "Key elements and relevance of qualitative research",
+          "b2u5"
+        ],
+        [
+          8,
+          "Short notes: experimental research design; types of norms",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.4.1 Experimental Research Design); (b) is Unit 9 (9.5.1 Types of Norms)"
+        }
+      }
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/CBCS/BAG-BCOMG-BSCG/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "e7c9e0ad06b74b68ae16424f0a573d9222d43f2bea82bb4ad46839efb0ddd073",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempting of at least two questions from each section is compulsory. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Goals and characteristics of psychological research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Steps and errors in hypothesis testing",
+          "b1u2"
+        ],
+        [
+          3,
+          "Mix approach research: characteristics, uses and limitations",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: attitude scales; survey data collection difficulties",
+          "b4u8"
+        ],
+        [
+          5,
+          "Defining validity and its types",
+          "b4u9"
+        ],
+        [
+          6,
+          "Purpose of psychological research; preparing a research proposal",
+          "b4u10"
+        ],
+        [
+          7,
+          "Research design: definition, elements and characteristics",
+          "b2u4"
+        ],
+        [
+          8,
+          "Short notes: non-probability sampling; sociometry",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Block 3 (Unit 6 6.3.2.1 / Unit 7 7.4.2 Non-Probability Sampling); (b) is Unit 8 (8.2.1.2 Sociometry)"
+        }
+      }
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/CBCS/BAG-BCOMG-BSCG/BPCC-105.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "6b81a1b880a3cc3fd160916bbcb73ed718382ac036601151765aab8d8e7210f9",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempt at least two questions from each Section is compulsory. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Ethical issues in psychological research",
+          "b1u1"
+        ],
+        [
+          2,
+          "Meaning and types of constructs",
+          "b1u3"
+        ],
+        [
+          3,
+          "Purpose and types of sampling; sample size criteria",
+          "b3u6"
+        ],
+        [
+          4,
+          "Short notes: reliability; norms",
+          "b4u9"
+        ],
+        [
+          5,
+          "Quantitative methods of data collection",
+          "b4u8"
+        ],
+        [
+          6,
+          "Meaning, sources and types of hypothesis",
+          "b1u2"
+        ],
+        [
+          7,
+          "Defining a variable and types of variables",
+          "b1u3"
+        ],
+        [
+          8,
+          "Short notes: mix approach research design; control groups",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.10 Mix Approach Research Method); (b) is Unit 6 (6.6 Experiments and Control Group)"
+        }
+      }
+    }
+  ],
+  "BPCC-106": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "0c874db3a2fba6f4735a336f8612c309940d11e2f3931e6cb5d8a425cae6f869",
+      "instructions": "Attempt any five questions in about 300 words each, selecting at least two from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Fechner's contribution to scientific psychology",
+          "b1u2"
+        ],
+        [
+          2,
+          "Tolman and Skinner as neo-behaviourists",
+          "b4u9"
+        ],
+        [
+          3,
+          "Adler's individual psychology",
+          "b3u7"
+        ],
+        [
+          4,
+          "Individual and society from an ecological perspective",
+          "b5u13"
+        ],
+        [
+          5,
+          "Cultural, cross-cultural and indigenous psychology",
+          "b5u12"
+        ],
+        [
+          6,
+          "Ebbinghaus and Thorndike on studying behaviour",
+          "b2u3"
+        ],
+        [
+          7,
+          "Maslow's hierarchy of needs",
+          "b4u11"
+        ],
+        [
+          8,
+          "Basic principles of Gestalt psychology",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "81b46eacebb7eae02d4e4a7a47c207be5d85bec7295798f3402915b87f7e3650",
+      "instructions": "Answer five questions in all, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Mediate versus immediate experience; Wundt's introspection",
+          "b1u2"
+        ],
+        [
+          2,
+          "Freud on instincts; critical evaluation of psychoanalysis",
+          "b3u6"
+        ],
+        [
+          3,
+          "Zeigarnik effect; structural concepts in Lewin's field theory",
+          "b4u10"
+        ],
+        [
+          4,
+          "Short notes: Descartes' dualism; Spinoza's double aspectism",
+          "b5u13"
+        ],
+        [
+          5,
+          "Social constructionism's contribution to psychology",
+          "b5u12"
+        ],
+        [
+          6,
+          "Contribution of the third-force movement in psychology",
+          "b4u11"
+        ],
+        [
+          7,
+          "Alfred Adler's contribution to psychology",
+          "b3u7"
+        ],
+        [
+          8,
+          "Logical positivism and Hull's theory of learning",
+          "b4u9"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "258be998d4e073aead2d0eda197b94694ea4e41c3463ce1371c0e0fb1bf5fa53",
+      "instructions": "Attempt five questions in all, selecting atleast two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Psychophysics and the scientific mind-body relationship",
+          "b1u2"
+        ],
+        [
+          2,
+          "Critical evaluation of Titchener's introspection method",
+          "b2u4"
+        ],
+        [
+          3,
+          "Gestalt views on thinking and learning",
+          "b4u10"
+        ],
+        [
+          4,
+          "Clark Hull's conceptualization of behaviour",
+          "b4u9"
+        ],
+        [
+          5,
+          "Feminist movement in psychology",
+          "b5u12"
+        ],
+        [
+          6,
+          "Rollo May's contribution to existential psychology",
+          "b4u11"
+        ],
+        [
+          7,
+          "Erich Fromm's contribution to psychology",
+          "b3u7"
+        ],
+        [
+          8,
+          "Pavlov and Thorndike's views on learning",
+          "b2u3"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "d4cde23989bcc7ca0bb634de3e1d9c387bb81911a02b9825d2363f7cb7ba0230",
+      "instructions": "Answer any five questions from the following in about 300 words each, selecting at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Key concepts in Adler's individual psychology",
+          "b3u7"
+        ],
+        [
+          2,
+          "Logical positivism, operationism and contemporary behaviourism",
+          "b4u9"
+        ],
+        [
+          3,
+          "Viktor Frankl and Rollo May in existential psychology",
+          "b4u11"
+        ],
+        [
+          4,
+          "Feminist movement in psychology",
+          "b5u12"
+        ],
+        [
+          5,
+          "Wilhelm Wundt or William James in early psychology",
+          "b1u2"
+        ],
+        [
+          6,
+          "Development of psychoanalysis",
+          "b3u6"
+        ],
+        [
+          7,
+          "Any two learning theorists in associationism",
+          "b2u3"
+        ],
+        [
+          8,
+          "Major contributions of functionalism",
+          "b2u5"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "46a221a365327ae39e6ac4fcbcce7ffc22895a29648d9dcb873f61f9498decbd",
+      "instructions": "Attempt any five questions in about 300 words, selecting at least two from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Key concepts in Jung's analytical psychology",
+          "b3u7"
+        ],
+        [
+          2,
+          "Watson on instincts and emotions; criticisms",
+          "b4u8"
+        ],
+        [
+          3,
+          "Basic principles of Gestalt psychology",
+          "b4u10"
+        ],
+        [
+          4,
+          "Emergence of cognitive psychology",
+          "b5u12"
+        ],
+        [
+          5,
+          "Individual-society relationship debate in psychology",
+          "b5u13"
+        ],
+        [
+          6,
+          "Hermann von Helmholtz in early experimental psychology",
+          "b1u2"
+        ],
+        [
+          7,
+          "Contributions of any two British empiricists",
+          "b2u3"
+        ],
+        [
+          8,
+          "Introspection in structuralism: definition and criticism",
+          "b2u4"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "30fcccb6f07b15e2572d4ab83027cac19b6a3e3624a599f33c1fb823b5aab367",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Contributions and criticisms of functionalism",
+          "b2u5"
+        ],
+        [
+          2,
+          "Critical evaluation and overall impact of psychoanalysis",
+          "b3u6"
+        ],
+        [
+          3,
+          "Third-force antecedents; humanistic versus existential psychology",
+          "b4u11"
+        ],
+        [
+          4,
+          "Short notes: vector psychology; criticisms of Gestalt psychology",
+          "b4u10"
+        ],
+        [
+          5,
+          "Contribution of the feminist movement in psychology",
+          "b5u12"
+        ],
+        [
+          6,
+          "Free will versus determinism debate",
+          "b5u13"
+        ],
+        [
+          7,
+          "Main ideas in positive psychology",
+          "b5u12"
+        ],
+        [
+          8,
+          "Philosophical context and historical perspectives in psychology",
+          "b1u1"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "ba8fcfeadcd0a7a233cb625769bc119f1e6a92d1c9694294d3f92e9a101c6420",
+      "instructions": "Attempt any five question, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Ebbinghaus and Thorndike in associationism",
+          "b2u3"
+        ],
+        [
+          2,
+          "Development of psychoanalysis as a school",
+          "b3u6"
+        ],
+        [
+          3,
+          "Watsonian behaviourism: contributions and criticisms",
+          "b4u8"
+        ],
+        [
+          4,
+          "Short notes: isomorphism; field theory",
+          "b4u10"
+        ],
+        [
+          5,
+          "Constructivism and social constructionism",
+          "b5u12"
+        ],
+        [
+          6,
+          "Nature-nurture debate in psychology",
+          "b5u13"
+        ],
+        [
+          7,
+          "Dualism and double-aspectism in psychology",
+          "b5u13"
+        ],
+        [
+          8,
+          "Non-western traditions in psychology",
+          "b1u1"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "a8e0f746ac8d538a608214a5eb141b3b4b2af1d82933ba577e26662aeb81b219",
+      "instructions": "Attempt any five questions, selecting at least two questions from each section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Non-western traditions in psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Critical evaluation of Freud's psychoanalysis",
+          "b3u6"
+        ],
+        [
+          3,
+          "Evolution of behaviourism; contributions of neo-behaviourists",
+          "b4u9"
+        ],
+        [
+          4,
+          "Historical trends behind Watsonian behaviourism",
+          "b4u8"
+        ],
+        [
+          5,
+          "Social constructionism and Ken Gergen's contributions",
+          "b5u12"
+        ],
+        [
+          6,
+          "Contributions of any three British empiricists",
+          "b2u3"
+        ],
+        [
+          7,
+          "Gestalt contributions to learning, memory and thinking",
+          "b4u10"
+        ],
+        [
+          8,
+          "Short notes: existential psychology and psychoanalysis; will to meaning",
+          "b4u11"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/CBCS/BAG-BCOMG-BSCG/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "05f1f5befed2d0c3d37997cf6e6340a912f97c6a08b2a3bbaa1f3247f2dff2b5",
+      "instructions": "Attempt any five questions, selecting at least two questions from each section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Key concepts of Adler's individual psychology",
+          "b3u7"
+        ],
+        [
+          2,
+          "How Tolman expanded Watsonian behaviourism",
+          "b4u9"
+        ],
+        [
+          3,
+          "Development of psychoanalysis",
+          "b3u6"
+        ],
+        [
+          4,
+          "James versus Wundt on consciousness",
+          "b1u2"
+        ],
+        [
+          5,
+          "Naomi Weisstein and Sandra Bem in feminist psychology",
+          "b5u12"
+        ],
+        [
+          6,
+          "Edward Lee Thorndike's approach to learning",
+          "b2u3"
+        ],
+        [
+          7,
+          "Rollo May on individualism and communal orientation",
+          "b4u11"
+        ],
+        [
+          8,
+          "Short notes: vector psychology; Maslow's hierarchy of needs",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.3.1 Lewin's Vector Psychology); (b) is Unit 11 (11.2.1 Abraham Maslow)"
+        }
+      }
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/CBCS/BAG-BCOMG-BSCG/BPCC-106.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "6a82e5a0e9b2688cf01869656bda139022874dca3a7f7a4a4e2ec7ab3b5c6fe7",
+      "instructions": "Attempt any five questions, selecting at least two questions from each section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Freud on conscious and unconscious personality",
+          "b3u6"
+        ],
+        [
+          2,
+          "Philosophical context of modern psychological thought",
+          "b1u1"
+        ],
+        [
+          3,
+          "Introspection in structuralism: critical evaluation",
+          "b2u4"
+        ],
+        [
+          4,
+          "Clark Hull's contribution to neo-behaviourism",
+          "b4u9"
+        ],
+        [
+          5,
+          "Mind-body problem as an issue in psychology",
+          "b5u13"
+        ],
+        [
+          6,
+          "The Chicago School in functionalism",
+          "b2u5"
+        ],
+        [
+          7,
+          "George Miller and Ulric Neisser in cognitive psychology",
+          "b5u12"
+        ],
+        [
+          8,
+          "Short notes: group dynamics; free will",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.4 Group Dynamics); (b) is Unit 13 (13.2 Free Will and Determinism)"
+        }
+      }
+    }
+  ],
+  "BPCC-107": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "d275b7340cdcdfba87f57a2c4bee5c6263d59b6c1df496d9aeb2ac8765225955",
+      "instructions": "Attempt any five questions in about 300 words each. Answer at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and historical development of social psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Agents of enculturation",
+          "b2u4"
+        ],
+        [
+          3,
+          "Types and impact of schema",
+          "b3u5"
+        ],
+        [
+          4,
+          "Short notes: theories of self-presentation; self-presentation tactics",
+          "b2u3"
+        ],
+        [
+          5,
+          "Factors affecting conformity and resisting conformity",
+          "b4u8"
+        ],
+        [
+          6,
+          "External and interpersonal factors affecting attraction",
+          "b4u10"
+        ],
+        [
+          7,
+          "Types and components of groups",
+          "b5u11"
+        ],
+        [
+          8,
+          "Short notes: attribution of success and failure; attribution errors",
+          "b3u6"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "3567dff6b05ca3b374fae7aaa951fbd462b82f5da54b236cb49efdc14f000297",
+      "instructions": "Answer any five questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Theoretical approaches to social psychology",
+          "b1u2"
+        ],
+        [
+          2,
+          "Theories and tactics of self-presentation",
+          "b2u3"
+        ],
+        [
+          3,
+          "Enculturation versus acculturation; self-construals across cultures",
+          "b2u4"
+        ],
+        [
+          4,
+          "Experimental and observational methods with research evidence",
+          "b1u2"
+        ],
+        [
+          5,
+          "Modes of social thought processing; errors in cognition",
+          "b3u5"
+        ],
+        [
+          6,
+          "Causal factors of aggression",
+          "b4u9"
+        ],
+        [
+          7,
+          "Stages of group formation and group processes",
+          "b5u11"
+        ],
+        [
+          8,
+          "Short notes: impression management; cross-cultural group membership dynamics",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.3.1 Impression Formation and Management); (b) is Unit 4 (4.5.1 Cross-Cultural Differences in Dynamics of Group Membership)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "e3432f32d971e46b43bd4fc322f1751f52eb2492383910f6a4bf295a6638c8a7",
+      "instructions": "Answer any five questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Historical development of social psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Concept of culture; agents of enculturation",
+          "b2u4"
+        ],
+        [
+          3,
+          "Types and impact of schema",
+          "b3u5"
+        ],
+        [
+          4,
+          "Levels of analysis; ethical issues in research",
+          "b1u2"
+        ],
+        [
+          5,
+          "Any two theories of attribution",
+          "b3u6"
+        ],
+        [
+          6,
+          "Principles and strategies for gaining compliance",
+          "b4u8"
+        ],
+        [
+          7,
+          "Leadership styles; leader's role in conflict resolution",
+          "b5u12"
+        ],
+        [
+          8,
+          "Short notes: impression formation and management; self-concept formation",
+          "b2u3"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "d07bcd04ccd82cda41b2122139455d355965b35c27114e2dd58cfcb66cd8ebf9",
+      "instructions": "Attempt any five question selecting at least two questions from each Section. The word limit for each answer is about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Observational and experimental methods in social psychology",
+          "b1u2"
+        ],
+        [
+          2,
+          "Enculturation versus acculturation",
+          "b2u4"
+        ],
+        [
+          3,
+          "Any two theories of attribution",
+          "b3u6"
+        ],
+        [
+          4,
+          "Short notes: formation of self-concept; types of schema",
+          null
+        ],
+        [
+          5,
+          "Compliance and strategies used in compliance",
+          "b4u8"
+        ],
+        [
+          6,
+          "Pro-social behaviour; five-stage model of helping",
+          "b4u10"
+        ],
+        [
+          7,
+          "Characteristics of a leader; styles of leadership",
+          "b5u12"
+        ],
+        [
+          8,
+          "Short notes: functions of attitudes; stages of group formation",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.2.1 Formation of Self Concept); (b) is Unit 5 (5.2.1 Types of Schema)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 7 (7.5 Functions of Attitudes); (b) is Unit 11 (11.6 Stages of Group Formation)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "e7f015c815112de5f33081ba5f4404ff8af915c832e3c403debf1f404c6a2998",
+      "instructions": "Attempt any five of the following questions. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Social psychology: definition, nature and scope",
+          "b1u1"
+        ],
+        [
+          2,
+          "Two major theories in social psychology",
+          "b1u2"
+        ],
+        [
+          3,
+          "Schema: definition and types",
+          "b3u5"
+        ],
+        [
+          4,
+          "Short notes: quasi-experimental design and ethics; impression management",
+          null
+        ],
+        [
+          5,
+          "Theoretical approaches to aggression",
+          "b4u9"
+        ],
+        [
+          6,
+          "Interpersonal attraction: internal and external factors",
+          "b4u10"
+        ],
+        [
+          7,
+          "Group: concept, types and components",
+          "b5u11"
+        ],
+        [
+          8,
+          "Short notes: heuristics; errors and biases in attribution",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5.2.1 Quasi-experimental Method, 2.5.3 Ethical Issues); (b) is Unit 3 (3.3.1 Impression Formation and Management)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.4 Heuristics); (b) is Unit 6 (6.4 Errors and Biases in Attribution)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "c64ce1e0dda316f4acfaca9593e0242d66d05aaeb80e3b88503d08e8e90bd8c3",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Answer at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Research methods in social psychology",
+          "b1u2"
+        ],
+        [
+          2,
+          "Self-esteem and theories of self-presentation",
+          "b2u3"
+        ],
+        [
+          3,
+          "Sources of errors in social cognition",
+          "b3u5"
+        ],
+        [
+          4,
+          "Short notes: schema; self construals across cultures",
+          null
+        ],
+        [
+          5,
+          "Any two theories of attitude change",
+          "b3u7"
+        ],
+        [
+          6,
+          "Strategies for gaining compliance",
+          "b4u8"
+        ],
+        [
+          7,
+          "Role and characteristics of a leader",
+          "b5u12"
+        ],
+        [
+          8,
+          "Short notes: nature and scope of social psychology; prejudice",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.2 Schema); (b) is Unit 4 (4.4.1 Outcomes of Different Self Construals Across Cultures)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.2.2 Nature, 1.2.3 Scope of Social Psychology); (b) is Unit 7 (7.9.2 Prejudice)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "6448de0c1c3b45d3ab7e498c8f552b1e085fba9ffd1dadc06ed355e2f420470b",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempting at least two questions from each Section is compulsory. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope of social psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Theoretical approaches of social psychology",
+          "b1u2"
+        ],
+        [
+          3,
+          "Concept of self; theories of self-presentation",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: covariation model of attribution; functions of attitude",
+          null
+        ],
+        [
+          5,
+          "Self across cultures and multicultural identities",
+          "b2u4"
+        ],
+        [
+          6,
+          "Heuristics and errors in social cognition",
+          "b3u5"
+        ],
+        [
+          7,
+          "Theories of attitude change",
+          "b3u7"
+        ],
+        [
+          8,
+          "Short notes: general aggression model; bystander effect",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 6 (6.3.3 Covariation Model); (b) is Unit 7 (7.5 Functions of Attitudes)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 9 (9.3.6 General Aggression Model); (b) is Unit 10 (10.8 The Bystander Effect)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "72b1cc4249422e33677ad7205b4dac34ae8d49556d80425f585893f392babccc",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Historical development of social psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Cognitive and motivational basis of person perception",
+          "b2u3"
+        ],
+        [
+          3,
+          "Social behaviour across cultures",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: observational method; impact of schema",
+          null
+        ],
+        [
+          5,
+          "Errors and biases in attribution",
+          "b3u6"
+        ],
+        [
+          6,
+          "Theoretical approaches to aggression",
+          "b4u9"
+        ],
+        [
+          7,
+          "Types and components of a group",
+          "b5u11"
+        ],
+        [
+          8,
+          "Short notes: types of attitude; leader in conflict resolution",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5.1 Observational Method); (b) is Unit 5 (5.2.2 Impact of Schema)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 7 (7.4 Types of Attitudes); (b) is Unit 12 (12.6 Role of a Leader in Conflict Resolution)"
+        }
+      }
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/CBCS/BAG-BCOMG-BSCG/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "1448278531623c7f082a48b677ab6940416fcefef2bbc3eb4ac2a192327911cd",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempt at least two questions from each section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Social psychology: definition and historical development",
+          "b1u1"
+        ],
+        [
+          2,
+          "Individual differences in self-presentation; self-presentation tactics",
+          "b2u3"
+        ],
+        [
+          3,
+          "Agents of enculturation",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: resistance to persuasion; correspondent inference theory",
+          null
+        ],
+        [
+          5,
+          "Processes of attitude formation",
+          "b3u7"
+        ],
+        [
+          6,
+          "Prejudice: definition and sources",
+          "b3u7"
+        ],
+        [
+          7,
+          "Factors affecting conformity; resisting conformity",
+          "b4u8"
+        ],
+        [
+          8,
+          "Short notes: bullying behaviour; components of groups",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 7 (7.7.3.3 Resistance to Persuasion); (b) is Unit 6 (6.3.2 Correspondent Inference Theory)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 9 (9.6 Bullying Behaviour); (b) is Unit 11 (11.5 Components of Group)"
+        }
+      }
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/CBCS/BAG-BCOMG-BSCG/BPCC-107.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "b307ccd74e6b05f49087abfdd97648c9bb0617b72048058e5de3ff52ed1e61da",
+      "instructions": "Attempt any five of the following questions in about 300 words each. Attempting of at least two questions from each section is compulsory. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Relationship of social psychology with other disciplines",
+          "b1u2"
+        ],
+        [
+          2,
+          "Culture: definition and components",
+          "b2u4"
+        ],
+        [
+          3,
+          "Social behaviour across cultures",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: person perception; errors and biases in attribution",
+          "b3u6"
+        ],
+        [
+          5,
+          "Types and impact of schema",
+          "b3u5"
+        ],
+        [
+          6,
+          "Compliance and strategies for gaining compliance",
+          "b4u8"
+        ],
+        [
+          7,
+          "Communication: meaning, types and barriers",
+          "b5u11"
+        ],
+        [
+          8,
+          "Short notes: frustration-aggression hypothesis; empathy-altruism hypothesis",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 9 (9.3.4 Frustration-Aggression Hypothesis); (b) is Unit 10 (10.7.1 Empathy-Altruism Hypothesis)"
+        }
+      }
+    }
+  ],
+  "BPCC-108": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 8,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "1079776c24ef71d7124212781e3c7ab929b951e2f8b7e01c980a2b9e3860b215",
+      "instructions": "Answer any five questions selecting at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Inferential statistics and its procedures",
+          "b1u1"
+        ],
+        [
+          2,
+          "Parametric versus non-parametric statistics and applications",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Three fundamental concepts in significance of mean differences",
+          "b2u3"
+        ],
+        [
+          5,
+          "Short notes: computing mean in Excel; frequency using SPSS",
+          null
+        ],
+        [
+          6,
+          "Computing chi-square for contingency data",
+          "b3u6"
+        ],
+        [
+          7,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          8,
+          "Factorial design; parallel, additive and crossover interaction",
+          "b2u4"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "5": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.2.2 Computation of Mean in Excel); (b) is Unit 11 (11.2 Computation of Frequency using SPSS)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 10,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "e4655083ad3a55f0d89e2a8bebaabc84e05a0d35c56ae88ac9b88a197a0ba58c",
+      "instructions": "Answer five questions in all. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Significance of mean differences: need and fundamental concepts",
+          "b2u3"
+        ],
+        [
+          2,
+          "Short notes: errors in hypothesis testing; parametric and non-parametric applications",
+          null
+        ],
+        [
+          3,
+          "Computing one-way ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Types of factorial designs and interaction effects",
+          "b2u4"
+        ],
+        [
+          5,
+          "Chi-square assumptions and computation",
+          null
+        ],
+        [
+          6,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          7,
+          "Short notes: median test computation; parametric versus Kruskal-Wallis ANOVA",
+          null
+        ],
+        [
+          8,
+          "Kruskal-Wallis test: assumptions and computation",
+          "b3u9"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "2": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.3.2.4) / Unit 3 (3.3.6 Errors in Testing); (b) is Unit 2 (2.4 Application and Uses of Parametric and Non-parametric Statistics)"
+        },
+        "5": {
+          "kind": "spans",
+          "note": "Assumptions for applying chi-square are Unit 5 (5.2.1); computing chi-square for a 2 x 2 table is Unit 6 (6.2.4)"
+        },
+        "7": {
+          "kind": "spans",
+          "note": "(a) is Unit 8 (8.2-8.5 Median Test); (b) is Unit 9 (9.5 Comparison of ANOVA and Kruskal-Wallis ANOVA Test)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 8,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "1b58e3d1e97122e4a0d6061730720d05f9119b2b2ea043aa6155d0b883e76077",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Types of estimation; null versus alternative hypotheses",
+          "b1u1"
+        ],
+        [
+          2,
+          "Assumptions of parametric and non-parametric statistics",
+          "b1u2"
+        ],
+        [
+          3,
+          "Short notes: standard error and df; significance level and errors",
+          "b2u3"
+        ],
+        [
+          4,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          5,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          6,
+          "Properties and computation of chi-square",
+          null
+        ],
+        [
+          7,
+          "Computing one-sample median test with example",
+          "b3u8"
+        ],
+        [
+          8,
+          "Short notes: mean in Microsoft Excel; correlation using SPSS",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "6": {
+          "kind": "spans",
+          "note": "Properties of chi-square are Unit 5 (5.3 Properties of Chi-square Distribution); computing chi-square for a 2 x 2 table is Unit 6 (6.2.4)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.2.2 Computation of Mean in Excel); (b) is Unit 12 (12.2 Computation of Correlation using SPSS)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 8,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "006bb46683aa34ce960a3577eb0053727e4a29cdfb501ef30ebec8a4bf056f22",
+      "instructions": "Answer five questions in all. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Parametric statistics; parametric and non-parametric techniques",
+          "b1u2"
+        ],
+        [
+          2,
+          "Factorial design; two-way ANOVA main and interaction effects",
+          "b2u4"
+        ],
+        [
+          3,
+          "Computing one-way ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Mann-Whitney U-test: assumptions and computation",
+          "b3u7"
+        ],
+        [
+          5,
+          "Chi-square definition, assumptions and computation",
+          null
+        ],
+        [
+          6,
+          "Short notes: null versus alternative hypothesis; standard error",
+          null
+        ],
+        [
+          7,
+          "Kruskal-Wallis ANOVA: assumptions and comparison with ANOVA",
+          "b3u9"
+        ],
+        [
+          8,
+          "Short notes: crosstabs in SPSS; independent t-test in SPSS",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "5": {
+          "kind": "spans",
+          "note": "Definition and assumptions of chi-square are Unit 5 (5.2, 5.2.1); computing chi-square for a 2 x 2 table is Unit 6 (6.2.4)"
+        },
+        "6": {
+          "kind": "spans",
+          "note": "(a) contrasts null and alternative hypotheses in Unit 1 (1.3.2.1 Types of Hypothesis); (b) is Unit 3 (3.3.2 Standard Error)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 11 (11.4 Computation of Crosstabs using SPSS); (b) is Unit 12 (12.3 Computation of Independent t test using SPSS)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 8,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "8bf0c585257ea0e37c446ab3c34c504aa8a33d4fffdd5ec9882a5e8126504a7f",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Parametric versus non-parametric statistics; non-parametric assumptions",
+          "b1u2"
+        ],
+        [
+          2,
+          "Fundamental concepts in significance of mean differences",
+          "b2u3"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Mann-Whitney U-test: concept and computation",
+          "b3u7"
+        ],
+        [
+          5,
+          "Short notes: computing mean in Excel; frequency using SPSS",
+          null
+        ],
+        [
+          6,
+          "Kruskal-Wallis ANOVA: concept and computation",
+          "b3u9"
+        ],
+        [
+          7,
+          "Short notes: median test; data entry and coding in SPSS",
+          null
+        ],
+        [
+          8,
+          "Inferential statistics; procedure for hypothesis testing",
+          "b1u1"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "5": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.2.2 Computation of Mean in Excel); (b) is Unit 11 (11.2 Computation of Frequency using SPSS)"
+        },
+        "7": {
+          "kind": "spans",
+          "note": "(a) is Unit 8 (8.2 Median Test); (b) is Unit 10 (10.3.4 Data Entry and Coding in SPSS)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 7,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "de7246d159a98c596b33598bc9189873364076b2dd9ed6cb5fb84c7c143b4f30",
+      "instructions": "Answer any five questions of the following. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of a simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Concept and assumptions of parametric statistics",
+          "b1u2"
+        ],
+        [
+          2,
+          "Factorial designs with examples and diagrams",
+          "b2u4"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Computing one-sample median test with example",
+          "b3u8"
+        ],
+        [
+          5,
+          "Computing chi-square for contingency data",
+          "b3u6"
+        ],
+        [
+          6,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          7,
+          "Applications of the chi-square test",
+          "b3u5"
+        ],
+        [
+          8,
+          "Short notes: computing sum in Excel; one-way ANOVA in SPSS",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.2.1 Computation of Sum in Excel); (b) is Unit 12 (12.4 Computation of One Way ANOVA using SPSS)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 7,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "a353766aee017db6d9cdc44a606370343ef0f202a2da5c9ab29949b598a1a019",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. All questions carry equal marks. Answer the question in about 300 words (wherever applicable) each. Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Procedures under inferential statistics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Parametric statistics and its assumptions",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: degree of freedom; factorial design",
+          null
+        ],
+        [
+          5,
+          "Computing chi-square for contingency data",
+          "b3u6"
+        ],
+        [
+          6,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          7,
+          "Computing median test for two independent samples",
+          "b3u8"
+        ],
+        [
+          8,
+          "Short notes: SPSS introduction; independent t-test in Excel",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.3.3 Degrees of Freedom); (b) is Unit 4 (4.5 Factorial Design)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 7,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "03f80d039d2a4cf47d2ad2466927a52b5ab3fca531aed115803f640208c4d58e",
+      "instructions": "Answer five questions in all. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Concept of inferential statistics and inferential procedures",
+          "b1u1"
+        ],
+        [
+          2,
+          "Parametric and non-parametric statistics: uses and differences",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Fundamental concepts in significance of mean differences",
+          "b2u3"
+        ],
+        [
+          5,
+          "Computing chi-square for contingency data",
+          "b3u6"
+        ],
+        [
+          6,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          7,
+          "Kruskal-Wallis analysis of variance",
+          "b3u9"
+        ],
+        [
+          8,
+          "Short notes: SPSS views; independent t-test using SPSS",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.3.3 Data View, Variable View and Output View of SPSS); (b) is Unit 12 (12.3 Computation of Independent t test using SPSS)"
+        }
+      }
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/CBCS/BAG-BCOMG-BSCG/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "e8068a5ddadcf027e920f3b1b033574067a43d287a9f9146b843aad8d2edd353",
+      "instructions": "Answer any five questions. Answer at least two questions from each section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Short notes: estimation; errors in hypothesis testing",
+          "b1u1"
+        ],
+        [
+          2,
+          "Parametric versus non-parametric statistics",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Fundamental concepts in significance of mean differences",
+          "b2u3"
+        ],
+        [
+          5,
+          "Computing chi-square for contingency data",
+          "b3u6"
+        ],
+        [
+          6,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          7,
+          "Steps in computing Kruskal-Wallis ANOVA",
+          "b3u9"
+        ],
+        [
+          8,
+          "Computing mean and standard deviation in Excel",
+          "b4u10"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/CBCS/BAG-BCOMG-BSCG/BPCC-108.pdf",
+      "verifiedAt": "2026-12-11",
+      "sha256": "e017457da625c6ba1e93b8f97cdc75eb253fc04fc1be9c5b0020a3889f428b04",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words (wherever applicable). Use of simple calculator is permitted.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Concept of inferential statistics; hypothesis testing",
+          "b1u1"
+        ],
+        [
+          2,
+          "Assumptions of parametric and non-parametric statistics",
+          "b1u2"
+        ],
+        [
+          3,
+          "Computing one-way parametric ANOVA",
+          "b2u4"
+        ],
+        [
+          4,
+          "Kruskal-Wallis ANOVA versus one-way parametric ANOVA",
+          "b3u9"
+        ],
+        [
+          5,
+          "Computing chi-square for contingency data",
+          "b3u6"
+        ],
+        [
+          6,
+          "Computing Mann-Whitney U-test",
+          "b3u7"
+        ],
+        [
+          7,
+          "Steps in computing one-sample median test",
+          "b3u8"
+        ],
+        [
+          8,
+          "Computing bivariate correlation using SPSS",
+          "b4u12"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }
