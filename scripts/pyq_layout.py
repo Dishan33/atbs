@@ -6,11 +6,19 @@ PYQ pages get the same structure. Idempotent: an already converted page has its 
 markup below refreshed (removed and added again), never stacked.
 
 What it does (design review P1-1, "Phone PYQ: unit table first"):
-- Source order becomes the phone reading order: "Units: heat, hits and mark bands" first, then
-  "Blocks at a glance", "Which papers are included" and "Exam format history". From 601 px up, CSS
-  `order` puts the four sections back in the old desktop order. The moved sections hold no links,
-  controls or tab stops (asserted below; their never-scrolling table wrappers get no tabindex), so
-  keyboard focus order follows the visual order at every width.
+- Phones (screen, <= 600 px) show "Units: heat, hits and mark bands" first, then "Blocks at a glance",
+  "Which papers are included" and "Exam format history": .pq-flow is a flex column there and CSS `order`
+  moves the unit section up. The source keeps the desktop order (coverage, format, blocks, units), and
+  from 601 px up and in print .pq-flow is plain block flow, so desktop and printed pages lay out exactly
+  as before the phone layout. (A flex or grid container must not be used there: when a page break falls
+  inside a margin in one of its items, Chromium still counts the truncated margin in the item's
+  height, so everything after it prints lower than in block flow, e.g. 10 px from page 3 on in
+  MPCE-032 on A4.) On phones `reading-flow: flex-visual` makes Tab and screen-reader order follow
+  that visual order where supported (Chromium 137+). Elsewhere the sections other than units still hold
+  no links, controls or tab stops (asserted below; their table wrappers get no tabindex), so Tab order
+  follows the visual order there too. One exception: a table that the browser itself makes focusable
+  because it scrolls (BPCC-102/104 "Blocks at a glance" at 390 px) is a Tab stop in DOM order in
+  browsers that do that but lack reading-flow (e.g. Firefox).
 - Inside the unit section the explanatory notes (link-free, asserted) stay above the toolbar in the
   source; phones show them after the table with CSS `order`, so focus order is unaffected.
 - Each unit row's mark-band cells (10 / 6 / 3 / Older / Last asked, or whatever the page's own table
@@ -76,18 +84,17 @@ STATUS_RULES = '''{sel} .study-item>summary{{list-style:none}}
 {sel} .study-item>summary::before{{content:"Status: ";content:"Status: " / "";color:var(--text-2,#45453f)}}'''
 
 CSS = CSS_START + '''
-.pq-flow{display:flex;flex-direction:column;row-gap:2.4rem;margin-top:2.4rem}
-.pq-flow>.pq-sec>:first-child{margin-top:0}
-.pq-flow>.pq-sec>:last-child{margin-bottom:0}
 .pq-lead-phone,.pq-lead-extra{display:none}
 ''' + WRAP_RULES + '''
 .pq #unit-table .bands{margin:.3rem 0 .4rem;font-size:.85rem;color:var(--text-2,#45453f)!important}
 @media (min-width:601px){
-.pq-sec.pq-coverage{order:1}.pq-sec.pq-format{order:2}.pq-sec.pq-blocks{order:3}.pq-sec.pq-units{order:4}
 .pq #unit-table .bands{display:none}
 }
 ''' + PHONE + '''{
-.pq-flow{row-gap:1.6rem;margin-top:1rem}
+.pq-flow{display:flex;flex-direction:column;row-gap:1.6rem;margin-top:1rem;reading-flow:flex-visual}
+.pq-flow>.pq-sec>:first-child{margin-top:0}
+.pq-flow>.pq-sec>:last-child{margin-bottom:0}
+.pq-sec.pq-units{order:1}.pq-sec.pq-blocks{order:2}.pq-sec.pq-coverage{order:3}.pq-sec.pq-format{order:4}
 .pq .lead{margin-bottom:.6rem}
 .pq .pq-lead-desk{display:none}
 .pq .pq-lead-phone,.pq .pq-lead-extra{display:block}
@@ -271,9 +278,9 @@ def _unit_table(table):
 
 
 def _untab_moved(page):
-    """The sections that CSS `order` moves on desktop (blocks, coverage, format) must hold nothing
-    focusable, or desktop Tab would jump back up the page. Their tables never scroll (checked at
-    320-1280 px), so their wrappers keep role/aria-label but get no tabindex."""
+    """The sections that phones show after the unit section (blocks, coverage, format) must hold nothing
+    focusable, or phone Tab would jump back up the page in browsers without `reading-flow`. Their
+    wrappers keep role/aria-label but get no tabindex."""
     for cls in ('pq-blocks', 'pq-coverage', 'pq-format'):
         a = page.index(f'<div class="pq-sec {cls}">')
         b = _div_end(page, a)
@@ -281,6 +288,21 @@ def _untab_moved(page):
         assert not FOCUSABLE.search(sec[len(f'<div class="pq-sec {cls}">'):]), f'{cls} has focusable content; CSS order would scramble tab order'
         page = page[:a] + sec + page[b:]
     return page
+
+
+def _source_order(page):
+    """Put the .pq-flow sections in SECTION_IDS (desktop) order. Pages written before this rule had the
+    phone order (units, blocks, coverage, format) in the source; this moves them, keeping each section's
+    markup as is. Idempotent."""
+    a = page.index('<div class="pq-flow">')
+    b = _div_end(page, a)
+    secs = {}
+    for m in re.finditer(r'<div class="pq-sec pq-(\w+)">', page[a:b]):
+        start = a + m.start()
+        secs[m.group(1)] = page[start:_div_end(page, start)]
+    assert sorted(secs) == sorted(SECTION_IDS), sorted(secs)
+    flow = '<div class="pq-flow">\n' + '\n'.join(secs[s] for s in SECTION_IDS) + '\n</div>'
+    return page[:a] + flow + page[b:]
 
 
 def _div_end(page, start):
@@ -483,7 +505,7 @@ def apply(page):
         return _phone_topic_page(page)
     page = _strip_phone(page)
     if 'class="pq-flow"' in page:
-        return _phone_unit_page(_untab_moved(page))
+        return _phone_unit_page(_untab_moved(_source_order(page)))
     starts = {}
     for sid in SECTION_IDS + ('unmapped',):
         m = re.search(rf'<h2 id="{sid}"[^>]*>', page)
@@ -506,12 +528,8 @@ def apply(page):
     body = body[:t0] + _unit_table(body[t0:t1]) + body[t1:]
     units = f'{units[:h2_end]}\n<div class="pq-units-notes">\n{notes}\n</div>\n{body}'
 
-    flow = (f'<div class="pq-flow">\n'
-            f'<div class="pq-sec pq-units">\n{units}\n</div>\n'
-            f'<div class="pq-sec pq-blocks">\n{sec["blocks"]}\n</div>\n'
-            f'<div class="pq-sec pq-coverage">\n{sec["coverage"]}\n</div>\n'
-            f'<div class="pq-sec pq-format">\n{sec["format"]}\n</div>\n'
-            f'</div>\n\n')
+    sec['units'] = units
+    flow = '<div class="pq-flow">\n' + ''.join(f'<div class="pq-sec pq-{s}">\n{sec[s]}\n</div>\n' for s in SECTION_IDS) + '</div>\n\n'
     page = page[:starts['coverage']] + flow + page[starts['unmapped']:]
     page = _wrappers(page)
     return _phone_unit_page(_untab_moved(page))
