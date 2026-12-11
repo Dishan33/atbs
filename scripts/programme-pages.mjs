@@ -74,7 +74,7 @@ export function expandStructure(programme, root) {
     else if (programme.slug === 'meg') description = `${source.credits} credits · ${blocks.length} blocks${source.egyankoshUrl ? '' : ' · no eGyanKosh material yet'}`;
     else description = `${source.credits} credits · ${blocks.length} blocks · ${units} units`;
     const pyq = pyqInfo(programme, code, papers);
-    if (pyq) description += ' · past-paper analysis';
+    if (pyq) description += ' · PYQs';
     return {
       code, slug,
       title: source.title,
