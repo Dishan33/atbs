@@ -55,9 +55,8 @@
     }
   }
 
-  // Always saves locally; also syncs when signed in. Resolves to 'account' | 'device'.
-  async function saveProgress(course, itemKey, status, note) {
-    writeLocal(course, itemKey, status, note);
+  // Account copy only. Resolves to 'account' (synced), 'device' (not signed in) or 'failed'.
+  async function saveRemote(course, itemKey, status, note) {
     const user = currentUser();
     if (!user || !remoteOK()) return 'device';
     try {
@@ -69,8 +68,56 @@
       return 'account';
     } catch (err) {
       console.warn('[study-progress] account save failed; kept on this device', err);
-      return 'device';
+      return 'failed';
     }
+  }
+
+  // Always saves locally (synchronously, before the first await); also syncs when signed in.
+  // Resolves to 'account' | 'device'.
+  async function saveProgress(course, itemKey, status, note) {
+    writeLocal(course, itemKey, status, note);
+    return (await saveRemote(course, itemKey, status, note)) === 'account' ? 'account' : 'device';
+  }
+
+  // Doherty: every change is on screen and in localStorage in the same task, before the network is
+  // touched. A small polite pill then says where it lives: "Saved on this device", then "Synced" when
+  // the account copy lands, or "Offline: kept on this device" if it does not. It sits on a line the
+  // controls reserve, so it never moves anything. A newer save supersedes an older one's late answer.
+  function savePill() {
+    const node = document.createElement('p');
+    node.className = 'study-save';
+    node.setAttribute('role', 'status');
+    node.setAttribute('aria-live', 'polite');
+    const pill = document.createElement('span');
+    pill.className = 'study-save-pill';
+    node.append(pill);
+    let seq = 0;
+    const show = (text, state) => { pill.textContent = text; pill.dataset.state = state; };
+    return {
+      node,
+      clear() { seq++; show('', ''); },
+      track(remote) {
+        const mine = ++seq;
+        show('Saved on this device', 'local');
+        remote.then(result => {
+          if (mine !== seq) return;
+          if (result === 'account') show('Synced', 'synced');
+          else if (result === 'failed') show('Offline: kept on this device', 'offline');
+        });
+      },
+    };
+  }
+
+  // Notes save 400 ms after typing stops, and at once when the field loses focus or the page is
+  // hidden (tab switch, app switch, Android reclaiming the tab), so a note is never lost.
+  const pendingFlushes = new Set();
+  const flushAll = () => [...pendingFlushes].forEach(flush => flush());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+  addEventListener('pagehide', flushAll);
+  function debounce(fn, ms = 400) {
+    let timer = null;
+    const flush = () => { if (timer === null) return; clearTimeout(timer); timer = null; pendingFlushes.delete(flush); fn(); };
+    return { schedule() { clearTimeout(timer); timer = setTimeout(flush, ms); pendingFlushes.add(flush); }, flush };
   }
 
   // After login: upload device-only items the account does not have yet.
@@ -151,8 +198,10 @@
       node.dataset.studyKey = key;
       node.dataset.course = course;
       const box = document.createElement('details');
-      box.innerHTML = `<summary><b>Revision status</b><span class="study-sep"> · </span><span class="study-state"></span></summary><div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div>${refs[key] ? `<details class="study-source"><summary>Source in course material</summary><p>${refs[key]}</p></details>` : ''}${visual[key] || ''}`;
+      box.innerHTML = `<summary><b>Revision status</b><span class="study-sep"> · </span><span class="study-state"></span></summary><div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea aria-label="Revision note" placeholder="Revision note: what to focus on…"></textarea></div>${refs[key] ? `<details class="study-source"><summary>Source in course material</summary><p>${refs[key]}</p></details>` : ''}${visual[key] || ''}`;
       const select = box.querySelector('select'), note = box.querySelector('textarea');
+      const pill = savePill();
+      box.querySelector('.study-controls').append(pill.node);
       const apply = () => {
         const item = byKey[key] || { status: 'not-started', note: '' };
         const status = states.includes(item.status) ? item.status : 'not-started';
@@ -160,15 +209,21 @@
         note.value = item.note || '';
         paint(node, box, status);
       };
-      const sync = async () => {
+      const sync = () => {
         byKey[key] = { status: select.value, note: note.value };
         paint(node, box, select.value);
+        writeLocal(course, key, select.value, note.value);
         renderProfile();
-        source = await saveProgress(course, key, select.value, note.value);
-        renderProfile();
+        pill.track(saveRemote(course, key, select.value, note.value).then(result => {
+          source = result === 'account' ? 'account' : 'device';
+          renderProfile();
+          return result;
+        }));
       };
-      select.onchange = sync;
-      note.onchange = sync;
+      const notes = debounce(sync);
+      select.onchange = () => { notes.flush(); sync(); };
+      note.oninput = notes.schedule;
+      note.onchange = notes.flush;
       node.append(box);
       rows.push(apply);
     });
@@ -179,7 +234,11 @@
     profile.setAttribute('aria-label', 'Your revision');
     profile.innerHTML = `<p class="study-line"><span data-study-source></span> · <span id="study-summary"></span></p><button class="study-sync" type="button" hidden>Log in to sync</button><div class="study-progress" aria-hidden="true"><i></i></div>`;
     profile.querySelector('.study-sync').onclick = () => { const a = auth(); if (a?.openAuthDialog) a.openAuthDialog('signin'); else document.querySelector('.site-account')?.click(); };
-    document.body.insertBefore(profile, document.body.firstChild);
+    // The build reserves a slot of the panel's height under the header (scripts/build-site.mjs), so
+    // mounting it moves nothing. Without one, it goes under the header as before.
+    const slot = document.querySelector('[data-study-slot]');
+    if (slot && !slot.firstElementChild) slot.append(profile);
+    else { const head = document.querySelector('body > header.site-header'); if (head) head.after(profile); else document.body.insertBefore(profile, document.body.firstChild); }
     function renderProfile() {
       const user = currentUser();
       profile.querySelector('[data-study-source]').textContent = whereSaved(source, !!user);
@@ -211,31 +270,42 @@
     const keyFor = index => typeof index === 'number' ? `flash-${index + 1}` : `flash-${index}`;
     const widget = document.createElement('div');
     widget.className = 'study-flashcard-progress';
-    widget.innerHTML = `<div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea placeholder="Revision note: what to focus on…"></textarea></div><p class="study-source" data-flash-source></p>`;
+    widget.innerHTML = `<div class="study-controls"><select aria-label="Revision status">${states.map(x => `<option value="${x}">${labels[x]}</option>`).join('')}</select><textarea aria-label="Revision note" placeholder="Revision note: what to focus on…"></textarea></div><p class="study-source" data-flash-source></p>`;
     mount.after(widget);
     const select = widget.querySelector('select'), note = widget.querySelector('textarea'), sourceEl = widget.querySelector('[data-flash-source]');
+    const pill = savePill();
+    widget.querySelector('.study-controls').append(pill.node);
     const showSource = source => { sourceEl.textContent = `Progress ${sourceNote(source, !!currentUser())}`; };
     const paint = () => {
       const item = byKey[keyFor(currentIndex)] || { status: 'not-started', note: '' };
       select.value = states.includes(item.status) ? item.status : 'not-started';
       note.value = item.note || '';
     };
-    const sync = async () => {
+    const sync = () => {
       const key = keyFor(currentIndex);
       byKey[key] = { status: select.value, note: note.value };
-      showSource(await saveProgress(course, key, select.value, note.value));
+      writeLocal(course, key, select.value, note.value);
+      pill.track(saveRemote(course, key, select.value, note.value).then(result => {
+        showSource(result === 'account' ? 'account' : 'device');
+        return result;
+      }));
     };
-    select.onchange = sync;
-    note.onchange = sync;
+    const notes = debounce(sync);
+    select.onchange = () => { notes.flush(); sync(); };
+    note.oninput = notes.schedule;
+    note.onchange = notes.flush;
     paint();
     showSource('device');
     window.MapcFlashcardProgress = {
-      notifyIndex(i) { currentIndex = i; paint(); },
-      // Used by the shared flashcard bar (common-chrome.js) for Forgot / Recalled.
-      async setStatus(status) {
+      // A note typed for the previous card is saved to that card before the index moves.
+      notifyIndex(i) { notes.flush(); if (i !== currentIndex) pill.clear(); currentIndex = i; paint(); },
+      // Used by the shared flashcard bar (common-chrome.js) for Forgot / Recalled. Saves on this
+      // device synchronously, so the bar's counts are right on the next line; the sync runs on.
+      setStatus(status) {
         if (!states.includes(status)) return;
+        notes.flush();
         select.value = status;
-        await sync();
+        sync();
       },
       course,
       statusCounts() {

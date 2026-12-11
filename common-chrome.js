@@ -104,9 +104,11 @@
     const desk = document.querySelector('.desk-shell');
     if (desk) desk.append(siteFooter());
   } else {
-    // The landing page ships a static copy of the header (data-site-header) so the layout does not shift; swap it in place.
+    // Every page ships a static copy of the header (data-site-header, written by the build) at the live
+    // header's size, so swapping it in place moves nothing. Embedded views show no header.
     const staticHeader = document.querySelector('header[data-site-header]');
     if (!embedded) { if (staticHeader) staticHeader.replaceWith(header); else skip.after(header); }
+    else staticHeader?.remove();
     if (!embedded) document.body.append(siteFooter());
     else document.querySelector('footer[data-site-footer]')?.remove();
   }
@@ -205,13 +207,14 @@
       let hash = 0; for (const ch of text) hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
       return `flash-q${hash.toString(36)}`;
     };
-    tool.addEventListener('click', async event => {
+    tool.addEventListener('click', event => {
       if (event.target.closest('[data-flash-prev]')) { prevBtn()?.click(); setTimeout(paintStats, 40); return; }
       if (event.target.closest('[data-flash-next]')) { nextBtn()?.click(); setTimeout(paintStats, 40); return; }
       if (event.target.closest('[data-flash-reveal]')) { (revealBtn() || document.querySelector('#practice-card,#flashcard,#card'))?.click(); return; }
       const button = event.target.closest('[data-flash-state]'); if (!button) return;
       const status = button.dataset.flashState;
-      if (window.MapcFlashcardProgress?.setStatus) await window.MapcFlashcardProgress.setStatus(status);
+      // setStatus saves on this device synchronously; the account sync finishes in the background.
+      if (window.MapcFlashcardProgress?.setStatus) window.MapcFlashcardProgress.setStatus(status);
       else if (code) { try { const data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); (data[code] ||= {})[fallbackKey()] = { status, note: '', updated_at: new Date().toISOString() }; store.setItem('mapc-progress-local-v2', JSON.stringify(data)); } catch {} }
       button.setAttribute('aria-pressed', 'true'); paintStats();
       setTimeout(() => button.setAttribute('aria-pressed', 'false'), 600);
@@ -232,7 +235,9 @@
     addEventListener('load', retry);
   }
 
-  if (!document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !document.body.classList.contains('landing-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
+  const readerTools = !document.body.classList.contains('course-dashboard') && !document.body.classList.contains('home-page') && !document.body.classList.contains('landing-page') && !flashPage && !location.pathname.endsWith('index.html') && location.pathname !== '/';
+  if (!readerTools) document.querySelector('.site-reader-ph')?.remove();
+  if (readerTools) {
     const main=document.querySelector('main') || document.body;
     const progress=document.createElement('div'); progress.className='site-reading-progress'; progress.setAttribute('aria-hidden','true'); document.body.append(progress);
     const update=()=>{ const max=document.documentElement.scrollHeight-innerHeight; progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):1})`; };
@@ -246,9 +251,12 @@
     const bookmarkIcon=on=>`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
     const markLabel=on=>on?'Remove bookmark':'Bookmark this page';
     tools.innerHTML=`<div class="site-textsize"><button type="button" class="site-tool site-textsize-toggle" aria-expanded="false" aria-controls="site-textsize-pop" aria-label="Text size" title="Text size"><span aria-hidden="true">Aa</span></button><div class="site-textsize-pop" id="site-textsize-pop" role="group" aria-label="Text size" hidden><button type="button" data-size="-10" aria-label="Decrease text size" title="Decrease text size">A−</button><button type="button" data-size="10" aria-label="Increase text size" title="Increase text size">A+</button></div></div><button type="button" class="site-tool site-bookmark" aria-pressed="${isMarked()}" aria-label="${markLabel(isMarked())}" title="${markLabel(isMarked())}">${bookmarkIcon(isMarked())}</button>`;
-    // Course/unit templates: sit on the breadcrumb line. Elsewhere: first row of <main>.
+    // Course/unit templates: sit on the breadcrumb line. Elsewhere: first row of <main>. The build
+    // reserves that spot with an invisible placeholder (scripts/build-site.mjs), so nothing moves.
+    const placeholder=document.querySelector('.site-reader-ph');
     const crumbs=main.querySelector(':scope > .ct-crumbs');
-    if (crumbs) { const bar=document.createElement('div'); bar.className='site-crumb-bar'; crumbs.before(bar); bar.append(crumbs, tools); }
+    if (placeholder) placeholder.replaceWith(tools);
+    else if (crumbs) { const bar=document.createElement('div'); bar.className='site-crumb-bar'; crumbs.before(bar); bar.append(crumbs, tools); }
     else main.prepend(tools);
     const applySize=()=>{main.style.setProperty('--reader-size',`${size}%`); main.style.fontSize=`${size}%`;}; applySize();
     const sizeToggle=tools.querySelector('.site-textsize-toggle'), sizePop=tools.querySelector('.site-textsize-pop'), sizeWrap=tools.querySelector('.site-textsize');
@@ -260,8 +268,11 @@
     tools.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button===sizeToggle)return;if(button.dataset.size){size=Math.max(90,Math.min(130,size+Number(button.dataset.size)));try{store.setItem('ignou-reader-size',String(size))}catch{}applySize()}else if(button.classList.contains('site-bookmark')){let items=[];try{items=JSON.parse(store.getItem('ignou-bookmarks')||'[]')}catch{}const on=!items.includes(pageKey);items=on?[...items,pageKey]:items.filter(x=>x!==pageKey);try{store.setItem('ignou-bookmarks',JSON.stringify(items))}catch{}button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',markLabel(on));button.title=markLabel(on);button.innerHTML=bookmarkIcon(on)}});
   }
 
-  // Site search: header button + "/" or Ctrl/Cmd+K opens a modal combobox over
-  // /search-index.json (built by scripts/search-index.mjs, fetched on first open).
+  // Site search: header button + "/" or Ctrl/Cmd+K opens a modal combobox. Two tiers, so typing never
+  // waits on the network (Doherty threshold): course codes and titles from the registry already in
+  // memory (course-registry.js) answer synchronously on every keystroke; full-text results from
+  // /search-index.json (scripts/search-index.mjs) merge in when it arrives. The index is prefetched as
+  // soon as the visitor shows intent (pointer over / focus on the button, or "/" / Ctrl+K).
   function setupSearch(header, before, registry, esc) {
     if (embedded) return;
     const names = Object.fromEntries(registry.map(item => [item.code, item.name]));
@@ -271,13 +282,45 @@
     header.insertBefore(trigger, before);
     const dialog = document.createElement('dialog');
     dialog.className = 'site-search-dialog'; dialog.setAttribute('aria-labelledby', 'site-search-title');
-    dialog.innerHTML = '<div class="site-search-panel"><div class="site-search-head"><h2 id="site-search-title" class="site-search-title">Search the library</h2><button type="button" class="site-search-close">Close</button></div><input id="site-search-input" class="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search courses, units, topics" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list" aria-labelledby="site-search-title"><p class="site-search-status" id="site-search-status" aria-live="polite"></p><div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results"></div></div>';
+    dialog.innerHTML = '<div class="site-search-panel"><div class="site-search-head"><h2 id="site-search-title" class="site-search-title">Search the library</h2><button type="button" class="site-search-close">Close</button></div><input id="site-search-input" class="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search courses, units, topics" role="combobox" aria-expanded="false" aria-controls="site-search-results" aria-autocomplete="list" aria-labelledby="site-search-title"><p class="site-search-status" id="site-search-status" aria-live="polite"></p><div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results"></div><div class="site-search-skeleton" aria-hidden="true" hidden><span></span><span></span><span></span></div></div>';
     document.body.append(dialog);
     const input = dialog.querySelector('input');
     const list = dialog.querySelector('[role="listbox"]');
     const status = dialog.querySelector('.site-search-status');
-    let index = null, loading = null, options = [], active = -1;
-    const load = () => loading ||= fetch('/search-index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => (index = data.map(e => ({ ...e, _t: e.t.toLowerCase(), _u: `${e.u || ''} ${e.c} ${names[e.c] || ''}`.toLowerCase(), _h: (e.h || []).join(' ').toLowerCase(), _k: (e.k || []).join(' ').toLowerCase(), _s: (e.s || '').toLowerCase() })))).catch(() => { loading = null; status.textContent = 'Search is unavailable right now. Please try again.'; return null; });
+    const skeleton = dialog.querySelector('.site-search-skeleton');
+    let index = null, loading = null, failed = false, options = [], active = -1;
+    const prepare = data => data.map(e => ({ ...e, _t: e.t.toLowerCase(), _u: `${e.u || ''} ${e.c} ${names[e.c] || ''}`.toLowerCase(), _h: (e.h || []).join(' ').toLowerCase(), _k: (e.k || []).join(' ').toLowerCase(), _s: (e.s || '').toLowerCase() }));
+    const load = () => {
+      if (loading) return loading;
+      failed = false;
+      return (loading = fetch('/search-index.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => (index = prepare(data))).catch(() => { loading = null; failed = true; return null; }));
+    };
+    // Tier 1: programmes and courses (MAPC, BAPCH, MEG). Codes compare without punctuation, spaces or
+    // leading zeros, so "MPC 003", "mpc003", "MPC-3" and "MEG-05" all find their course.
+    const canon = value => { const flat = String(value).toLowerCase().replace(/[^a-z0-9]/g, ''); const m = flat.match(/^([a-z]+)0*(\d+)$/); return m ? m[1] + m[2] : flat; };
+    const programmeList = window.IGNOU_PROGRAMMES || [];
+    const mapcName = programmeList.find(p => !p.folder)?.name || '';
+    const local = [
+      ...programmeList.map(p => ({ title: p.name, meta: 'Programme', url: `/${p.home}`, codes: [p.code, ...(String(p.name).match(/\(([A-Z]+)\)/) || []).slice(1)], hay: `${p.code} ${p.name}` })),
+      ...(window.IGNOU_COURSES || []).map(c => ({ title: `${c.code} · ${c.name}`, meta: mapcName, url: `/${c.path}`, codes: [c.code], hay: `${c.code} ${c.name} ${mapcName}` })),
+      ...programmeList.flatMap(p => (p.courses || []).map(c => ({ title: `${c.code} · ${c.name}`, meta: p.name, url: `/${c.path}`, codes: [c.code], hay: `${c.code} ${c.name} ${p.name}` }))),
+    ].map(e => ({ ...e, _codes: e.codes.map(canon), _hay: e.hay.toLowerCase() }));
+    const LOCAL_MAX = 8;
+    const localHits = (query, terms) => {
+      const q = canon(query);
+      const scored = local.map(e => {
+        if (q.length >= 2 && /^[a-z]/.test(q)) {
+          if (e._codes.includes(q)) return [100, e];
+          if (e._codes.some(c => c.startsWith(q))) return [60, e];
+        }
+        let total = 0;
+        for (const w of terms) { if (!e._hay.includes(w)) return [0, e]; total += 10 + (e._hay.split(/[^\p{L}\p{N}]+/u).some(word => word.startsWith(w)) ? 5 : 0); }
+        return [total, e];
+      });
+      // A code-shaped query ("mpc 3") that names a course gets that course, not every code holding a 3.
+      const codeShaped = /^[a-z]+\d+$/.test(q) && scored.some(([s]) => s >= 60);
+      return scored.filter(([s]) => (codeShaped ? s >= 60 : s)).sort((a, b) => b[0] - a[0]).slice(0, LOCAL_MAX).map(([, e]) => e);
+    };
     const tokens = q => q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     const score = (e, terms) => {
       let total = 0;
@@ -301,30 +344,46 @@
       const o = options[active]; o.setAttribute('aria-selected', 'true'); input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' });
     };
     const render = () => {
-      const terms = tokens(input.value);
+      const query = input.value.trim();
+      const terms = tokens(query);
       list.innerHTML = ''; options = []; active = -1; input.removeAttribute('aria-activedescendant');
-      if (!terms.length) { status.textContent = index ? 'Type to search course pages, units and revision tools.' : 'Loading search…'; input.setAttribute('aria-expanded', 'false'); return; }
-      if (!index) { status.textContent = 'Loading search…'; return; }
-      const hits = index.map(e => [score(e, terms), e]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, 40).map(([, e]) => e);
-      input.setAttribute('aria-expanded', String(!!hits.length));
-      if (!hits.length) { status.textContent = `No results for “${input.value.trim()}”. Try a course code or a shorter word.`; return; }
-      status.textContent = `${hits.length}${hits.length === 40 ? '+' : ''} result${hits.length === 1 ? '' : 's'}`;
+      skeleton.hidden = true;
+      if (!terms.length) { status.textContent = 'Type a course code, like MPC 003, or a topic.'; input.setAttribute('aria-expanded', 'false'); return; }
+      const quick = localHits(query, terms);
+      const seen = new Set(quick.map(e => e.url));
+      const hits = index ? index.map(e => [score(e, terms), e]).filter(([s, e]) => s && !seen.has(e.url)).sort((a, b) => b[0] - a[0]).slice(0, 40).map(([, e]) => e) : [];
+      const pending = !index && !failed;
+      skeleton.hidden = !pending;
+      const total = quick.length + hits.length;
+      input.setAttribute('aria-expanded', String(!!total));
+      if (pending) status.textContent = `${quick.length ? `${quick.length} course${quick.length === 1 ? '' : 's'} found. ` : ''}Searching units and topics…`;
+      else if (!total) status.textContent = failed ? `No course matches “${query}”. Topic search is unavailable right now; try again shortly.` : `No results for “${query}”. Try a course code or a shorter word.`;
+      else status.textContent = `${total}${hits.length === 40 ? '+' : ''} result${total === 1 ? '' : 's'}${failed ? '. Topic search is unavailable right now, so these are courses only.' : ''}`;
+      if (!total) return;
+      let n = 0;
+      const option = (url, title, meta, desc) => `<a role="option" id="site-search-o${n++}" aria-selected="false" tabindex="-1" class="site-search-option" href="${esc(url)}"><span class="site-search-option-title">${mark(title, terms)}</span>${meta ? `<span class="site-search-option-meta">${mark(meta, terms)}</span>` : ''}${desc ? `<span class="site-search-option-desc">${mark(desc, terms)}</span>` : ''}</a>`;
       const groups = new Map();
       for (const e of hits) { if (!groups.has(e.c)) groups.set(e.c, []); groups.get(e.c).push(e); }
-      let n = 0;
-      list.innerHTML = [...groups].map(([code, items], g) => `<div role="group" aria-labelledby="site-search-g${g}"><p class="site-search-group" id="site-search-g${g}" role="presentation">${esc(code ? `${code}${names[code] ? ` · ${names[code]}` : ''}` : 'Library')}</p>${items.map(e => {
+      const quickGroup = quick.length ? `<div role="group" aria-labelledby="site-search-gq"><p class="site-search-group" id="site-search-gq" role="presentation">Courses and programmes</p>${quick.map(e => option(e.url, e.title, e.meta, '')).join('')}</div>` : '';
+      list.innerHTML = quickGroup + [...groups].map(([code, items], g) => `<div role="group" aria-labelledby="site-search-g${g}"><p class="site-search-group" id="site-search-g${g}" role="presentation">${esc(code ? `${code}${names[code] ? ` · ${names[code]}` : ''}` : 'Library')}</p>${items.map(e => {
         const sub = [e.u, e.k?.find(k => terms.some(t => k.toLowerCase().includes(t))) || e.h?.find(h => terms.some(t => h.toLowerCase().includes(t)))].filter(Boolean).join(' · ');
-        return `<a role="option" id="site-search-o${n++}" aria-selected="false" tabindex="-1" class="site-search-option" href="${esc(e.url)}"><span class="site-search-option-title">${mark(e.t, terms)}</span>${sub ? `<span class="site-search-option-meta">${mark(sub, terms)}</span>` : ''}<span class="site-search-option-desc">${mark(e.s || '', terms)}</span></a>`;
+        return option(e.url, e.t, sub, e.s || '');
       }).join('')}</div>`).join('');
       options = [...list.querySelectorAll('[role="option"]')];
       setActive(0);
     };
+    const fetchFull = () => { if (!index) load().then(() => dialog.open && render()); };
+    // Prefetch on intent: the index is usually in memory before the dialog opens.
+    trigger.addEventListener('pointerenter', fetchFull, { once: true });
+    trigger.addEventListener('focus', fetchFull, { once: true });
+    trigger.addEventListener('touchstart', fetchFull, { once: true, passive: true });
     const open = () => {
       if (dialog.open) return;
+      fetchFull();
       if (menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded', 'false'); menu.hidden = true; }
       closeCourses();
       dialog.showModal(); input.focus(); input.select();
-      if (!index) { status.textContent = 'Loading search…'; load().then(() => dialog.open && render()); } else render();
+      render();
     };
     const close = () => { if (dialog.open) dialog.close(); };
     dialog.addEventListener('close', () => trigger.focus());
