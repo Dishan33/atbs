@@ -7,7 +7,7 @@ import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './buil
 import { courseIndex, describe, applySeo, sitemap, urlFor, ORIGIN } from './seo.mjs';
 import { isSearchable, searchEntry } from './search-index.mjs';
 import { statsUpToDate, STATS_PATH } from './site-stats.mjs';
-import { renderLanding, LANDING_PATH } from './build-landing.mjs';
+import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs';
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -136,6 +136,44 @@ function ensureSkipLink(html) {
   return html.slice(0, bodyEnd) + link + html.slice(bodyEnd);
 }
 
+// Layout stability (Doherty): what common-chrome.js and study-progress.js add after `defer` is
+// already in the HTML at its final size, so first paint is the final layout.
+// 1. A tiny inline script before the stylesheets applies the saved theme (ignou-theme) and marks
+//    dashboard-embedded views (?embedded=1, no header) before anything paints.
+const EARLY_HEAD = '<script data-igk-early>(function(d){try{var t=localStorage.getItem("ignou-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(/[?&]embedded=1(?:&|$)/.test(location.search))d.classList.add("igk-embedded")})(document.documentElement)</script>';
+function ensureEarlyHead(html) {
+  if (html.includes('data-igk-early')) return html;
+  return html.replace(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>|<\/head>/i, m => EARLY_HEAD + m);
+}
+// 2. The static header (scripts/build-landing.mjs siteHeaderHtml, the landing page ships its own) right
+//    after the skip link, where common-chrome.js puts the live one; and on pages with a revision panel
+//    (window.initStudyProgress) an empty slot of the panel's height that study-progress.js fills.
+const programmeFolders = registry.programmes.filter(p => p.folder).map(p => p.folder);
+function ensureStaticHeader(html, file) {
+  if (/\bdata-site-header\b/.test(html)) return html;
+  const skip = html.match(/<body\b[^>]*>\s*<a\b[^>]*\bclass\s*=\s*"[^"]*\bskip-link\b[^"]*"[^>]*>[\s\S]*?<\/a>/i);
+  if (!skip) return html;
+  const folder = programmeFolders.find(f => file.startsWith(`${f}/`));
+  let chrome = siteHeaderHtml({ coursesHref: `/${folder || 'mapc'}/`, programme: !!folder, current: `/${file}` });
+  if (/\binitStudyProgress\b/.test(html) && !html.includes('data-study-slot')) chrome += '<div class="study-profile-slot" data-study-slot></div>';
+  const at = skip.index + skip[0].length;
+  return ensureReaderPlaceholder(html.slice(0, at) + chrome + html.slice(at), file);
+}
+// 3. Reading pages get the reading controls (Aa, bookmark) from common-chrome.js: on the breadcrumb
+//    line of course/unit templates, else as the first row of <main>. Same conditions as common-chrome.js
+//    (not dashboards, hubs, the landing page, flashcard pages or folder index pages); an invisible
+//    placeholder of the same size holds the spot and the script swaps the real controls in.
+const READER_PH = '<div class="site-reader-tools site-reader-ph" aria-hidden="true"><span class="site-tool"></span><span class="site-tool"></span></div>';
+function ensureReaderPlaceholder(html, file) {
+  if (html.includes('site-reader-ph')) return html;
+  const bodyClass = html.match(/<body\b[^>]*\bclass\s*=\s*"([^"]*)"/i)?.[1] || '';
+  const flash = /flashcard/i.test(file) || /\bid\s*=\s*["'](?:flashcard|cardFront|practice-card)["']|\bclass\s*=\s*["'][^"']*\bcard-container\b/i.test(html);
+  if (/\b(?:course-dashboard|home-page|landing-page)\b/.test(bodyClass) || flash || file.endsWith('index.html')) return html;
+  const crumbs = html.match(/(<main\b[^>]*>\s*)(<nav\b[^>]*\bclass\s*=\s*"ct-crumbs"[^>]*>[\s\S]*?<\/nav>)/i);
+  if (crumbs) return html.replace(crumbs[0], `${crumbs[1]}<div class="site-crumb-bar">${crumbs[2]}${READER_PH}</div>`);
+  return html.replace(/<main\b[^>]*>/i, m => m + READER_PH);
+}
+
 const blobMap = JSON.parse(await readFile(path.join(root, 'data/pdf-blob-map.json')));
 const blobByPath = new Map(blobMap.files.map(file => [file.path, file.url]));
 
@@ -192,6 +230,9 @@ for (const file of files) {
     html = applySeo(html, meta);
     html = ensureAnalytics(html);
     if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));
+    // After the SEO and search extraction, so header text never reaches descriptions or the index.
+    html = ensureEarlyHead(html);
+    html = ensureStaticHeader(html, file);
     bytes = Buffer.from(html);
   }
   if (/\.(html|js|json|md|txt|css)$/.test(file)) bytes = Buffer.from(rewriteBlobLinks(bytes.toString(), file));
