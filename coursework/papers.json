@@ -18918,5 +18918,1851 @@
       ],
       "format": "Any 5 of 8"
     }
+  ],
+  "BPCC-109": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "be0a2bcae8d03339a837fb741192715d96fcf6600aa7f8c5c572f64a84863bce",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Development, growth and lifespan characteristics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Havighurst's developmental task theory",
+          "b1u2"
+        ],
+        [
+          3,
+          "Kohlberg's theory of moral reasoning",
+          "b2u9"
+        ],
+        [
+          4,
+          "Dimensions of socio-emotional development in childhood",
+          "b2u10"
+        ],
+        [
+          5,
+          "Assimilation, accommodation and sensorimotor substages",
+          "b2u7"
+        ],
+        [
+          6,
+          "Bowlby's attachment theory analysed",
+          "b2u10"
+        ],
+        [
+          7,
+          "Allport's conceptualization of identity",
+          "b2u11"
+        ],
+        [
+          8,
+          "Interventions for social problems in schools",
+          "b3u13"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 5,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "cddccf6948f5ddc9f76d9437f09ad886a63e4535b5d5c2507ab2e67b561e61c5",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Critical versus sensitive period; obstacles in study",
+          "b1u1"
+        ],
+        [
+          2,
+          "Havighurst's developmental task theory",
+          "b1u2"
+        ],
+        [
+          3,
+          "Social structures and Indian development",
+          "b3u12"
+        ],
+        [
+          4,
+          "Allport's proprium and mature personality",
+          "b2u11"
+        ],
+        [
+          5,
+          "Risk and causal factors of autism",
+          "b4u16"
+        ],
+        [
+          6,
+          "Evolutionary view and forms of prosocial behaviour",
+          "b3u14"
+        ],
+        [
+          7,
+          "Dimensions of socio-emotional development",
+          "b2u10"
+        ],
+        [
+          8,
+          "Gilligan's theory of care-based morality",
+          "b2u9"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "77942c4c2717e85b103721235671af1b5c2035be434728781485971de4e4f142",
+      "instructions": "Answer any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Lifespan development and its characteristics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Critique of Vygotsky's cognitive development theory",
+          "b1u3"
+        ],
+        [
+          3,
+          "Identity, self-concept, self-esteem; Marcia's model",
+          "b2u11"
+        ],
+        [
+          4,
+          "Victimization, bullying and managing bullying",
+          "b3u13"
+        ],
+        [
+          5,
+          "Depression in children and adolescents",
+          "b4u15"
+        ],
+        [
+          6,
+          "Stranger and separation anxiety; attachment theory",
+          "b2u10"
+        ],
+        [
+          7,
+          "Kohlberg's theory of moral reasoning",
+          "b2u9"
+        ],
+        [
+          8,
+          "Play, peers and media in social development",
+          "b2u9"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "b714720a5fe12efc0ea0d44bed5cfdaa1c1d6de59bc12d3a09ebaf5a57a5f618",
+      "instructions": "Answer any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Major concepts of Vygotsky's sociocultural theory",
+          "b1u3"
+        ],
+        [
+          2,
+          "Depth and object perception in infancy",
+          "b2u6"
+        ],
+        [
+          3,
+          "Theories of language development evaluated",
+          "b2u8"
+        ],
+        [
+          4,
+          "Gilligan's theory of care-based morality",
+          "b2u9"
+        ],
+        [
+          5,
+          "Allport's conceptualization of identity",
+          "b2u11"
+        ],
+        [
+          6,
+          "Victimization and bullying in school",
+          "b3u13"
+        ],
+        [
+          7,
+          "Short notes: childhood depression; PTSD in children",
+          "b4u15"
+        ],
+        [
+          8,
+          "Factors affecting prosocial development",
+          "b3u14"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 5,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "36bad8c4515cc427bc3cbe4f150c2e69cc1a61f8a5059d172e32edc5aac6d7b8",
+      "instructions": "Attempt any five questions ensuring at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Characteristics of lifespan perspectives",
+          "b1u1"
+        ],
+        [
+          2,
+          "Havighurst's developmental task theory",
+          "b1u2"
+        ],
+        [
+          3,
+          "Gross and fine motor skills in infancy",
+          "b2u6"
+        ],
+        [
+          4,
+          "Adaptation, organization and the preoperational stage",
+          null
+        ],
+        [
+          5,
+          "Evaluating Bowlby's and Ainsworth's attachment theories",
+          "b2u10"
+        ],
+        [
+          6,
+          "Erikson's conceptualization of identity",
+          "b2u11"
+        ],
+        [
+          7,
+          "Social structure and Indian development",
+          "b3u12"
+        ],
+        [
+          8,
+          "Intellectual disability: classification and causes",
+          "b4u15"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "uncertain",
+          "note": "Adaptation and organization and the preoperational stage are taught in both Unit 3 (3.1, 3.1.4) and Unit 7 (7.1, 7.1.2); no single unit is the clear match"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC%E2%80%93109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "6e22a9b2e2f1f633a82b7056c33933099244c2ac5c616367e9a3006c75fc8fe4",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Critical versus sensitive period; factors in development",
+          "b1u1"
+        ],
+        [
+          2,
+          "Vygotsky's socio-cultural theory",
+          "b1u3"
+        ],
+        [
+          3,
+          "Evolutionary perspective on development",
+          "b1u4"
+        ],
+        [
+          4,
+          "Social structure and Indian development",
+          "b3u12"
+        ],
+        [
+          5,
+          "Bully characteristics and managing bullying",
+          "b3u13"
+        ],
+        [
+          6,
+          "Clinical picture of autism spectrum disorder",
+          "b4u16"
+        ],
+        [
+          7,
+          "Piaget's theory of morality",
+          "b2u9"
+        ],
+        [
+          8,
+          "Short notes: play; school refusal",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) play is Unit 9 (9.5.4 Play); (b) is Unit 13 (13.3 School Refusal)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "f73c251571a0751b1efb95f94c79cd7cdd6d75d9fbde6cb58ed3a72ed14604f5",
+      "instructions": "Attempt any five question, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Growth and development; four areas",
+          "b1u1"
+        ],
+        [
+          2,
+          "Erikson's theory of human development",
+          "b1u2"
+        ],
+        [
+          3,
+          "Applying and evaluating Vygotsky's sociocultural theory",
+          "b1u3"
+        ],
+        [
+          4,
+          "Bioecological model of human development",
+          "b1u4"
+        ],
+        [
+          5,
+          "Overview of stages in lifespan development",
+          "b1u5"
+        ],
+        [
+          6,
+          "Depression in children and adolescents",
+          "b4u15"
+        ],
+        [
+          7,
+          "Language development in childhood",
+          "b2u8"
+        ],
+        [
+          8,
+          "Short notes: evaluating Kohlberg; Bowlby's attachment theory",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 9 (9.3.2 Critical Lens on Kohlberg); (b) is Unit 10 (10.2.2 Bowlby's Attachment Theory)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "f60373ba35dd395d0cd2f5935915d937059bea8bd5b73ba1a5756daff78da8a9",
+      "instructions": "Answer any five questions of the following in about 300 words, selecting at least two from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Development versus growth; issues in the field",
+          "b1u1"
+        ],
+        [
+          2,
+          "Erikson's psychosocial theory",
+          "b1u2"
+        ],
+        [
+          3,
+          "Vygotsky's theory of cognitive development",
+          null
+        ],
+        [
+          4,
+          "Reflexes, gross and fine motor skills",
+          "b2u6"
+        ],
+        [
+          5,
+          "Gilligan's theory of care-based morality",
+          "b2u9"
+        ],
+        [
+          6,
+          "Marcia's identity status model",
+          "b2u11"
+        ],
+        [
+          7,
+          "Prosocial behaviour and its forms in childhood",
+          "b3u14"
+        ],
+        [
+          8,
+          "Causal factors of autism spectrum disorder",
+          "b4u16"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "3": {
+          "kind": "uncertain",
+          "note": "Taught in both Unit 3 (3.2 Vygotsky's theory on cognitive development) and Unit 7 (7.4 Vygotsky's Theory of Cognitive Development); the wording matches both headings"
+        }
+      }
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/CBCS/BAG-BCOMG-BSCG/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "dfd0b09ded1c94688e791d7c0119a6ae008e6afa2e395e2547b26532394f4568",
+      "instructions": "Attempt any five questions selecting at least two questions from each section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Critical versus sensitive period; research methods",
+          "b1u1"
+        ],
+        [
+          2,
+          "Visual development in infants",
+          "b2u6"
+        ],
+        [
+          3,
+          "Bowlby's attachment theory and Ainsworth's styles",
+          "b2u10"
+        ],
+        [
+          4,
+          "Freud's conceptualization of identity",
+          "b2u11"
+        ],
+        [
+          5,
+          "Vygotsky's perspective on cognitive development",
+          null
+        ],
+        [
+          6,
+          "Class and gender in Indian development",
+          "b3u12"
+        ],
+        [
+          7,
+          "School violence and strategies to reduce it",
+          "b3u13"
+        ],
+        [
+          8,
+          "Social anxiety and separation anxiety in children",
+          "b4u15"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "5": {
+          "kind": "uncertain",
+          "note": "Vygotsky's theory is taught in both Unit 3 (3.2 Vygotsky's theory on cognitive development: the sociocultural perspective) and Unit 7 (7.4 Vygotsky's Theory of Cognitive Development); the wording does not single out one unit"
+        }
+      }
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 2,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/CBCS/BAG-BCOMG-BSCG/BPCC-109.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "0ab614c50e011c96bdec92db8ca1880788693d9a0c3e3d80b13811a7740d4c5d",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Lifespan development and its characteristics",
+          "b1u1"
+        ],
+        [
+          2,
+          "Piaget's sensorimotor stage evaluated",
+          "b2u7"
+        ],
+        [
+          3,
+          "Play and peers in social development",
+          "b2u9"
+        ],
+        [
+          4,
+          "Havighurst's developmental task theory",
+          "b1u2"
+        ],
+        [
+          5,
+          "Gender stereotype, gender schema and similarities hypothesis",
+          "b2u11"
+        ],
+        [
+          6,
+          "Allport's conceptualization of identity",
+          "b2u11"
+        ],
+        [
+          7,
+          "Socialization and environment in prosocial behaviour",
+          "b3u14"
+        ],
+        [
+          8,
+          "ADHD characteristics and causes",
+          "b4u15"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
+  ],
+  "BPCC-110": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "0890b47df5e4e81858d266ee47066f1a7661187436478115d66122ed3270baee",
+      "instructions": "Answer any five questions by selecting at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Quantitative research in applied social psychology",
+          "b1u2"
+        ],
+        [
+          2,
+          "Social issues and problems in India",
+          "b2u4"
+        ],
+        [
+          3,
+          "Short notes: social versus applied; intervention mapping",
+          null
+        ],
+        [
+          4,
+          "Types of diversity; cultural diversity",
+          "b3u6"
+        ],
+        [
+          5,
+          "Voting behaviour and its influences",
+          "b3u8"
+        ],
+        [
+          6,
+          "Short notes: self-handicapping; team cohesion",
+          null
+        ],
+        [
+          7,
+          "Promoting health and healthy behaviour",
+          "b4u14"
+        ],
+        [
+          8,
+          "Leadership theories and styles",
+          "b4u12"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "3": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.3 Difference between Social Psychology and Applied Social Psychology); (b) is Unit 5 (5.2.2 Intervention Mapping)"
+        },
+        "6": {
+          "kind": "spans",
+          "note": "(a) is Unit 11 (11.2.3 Self-Handicapping in the Classroom); (b) is Unit 12 (12.2.1 Team Cohesion)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "8d04a92d16ee954ec7b6b8e30725603f9967eae03fd184469e093cb9125117b8",
+      "instructions": "Answer any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Social versus applied social psychology; as science",
+          "b1u1"
+        ],
+        [
+          2,
+          "Research: goals and characteristics",
+          "b1u2"
+        ],
+        [
+          3,
+          "Intervention and its types",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: in-depth interview; violence and crime",
+          null
+        ],
+        [
+          5,
+          "Social psychology and diversity",
+          "b3u6"
+        ],
+        [
+          6,
+          "Social psychology applied to political behaviour",
+          "b3u8"
+        ],
+        [
+          7,
+          "Interpersonal processes in educational settings",
+          "b4u11"
+        ],
+        [
+          8,
+          "Social media applied; social media and aggression",
+          "b4u13"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.3.1 In-depth interview); (b) is Unit 4 (4.4.5 Violence and Criminal Behaviour)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "0e3d9f333658edc3948ffe6f167a2ad40e912982c34d111a858d8bdaaf3c899e",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. The word limit for each answer is about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope; role of action research",
+          null
+        ],
+        [
+          2,
+          "Data analysis in qualitative research",
+          "b1u3"
+        ],
+        [
+          3,
+          "Short notes: approaches to social problems; impact analysis",
+          null
+        ],
+        [
+          4,
+          "Social psychology and the legal system",
+          "b3u7"
+        ],
+        [
+          5,
+          "Social perception, media and political behaviour",
+          "b3u8"
+        ],
+        [
+          6,
+          "Consumer behaviour: concept and models",
+          "b3u9"
+        ],
+        [
+          7,
+          "Team cohesion and team building in sports",
+          "b4u12"
+        ],
+        [
+          8,
+          "Social psychology, mental health and well-being",
+          "b4u14"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "1": {
+          "kind": "spans",
+          "note": "Nature and scope is Unit 1 (1.2 Definition, Nature and Scope of Applied Social Psychology); action research is Unit 2 (2.5 Action Research)"
+        },
+        "3": {
+          "kind": "spans",
+          "note": "(a) is Unit 4 (4.3 Approaches to Social Problems); (b) is Unit 5 (5.4 Impact analysis)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "86367feae404c9ae53f25dcf61cd6e74c1a1ac86b3763eaf96dadb2aec6c8946",
+      "instructions": "Answer any five questions of the following. Answer at least two questions from each section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Research concepts, components and sampling",
+          "b1u2"
+        ],
+        [
+          2,
+          "Participant observation, grounded theory, case study",
+          "b1u3"
+        ],
+        [
+          3,
+          "Qualitative content analysis: steps and techniques",
+          "b1u3"
+        ],
+        [
+          4,
+          "Short notes: action research; intervention mapping",
+          null
+        ],
+        [
+          5,
+          "Community and social psychology applied to it",
+          "b3u7"
+        ],
+        [
+          6,
+          "Social psychology applied to work settings",
+          "b3u10"
+        ],
+        [
+          7,
+          "Human attributes and social media",
+          "b4u13"
+        ],
+        [
+          8,
+          "Social psychology applied to consumer behaviour",
+          "b3u9"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5 Action Research); (b) is Unit 5 (5.2.2 Intervention Mapping)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 5,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "e87fb0b597d0f88dbbd2537f51f4c5faa6a57320f75e89c53a5d483f9434e711",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Applied social psychology defined and distinguished",
+          "b1u1"
+        ],
+        [
+          2,
+          "Intervention mapping and impact analysis",
+          "b2u5"
+        ],
+        [
+          3,
+          "Short notes: in-depth interview; focus group",
+          "b1u3"
+        ],
+        [
+          4,
+          "Social psychology and the legal system",
+          "b3u7"
+        ],
+        [
+          5,
+          "Consumer behaviour models",
+          "b3u9"
+        ],
+        [
+          6,
+          "Academic self-concept and self-handicapping",
+          "b4u11"
+        ],
+        [
+          7,
+          "Social psychology applied to social media",
+          "b4u13"
+        ],
+        [
+          8,
+          "Social structure, stigma and mental health",
+          "b4u14"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "ccee20221419a90c9004bf3d41388d25a4a0aef5adc69851ccfbbd98833ebbc9",
+      "instructions": "Answer any five questions in the following. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope of applied social psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Goals and characteristics of psychological research",
+          "b1u2"
+        ],
+        [
+          3,
+          "Short notes: behaviour and environment effects",
+          "b3u6"
+        ],
+        [
+          4,
+          "Social psychology applied to community",
+          "b3u7"
+        ],
+        [
+          5,
+          "Voting behaviour and its influences",
+          "b3u8"
+        ],
+        [
+          6,
+          "Theories of motivation",
+          "b3u10"
+        ],
+        [
+          7,
+          "Communication in sports",
+          "b4u12"
+        ],
+        [
+          8,
+          "Meaning and types of social media",
+          "b4u13"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "9d15b42766dcc02f9d2e972d38bdb7809f909fe154126c944fd9aaf891bc2e9f",
+      "instructions": "Answer any five questions in the following. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Types of quantitative research",
+          "b1u2"
+        ],
+        [
+          2,
+          "Participant observation and case study methods",
+          "b1u3"
+        ],
+        [
+          3,
+          "Designing and implementing an intervention",
+          "b2u5"
+        ],
+        [
+          4,
+          "Social dilemmas and the environment",
+          "b3u6"
+        ],
+        [
+          5,
+          "Social psychology applied to crime",
+          "b3u7"
+        ],
+        [
+          6,
+          "Consumer behaviour models",
+          "b3u9"
+        ],
+        [
+          7,
+          "Team cohesion in sports",
+          "b4u12"
+        ],
+        [
+          8,
+          "Social psychology applied to health",
+          "b4u14"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2022",
+      "session": "June 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202022/CBCS/BAG-BCOMG-BSCG/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "2839dfa80ae51d79792b61344b4085518f9ef6f67c1c127be649f30330f36afd",
+      "instructions": "Answer any five questions. Answer at least two questions from each section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Social versus applied social psychology; as science",
+          "b1u1"
+        ],
+        [
+          2,
+          "Ethics in psychological research",
+          "b1u2"
+        ],
+        [
+          3,
+          "Short notes: focus group; qualitative content analysis",
+          "b1u3"
+        ],
+        [
+          4,
+          "Concept and types of intervention",
+          "b2u5"
+        ],
+        [
+          5,
+          "Social psychology and the legal system",
+          "b3u7"
+        ],
+        [
+          6,
+          "Media influence on political behaviour",
+          "b3u8"
+        ],
+        [
+          7,
+          "Short notes: job satisfaction; groupthink and polarisation",
+          "b3u10"
+        ],
+        [
+          8,
+          "Promoting health and healthy behaviour",
+          "b4u14"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2021",
+      "session": "December 2021",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202021/CBCS/BAG-BCOMG-BSCG/BPCC-110.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "16fedc96dc77d44dcb0e892d0edcf37a3c0654511689d75c140a8002b972e5f3",
+      "instructions": "Answer any five questions. Answer at least two questions from each section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Nature and scope of applied social psychology",
+          "b1u1"
+        ],
+        [
+          2,
+          "Action research in applied social psychology",
+          "b1u2"
+        ],
+        [
+          3,
+          "Thematic analysis and grounded theory coding",
+          "b1u3"
+        ],
+        [
+          4,
+          "Social problems and approaches to them",
+          "b2u4"
+        ],
+        [
+          5,
+          "Social design and its goals",
+          "b3u6"
+        ],
+        [
+          6,
+          "Concept and categories of community",
+          "b3u7"
+        ],
+        [
+          7,
+          "Factors influencing consumer behaviour",
+          "b3u9"
+        ],
+        [
+          8,
+          "Short notes: leadership styles; cyberspace and self",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) leadership styles are Unit 12 (12.3 Leadership); (b) is Unit 13 (13.5.1 Cyberspace and Self)"
+        }
+      }
+    }
+  ],
+  "BPCC-111": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "024f8fbdb455ec2e37a27637485d711496e1b655227bd803ace187d098e72091",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each questions in about 300 words each. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Contemporary perspectives of psychological disorders",
+          "b1u1"
+        ],
+        [
+          2,
+          "DSM and ICD classification systems",
+          "b1u1"
+        ],
+        [
+          3,
+          "Humanistic approach to psychopathology",
+          "b1u3"
+        ],
+        [
+          4,
+          "Autism: clinical picture, causes, treatment",
+          "b2u6"
+        ],
+        [
+          5,
+          "Panic disorder: features and causes",
+          "b3u8"
+        ],
+        [
+          6,
+          "Clinical description of dissociative disorder",
+          "b3u10"
+        ],
+        [
+          7,
+          "Bulimia nervosa: clinical picture",
+          "b3u11"
+        ],
+        [
+          8,
+          "Short notes: defence mechanism; DSM-5 criteria for GAD",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.6 The Psychodynamic Approaches: Anxiety and Defense Mechanisms); (b) is Unit 8 (8.6 Generalized Anxiety Disorder: Clinical Features, Causes and Treatment)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "7a5780db4a560b7d7add99a1f621ceaae8e172d290b04f6b3552e96878501baf",
+      "instructions": "Attempt five questions in all, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Criteria of normality and abnormality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Classification system: benefits and challenges",
+          "b1u1"
+        ],
+        [
+          3,
+          "Biological approach to psychopathology",
+          "b1u2"
+        ],
+        [
+          4,
+          "ODD and conduct disorder: etiology, treatment",
+          "b2u5"
+        ],
+        [
+          5,
+          "Social anxiety disorder: features, causes, treatment",
+          "b3u8"
+        ],
+        [
+          6,
+          "Etiology of OCD",
+          "b3u9"
+        ],
+        [
+          7,
+          "Concept and types of stress",
+          "b3u12"
+        ],
+        [
+          8,
+          "Short notes: attachment styles; causes of intellectual disability",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.5, Table 3.1 Different Types of Attachment Styles); (b) is Unit 7 (7.2.2 Causal Factors of intellectual disability)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "cd01be7e93e236bb58a79b1ed58a8ce5c705405285e6027ad3ccaf8b5f3eb08f",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Behavioural and humanistic perspectives",
+          null
+        ],
+        [
+          2,
+          "Classification benefits; DSM-I to DSM-5",
+          "b1u1"
+        ],
+        [
+          3,
+          "Biopsychosocial approach to psychopathology",
+          "b1u3"
+        ],
+        [
+          4,
+          "Short notes: Maslow's needs; attachment styles",
+          "b1u3"
+        ],
+        [
+          5,
+          "Biochemical and neuropsychological assessment",
+          "b1u4"
+        ],
+        [
+          6,
+          "Suicide in children: stages and causes",
+          "b2u5"
+        ],
+        [
+          7,
+          "Specific phobias and their treatment",
+          "b3u8"
+        ],
+        [
+          8,
+          "Bulimia nervosa: clinical features",
+          "b3u11"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "1": {
+          "kind": "spans",
+          "note": "Behavioural is Unit 2 (2.7 The Behavioural Approaches); humanistic is Unit 3 (3.3 The Humanistic Approach)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "c42e9b9f65d708c513fa08f7be256b8916cf731e2f7fc80c62e96ac90aa43f27",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Criteria of normality and abnormality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Classification system: benefits and challenges",
+          "b1u1"
+        ],
+        [
+          3,
+          "Clinical assessment types; biological techniques",
+          "b1u4"
+        ],
+        [
+          4,
+          "Phases of cognitive behaviour therapy",
+          "b2u5"
+        ],
+        [
+          5,
+          "Conduct disorder and its clinical picture",
+          "b2u5"
+        ],
+        [
+          6,
+          "Social anxiety disorder: features and causes",
+          "b3u8"
+        ],
+        [
+          7,
+          "Dissociative disorders: etiology and treatment",
+          "b3u10"
+        ],
+        [
+          8,
+          "Short notes: neural plasticity; anxiety and defences",
+          "b1u2"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "7f89bfbdc974bab4f341c25b9b9e66eb0c1c90bbab0b94bbaa5958f8a959046c",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Contemporary perspectives of psychological disorders",
+          "b1u1"
+        ],
+        [
+          2,
+          "Biological assessment techniques",
+          "b1u4"
+        ],
+        [
+          3,
+          "Suicide: clinical picture, etiology, intervention",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: behavioural approach; ADHD clinical picture",
+          null
+        ],
+        [
+          5,
+          "Intellectual disability: causes and management",
+          "b2u7"
+        ],
+        [
+          6,
+          "Panic disorder: features and causes",
+          "b3u8"
+        ],
+        [
+          7,
+          "Three eating disorders and their treatment",
+          "b3u11"
+        ],
+        [
+          8,
+          "Short notes: body dysmorphic disorder; dissociative types",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.7 The Behavioural Approaches); (b) is Unit 6 (6.4.1 Clinical Picture in ADHD)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 9 (9.4.1 Etiology and Treatment of Body Dysmorphic Disorder); (b) is Unit 10 (10.3 Dissociative Disorders)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "8fd12b545107a1e7bc15fe407e3f52d5a39ca590b982809bec47780335f8272a",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Classification system: benefits and challenges",
+          "b1u1"
+        ],
+        [
+          2,
+          "Freud's psychoanalytic theory of psychopathology",
+          "b1u2"
+        ],
+        [
+          3,
+          "Etiology of childhood depression",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: normality and abnormality; autism",
+          null
+        ],
+        [
+          5,
+          "Phobia: causes and treatment",
+          "b3u8"
+        ],
+        [
+          6,
+          "OCD and its etiology",
+          "b3u9"
+        ],
+        [
+          7,
+          "Somatic symptom and related disorders",
+          "b3u10"
+        ],
+        [
+          8,
+          "Short notes: specific learning disorder; panic treatment",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.3 Concept of Abnormality and Normality); (b) is Unit 6 (6.3 Autism Spectrum Disorder)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 7 (7.3 Specific Learning Disorder); (b) is Unit 8 (8.5 Panic Disorder: Clinical Features, Causes and Treatment)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "690b8a5c869315a2d6b622521d768197f4316777100425d0b86e8357dc9630d4",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Concept of normality",
+          "b1u1"
+        ],
+        [
+          2,
+          "Psychoanalytic and humanistic perspectives",
+          null
+        ],
+        [
+          3,
+          "Psycho-social view of childhood depression",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: clinical interview; neuropsychological assessment",
+          "b1u4"
+        ],
+        [
+          5,
+          "Specific learning disorder",
+          "b2u7"
+        ],
+        [
+          6,
+          "Cognitive models of OCD",
+          "b3u9"
+        ],
+        [
+          7,
+          "Three major dissociative disorders",
+          "b3u10"
+        ],
+        [
+          8,
+          "Concept and types of stress",
+          "b3u12"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "2": {
+          "kind": "spans",
+          "note": "Psychoanalytic is Unit 2 (2.6 The Psychodynamic Approaches); humanistic is Unit 3 (3.3 The Humanistic Approach)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-111.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "eed67f8243f1f03940b1f57ffdb54c4fc190791282dcfaec076ae6ac8f32bf7f",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "History of psychological disorders",
+          "b1u1"
+        ],
+        [
+          2,
+          "Genotype, phenotype and neural plasticity",
+          "b1u2"
+        ],
+        [
+          3,
+          "CBT phases for childhood depression",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: ego psychology; object-relations theory",
+          "b1u2"
+        ],
+        [
+          5,
+          "ADHD causes and treatment",
+          "b2u6"
+        ],
+        [
+          6,
+          "Three categories of phobia",
+          "b3u8"
+        ],
+        [
+          7,
+          "Causes of social anxiety disorder",
+          "b3u8"
+        ],
+        [
+          8,
+          "Psychological and socio-cultural causes of eating disorders",
+          "b3u11"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }
