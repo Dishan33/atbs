@@ -1,4 +1,4 @@
-"""BAPCH past-paper (PYQ) data and analysis pages: BPCC-101 to BPCC-108. Called from scripts/build_pyq_analysis.py.
+"""BAPCH past-paper (PYQ) data and analysis pages: BPCC-101 to BPCC-111. Called from scripts/build_pyq_analysis.py.
 
 Same lane inputs and checks as the MAPC courses there, adjusted for a structure-only programme
 (docs/ADDING_A_PROGRAMME.md, "Structure-only programmes"):
@@ -11,7 +11,8 @@ Same lane inputs and checks as the MAPC courses there, adjusted for a structure-
   word, against that text layer. The printed scheme (time, maximum marks, the "answer any five" note, eight
   questions in two sections, each question's printed marks adding up to 10) is asserted per paper.
 - Units were proposed by two local models (gpt-oss:20b, qwen3:14b) from the headings and objectives of each
-  eGyanKosh unit PDF and settled by review against the unit text; the evidence string for every tag is kept in
+  eGyanKosh unit PDF and settled by review against the unit text (BPCC-109 onwards: review only, no model
+  proposals; the final JSON says which via `modelProposals`); the evidence string for every tag is kept in
   the final JSON. A question gets a unit only when the unit text clearly covers it. Otherwise it stays unmapped
   (topic row unit = null, as on the MAPC pages) and `unmapped` records why, shown on the page as a visible tag:
   "spans" (sub-parts taught in different units), "uncertain" (no single unit is a clear match) or "none" (no
@@ -36,13 +37,14 @@ FOLDER = 'ba-psychology'
 DOWNLOADED_BY_COURSE = {
     'BPCC-101': '8 December 2026', 'BPCC-102': '8 December 2026', 'BPCC-103': '8 December 2026', 'BPCC-104': '8 December 2026',
     'BPCC-105': '11 December 2026', 'BPCC-106': '11 December 2026', 'BPCC-107': '11 December 2026', 'BPCC-108': '11 December 2026',
+    'BPCC-109': '12 December 2026', 'BPCC-110': '12 December 2026', 'BPCC-111': '12 December 2026',
 }
 COURSES = {c: dict(file=f'{c.lower()}-pyq.html', course=f'{c.lower()}.html', downloaded=d) for c, d in DOWNLOADED_BY_COURSE.items()}
 # First session looked for. BAPCH began after the June 2019 exams; earlier sessions were not searched.
 CHECKED_FROM = 'jun-2019'
 DOWNLOADED = '8 December 2026'
 UNMAPPED_TAG = {'spans': 'Spans units', 'uncertain': 'Uncertain', 'none': 'No unit'}
-FURNITURE = re.compile(r'^(\[\s*\d+\s*\].*|.*P\s*\.\s*T\s*\.\s*O\s*\.?\s*$|No\. of Printed Pages.*|[A-Z]?[-–]?\d{3,5}/BPCC[-–]\s*10\d.*|BPCC\s*[-–]\s*10\d(\s+\d+)?(\s+P\.?\s*T\.?\s*O\.?)?|Lot-\w+.*|×(\s*×)*)\s*$')
+FURNITURE = re.compile(r'^(\[\s*\d+\s*\].*|.*P\s*\.\s*T\s*\.\s*O\s*\.?\s*$|No\. of Printed Pages.*|[A-Z]?[-–]?\d{3,5}/BPCC[-–]\s*1[01]\d.*|BPCC\s*[-–]\s*1[01]\d(\s+\d+)?(\s+P\.?\s*T\.?\s*O\.?)?|Lot-\w+.*|×(\s*×)*)\s*$')
 
 
 def norm(s):
@@ -67,7 +69,7 @@ def join_list(items, conj='and'):
     return f'{", ".join(items[:-1])} {conj} {items[-1]}'
 
 
-def missing_lead_note(chron, missing, h):
+def missing_lead_note(chron, missing, h, lead='No official copy was found', tail=', so this is not a complete run.'):
     """Describe where missing sessions sit relative to the included papers (chron, ascending)."""
     if not missing:
         return ''
@@ -89,7 +91,7 @@ def missing_lead_note(chron, missing, h):
         clauses.append(f'for {join_list([h.long_(s) for s in gap])} (between {h.long_(lo_id)} and {h.long_(hi_id)})')
     if after:
         clauses.append(f'for {join_list([h.long_(s) for s in after])} (after the last paper here, {h.long_(last_id)})')
-    return f' No official copy was found {join_list(clauses, "or")}, so this is not a complete run.'
+    return f' {lead} {join_list(clauses, "or" if lead.startswith("No ") else "and")}{tail}'
 
 
 def course_structure(code):
@@ -285,13 +287,28 @@ def page(code, cfg, papers, final, h):
 
     sessions = ', '.join(escape(p['session']) for p in chron)
     missing = sorted(final['missing'], key=h.key)
-    assert set(missing) | {p['id'] for p in papers} == set(h.all_sessions(h.key(CHECKED_FROM), (2026, 6))), (code, 'sessions not accounted for')
-    assert not set(missing) & {p['id'] for p in papers}
+    # Official files found but not counted (a wrong paper behind the course header), with the reason.
+    rejected = sorted(final.get('rejected', []), key=lambda r: h.key(r['id']))
+    rejected_ids = {r['id'] for r in rejected}
+    assert set(missing) | rejected_ids | {p['id'] for p in papers} == set(h.all_sessions(h.key(CHECKED_FROM), (2026, 6))), (code, 'sessions not accounted for')
+    assert not set(missing) & {p['id'] for p in papers} and not rejected_ids & (set(missing) | {p['id'] for p in papers})
     before = [s for s in missing if h.key(s) < h.key(chron[0]['id'])]
     missing_text = ', '.join(h.long_(s) for s in missing) if missing else 'none'
     before_note = (f' No {code} paper was found for any session before {h.long_(chron[0]["id"])} ({h.long_(before[0])} onwards was searched), '
                    f'so {h.long_(chron[0]["id"])} is the earliest paper here; it may not be the first exam held.' if before else '')
     gap_note = missing_lead_note(chron, missing, h)
+    if rejected:
+        one = len(rejected) == 1
+        gap_note += missing_lead_note(chron, [r['id'] for r in rejected], h, lead=f'The official file{"" if one else "s"} published',
+                                      tail=f' {"is" if one else "are"} not counted because {"its" if one else "their"} questions are not from this course.')
+    rejected_html = ''.join(
+        f'<p><strong>Official file not counted ({escape(r["session"])}):</strong> {escape(r["reason"])} '
+        f'File: <code class="break">{escape(r["url"])}</code>, SHA-256 (first 12) <code>{r["sha256"][:12]}</code>.</p>' for r in rejected)
+    if final.get('modelProposals', True):
+        method_units = ("Units were proposed by two local language models reading each unit's headings and objectives in its eGyanKosh unit PDF; "
+                        'every tag was then decided by review against the unit text.')
+    else:
+        method_units = 'Every unit tag was decided by review against the unit text in its eGyanKosh unit PDF; no language-model proposals were used for this course.'
     notes_html = ''.join(f'<li>{escape(v)}</li>' for v in final.get('notes', []))
     course_href = cfg['course']
 
@@ -327,7 +344,7 @@ def page(code, cfg, papers, final, h):
 <h2 id="coverage">Which papers are included</h2>
 <p><strong>Included ({n}):</strong> {sessions}.</p>
 <p><strong>Official copy not found ({len(missing)}):</strong> {missing_text}. These were looked for at the IGNOU question-paper addresses and were not available, so they are not counted.{before_note} December 2026 papers are not published yet.</p>
-<p class="note">Every paper was downloaded from the IGNOU website on {cfg.get('downloaded', DOWNLOADED)} and checked: it is a PDF, the course code and session printed on it match, and its SHA-256 checksum is recorded in the source list at the end of this page. Only the English part of each bilingual paper was read.</p>
+{rejected_html}<p class="note">Every paper was downloaded from the IGNOU website on {cfg.get('downloaded', DOWNLOADED)} and checked: it is a PDF, the course code and session printed on it match, and its SHA-256 checksum is recorded in the source list at the end of this page. Only the English part of each bilingual paper was read.</p>
 
 <h2 id="format">Exam format history</h2>
 <p class="note">Taken from the instructions printed on each paper. Every paper in this set gives 2 hours and 50 maximum marks.</p>
@@ -356,7 +373,7 @@ def page(code, cfg, papers, final, h):
 
 <h2 id="method">How questions were mapped</h2>
 <ul class="plain">
-<li>Each question's text was taken from the official paper's text layer and checked word for word against it. Units were proposed by two local language models reading each unit's headings and objectives in its eGyanKosh unit PDF; every tag was then decided by review against the unit text. Unit titles are as eGyanKosh lists them.</li>
+<li>Each question's text was taken from the official paper's text layer and checked word for word against it. {method_units} Unit titles are as eGyanKosh lists them.</li>
 <li>One numbered question counts once, under one unit or none. Sub-parts are not counted separately, and optional choices are counted like any other question.</li>
 <li>Every question in these papers carries 10 marks, as the printed note says (“All questions carry equal marks”); the split printed against a question (for example 3+7) is part of that question.</li>
 <li>Topic labels are short paraphrases. Always read the printed question for its exact wording, sub-parts and marks split.</li>
