@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadRegistrySync, pyqCourses, renderPyqLinks, teePlaceholder } from './discovery.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const LANDING_PATH = 'index.html';
@@ -84,7 +85,8 @@ const shortSession = session => String(session).replace(/^(\w{3})\w*/, '$1');
 // past-paper analysis covers MAPC and BAPCH (programmeHubs.BAPCH.pyqAnalysisPages), MEG has outlines.
 export function landingMeta(s = loadStats()) {
   return {
-    title: 'igknow · Free IGNOU revision for MA Psychology, BA Psychology and MA English',
+    // Past papers exist for MAPC and BAPCH, notes for MAPC (the description scopes each claim).
+    title: 'Free IGNOU previous year papers and revision notes | igknow',
     description: `Free IGNOU revision: ${num(s.flashcards.value)} MA Psychology flashcards, ${num(s.revisionSheets.value)} revision sheets, past-paper analysis for MAPC and ${num(s.hubs.BAPCH.pyqAnalysisPages.value)} BAPCH courses, MA English outlines.`,
   };
 }
@@ -195,6 +197,8 @@ ${pills}
   <!-- Returning students: reserve the kit panel's last measured height before first paint (onboarding.js renderMount stores it) so it does not push the page down. Reserves nothing when the panel is hidden. -->
   <script>(function(m){try{var k=JSON.parse(localStorage.getItem("igknow-kit-h")||"null"),d=JSON.parse(localStorage.getItem("igknow-onboarding-v1")||"null");if(m&&k&&d&&d.v===1&&(d.status==="completed"||d.status==="in_progress")&&k.w===innerWidth&&k.h>0){m.style.minHeight=k.h+"px";m.hidden=false}}catch(e){}})(document.getElementById("igknow-study-kit-mount"))</script>
 
+  ${teePlaceholder('all')}
+
   <section class="stats" aria-label="What is in the MAPC library">
     <div class="wrap">
       <ul class="stats-row">
@@ -239,6 +243,12 @@ ${outlines}
       </div>
     </div>
   </section>
+
+  <div class="section" id="past-papers">
+    <div class="wrap">
+      ${renderPyqLinks(pyqCourses(loadRegistrySync()), { id: 'pyq-all', grouped: true })}
+    </div>
+  </div>
 
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq">

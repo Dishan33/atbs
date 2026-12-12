@@ -9,6 +9,8 @@ import { isSearchable, searchEntry } from './search-index.mjs';
 import { statsUpToDate, STATS_PATH } from './site-stats.mjs';
 import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs';
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
+import { execFileSync } from 'node:child_process';
+import { renderTeeStrip, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -174,6 +176,32 @@ function ensureReaderPlaceholder(html, file) {
   return html.replace(/<main\b[^>]*>/i, m => m + READER_PH);
 }
 
+// Build date in India (YYYY-MM-DD): the TEE strip's cut-off and the sitemap's fallback lastmod.
+const BUILD_DATE = buildDateIndia();
+
+// Last commit date (YYYY-MM-DD) of every tracked file, from one `git log` over the history: the first
+// (newest) commit listing a path wins. In a shallow clone (Vercel clones with limited depth) the oldest
+// fetched commit lists every file as if it added them, so its paths are ignored and those files fall
+// back to the build date. Without git, or with an empty log, the map is empty and every page gets the
+// build date; the build never fails on this.
+function gitLastCommitDates() {
+  const dates = new Map();
+  try {
+    const run = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+    const shallow = run(['rev-parse', '--is-shallow-repository']).trim() === 'true';
+    const commits = run(['-c', 'core.quotePath=false', 'log', '--format=%x01%cs', '--name-only', '--no-renames', 'HEAD']).split('\x01').filter(Boolean);
+    if (shallow) commits.pop();
+    for (const commit of commits) {
+      const [date, ...names] = commit.split('\n').map(line => line.trim()).filter(Boolean);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) continue;
+      for (const name of names) if (!dates.has(name)) dates.set(name, date);
+    }
+  } catch {
+    // git missing or not a repository: build-date fallback.
+  }
+  return dates;
+}
+
 const blobMap = JSON.parse(await readFile(path.join(root, 'data/pdf-blob-map.json')));
 const blobByPath = new Map(blobMap.files.map(file => [file.path, file.url]));
 
@@ -226,13 +254,17 @@ for (const file of files) {
       seen.set(id, file);
     }
     if (meta.description.length < 70 || meta.description.length > 160) throw new Error(`SEO: description length ${meta.description.length} on ${file}`);
-    if (!meta.noindex && !meta.legacy) indexable.push(urlFor(file));
+    if (!meta.noindex && !meta.legacy) indexable.push({ url: urlFor(file), file });
     html = applySeo(html, meta);
     html = ensureAnalytics(html);
     if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));
     // After the SEO and search extraction, so header text never reaches descriptions or the index.
     html = ensureEarlyHead(html);
     html = ensureStaticHeader(html, file);
+    // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
+    // placeholder (or disappears once every listed exam date has passed); the WhatsApp share link.
+    html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE));
+    html = injectShare(html, meta);
     bytes = Buffer.from(html);
   }
   if (/\.(html|js|json|md|txt|css)$/.test(file)) bytes = Buffer.from(rewriteBlobLinks(bytes.toString(), file));
@@ -369,8 +401,11 @@ async function sweepDupes(directory) {
   }
 }
 await sweepDupes(output);
-const buildDate = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local build date
-await writeFile(path.join(output, 'sitemap.xml'), sitemap(indexable, buildDate));
+// <lastmod>: last commit of the page's source file (every page is built from a committed file of the same path).
+const commitDates = gitLastCommitDates();
+const sitemapEntries = indexable.map(({ url, file }) => ({ url, lastmod: commitDates.get(file) ?? BUILD_DATE }));
+await writeFile(path.join(output, 'sitemap.xml'), sitemap(sitemapEntries));
+console.log(`Sitemap: ${sitemapEntries.length} URLs, ${sitemapEntries.filter(e => commitDates.has(indexable.find(i => i.url === e.url).file)).length} with a git commit date, the rest dated ${BUILD_DATE} (build date).`);
 const searchJson = JSON.stringify(searchIndex);
 if (searchJson.length > 300_000) throw new Error(`search-index.json is ${searchJson.length} bytes (limit 300000)`);
 await writeFile(path.join(output, 'search-index.json'), searchJson);

@@ -405,6 +405,11 @@ def render_unit(ctx, unit, programme, course_href):
         practice += f'<h3>Assignment {escape(a["sessionLabel"])}</h3><ul>{lis}</ul><p class="ct-go"><a href="{prefix}{q(quote(a.get("guide") or a["path"]))}">Open the assignment guide</a></p>'
     if practice:
         body += section('practice', 'Practice questions', practice)
+    # Course-wide past papers: the PYQ analysis page and, where one exists, the PYQ answer bank.
+    pyq_links = [(h, f'{code} previous year question papers' if l == 'PYQ analysis' else f'{code} PYQ answer bank')
+                 for l, h, n, e in ctx['pyq_pages'] if l in ('PYQ analysis', 'PYQ answer bank')]
+    if pyq_links:
+        body += section('past-papers', 'Past papers', ''.join(f'<p class="ct-go"><a href="{prefix}{q(h)}">{escape(t)}</a></p>' for h, t in pyq_links))
     flash = next((h for l, h, n, e in ctx['tools'] if l == 'Flashcards'), None)
     if flash:
         body += section('flashcards', 'Flashcards', f'<p class="ct-go"><a href="{prefix}{q(flash)}">Open the {escape(code)} flashcards</a></p>')

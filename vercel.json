@@ -16,6 +16,39 @@
       ]
     },
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/coursework/(.*)\\.md",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/coursework/(.*)\\.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/assets/fonts/(.*)",
       "headers": [
         {
@@ -44,10 +77,36 @@
     }
   ],
   "redirects": [
-    { "source": "/bapch", "destination": "/ba-psychology/", "permanent": false },
-    { "source": "/bapch/:path*", "destination": "/ba-psychology/:path*", "permanent": false },
-    { "source": "/meg", "destination": "/ma-english/", "permanent": false },
-    { "source": "/meg/:path*", "destination": "/ma-english/:path*", "permanent": false },
+    {
+      "source": "/bapch",
+      "destination": "/ba-psychology/",
+      "permanent": true
+    },
+    {
+      "source": "/bapch/",
+      "destination": "/ba-psychology/",
+      "permanent": true
+    },
+    {
+      "source": "/bapch/:path*",
+      "destination": "/ba-psychology/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/meg",
+      "destination": "/ma-english/",
+      "permanent": true
+    },
+    {
+      "source": "/meg/",
+      "destination": "/ma-english/",
+      "permanent": true
+    },
+    {
+      "source": "/meg/:path*",
+      "destination": "/ma-english/:path*",
+      "permanent": true
+    },
     {
       "source": "/:path(.*031.*)/Block-4.pdf",
       "destination": "https://orke05gsdk28me2j.public.blob.vercel-storage.com/mpce-031/block-4.pdf",

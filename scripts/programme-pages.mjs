@@ -50,7 +50,8 @@ function pyqInfo(programme, code, papers) {
   const list = papers[code];
   if (!list?.length) return null;
   const sessions = list.map(p => p.session).sort((a, b) => sessionOrder(a) - sessionOrder(b));
-  return { href: pyqFile(programme, code), papers: list.length, first: shortSession(sessions[0]), last: shortSession(sessions.at(-1)) };
+  return { href: pyqFile(programme, code), papers: list.length, first: shortSession(sessions[0]), last: shortSession(sessions.at(-1)),
+    firstKey: { label: shortSession(sessions[0]), order: sessionOrder(sessions[0]) }, lastKey: { label: shortSession(sessions.at(-1)), order: sessionOrder(sessions.at(-1)) } };
 }
 
 // Read programme.structure and build registry course objects from it.
@@ -134,6 +135,24 @@ export function hubFacts(programme) {
     ...(programme.structureNote ? [`    <p class="programme-note">${escapeHtml(programme.structureNote)}</p>`] : []),
     '    </section>',
   ];
+}
+
+// Hub lead line. When the programme has verified past-paper analysis it opens with the counts from
+// coursework/papers.json (via course.pyq); a note that notes/revision tools are missing is kept only
+// while no course of the programme has a study desk.
+export function hubIntroNote(programme) {
+  const note = escapeHtml(programme.page.introNote);
+  const withPyq = programme.courses.filter(c => c.pyq);
+  if (!withPyq.length) return note;
+  const papers = withPyq.reduce((n, c) => n + c.pyq.papers, 0);
+  const first = withPyq.map(c => c.pyq.firstKey).sort((a, b) => a.order - b.order)[0];
+  const last = withPyq.map(c => c.pyq.lastKey).sort((a, b) => b.order - a.order)[0];
+  const kind = withPyq.every(c => c.type === 'core') ? 'core courses' : 'courses';
+  const codes = withPyq.map(c => c.code);
+  const range = codes.length > 2 ? `${codes[0]} to ${codes.at(-1)}` : listCodes(codes);
+  const noDesks = programme.courses.every(c => c.structureOnly);
+  return `<strong>Past-paper analysis for ${withPyq.length} ${kind}</strong> (${escapeHtml(range)}), counted unit by unit from ${papers} official IGNOU term-end papers, ${escapeHtml(first.label)} to ${escapeHtml(last.label)}. `
+    + `Course outlines and study planners for all ${programme.courses.length} courses.${noDesks ? ` Notes and revision tools for ${escapeHtml(programme.code)} courses are not available yet.` : ''}`;
 }
 
 const listCodes = codes => codes.length < 3 ? codes.join(' and ') : `${codes.slice(0, -1).join(', ')} and ${codes.at(-1)}`;
@@ -336,8 +355,17 @@ export function programmePageMeta(programme, course) {
   const what = programme.slug === 'meg' ? 'official block list' : course.blockList.length ? 'official blocks and units' : 'official course status';
   let description = `IGNOU ${course.code} ${course.title} (${programme.code}, ${where}): ${what}, eGyanKosh links and a ${course.credits * programme.hoursPerCredit}-hour study planner.`;
   if (description.length > 160) description = `IGNOU ${course.code} ${course.title} (${programme.code}): ${what}, eGyanKosh links and a study planner.`;
+  // "IGNOU CODE Title: course outline", at most 65 characters with the suffix: the title is shortened at a
+  // natural break, then on a word boundary, then dropped (the code and programme stay).
+  const suffix = ` | ${SITE_NAME}`;
+  const make = t => `IGNOU ${course.code} ${t}: course outline`;
+  const room = 65 - suffix.length - make('').length;
+  const cut = (s, max) => { let out = ''; for (const w of s.split(/\s+/)) { const next = out ? `${out} ${w}` : w; if (next.length + 1 > max) break; out = next; } out = out.replace(/(?:[\s,;:·—–-]+|\s+(?:and|or|of|the|in|to|for|a|an|with|on|at|by|from|&))+$/i, ''); return out ? `${out}…` : ''; };
+  const head = course.title.split(/:|,|;| [–—-] | \(/)[0].trim();
+  const pick = [course.title, head.length <= room ? head : '', cut(course.title, room)].filter(Boolean).map(make).find(t => (t + suffix).length <= 65)
+    ?? `IGNOU ${course.code}: ${programme.code} course outline`;
   return {
-    title: `${course.code} ${course.title}: ${programme.code} course outline | ${SITE_NAME}`,
+    title: `${pick}${suffix}`,
     description: fit(description, 160),
   };
 }

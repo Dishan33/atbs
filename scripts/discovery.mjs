@@ -1,0 +1,130 @@
+// Discovery blocks shared by the landing page (scripts/build-landing.mjs), the programme hubs
+// (scripts/build-registry.mjs) and the release build (scripts/build-site.mjs):
+//
+//  - "Previous year question papers by course": one link per course that has a PYQ page, plus its
+//    PYQ answer bank where one exists. The list is derived from the registry (MAPC `resources.analysis`
+//    / `resources.answers`, structure-only courses' verified `pyq`), never hard-coded.
+//  - "Upcoming Dec 2026 TEE exams": dates from data/upcoming-tee.json. The generated sources carry only
+//    a placeholder comment; scripts/build-site.mjs renders the strip at build time and drops entries
+//    whose date is before the build date (Asia/Calcutta), so committed files never go stale.
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { expandStructure } from './programme-pages.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+// Root-relative URL of a repository path ("&" and spaces encoded).
+export const rootHref = file => `/${encodeURI(file).replaceAll('&', '%26')}`;
+const NEW_TAB = '<span class="visually-hidden"> (opens in a new tab)</span>';
+
+// Registry with structure-only programmes expanded (synchronous; loadRegistry in build-registry.mjs is async).
+export function loadRegistrySync() {
+  const registry = JSON.parse(readFileSync(path.join(root, 'data/programmes.json'), 'utf8'));
+  return { ...registry, programmes: registry.programmes.map(p => expandStructure(p, root)) };
+}
+
+// Every course with a PYQ page, in registry order: { programme, code, title, pyq, answers }.
+export function pyqCourses(registry) {
+  const out = [];
+  for (const programme of registry.programmes) {
+    for (const course of programme.courses) {
+      const pyq = course.resources?.analysis ?? course.pyq?.href ?? null;
+      if (!pyq || !existsSync(path.join(root, pyq))) continue;
+      const answers = course.resources?.answers && existsSync(path.join(root, course.resources.answers)) ? course.resources.answers : null;
+      out.push({ programme: { code: programme.code, shortName: programme.shortName ?? programme.code, title: programme.title }, code: course.code, title: course.title, pyq, answers });
+    }
+  }
+  return out;
+}
+
+const pyqRow = c => `<li><a class="pyq-link" href="${esc(rootHref(c.pyq))}"><span class="pyq-name">${esc(c.code)} previous year question papers</span><span class="pyq-course">${esc(c.title)}</span></a>`
+  + (c.answers ? `<a class="pyq-answers" href="${esc(rootHref(c.answers))}">${esc(c.code)} PYQ answer bank</a>` : '') + '</li>';
+
+// One programme's list (hubs) or every programme in collapsed groups (landing page).
+export function renderPyqLinks(items, { id = 'pyq-by-course', grouped = false } = {}) {
+  if (!items.length) return '';
+  let inner;
+  if (grouped) {
+    const programmes = [...new Map(items.map(i => [i.programme.code, i.programme])).values()];
+    inner = programmes.map(p => {
+      const rows = items.filter(i => i.programme.code === p.code);
+      return `<details class="pyq-group"><summary><span>${esc(p.shortName)}</span> <span class="pyq-count">${rows.length} course${rows.length === 1 ? '' : 's'}</span></summary><ul class="pyq-list">${rows.map(pyqRow).join('')}</ul></details>`;
+    }).join('');
+  } else {
+    inner = `<ul class="pyq-list">${items.map(pyqRow).join('')}</ul>`;
+  }
+  return `<section class="pyq-by-course" aria-labelledby="${id}-h"><h2 id="${id}-h">Previous year question papers by course</h2><p class="pyq-intro">Analysis of official IGNOU term-end question papers, one page per course.</p>${inner}</section>`;
+}
+
+// ---------- Upcoming TEE strip ----------
+
+export const TEE_PATH = 'data/upcoming-tee.json';
+// Placeholder written by the generators; `scope` is a programme code, or "all".
+export const teePlaceholder = scope => `<!-- upcoming-tee:${scope} -->`;
+export const TEE_PLACEHOLDER_RE = /<!-- upcoming-tee:([A-Za-z]+) -->/g;
+
+// Build date (YYYY-MM-DD) in India. IGK_BUILD_DATE overrides it, for testing the date filter.
+export function buildDateIndia(now = new Date()) {
+  const override = String(process.env.IGK_BUILD_DATE || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(override)) return override;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Calcutta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortDate = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}`; };
+
+// Entries of data/upcoming-tee.json for courses in the registry: { code, date, title, programme, href }.
+// `omitted` lists codes the registry does not cover (reported, never linked).
+export function teeEntries(registry, data = JSON.parse(readFileSync(path.join(root, TEE_PATH), 'utf8'))) {
+  const pyq = new Map(pyqCourses(registry).map(c => [c.code, c.pyq]));
+  const entries = [], omitted = [];
+  for (const exam of data.exams) {
+    const programme = registry.programmes.find(p => p.courses.some(c => c.code === exam.code));
+    const course = programme?.courses.find(c => c.code === exam.code);
+    const target = pyq.get(exam.code) ?? course?.dashboard ?? course?.href;
+    if (!course || !target) { omitted.push(exam.code); continue; }
+    entries.push({ code: exam.code, date: exam.date, title: course.title, programme: programme.code, href: rootHref(target), pyq: pyq.has(exam.code) });
+  }
+  return { data, entries: entries.sort((a, b) => a.date.localeCompare(b.date)), omitted };
+}
+
+// The strip for one scope ("all" or a programme code), or '' when no exam on or after `today` remains.
+export function renderTeeStrip(registry, scope, today = buildDateIndia(), id = 'upcoming-tee') {
+  const { data, entries } = teeEntries(registry);
+  const shown = entries.filter(e => e.date >= today && (scope === 'all' || e.programme === scope));
+  if (!shown.length) return '';
+  const items = shown.map(e => `<li><a href="${esc(e.href)}"><time datetime="${e.date}">${shortDate(e.date)}</time><b>${esc(e.code)}</b><span class="visually-hidden"> ${esc(e.title)}${e.pyq ? ', previous year question papers' : ''}</span></a></li>`).join('');
+  return `<section class="tee-strip" aria-labelledby="${id}-h"><h2 id="${id}-h">${esc(data.title)}</h2><ul class="tee-list">${items}</ul>`
+    + `<p class="tee-note">Dates as per IGNOU’s revised date sheet dated ${shortDate(data.source.dated)} ${data.source.dated.slice(0, 4)}. Check <a href="${esc(data.source.url)}" target="_blank" rel="noopener">IGNOU’s official site${NEW_TAB}</a> for changes.</p></section>`;
+}
+
+// ---------- WhatsApp share ----------
+// A plain wa.me link (no script, no third-party request until tapped) with the page's canonical
+// https://igknow.com URL. Styled as a quiet secondary button (components.css .igk-share), hidden in print.
+const SHARE_ICON = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+export const whatsappHref = (text, url) => `https://wa.me/?text=${encodeURIComponent(`${text}: ${url}`)}`;
+export function shareLink({ code, text, url }, extraClass = '') {
+  return `<p class="igk-share${extraClass ? ` ${extraClass}` : ''}"><a class="igk-share-link" href="${esc(whatsappHref(text, url))}" target="_blank" rel="noopener noreferrer">${SHARE_ICON}<span>Share <span class="visually-hidden">${esc(code)} </span>on WhatsApp</span>${NEW_TAB}</a></p>`;
+}
+
+// Where the share link goes: course pages at the end of the course header; revision sheets under the
+// heading; PYQ pages at the end of the content, so the phone layout above the unit table is unchanged.
+export function injectShare(html, meta) {
+  if (!meta.share || html.includes('class="igk-share')) return html;
+  const share = { ...meta.share, url: meta.canonical };
+  if (meta.pageType === 'dashboard') {
+    const head = html.search(/<header\b[^>]*\bclass="ct-head"/);
+    const end = head < 0 ? -1 : html.indexOf('</header>', head);
+    if (end > 0) return html.slice(0, end) + shareLink(share) + html.slice(end);
+  } else if (meta.pageType === 'revision') {
+    const end = html.indexOf('</h1>');
+    if (end > 0) return html.slice(0, end + 5) + shareLink(share) + html.slice(end + 5);
+  } else if (meta.pageType === 'pyq') {
+    const main = html.lastIndexOf('</main>');
+    if (main > 0) return html.slice(0, main) + shareLink(share, 'igk-share-end') + html.slice(main);
+    const footer = html.search(/<footer\b[^>]*\bdata-site-footer/);
+    if (footer > 0) return html.slice(0, footer) + `<div class="igk-share-wrap">${shareLink(share, 'igk-share-end')}</div>` + html.slice(footer);
+  }
+  throw new Error(`share link: no insertion point on ${meta.canonical}`);
+}
