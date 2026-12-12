@@ -384,12 +384,12 @@
       "courseSources": ["programmePage", "programmeGuidePdf"],
       "courseSourceNote": "Block and unit titles are reproduced as eGyanKosh lists them (some use lower case or contain typos). Check ignou.ac.in for current rules and notices.",
       "page": {
-        "metaTitle": "BA (Honours) Psychology (BAPCH): course list and block structure",
+        "metaTitle": "IGNOU BA Psychology (BAPCH): outlines and past papers",
         "metaDescription": "IGNOU BAPCH BA (Honours) Psychology: the 14 core and 4 discipline-specific elective courses by semester, with official blocks, units and sources.",
         "eyebrow": "IGNOU BAPCH · School of Social Sciences",
         "headingHtml": "BA (Honours) Psychology",
         "introHtml": "Every BAPCH core and discipline-specific elective course, semester by semester, with the official blocks and units from eGyanKosh.",
-        "introNote": "New on this site: course outlines, study planners and, for some core courses, past-paper analysis. Notes and revision tools are not available yet.",
+        "introNote": "New on this site: course outlines and study planners. Notes and revision tools are not available yet.",
         "linksHtml": [
           "<a href=\"https://www.ignou.ac.in/schools/programme/BAPCH\" target=\"_blank\" rel=\"noopener\">Official programme page<span class=\"visually-hidden\"> (opens in a new tab)</span><span class=\"ct-ext\" aria-hidden=\"true\"> ↗</span></a>",
           "<a href=\"https://egyankosh.ac.in/handle/123456789/57590\" target=\"_blank\" rel=\"noopener\">Study material on eGyanKosh<span class=\"visually-hidden\"> (opens in a new tab)</span><span class=\"ct-ext\" aria-hidden=\"true\"> ↗</span></a>"
@@ -453,7 +453,7 @@
       "courseSources": ["programmeGuidePdf", "programmePage"],
       "courseSourceNote": "Block titles are reproduced as the Programme Guide lists them; eGyanKosh titles for older courses can differ slightly in wording. Check ignou.ac.in for current rules and notices.",
       "page": {
-        "metaTitle": "MA English (MAEG, MEG courses): course list and block structure",
+        "metaTitle": "IGNOU MA English (MEG): course list and block structure",
         "metaDescription": "IGNOU MA English (MAEG): all 20 MEG courses by year, the compulsory MEG-05, official block titles from the Programme Guide and eGyanKosh links.",
         "eyebrow": "IGNOU MAEG · School of Humanities",
         "headingHtml": "MA English",

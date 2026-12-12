@@ -29,3 +29,52 @@ console.log(JSON.stringify({pages:res.pages, crossCanonical:crossCanon.size, mis
 const show=(n,a)=>a.length&&console.log(n, a.slice(0,8));
 show('noTitle',res.noTitle);show('noDesc',res.noDesc);show('noCanon',res.noCanon);show('badCanon',res.badCanon);show('noLang',res.noLang);show('imgNoAlt',res.imgNoAlt);show('noDisclaimer',res.noDisclaimer);show('ldErr',res.ldErr);
 dupT.slice(0,8).forEach(([k,v])=>console.log('DUP TITLE',k,v)); dupD.slice(0,8).forEach(([k,v])=>console.log('DUP DESC',k.slice(0,60),v));
+
+// ---------- Discovery checks (fail the run) ----------
+// 1. "IGNOU" in the title of every page type that targets IGNOU searches (all but legal pages and 404).
+// 2. Title length: TITLE_MAX (65) for every page; unit pages may run to UNIT_TITLE_MAX (80) to keep the unit title.
+// 3. Every PYQ page (MAPC *_PYQ_Analysis.html, structure-only <code>-pyq.html) has >= 1 inbound link from a hub (/, /mapc/, /ba-psychology/).
+// 4. vercel.json sends X-Robots-Tag: noindex for *.vercel.app hosts (preview/mirror deployments).
+const TITLE_MAX = 65, UNIT_TITLE_MAX = 80;
+const NO_IGNOU = new Set(['404.html', 'privacy.html', 'terms.html', 'refunds.html']);
+const HUBS = ['index.html', 'mapc/index.html', 'ba-psychology/index.html'];
+const isPyq = p => /_PYQ_Analysis\.html$|-pyq\.html$/.test(p);
+const isUnit = p => /\/units\/block-\d+-unit-\d+\.html$/.test(p);
+const decodeEnt = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
+const failures = [];
+const noIgnou = [], tooLong = [], over65 = [];
+for (const [t, ps] of Object.entries(titles)) for (const p of ps) {
+  const title = decodeEnt(t);
+  if (!NO_IGNOU.has(p) && !/IGNOU/.test(title)) noIgnou.push(`${p}: ${title}`);
+  if (title.length > TITLE_MAX) over65.push(`${title.length} ${p}`);
+  if (title.length > (isUnit(p) ? UNIT_TITLE_MAX : TITLE_MAX)) tooLong.push(`${title.length} ${p}: ${title}`);
+}
+// Inbound hub links (real <a href> in the HTML, scripts and styles stripped).
+const hubIn = new Map(pages.filter(isPyq).map(p => [p, 0]));
+for (const hub of HUBS) {
+  if (!fs.existsSync(path.join(root, hub))) { failures.push(`hub ${hub} missing`); continue; }
+  const targets = new Set();
+  for (const m of strip(fs.readFileSync(path.join(root, hub), 'utf8')).matchAll(/<a\b[^>]*\bhref\s*=\s*"([^"#]*)/gi)) {
+    const v = decodeEnt(m[1]); if (!v || /^[a-z][a-z\d+.-]*:|^\/\//i.test(v)) continue;
+    try { let t = decodeURIComponent(new URL(v, 'https://x/' + hub).pathname).slice(1) || 'index.html'; if (t.endsWith('/')) t += 'index.html'; targets.add(t); } catch {}
+  }
+  for (const t of targets) if (hubIn.has(t)) hubIn.set(t, hubIn.get(t) + 1);
+}
+const pyqCounts = [...hubIn.values()];
+const pyqMin = pyqCounts.length ? Math.min(...pyqCounts) : 0;
+const orphanPyq = [...hubIn].filter(([, n]) => n < 1).map(([p]) => p);
+// vercel.json host rule.
+let vercelRule = false;
+try {
+  const vercel = JSON.parse(fs.readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  vercelRule = (vercel.headers || []).some(h => (h.has || []).some(c => c.type === 'host' && /vercel\\?\.app/.test(c.value)) && h.headers.some(x => x.key.toLowerCase() === 'x-robots-tag' && /noindex/i.test(x.value)));
+} catch (e) { failures.push(`vercel.json: ${e.message}`); }
+console.log(JSON.stringify({ titlesMissingIGNOU: noIgnou.length, titlesOver65: over65.length, titlesOverLimit: tooLong.length, pyqPages: hubIn.size, pyqMinHubInboundLinks: pyqMin, vercelAppNoindex: vercelRule }, null, 1));
+if (over65.length) console.log(`Titles over ${TITLE_MAX} characters (unit pages allowed to ${UNIT_TITLE_MAX}): ${over65.length}, ${over65.filter(x => !isUnit(x.split(' ').slice(1).join(' '))).length} of them not unit pages`);
+if (noIgnou.length) failures.push(`titles without "IGNOU" (${noIgnou.length}): ${noIgnou.slice(0, 8).join(' | ')}`);
+if (tooLong.length) failures.push(`titles over the length limit (${tooLong.length}): ${tooLong.slice(0, 8).join(' | ')}`);
+if (!hubIn.size) failures.push('no PYQ pages found');
+if (orphanPyq.length) failures.push(`PYQ pages without a hub link (${orphanPyq.length}): ${orphanPyq.join(', ')}`);
+if (!vercelRule) failures.push('vercel.json has no host-based X-Robots-Tag: noindex rule for *.vercel.app');
+if (failures.length) { for (const f of failures) console.error('FAIL', f); process.exitCode = 1; }
+else console.log('PASS: IGNOU titles, title lengths, PYQ hub links, .vercel.app noindex');

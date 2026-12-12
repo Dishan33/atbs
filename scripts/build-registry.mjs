@@ -9,7 +9,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { expandStructure, programmePages, renderHubPage, renderCoursePage, programmePicker, hubFacts, hubFooter, relativeHref, pageUrl } from './programme-pages.mjs';
+import { expandStructure, programmePages, renderHubPage, renderCoursePage, programmePicker, hubFacts, hubFooter, hubIntroNote, relativeHref, pageUrl } from './programme-pages.mjs';
+import { pyqCourses, renderPyqLinks, teeEntries, teePlaceholder } from './discovery.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const REGISTRY_PATH = 'data/programmes.json';
@@ -106,9 +107,11 @@ export function renderHomeRegion(programme, registry = null) {
     `    <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>`,
     `    <h1>${page.headingHtml}</h1>`,
     `    <p class="intro">${page.introHtml}</p>`,
-    ...(page.introNote ? [`    <p class="intro-note">${escapeHtml(page.introNote)}</p>`] : []),
+    ...(page.introNote ? [`    <p class="intro-note">${hubIntroNote(programme)}</p>`] : []),
     `    <p class="hero-links">${page.linksHtml.join(' ')}</p>`,
   ];
+  // Upcoming TEE strip: rendered at build time by scripts/build-site.mjs (it depends on the build date).
+  if (registry && teeEntries(registry).entries.some(e => e.programme === programme.code)) lines.push(`    ${teePlaceholder(programme.code)}`);
   for (const group of programme.groups) {
     const courses = programme.courses.filter(c => c.group === group.id);
     if (!courses.length) continue;
@@ -117,6 +120,9 @@ export function renderHomeRegion(programme, registry = null) {
     lines.push(...courses.map(c => courseCard(c, fromFile)));
     lines.push('    </section>');
   }
+  // Direct links to every PYQ page (and answer bank) of this programme, from the registry.
+  const pyq = registry ? pyqCourses(registry).filter(c => c.programme.code === programme.code) : [];
+  if (pyq.length) lines.push(`    ${renderPyqLinks(pyq)}`);
   lines.push(...hubFacts(programme), ...hubFooter(programme));
   return lines.join('\n');
 }

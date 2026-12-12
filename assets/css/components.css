@@ -376,3 +376,46 @@ body .ct-checklist input{height:22px;width:22px}
 body:where(:not(.landing-page)) :is(button,select,.btn,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){min-height:var(--tap)}
 body:where(:not(.landing-page)) summary{min-height:var(--tap)}
 body .pq summary{padding-block:.6rem}
+/* Discovery blocks (scripts/discovery.mjs): previous year question papers by course (landing page and hubs),
+   the upcoming TEE strip (rendered at build time) and the WhatsApp share link (course pages, PYQ pages,
+   revision sheets). Static HTML at final size: nothing here moves after load. No animation. Text >= 14px. */
+.pyq-by-course{margin:var(--section-gap) 0 0;min-width:0}
+body.home-page .pyq-by-course h2{color:var(--text-3)!important;font-size:var(--text-sm)!important;font-weight:600;letter-spacing:0;margin:0 0 var(--space-2)}
+body .pyq-intro{color:var(--text-2)!important;font-size:14px!important;line-height:1.5;margin:0 0 var(--space-3);max-width:var(--measure)}
+.pyq-list{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);list-style:none;margin:0;padding:0}
+.pyq-list li{border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;min-width:0;padding:var(--space-1) 0}
+body .pyq-list .pyq-link{display:flex;flex-basis:100%;flex-direction:column;justify-content:center;min-height:var(--tap);min-width:0;padding:var(--space-1) 0;text-decoration:none}
+body .pyq-list .pyq-name{color:var(--primary)!important;font-size:var(--fs-body)!important;font-weight:600;line-height:1.4}
+body .pyq-list .pyq-course{color:var(--text-3)!important;font-size:14px!important;line-height:1.4}
+body .pyq-list .pyq-link:hover .pyq-name{text-decoration:underline;text-underline-offset:2px}
+body .pyq-list .pyq-answers{align-items:center;color:var(--primary)!important;display:inline-flex;font-size:14px!important;line-height:1.4;min-height:var(--tap);text-decoration:underline;text-underline-offset:2px}
+@media(min-width:720px){.pyq-list{column-gap:var(--space-8);grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pyq-group{border-bottom:1px solid var(--line)}
+.pyq-group:first-of-type{border-top:1px solid var(--line)}
+.pyq-group summary{align-items:center;cursor:pointer;display:flex;font-size:1.0625rem;font-weight:var(--w-strong);gap:var(--space-3);list-style:none;min-height:56px;padding:var(--space-2) 0}
+.pyq-group summary::-webkit-details-marker{display:none}
+.pyq-group summary::after{border:2px solid var(--text-3);border-radius:3px;content:"";flex:none;height:12px;transform:rotate(var(--tilt-dot));width:12px}
+.pyq-group[open] summary::after{background:var(--accent);border-color:var(--accent)}
+.pyq-group .pyq-count{color:var(--text-3);font-size:14px;font-weight:400;margin-left:auto;white-space:nowrap}
+.pyq-group .pyq-list{border-top:0;margin-bottom:var(--space-4)}
+.pyq-group .pyq-list li:last-child{border-bottom:0}
+.tee-strip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);min-width:0;padding:var(--space-4)}
+body .tee-strip h2{align-items:center;color:var(--text)!important;display:flex;font-size:var(--text-sm)!important;font-weight:650;gap:var(--space-2);letter-spacing:0;line-height:1.3;margin:0 0 var(--space-3)}
+.tee-strip h2::before{background:var(--accent);border-radius:3px;content:"";flex:none;height:10px;transform:rotate(var(--tilt-dot));width:10px}
+.tee-list{display:grid;gap:var(--space-2);grid-template-columns:repeat(auto-fill,minmax(6rem,1fr));list-style:none;margin:0;padding:0}
+body .tee-list a{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--text)!important;display:flex;flex-direction:column;justify-content:center;min-height:var(--tap);min-width:0;padding:var(--space-2) 10px;text-decoration:none}
+body .tee-list a:hover{border-color:var(--primary)}
+body .tee-list time{color:var(--accent-text)!important;font-size:14px!important;font-weight:650;line-height:1.3}
+body .tee-list b{color:var(--primary)!important;font-size:15px;white-space:nowrap;font-weight:650;line-height:1.3}
+body .tee-note{color:var(--text-3)!important;font-size:14px!important;line-height:1.5;margin:var(--space-3) 0 0}
+body .tee-note a{color:var(--primary)!important;text-decoration:underline}
+.landing-page .tee-strip{margin:var(--s6) 20px var(--s6)}
+@media(min-width:1160px){.landing-page .tee-strip{margin-inline:auto;max-width:1080px}}
+.home-page .tee-strip{margin:0}
+.igk-share{margin:var(--space-3) 0 0}
+.igk-share.igk-share-end{margin:var(--space-8) 0 var(--space-4)}
+.igk-share-wrap{margin:0 auto;max-width:1100px;padding:0 1rem}
+body .igk-share-link{align-items:center;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-md);color:var(--text)!important;display:inline-flex;font-family:var(--font);font-size:15px!important;font-weight:600;gap:var(--space-2);line-height:1.2;min-height:44px;padding:0 var(--space-4);text-decoration:none!important;transition:none}
+body .igk-share-link:hover{border-color:var(--primary);color:var(--primary)!important}
+body .igk-share-link svg{color:var(--primary);flex:none}
+@media print{.igk-share,.igk-share-wrap,.tee-strip{display:none!important}}

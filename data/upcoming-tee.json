@@ -1,0 +1,22 @@
+{
+  "title": "Upcoming Dec 2026 TEE exams",
+  "session": "December 2026",
+  "source": {
+    "label": "IGNOU revised date sheet for the December 2026 term-end examination, dated 30 November 2026",
+    "dated": "2026-11-30",
+    "url": "https://www.ignou.ac.in",
+    "note": "Only courses this site already covers are listed. Dates as published in IGNOU's revised date sheet of 30 Nov 2026; check IGNOU's official site for changes. Entries whose date has passed are hidden at build time (build date in Asia/Calcutta)."
+  },
+  "exams": [
+    { "code": "MPCE-032", "date": "2026-12-15" },
+    { "code": "BPCC-107", "date": "2026-12-16" },
+    { "code": "BPCC-113", "date": "2026-12-16" },
+    { "code": "BPCC-108", "date": "2026-12-17" },
+    { "code": "BPCC-101", "date": "2026-12-18" },
+    { "code": "BPCC-111", "date": "2026-12-18" },
+    { "code": "BPCC-103", "date": "2026-12-19" },
+    { "code": "BPCC-104", "date": "2026-12-21" },
+    { "code": "BPCC-114", "date": "2026-12-21" },
+    { "code": "MPCE-046", "date": "2026-12-22" }
+  ]
+}
