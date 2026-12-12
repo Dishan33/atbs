@@ -20764,5 +20764,1659 @@
       ],
       "format": "Any 5 of 8"
     }
+  ],
+  "BPCC-112": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "37319c4a7ed74185f2406002bdb36cd16c1fcda6c66ea9786a3641334af2cb9e",
+      "instructions": "Answer any five questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Historical antecedents of organizational behaviour",
+          "b1u1"
+        ],
+        [
+          2,
+          "Contemporary issues and challenges facing organizations",
+          "b1u2"
+        ],
+        [
+          3,
+          "Communication relevance, functions and process diagram",
+          "b3u7"
+        ],
+        [
+          4,
+          "Short notes: Indian leadership perspective; leadership challenges",
+          "b3u9"
+        ],
+        [
+          5,
+          "Antecedents of job satisfaction",
+          "b2u3"
+        ],
+        [
+          6,
+          "Equity theory of motivation and managerial implications",
+          "b2u5"
+        ],
+        [
+          7,
+          "Organizational culture development; Schein's culture levels",
+          "b3u10"
+        ],
+        [
+          8,
+          "Defining OD and two models of OD",
+          "b4u12"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "d30481830d7abbf314612aad7b09725c4c7e16a38064f7ec3c522d8edfe16863",
+      "instructions": "Answer any five questions inabout 300 words each. Attempt of at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Contemporary issues and challenges in employee behaviour",
+          "b1u2"
+        ],
+        [
+          2,
+          "Work values definition and organizational relevance",
+          "b2u4"
+        ],
+        [
+          3,
+          "Any two content theories of motivation",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: defining OB; outcomes of job satisfaction",
+          null
+        ],
+        [
+          5,
+          "Relevance and functions of communication",
+          "b3u7"
+        ],
+        [
+          6,
+          "Any two theories of leadership",
+          "b3u9"
+        ],
+        [
+          7,
+          "Human processes of OD interventions",
+          "b4u12"
+        ],
+        [
+          8,
+          "Short notes: Lewin's change model; managing change",
+          "b4u11"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.3 Definition of Organizational Behaviour); (b) is Unit 3 (3.4 Outcomes of Job Satisfaction)"
+        }
+      }
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "5d6a5adaebc011a09c76813df3dcfa0acb66022c96ffc7d768e2660ea416954d",
+      "instructions": "Answer any five of the following questions in about 300 words each. Attempt at least two questions from each Section. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Historical antecedents of organizational behaviour",
+          "b1u1"
+        ],
+        [
+          2,
+          "Characteristics, nature and antecedents of job satisfaction",
+          "b2u3"
+        ],
+        [
+          3,
+          "Hofstede and Trompenaar cultural value models",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: OB goals; OB in Indian context",
+          "b1u2"
+        ],
+        [
+          5,
+          "Stress consequences on performance; stress management techniques",
+          "b2u6"
+        ],
+        [
+          6,
+          "Concept of power and power tactics",
+          "b3u8"
+        ],
+        [
+          7,
+          "Any two models of organizational development",
+          "b4u12"
+        ],
+        [
+          8,
+          "Short notes: leadership challenges; Indian perspective on leadership",
+          "b3u9"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "0004bda1ba8f3d31cdb94bba8dbaf1ebf2637ddb286cc2c210319889185262ef",
+      "instructions": "Answer any five of the following questions. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Major characteristics of organizational behaviour",
+          "b1u1"
+        ],
+        [
+          2,
+          "Organizational commitment components and job satisfaction",
+          "b2u3"
+        ],
+        [
+          3,
+          "Maslow's and Herzberg's theories of motivation",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: motivation characteristics and process; mindfulness",
+          null
+        ],
+        [
+          5,
+          "Defining stress and sources of stress",
+          "b2u6"
+        ],
+        [
+          6,
+          "Different barriers to communication",
+          "b3u7"
+        ],
+        [
+          7,
+          "Behavioural and Theory X/Y leadership models",
+          "b3u9"
+        ],
+        [
+          8,
+          "Short notes: Kurt Lewin's change model; resilience",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.3.2 Characteristics of Work Motivation, 5.3.3 Process of Motivation); (b) is Unit 6 (6.5.6 Mindfulness)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 11 (11.6 Lewin's Model); (b) is Unit 13 (13.3.4 Resilience; also listed as a work value in Unit 4 4.3.2)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "aeb585d48ace6e9574aa8def85a7af3682f60efb26456645e54dbab64c0e788c",
+      "instructions": "Attempt any five questions. Answer at least two questions from each Section. All questions carry equal mark. The word limit for answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Incidents leading to emergence of OB discipline",
+          "b1u1"
+        ],
+        [
+          2,
+          "Issues and challenges in a globalized market",
+          "b1u2"
+        ],
+        [
+          3,
+          "Defining job satisfaction and its outcomes",
+          "b2u3"
+        ],
+        [
+          4,
+          "Short notes: organizational citizenship behaviour; Vroom's expectancy theory",
+          null
+        ],
+        [
+          5,
+          "Cultural differences in values; Hofstede's model",
+          "b2u4"
+        ],
+        [
+          6,
+          "Any three techniques of stress management",
+          "b2u6"
+        ],
+        [
+          7,
+          "Types and network of communication",
+          "b3u7"
+        ],
+        [
+          8,
+          "Short notes: assessing organizational culture; forces of change",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.6 Organizational Citizenship Behaviour); (b) is Unit 5 (5.5.2.1 Vroom's Expectancy Theory)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.8 Assessing Organizational Culture); (b) is Unit 11 (11.2 Forces of Change)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 5,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "47c7efadbfa6227ce3fe9156da219c8602e2643cedbcb08a13dfd02ee02648c6",
+      "instructions": "Attempt any five questions. Answer at least two questions from each Section. All questions carry equal mark. The word limit for answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining OB; present-day characteristics of OB",
+          "b1u1"
+        ],
+        [
+          2,
+          "Any two process theories of motivation",
+          "b2u5"
+        ],
+        [
+          3,
+          "Relevance and functions of communication process",
+          "b3u7"
+        ],
+        [
+          4,
+          "Short notes: organizational commitment components; work situation characteristics",
+          "b2u3"
+        ],
+        [
+          5,
+          "Types of power tactics",
+          "b3u8"
+        ],
+        [
+          6,
+          "Organizational change and Lewin's change model",
+          "b4u11"
+        ],
+        [
+          7,
+          "Concept of psychological capital (PsyCap)",
+          "b4u13"
+        ],
+        [
+          8,
+          "Short notes: Indian leadership perspective; Schein's culture model",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 9 (9.5 Indian Perspective on Leadership); (b) is Unit 10 (10.6 Schein's Model: Levels of Culture)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "9b49e0c4a45c2b11714aea7d0e218e69462c8bf0f63eb587c3b3c5e2589e4c0d",
+      "instructions": "Attempt any five of the following questions. Answer at least two questions from each Section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining OB and its historical antecedents",
+          "b1u1"
+        ],
+        [
+          2,
+          "Content theories of motivation",
+          "b2u5"
+        ],
+        [
+          3,
+          "Concept and bases of power",
+          "b3u8"
+        ],
+        [
+          4,
+          "Short notes: personal job satisfaction factors; OCB types",
+          "b2u3"
+        ],
+        [
+          5,
+          "Theories of leadership",
+          "b3u9"
+        ],
+        [
+          6,
+          "Organizational change; managing resistance to change",
+          "b4u11"
+        ],
+        [
+          7,
+          "Models of organizational development",
+          "b4u12"
+        ],
+        [
+          8,
+          "Short notes: meditation for stress; communication process elements",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 6 (6.5.2 Meditation); (b) is Unit 7 (7.3 Elements of Communication process)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-112.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "ae1d8170ce7c4f364c4a5f1379008bd20ec5f37f44f5f99562a4394713ed2611",
+      "instructions": "Answer any five of the following questions. Answer at least two questions from each section. All questions carry equal marks. The word limit for each answer is about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Meaning, goals and Indian context of OB",
+          "b1u2"
+        ],
+        [
+          2,
+          "Effects of stress on individuals",
+          "b2u6"
+        ],
+        [
+          3,
+          "Political behaviour factors; impression management techniques",
+          "b3u8"
+        ],
+        [
+          4,
+          "Short notes: work motivation characteristics; extrinsic and intrinsic motivation",
+          "b2u5"
+        ],
+        [
+          5,
+          "Components and assessment of organizational culture",
+          "b3u10"
+        ],
+        [
+          6,
+          "Historical background of organizational development",
+          "b4u12"
+        ],
+        [
+          7,
+          "Types of organizational development interventions",
+          "b4u12"
+        ],
+        [
+          8,
+          "Short notes: psychological communication barriers; grapevine communication types",
+          "b3u7"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
+  ],
+  "BPCC-113": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "786bfabacc44a307d31a6f270c4f655473a0521b44149b081b001785040b5fe8",
+      "instructions": "Attempt any five questions. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words each.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Biological causal factors of schizophrenia",
+          "b1u1"
+        ],
+        [
+          2,
+          "Types and causal factors of bipolar disorders",
+          "b1u2"
+        ],
+        [
+          3,
+          "Drug use and dependence disorder",
+          "b1u4"
+        ],
+        [
+          4,
+          "Historical perspective on treatment of mental disorders",
+          "b2u6"
+        ],
+        [
+          5,
+          "Ethical issues in psychotherapy",
+          "b2u6"
+        ],
+        [
+          6,
+          "Techniques of behaviour modification",
+          "b2u9"
+        ],
+        [
+          7,
+          "Therapeutic process of person-centered therapy",
+          "b2u10"
+        ],
+        [
+          8,
+          "Short notes: antisocial personality disorder; sexual response cycle",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.4.3 Antisocial Personality Disorder); (b) is Unit 5 (5.3 Sexual Response Cycle)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "c3e1cc66c75a1e32dd3a220bced3b7b35822cad9611e13c380ed6a811b0025bb",
+      "instructions": "Attempt five questions in all, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Types, biological and psychosocial causes of schizophrenia",
+          "b1u1"
+        ],
+        [
+          2,
+          "Bipolar mood disorders and biological causal factors",
+          "b1u2"
+        ],
+        [
+          3,
+          "Cluster A personality disorder; schizoid DSM-5 criteria",
+          "b1u3"
+        ],
+        [
+          4,
+          "Drug use and dependence disorder",
+          "b1u4"
+        ],
+        [
+          5,
+          "DSM-5 criteria of gender dysphoria",
+          "b1u5"
+        ],
+        [
+          6,
+          "Components and distinctive features of psychodynamic psychotherapy",
+          "b2u7"
+        ],
+        [
+          7,
+          "Defining behaviour modification and its procedures",
+          "b2u9"
+        ],
+        [
+          8,
+          "Short notes: historical treatment perspectives; phases of psychotherapy",
+          "b2u6"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "88f1c94e6ecb34c545cb8aa3fdf49d1af752815903c35db29aaa566b3ffec11d",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining schizophrenia; positive and negative symptoms",
+          "b1u1"
+        ],
+        [
+          2,
+          "Unipolar mood disorders and their causal factors",
+          "b1u2"
+        ],
+        [
+          3,
+          "Personality disorder; schizoid and schizotypal causal factors",
+          "b1u3"
+        ],
+        [
+          4,
+          "Causal factors of substance use disorders",
+          "b1u4"
+        ],
+        [
+          5,
+          "Psychotherapy as treatment; Indian mental health perspective",
+          "b2u6"
+        ],
+        [
+          6,
+          "Psychosexual development stages and ego defense mechanisms",
+          "b2u7"
+        ],
+        [
+          7,
+          "Short-term psychotherapy stages; short-term versus long-term",
+          "b2u8"
+        ],
+        [
+          8,
+          "Short notes: sexual response cycle; techniques of play therapy",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 5 (5.3 Sexual Response Cycle); (b) is Unit 11 (11.2 Play Therapy)"
+        }
+      }
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "5aa7dd652440a7723c209d5815a72fd18847cadada5008d36fa258e46c4e259d",
+      "instructions": "Attempt five questions in all. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Types and biological/psychosocial treatment of schizophrenia",
+          "b1u1"
+        ],
+        [
+          2,
+          "Bipolar mood disorders: biological and socio-cultural causes",
+          "b1u2"
+        ],
+        [
+          3,
+          "Short notes: schizoid personality disorder; borderline personality disorder",
+          "b1u3"
+        ],
+        [
+          4,
+          "Alcohol dependence syndrome; causes of substance use",
+          "b1u4"
+        ],
+        [
+          5,
+          "Normal sexuality; three male sexual disorders",
+          "b1u5"
+        ],
+        [
+          6,
+          "Cognitive therapy: purpose and therapeutic process",
+          "b2u9"
+        ],
+        [
+          7,
+          "Short notes: key concepts in Gestalt therapy; play therapy",
+          null
+        ],
+        [
+          8,
+          "Therapeutic principles and stages of group therapy",
+          "b2u12"
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "7": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.4.1 Key Concepts in Gestalt Therapy); (b) is Unit 11 (11.2 Play Therapy)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "bc55c15b71896f64acbafab797a03b4102f112e681c63343cb6aed690d95f5c0",
+      "instructions": "Answer five questions in all. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Biological and neurodevelopmental factors in schizophrenia",
+          "b1u1"
+        ],
+        [
+          2,
+          "Causal factors of unipolar mood disorders",
+          "b1u2"
+        ],
+        [
+          3,
+          "Short notes: paranoid personality disorder; avoidant personality disorder",
+          "b1u3"
+        ],
+        [
+          4,
+          "Treatment of substance use disorder",
+          "b1u4"
+        ],
+        [
+          5,
+          "Psychoanalysis and stages of psychosexual development",
+          "b2u7"
+        ],
+        [
+          6,
+          "Short notes: short-term versus long-term psychotherapy; categories of short-term psychotherapies",
+          "b2u8"
+        ],
+        [
+          7,
+          "Person-centered therapy and its therapeutic process",
+          "b2u10"
+        ],
+        [
+          8,
+          "Family therapy and its approaches",
+          "b2u12"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "5877c1f7d48d64fbfd2e818778cdf76bab53b2807942a3c487076b05f6dc0e38",
+      "instructions": "Answer any five questions. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words each.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Types, psychosocial and cultural causes of schizophrenia",
+          "b1u1"
+        ],
+        [
+          2,
+          "Mood disorders and their treatment",
+          "b1u2"
+        ],
+        [
+          3,
+          "Cluster C personality disorders: causes and treatment",
+          "b1u3"
+        ],
+        [
+          4,
+          "Causal factors of substance use disorders",
+          "b1u4"
+        ],
+        [
+          5,
+          "Psychoanalysis: structural and topographical model",
+          "b2u7"
+        ],
+        [
+          6,
+          "Stages of short-term psychotherapy",
+          "b2u8"
+        ],
+        [
+          7,
+          "Techniques used in rational emotive behaviour therapy",
+          "b2u9"
+        ],
+        [
+          8,
+          "Short notes: play therapy; application of family therapy",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 11 (11.2 Play Therapy); (b) is Unit 12 (12.3.2 Application of Family Therapy)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "af773601447f547d374f016c14c79af90a9f04c9479d0a4d3595fca335934c3f",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Defining schizophrenia; biological causal factors",
+          "b1u1"
+        ],
+        [
+          2,
+          "Types and causal factors of bipolar disorders",
+          "b1u2"
+        ],
+        [
+          3,
+          "Cluster B personality disorders: causes and treatment",
+          "b1u3"
+        ],
+        [
+          4,
+          "Any three sexual disorders",
+          "b1u5"
+        ],
+        [
+          5,
+          "Psychotherapy and its phases",
+          "b2u6"
+        ],
+        [
+          6,
+          "Distinctive features of psychodynamic psychotherapy",
+          "b2u7"
+        ],
+        [
+          7,
+          "Techniques of behaviour modification",
+          "b2u9"
+        ],
+        [
+          8,
+          "Short notes: person-centered therapy goals; types of meditation",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.3.1 Goals of Person Centered Therapy); (b) is Unit 11 (11.3.2.1 Types of Meditation)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 5,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-113.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "12d4e4b7e77930fb6d1892e49613aef32a7e45935cb83a83fc570fd2055383a0",
+      "instructions": "Attempt five questions in all. Answer at least two questions from each Section. All questions carry equal marks. Answer each question in about 300 words.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Positive and negative symptoms of schizophrenia",
+          "b1u1"
+        ],
+        [
+          2,
+          "Biological causal factors of unipolar mood disorders",
+          "b1u2"
+        ],
+        [
+          3,
+          "Cluster A personality disorders: causes and treatment",
+          "b1u3"
+        ],
+        [
+          4,
+          "Short notes: hallucinogens; psychological diathesis",
+          "b1u4"
+        ],
+        [
+          5,
+          "Psychotherapy versus counselling and guidance",
+          "b2u6"
+        ],
+        [
+          6,
+          "Concept and features of short-term psychotherapies",
+          "b2u8"
+        ],
+        [
+          7,
+          "Principles and goals of cognitive behaviour therapy",
+          "b2u9"
+        ],
+        [
+          8,
+          "Short notes: unconditional positive regard; Minuchin structural therapy",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.3 Person Centered Therapy: Rogers' core conditions including unconditional positive regard); (b) is Unit 12 (12.3.1 Approaches to Family Therapy: Salvador Minuchin's Structural Family Therapy)"
+        }
+      }
+    }
+  ],
+  "BPCC-114": [
+    {
+      "id": "jun-2026",
+      "session": "June 2026",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "45f59f817fd35f2f115903aa7b6bd4278f63e7dec9506e3a803e85745e9e3dba",
+      "instructions": "Attempt any five questions, selecting at least two from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Person-centred therapy goals and counsellor role",
+          "b2u5"
+        ],
+        [
+          2,
+          "Behaviour therapy assumptions and counselling techniques",
+          "b2u6"
+        ],
+        [
+          3,
+          "History, benefits and approaches of music therapy",
+          "b3u9"
+        ],
+        [
+          4,
+          "Common approaches to treat substance use disorders",
+          "b4u11"
+        ],
+        [
+          5,
+          "Choice therapy and feminist theory of counselling",
+          "b2u7"
+        ],
+        [
+          6,
+          "Family counselling goals; Minuchin's structural family therapy",
+          "b4u13"
+        ],
+        [
+          7,
+          "Geriatric disorder assessment and counselling techniques",
+          "b4u15"
+        ],
+        [
+          8,
+          "Short notes: guidance, counselling and psychotherapy; solution-focused therapy",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 1 (1.3.1 Guidance, Psychotherapy and Counselling); (b) is Unit 7 (7.5.1 Solution-focused Therapy)"
+        }
+      }
+    },
+    {
+      "id": "dec-2025",
+      "session": "December 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "a1d794cf8727be7fc235686e36a1cfd199b1e01216539336f5ca87829f0bcdab",
+      "instructions": "Attempt five questions in all, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Stages in the counselling process",
+          "b1u2"
+        ],
+        [
+          2,
+          "Ethical guidelines in counselling",
+          "b1u2"
+        ],
+        [
+          3,
+          "Causes of psychological distress in person-centered therapy",
+          "b2u5"
+        ],
+        [
+          4,
+          "Short notes: defense mechanisms; transference and counter-transference",
+          "b2u4"
+        ],
+        [
+          5,
+          "Key concepts and techniques in solution-focused therapy",
+          "b2u7"
+        ],
+        [
+          6,
+          "Nature, scope and goals of family counselling",
+          "b4u13"
+        ],
+        [
+          7,
+          "Geriatric counselling goals; reminiscence and Gestalt therapy",
+          "b4u15"
+        ],
+        [
+          8,
+          "Short notes: yoga and meditation; Vedantic counselling",
+          "b5u16"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "jun-2025",
+      "session": "June 2025",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "0b4eda8c54f6e41b470e378507bf6c4217298315e71972a31d6bb183be6a398e",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Major types and approaches of counselling",
+          "b1u1"
+        ],
+        [
+          2,
+          "Counselling techniques from behavioural approaches",
+          "b2u6"
+        ],
+        [
+          3,
+          "Techniques used in psychoanalysis",
+          "b2u4"
+        ],
+        [
+          4,
+          "Short notes: assessment versus testing; qualities of a good test",
+          "b1u3"
+        ],
+        [
+          5,
+          "Basic concepts and approaches to DMT",
+          "b3u10"
+        ],
+        [
+          6,
+          "Child/adolescent counselling techniques; substance use counselling",
+          "b4u11"
+        ],
+        [
+          7,
+          "Models of workplace counselling",
+          "b4u14"
+        ],
+        [
+          8,
+          "Common approaches to counselling in terminal illness",
+          "b4u15"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    },
+    {
+      "id": "dec-2024",
+      "session": "December 2024",
+      "pages": 6,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://www.ignou.ac.in/viewFile/ldd/downloads/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "3ecdb5cc367d31e45661223e70bfd9bfeafc9740b560db96fb173f1bf1d5e44b",
+      "instructions": "Attempt any five questions, selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Criteria for selecting an appropriate psychological test",
+          "b1u3"
+        ],
+        [
+          2,
+          "Theoretical framework of rational emotive behaviour therapy",
+          "b2u6"
+        ],
+        [
+          3,
+          "Art therapy: definition, techniques and benefits",
+          "b3u9"
+        ],
+        [
+          4,
+          "Short notes: ethical guidelines in counselling; person-centered technique features",
+          null
+        ],
+        [
+          5,
+          "Nature, scope and goals of family counselling",
+          "b4u13"
+        ],
+        [
+          6,
+          "Developmental and social-cognitive career theories",
+          "b4u12"
+        ],
+        [
+          7,
+          "Concept of solution-focused therapy",
+          "b2u7"
+        ],
+        [
+          8,
+          "Short notes: drama therapy techniques; child behavioural disorders",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 2 (2.5 Ethical Guidelines in Counselling); (b) is Unit 8 (8.4 Person-centred Counselling Technique: Important features of person-centred techniques)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 10 (10.11 Techniques of Drama Therapy); (b) is Unit 11 (11.4 Behavioural and Emotional Disorders)"
+        }
+      }
+    },
+    {
+      "id": "jun-2024",
+      "session": "June 2024",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202024/SOSS/BDP/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "e5333fed269e83dde5d75b6f2c3d313fba7d614d33caa792fc1c023f0eb6033b",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Factors affecting the counselling process",
+          "b1u2"
+        ],
+        [
+          2,
+          "Existential therapy: human nature and counsellor role",
+          "b2u5"
+        ],
+        [
+          3,
+          "Key concepts in couple and family counselling",
+          "b4u13"
+        ],
+        [
+          4,
+          "Short notes: crisis intervention; psychoeducation",
+          "b3u8"
+        ],
+        [
+          5,
+          "Basic concepts of dance and movement therapy",
+          "b3u10"
+        ],
+        [
+          6,
+          "History and models of workplace counselling",
+          "b4u14"
+        ],
+        [
+          7,
+          "Challenges to counsellors in workplace counselling",
+          "b4u14"
+        ],
+        [
+          8,
+          "Short notes: online counselling; indigenous counselling approach",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 17 (17.4 Online Counselling); (b) is Unit 16 (16.3 Counselling in Indian Context: Indigenous Approaches)"
+        }
+      }
+    },
+    {
+      "id": "dec-2023",
+      "session": "December 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202023/SOSS/BDP/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "1a7839f934524b803dfda0d3bcdc146428178053bf56a5f5a5c4d874d9ef993e",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Theoretical framework of cognitive therapy",
+          "b2u6"
+        ],
+        [
+          2,
+          "Key concepts in couple and family counselling",
+          "b4u13"
+        ],
+        [
+          3,
+          "Developmental changes during adolescence",
+          "b4u11"
+        ],
+        [
+          4,
+          "Short notes: reality therapy; feminist theory",
+          "b2u7"
+        ],
+        [
+          5,
+          "Workplace counselling: definition, purpose and models",
+          "b4u14"
+        ],
+        [
+          6,
+          "Theories of career development",
+          "b4u12"
+        ],
+        [
+          7,
+          "Basic concepts and therapeutic effects of DMT",
+          "b3u10"
+        ],
+        [
+          8,
+          "Short notes: multi-dimensional family therapy; terminal illness counselling",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 11 (11.9 Commonly Used Approaches to Treat Substance Use Disorders: Multi-Dimensional Family Therapy); (b) is Unit 15 (15.12 Counselling in Terminal Illness)"
+        }
+      }
+    },
+    {
+      "id": "jun-2023",
+      "session": "June 2023",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20June%202023/SOSS/BDP/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "ed806fde0093a0206f3f1c9f87ede06f4b058eee8cd53c987776d52e7e6e8b16",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Theoretical approaches of behaviour therapy",
+          "b2u6"
+        ],
+        [
+          2,
+          "Essential concepts of family therapy",
+          "b2u7"
+        ],
+        [
+          3,
+          "Defining music therapy and its approaches",
+          "b3u9"
+        ],
+        [
+          4,
+          "Short notes: testing versus assessment; defense mechanisms",
+          null
+        ],
+        [
+          5,
+          "Goals and techniques for geriatric counselling",
+          "b4u15"
+        ],
+        [
+          6,
+          "Forms, advantages and disadvantages of online counselling",
+          "b5u17"
+        ],
+        [
+          7,
+          "Challenges to counsellors in workplace counselling",
+          "b4u14"
+        ],
+        [
+          8,
+          "Short notes: multimodal therapy; play therapy approaches and techniques",
+          null
+        ]
+      ],
+      "format": "Any 5 of 8",
+      "unmapped": {
+        "4": {
+          "kind": "spans",
+          "note": "(a) is Unit 3 (3.5 Difference between Assessment and Testing); (b) is Unit 4 (4.3.1 Psychoanalytic Theoretical Principles: defense mechanisms)"
+        },
+        "8": {
+          "kind": "spans",
+          "note": "(a) is Unit 7 (7.8 Multimodal Therapy); (b) is Unit 9 (9.5.1 Play Therapy Approaches, 9.5.4 Techniques in Play Therapy)"
+        }
+      }
+    },
+    {
+      "id": "dec-2022",
+      "session": "December 2022",
+      "pages": 4,
+      "duration": "2 hours",
+      "maximumMarks": 50,
+      "url": "https://webservices.ignou.ac.in/Pre-Question/Question%20Paper%20December%202022/CBCS/BAG-BCOMG-BSCG/BPCC-114.pdf",
+      "verifiedAt": "2026-12-12",
+      "sha256": "5a7f33f14f3963ca5aa3ded0a144c04776e15bbf6e4f5eb794e1188496126cc5",
+      "instructions": "Attempt any five questions selecting at least two questions from each Section. Answer each question in about 300 words. All questions carry equal marks.",
+      "questionMarks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "topics": [
+        [
+          1,
+          "Guidance, counselling and psychotherapy; goals of counselling",
+          "b1u1"
+        ],
+        [
+          2,
+          "Freud's structure of personality",
+          "b2u4"
+        ],
+        [
+          3,
+          "Basic counselling skills",
+          "b3u8"
+        ],
+        [
+          4,
+          "Short notes: conflict resolution; crisis intervention",
+          "b3u8"
+        ],
+        [
+          5,
+          "Key concepts and techniques of drama therapy",
+          "b3u10"
+        ],
+        [
+          6,
+          "Role and ethics of school counsellor",
+          "b4u12"
+        ],
+        [
+          7,
+          "Goals and techniques in HIV/AIDS counselling",
+          "b4u15"
+        ],
+        [
+          8,
+          "Short notes: multidimensional family therapy; motivational interviewing components",
+          "b4u11"
+        ]
+      ],
+      "format": "Any 5 of 8"
+    }
   ]
 }

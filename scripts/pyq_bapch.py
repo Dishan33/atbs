@@ -1,4 +1,4 @@
-"""BAPCH past-paper (PYQ) data and analysis pages: BPCC-101 to BPCC-111. Called from scripts/build_pyq_analysis.py.
+"""BAPCH past-paper (PYQ) data and analysis pages: BPCC-101 to BPCC-114. Called from scripts/build_pyq_analysis.py.
 
 Same lane inputs and checks as the MAPC courses there, adjusted for a structure-only programme
 (docs/ADDING_A_PROGRAMME.md, "Structure-only programmes"):
@@ -38,6 +38,7 @@ DOWNLOADED_BY_COURSE = {
     'BPCC-101': '8 December 2026', 'BPCC-102': '8 December 2026', 'BPCC-103': '8 December 2026', 'BPCC-104': '8 December 2026',
     'BPCC-105': '11 December 2026', 'BPCC-106': '11 December 2026', 'BPCC-107': '11 December 2026', 'BPCC-108': '11 December 2026',
     'BPCC-109': '12 December 2026', 'BPCC-110': '12 December 2026', 'BPCC-111': '12 December 2026',
+    'BPCC-112': '12 December 2026', 'BPCC-113': '12 December 2026', 'BPCC-114': '12 December 2026',
 }
 COURSES = {c: dict(file=f'{c.lower()}-pyq.html', course=f'{c.lower()}.html', downloaded=d) for c, d in DOWNLOADED_BY_COURSE.items()}
 # First session looked for. BAPCH began after the June 2019 exams; earlier sessions were not searched.
@@ -125,7 +126,8 @@ def scheme(code, paper, h):
     two_each = bool(re.search(r'at least two (?:questions )?from each section', low)) or (
         code == 'BPCC-106' and paper['id'] == 'jun-2025' and 'atleast two questions from each section' in low
     )
-    assert ('any five' in low or 'five questions in all' in low) and two_each and 'equal marks' in low, (code, paper['id'], note)
+    equal_marks = 'equal marks' in low or (code == 'BPCC-112' and paper['id'] in ('dec-2023', 'jun-2024') and 'equal mark' in low)
+    assert ('any five' in low or 'five questions in all' in low) and two_each and equal_marks, (code, paper['id'], note)
     words = re.search(r'(?:about|around) (\d+) words', low)
     assert words, (code, paper['id'], note)
     calc = 'simple calculator' in low

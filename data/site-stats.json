@@ -215,12 +215,12 @@
       "hub": "ba-psychology/index.html",
       "source": "data/programmes/bapch-structure.json: entries of courses[] whose page ba-psychology/<code>.html exists (hub ba-psychology/index.html).",
       "pyqAnalysisPages": {
-        "value": 11,
+        "value": 14,
         "source": "data/programmes/bapch-structure.json courses with verified papers in coursework/papers.json whose page ba-psychology/<code>-pyq.html exists."
       },
       "verifiedPapers": {
-        "value": 111,
-        "courses": 11,
+        "value": 135,
+        "courses": 14,
         "first": "December 2020",
         "last": "June 2026",
         "perCourse": {
@@ -398,6 +398,62 @@
               "b3u10": 4,
               "b3u11": 4,
               "b3u12": 2
+            }
+          },
+          "BPCC-112": {
+            "papers": 8,
+            "units": {
+              "b1u1": 6,
+              "b1u2": 5,
+              "b2u3": 6,
+              "b2u4": 3,
+              "b2u5": 6,
+              "b2u6": 4,
+              "b3u7": 6,
+              "b3u8": 4,
+              "b3u9": 5,
+              "b3u10": 2,
+              "b4u11": 3,
+              "b4u12": 5,
+              "b4u13": 1
+            }
+          },
+          "BPCC-113": {
+            "papers": 8,
+            "units": {
+              "b1u1": 8,
+              "b1u2": 8,
+              "b1u3": 7,
+              "b1u4": 7,
+              "b1u5": 3,
+              "b2u6": 5,
+              "b2u7": 5,
+              "b2u8": 4,
+              "b2u9": 6,
+              "b2u10": 2,
+              "b2u12": 2
+            }
+          },
+          "BPCC-114": {
+            "papers": 8,
+            "units": {
+              "b1u1": 2,
+              "b1u2": 2,
+              "b1u3": 2,
+              "b2u4": 3,
+              "b2u5": 3,
+              "b2u6": 5,
+              "b2u7": 5,
+              "b3u8": 2,
+              "b3u9": 3,
+              "b3u10": 4,
+              "b4u11": 4,
+              "b4u12": 3,
+              "b4u13": 5,
+              "b4u14": 4,
+              "b4u15": 5,
+              "b5u16": 1,
+              "b5u17": 1
             }
           }
         },
