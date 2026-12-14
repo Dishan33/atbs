@@ -52,12 +52,42 @@ const resolve=(pid,sid)=>{
   });
 };
 
-const examInfo=(ex,sy)=>{
+// Canonical Dec 2026 TEE start (MPCE-032) mirrors data/upcoming-tee.json (IGNOU revised date sheet, 30 Nov 2026).
+const TEE_START={'dec-2026':[2026,11,15]};
+const dayNum=(y,m,d)=>Math.floor(Date.UTC(y,m,d)/86400000);
+const parseYmd=s=>{
+  if(typeof s!=='string')return null;
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  if(!m)return null;
+  const y=+m[1],mo=+m[2]-1,d=+m[3],dt=new Date(y,mo,d);
+  return dt.getFullYear()===y&&dt.getMonth()===mo&&dt.getDate()===d?[y,mo,d]:null;
+};
+const localToday=now=>{
+  if(now instanceof Date&&!Number.isNaN(now.getTime()))return[now.getFullYear(),now.getMonth(),now.getDate()];
+  const parsed=parseYmd(now);if(parsed)return parsed;
+  try{
+    const qs=typeof location!=='undefined'&&location&&location.search?new URLSearchParams(location.search).get('obNow'):null;
+    const qp=parseYmd(qs);if(qp)return qp;
+  }catch(e){}
+  const d=new Date();return[d.getFullYear(),d.getMonth(),d.getDate()];
+};
+const sessionWindow=(ex,yr)=>ex==='jun'
+  ?{start:TEE_START[`jun-${yr}`]||[yr,5,1],end:[yr,6,10]}
+  :{start:TEE_START[`dec-${yr}`]||[yr,11,1],end:[yr+1,0,10]};
+const examInfo=(ex,sy,now)=>{
   if(ex!=='jun'&&ex!=='dec')return null;
-  const n=new Date(),td=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),mo=ex==='jun'?5:11;
-  let yr=typeof sy==='number'&&sy>=n.getFullYear()?sy:n.getFullYear(),t=Date.UTC(yr,mo,1);
-  if(t<=td){yr=n.getFullYear();t=Date.UTC(yr,mo,1);if(t<=td){yr+=1;t=Date.UTC(yr,mo,1);}}
-  return{label:ex==='jun'?'June':'December',year:yr,weeks:Math.max(1,Math.round((t-td)/86400000/7))};
+  const [ny,nm,nd]=localToday(now),td=dayNum(ny,nm,nd);
+  let yr=typeof sy==='number'&&Number.isInteger(sy)?sy:(ex==='dec'?ny-1:ny);
+  let w=sessionWindow(ex,yr),sDay=dayNum(...w.start),eDay=dayNum(...w.end);
+  if(eDay<td){
+    yr=ex==='dec'?ny-1:ny;
+    while(dayNum(...sessionWindow(ex,yr).end)<td)yr+=1;
+    w=sessionWindow(ex,yr);sDay=dayNum(...w.start);eDay=dayNum(...w.end);
+  }
+  const onNow=td>=sDay&&td<=eDay,days=onNow?0:Math.max(0,sDay-td);
+  const weeks=onNow?0:Math.max(1,Math.round(days/7));
+  const text=onNow?'Exams on now':days===0?'starts today':days===1?'starts tomorrow':days<14?`${days} days away`:`about ${pl(weeks,'week')} away`;
+  return{label:ex==='jun'?'June':'December',year:yr,status:onNow?'on_now':'before',days,weeks,text};
 };
 
 const lastPage=()=>{
@@ -81,6 +111,18 @@ const save=status=>{
 };
 
 const lock=on=>[document.documentElement,document.body].forEach(n=>{if(n)n.classList.toggle('ob-lock',on);});
+const revealInBody=el=>{
+  const bd=q(dlg,'.ob-bd');if(!bd||!el)return;
+  const card=el.closest('.ob-w')||el;
+  const br=bd.getBoundingClientRect(),cr=card.getBoundingClientRect(),er=el.getBoundingClientRect();
+  const pad=16,need=cr.bottom-(br.bottom-pad);
+  if(need<=0)return;
+  const maxShift=Math.max(0,er.top-(br.top+pad)),delta=Math.min(need,maxShift);
+  if(delta<=0)return;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(typeof bd.scrollBy==='function')bd.scrollBy({top:delta,behavior:reduce?'instant':'smooth'});
+  else bd.scrollTop+=delta;
+};
 const focusTitle=()=>{const t=q(dlg,'#'+TID);if(t&&t.focus)try{t.focus();}catch(e){}};
 const isOpen=()=>Boolean(dlg&&(dlg.open||dlg.hasAttribute('open')));
 const close=why=>{
@@ -123,7 +165,7 @@ const ensureDlg=()=>{
     else if(t.getAttribute('data-a')==='blk'){
       st.win=t.checked?{type:'block',course:t.getAttribute('data-v'),at:new Date().toISOString()}:null;
       save('completed');syncBar(dlg,t.checked);renderMount();
-      const l=q(dlg,'#ob-win-live');if(l)l.innerHTML=t.checked?savedHtml(null,0):'';
+      const l=q(dlg,'#ob-win-live');if(l){l.innerHTML=t.checked?savedHtml(null,0):'';if(t.checked)revealInBody(q(l,'.ob-sv')||l);}
       if(t.checked)emit(3,'first_win');
     }
   });
@@ -143,7 +185,7 @@ const renderDlg=()=>{
     if(!PROGS[st.prog])st.prog='mapc';
     const p=PROGS[st.prog],j=examInfo('jun'),dc=examInfo('dec');
     const stages=p[4].map(s=>chip('ob-stage',s[0],`<span>${s[1]}</span>`,st.stage)).join('');
-    const exams=[['jun','June term-end',`about ${pl(j.weeks,'week')} away`],['dec','December term-end',`about ${pl(dc.weeks,'week')} away`],['none','No date yet','Set a date any time']]
+    const exams=[['jun','June term-end',j.text],['dec','December term-end',dc.text],['none','No date yet','Set a date any time']]
       .map(o=>chip('ob-exam',o[0],`<span class="ob-st"><span>${o[1]}</span><span class="ob-m">${o[2]}</span></span>`,st.exam)).join('');
     body=`<h2 id="${TID}" class="ob-h" tabindex="-1">Where are you in the programme?</h2><p class="ob-sub">${p[0]} · ${p[1]}</p><fieldset class="ob-gp"><legend>${p[3]}</legend><div class="ob-cs${p[4].length>2?' ob-s3':''}">${stages}</div></fieldset><fieldset class="ob-gp"><legend>Which exam are you preparing for?</legend><div class="ob-cs ob-1">${exams}</div></fieldset>`;
     foot=`<div class="ob-ft">${B('ob-sc','back','Back')}${B('btn-primary ob-primary','go','Show my study kit',stageOf(st.prog,st.stage)?'':' disabled')}</div>`;
@@ -161,7 +203,7 @@ const renderDlg=()=>{
       const fc=first.code,won=Boolean(st.win&&st.win.type==='block'&&st.win.course===fc);
       win=`<section class="ob-w ob-g" style="--ob-i:2"><p class="ob-wk">First study win</p><label class="ob-cr"><input type="checkbox" class="ob-ci" data-a="blk" data-v="${esc(fc)}"${won?' checked':''}><span>Block 1 of ${esc(fc)}: I have opened the study material</span></label><div id="ob-win-live" aria-live="polite">${won?savedHtml(null,0):''}</div></section>`;
     }
-    const ex=examInfo(st.exam),exTxt=ex?`${ex.label} term-end: about ${pl(ex.weeks,'week')}. About ${pl(Math.max(1,Math.ceil(cs.length/Math.max(ex.weeks,1))),'course')} a week to cover each once.`:'No exam date yet. Your kit is saved; add a date any time.';
+    const ex=examInfo(st.exam),exTxt=ex?(ex.status==='before'&&ex.days>=14?`${ex.label} term-end: ${ex.text}. About ${pl(Math.max(1,Math.ceil(cs.length/Math.max(ex.weeks,1))),'course')} a week to cover each once.`:`${ex.label} term-end: ${ex.text}. Focus on your next paper first.`):'No exam date yet. Your kit is saved; add a date any time.';
     body=`<div class="ob-ry"><i aria-hidden="true"></i><span>${p[0]} · ${s[1]}</span></div><h2 id="${TID}" class="ob-h" tabindex="-1">Your study kit is ready</h2>${barHtml(hasWin,' ob-g')}${win}<p class="ob-ex ob-g" style="--ob-i:3">${esc(exTxt)}</p><section class="ob-pl" aria-labelledby="ob-pl-h"><h3 id="ob-pl-h" class="ob-plh">${pl(cs.length,'course')} pinned for this stage</h3><ul class="ob-col ob-cp">${rows}</ul></section>`;
     foot=`<div class="ob-ft">${B('ob-sc','edit','Edit kit')}<a class="btn-primary ob-b ob-primary" href="${esc(first.href)}" data-a="start">Start with ${esc(first.code)}</a></div>`;
   }
@@ -197,7 +239,7 @@ const paintMount=m=>{
   const pid=norm(saved.programme),p=pid?PROGS[pid]:null,s=p?stageOf(pid,saved.stage):null;
   if(!p||!s){m.hidden=true;m.innerHTML='';return;}
   const cs=resolve(pid,s[0]),ex=examInfo(saved.exam,saved.examYear),last=lastPage();
-  const meta=[p[0],s[1]].concat(ex?[`${ex.label} term-end · about ${pl(ex.weeks,'week')} away`]:[]).join(' · ');
+  const meta=[p[0],s[1]].concat(ex?[`${ex.label} term-end · ${ex.text}`]:[]).join(' · ');
   const cont=last?`<a class="ob-cn" href="${esc(last.url)}"><span class="ob-m">Continue where you left off</span><span class="ob-nm ob-ct">${esc(last.title)}</span></a>`:'';
   const rows=cs.map((c,i)=>`<li${i>=6?' hidden data-ex':''}>${rowHtml(c,1)}</li>`).join('');
   const more=cs.length>6?B('ob-mr','more',`+${cs.length-6} more`,' aria-expanded="false"'):'';
@@ -226,8 +268,8 @@ const onClick=e=>{
     else if(a==='go'&&stageOf(st.prog,st.stage)){st.step=3;st.done=true;st.rev=false;save('completed');emit(3,'complete');renderMount();renderDlg();}
     else if(a==='edit'){st.step=2;emit(2,'edit');renderDlg();}
     else if(a==='start')emit(3,'start_course');
-    else if(a==='rev'){st.rev=true;const wb=q(dlg,'[data-wb]'),wa=q(dlg,'[data-wa]');if(wb)wb.hidden=false;if(wa)wa.innerHTML=rateHtml(v);}
-    else if(a==='rate'){const c=CARDS[v],wa=q(dlg,'[data-wa]'),l=q(dlg,'#ob-win-live');st.win={type:'flashcard',course:v,at:new Date().toISOString()};save('completed');syncBar(dlg,true);renderMount();emit(3,'first_win');if(wa)wa.innerHTML='';if(l)l.innerHTML=savedHtml(c?'/'+encodeURI(c[0]):null,FC[v]||0);}
+    else if(a==='rev'){st.rev=true;const wb=q(dlg,'[data-wb]'),wa=q(dlg,'[data-wa]');if(wb)wb.hidden=false;if(wa){wa.innerHTML=rateHtml(v);revealInBody(wa);}}
+    else if(a==='rate'){const c=CARDS[v],wa=q(dlg,'[data-wa]'),l=q(dlg,'#ob-win-live');st.win={type:'flashcard',course:v,at:new Date().toISOString()};save('completed');syncBar(dlg,true);renderMount();emit(3,'first_win');if(wa)wa.innerHTML='';if(l){l.innerHTML=savedHtml(c?'/'+encodeURI(c[0]):null,FC[v]||0);revealInBody(q(l,'.ob-sv')||l);}}
     else if(a==='medit')openFlow(saved&&saved.programme,b,2);
     else if(a==='resume')openFlow(saved&&saved.programme,b,saved&&saved.programme?2:1);
     else if(a==='more'){const exp=b.getAttribute('aria-expanded')==='true',m=document.getElementById(MOUNT),exs=m?[].slice.call(m.querySelectorAll('[data-ex]')):[];exs.forEach(li=>{li.hidden=exp;});b.setAttribute('aria-expanded',String(!exp));b.textContent=exp?`+${exs.length} more`:'Show fewer';}
@@ -240,10 +282,10 @@ const onClick=e=>{
 };
 
 const init=()=>{if(!bound){bound=true;document.addEventListener('click',onClick);}renderMount();};
-window.IgknowOnboarding={open:p=>openFlow(p,document.activeElement),reset};
+window.IgknowOnboarding={open:p=>openFlow(p,document.activeElement),reset,examInfo};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
 else init();
 })();
-/* Contract: window.IgknowOnboarding.{open,reset}; delegated [data-onboarding-trigger] & [data-onboarding-programme];
+/* Contract: window.IgknowOnboarding.{open,reset,examInfo}; optional ?obNow=YYYY-MM-DD test override; delegated [data-onboarding-trigger] & [data-onboarding-programme];
  * DOMContentLoaded #igknow-study-kit-mount; its rendered height goes to localStorage 'igknow-kit-h' {w,h} for the landing's inline pre-paint reservation; localStorage 'igknow-onboarding-v1' (try/catch) & 'ignou-last-page';
  * runtime IGNOU_COURSES/IGNOU_PROGRAMMES lookup; window CustomEvent 'igknow:onboarding' & window.va hook. */
