@@ -11,13 +11,13 @@
     document.head.append(s);
   }
 
-  // ---- Progress store: this device always; the Supabase account when signed in. ----
+  // ---- Progress store: this device always; the account too when signed in with Google. ----
+  // Signed in, account-sync.js merges the account into this device's store on page load and pushes
+  // local changes in debounced batches, so pages only ever read and write this device's copy.
   const LOCAL_KEY = 'mapc-progress-local-v2'; // { [course]: { [item_key]: { status, note, updated_at } } }
-  const REMOTE_TIMEOUT_MS = 6000;
-  const withTimeout = (promise, ms = REMOTE_TIMEOUT_MS) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('Timed out')), ms))]);
   const auth = () => window.MapcAuth || null;
   const currentUser = () => auth()?.getUser?.() || null;
-  const remoteOK = () => !!(window.sb && typeof window.sb.from === 'function');
+  const syncer = () => window.MapcSync || null;
 
   function readLocalAll() {
     try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}') || {}; } catch { return {}; }
@@ -32,51 +32,24 @@
     writeLocalAll(all);
   }
 
-  async function fetchRemote(userId, course) {
-    let query = window.sb.from('progress').select('course,item_key,status,note').eq('user_id', userId);
-    if (course) query = query.eq('course', course);
-    const { data, error } = await withTimeout(query);
-    if (error) throw error;
-    return data || [];
-  }
-
-  // Returns { byKey, source } where source is 'account' or 'device'.
+  // Returns { byKey, source } where source is 'account' (merged with the account) or 'device'.
   async function loadProgress(course) {
-    const local = readLocal(course);
-    const user = currentUser();
-    if (!user || !remoteOK()) return { byKey: local, source: 'device' };
-    try {
-      const rows = await fetchRemote(user.id, course);
-      const remote = Object.fromEntries(rows.map(row => [row.item_key, { status: row.status, note: row.note || '' }]));
-      return { byKey: { ...local, ...remote }, source: 'account' };
-    } catch (err) {
-      console.warn('[study-progress] account load failed; using this device', err);
-      return { byKey: local, source: 'device' };
-    }
+    const synced = currentUser() && syncer() ? await syncer().whenSynced() : false;
+    return { byKey: readLocal(course), source: synced && currentUser() ? 'account' : 'device' };
   }
 
-  // Account copy only. Resolves to 'account' (synced), 'device' (not signed in) or 'failed'.
-  async function saveRemote(course, itemKey, status, note) {
-    const user = currentUser();
-    if (!user || !remoteOK()) return 'device';
-    try {
-      const { error } = await withTimeout(window.sb.from('progress').upsert(
-        { user_id: user.id, course, item_key: itemKey, status, note, updated_at: new Date().toISOString() },
-        { onConflict: 'user_id,course,item_key' }
-      ));
-      if (error) throw error;
-      return 'account';
-    } catch (err) {
-      console.warn('[study-progress] account save failed; kept on this device', err);
-      return 'failed';
-    }
+  // Account copy only (queued; written locally already). Resolves to 'account' (synced),
+  // 'device' (not signed in) or 'failed' (kept on this device and retried later).
+  function saveRemote() {
+    if (!currentUser() || !syncer()) return Promise.resolve('device');
+    return syncer().schedule();
   }
 
   // Always saves locally (synchronously, before the first await); also syncs when signed in.
   // Resolves to 'account' | 'device'.
   async function saveProgress(course, itemKey, status, note) {
     writeLocal(course, itemKey, status, note);
-    return (await saveRemote(course, itemKey, status, note)) === 'account' ? 'account' : 'device';
+    return (await saveRemote()) === 'account' ? 'account' : 'device';
   }
 
   // Doherty: every change is on screen and in localStorage in the same task, before the network is
@@ -120,26 +93,13 @@
     return { schedule() { clearTimeout(timer); timer = setTimeout(flush, ms); pendingFlushes.add(flush); }, flush };
   }
 
-  // After login: upload device-only items the account does not have yet.
-  async function pushLocalToAccount(userId) {
-    if (!remoteOK()) return;
-    const all = readLocalAll();
-    if (!Object.keys(all).length) return;
-    const existing = new Set((await fetchRemote(userId)).map(row => `${row.course}|${row.item_key}`));
-    const rows = [];
-    Object.entries(all).forEach(([course, items]) => Object.entries(items || {}).forEach(([itemKey, item]) => {
-      if (existing.has(`${course}|${itemKey}`)) return;
-      if ((item.status || 'not-started') === 'not-started' && !item.note) return;
-      rows.push({ user_id: userId, course, item_key: itemKey, status: item.status || 'not-started', note: item.note || '', updated_at: item.updated_at || new Date().toISOString() });
-    }));
-    if (!rows.length) return;
-    const { error } = await withTimeout(window.sb.from('progress').upsert(rows, { onConflict: 'user_id,course,item_key' }));
-    if (error) throw error;
-  }
+  // Kept for older callers: runs the full account merge (account-sync.js) for the signed-in user.
+  const pushLocalToAccount = () => syncer()?.syncNow?.() || Promise.resolve(false);
 
   window.MapcProgressStore = { load: loadProgress, save: saveProgress, readLocal, pushLocalToAccount };
 
-  // Calls cb now and again whenever the signed-in user changes (login/logout).
+  // Calls cb now, whenever the signed-in user changes (sign-in/sign-out), and after an account
+  // merge changed this device's copy (event 'mapc-sync' from account-sync.js).
   function onUserChange(cb) {
     let lastId;
     const fire = () => {
@@ -150,6 +110,7 @@
     };
     fire();
     auth()?.onChange?.(fire);
+    addEventListener('mapc-sync', () => cb());
   }
 
   // Plain-language status for the revision panel: where progress really lives right now.
@@ -159,7 +120,7 @@
 
   const sourceNote = (source, signedIn) => source === 'account'
     ? 'synced to your account'
-    : signedIn ? 'saved on this device (account sync unavailable right now)' : 'saved on this device · log in (optional) to sync';
+    : signedIn ? 'saved on this device (account sync unavailable right now)' : 'saved on this device · sign in with Google (optional) to sync';
 
   const m005VisualData = { 'pyq-1': ['Research process', ['Problem', 'Literature', 'Hypothesis', 'Design', 'Report']], 'pyq-2': ['True experiment', ['Manipulate IV', 'Control', 'Random assign', 'Measure DV']], 'pyq-3': ['Reliability methods', ['Test–retest', 'Parallel forms', 'Split-half', 'Inter-rater']], 'pyq-4': ['Validity', ['Internal: cause', 'External: generalise', 'Threats', 'Controls']], 'pyq-5': ['Variables', ['IV: cause', 'DV: outcome', 'EV: control']], 'pyq-6': ['Hypotheses', ['H₀: no effect', 'H₁: effect', 'Test', 'Decision']], 'pyq-7': ['Sampling', ['Population', 'Frame', 'Probability / non-probability', 'Sample']], 'pyq-8': ['Survey research', ['Define', 'Questionnaire', 'Sample', 'Collect', 'Analyse', 'Report']], 'pyq-9': ['Ex-post facto', ['Existing condition', 'Compare groups', 'Consider alternatives', 'Cautious inference']], 'pyq-10': ['Field experiment', ['Natural setting', 'Manipulate IV', 'Real behaviour', 'Less control']], 'pyq-11': ['Case study', ['Bounded case', 'Multiple sources', 'Contextual analysis', 'Insight']], 'pyq-12': ['Single-factor design', ['One IV', 'Levels', 'Compare conditions', 'DV']], 'pyq-13': ['Factorial design', ['Factor A', '×', 'Factor B', 'Main effects + interaction']], 'pyq-14': ['Quasi-experiment', ['Intervention', 'No random assignment', 'Comparison / series', 'Validity caution']], 'pyq-15': ['Correlational design', ['Measure X + Y', 'Coefficient', 'Direction / degree', 'No causation']], 'pyq-16': ['Causal-comparative', ['Existing group A', 'Compare', 'Existing group B', 'Alternative causes']], 'pyq-17': ['Qualitative and quantitative', ['Meaning / context', '↔', 'Measurement / testing']], 'pyq-18': ['Ethnography', ['Enter field', 'Observe', 'Field notes', 'Interpret culture']], 'pyq-19': ['Grounded theory', ['Data', 'Codes', 'Categories', 'Theory']], 'pyq-20': ['Discourse analysis', ['Text / talk', 'Transcribe', 'Patterns', 'Context + power']], 'pyq-21': ['Qualitative analysis and report', ['Organise', 'Code', 'Themes', 'Interpret', 'Report']] };
 
@@ -214,7 +175,7 @@
         paint(node, box, select.value);
         writeLocal(course, key, select.value, note.value);
         renderProfile();
-        pill.track(saveRemote(course, key, select.value, note.value).then(result => {
+        pill.track(saveRemote().then(result => {
           source = result === 'account' ? 'account' : 'device';
           renderProfile();
           return result;
@@ -232,8 +193,8 @@
     // What the tracked items are, in plain words: unit rows, answers, or priority topics.
     const noun = config.noun || (String(config.keys[0] || '').startsWith('pyq-unit-') ? 'units' : targets[0]?.closest?.('.answer') ? 'answers' : 'topics');
     profile.setAttribute('aria-label', 'Your revision');
-    profile.innerHTML = `<p class="study-line"><span data-study-source></span> · <span id="study-summary"></span></p><button class="study-sync" type="button" hidden>Log in to sync</button><div class="study-progress" aria-hidden="true"><i></i></div>`;
-    profile.querySelector('.study-sync').onclick = () => { const a = auth(); if (a?.openAuthDialog) a.openAuthDialog('signin'); else document.querySelector('.site-account')?.click(); };
+    profile.innerHTML = `<p class="study-line"><span data-study-source></span> · <span id="study-summary"></span></p><button class="study-sync" type="button" hidden>Sign in to sync</button><div class="study-progress" aria-hidden="true"><i></i></div>`;
+    profile.querySelector('.study-sync').onclick = () => { auth()?.signIn?.(); };
     // The build reserves a slot of the panel's height under the header (scripts/build-site.mjs), so
     // mounting it moves nothing. Without one, it goes under the header as before.
     const slot = document.querySelector('[data-study-slot]');
@@ -285,7 +246,7 @@
       const key = keyFor(currentIndex);
       byKey[key] = { status: select.value, note: note.value };
       writeLocal(course, key, select.value, note.value);
-      pill.track(saveRemote(course, key, select.value, note.value).then(result => {
+      pill.track(saveRemote().then(result => {
         showSource(result === 'account' ? 'account' : 'device');
         return result;
       }));
@@ -366,16 +327,8 @@
     const localByCourse = () => readLocalAll();
     paint(localByCourse(), 'device');
     onUserChange(async () => {
-      const user = currentUser();
-      if (!user || !remoteOK()) { paint(localByCourse(), 'device'); return; }
-      try {
-        const byCourse = localByCourse();
-        (await fetchRemote(user.id)).forEach(row => { (byCourse[row.course] ||= {})[row.item_key] = row; });
-        paint(byCourse, 'account');
-      } catch (err) {
-        console.warn('[study-progress] account progress unavailable; showing this device', err);
-        paint(localByCourse(), 'device');
-      }
+      const result = await loadProgress();
+      paint(localByCourse(), result.source);
     });
   };
 

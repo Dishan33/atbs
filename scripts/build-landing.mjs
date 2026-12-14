@@ -60,7 +60,7 @@ export function landingFaq() {
     ['Is this an official IGNOU website?',
       'No. igknow is an independent study aid. It is not affiliated with or endorsed by IGNOU. Check official notices and study material on ignou.ac.in.'],
     ['Is it free? Do I need an account?',
-      'Free, no sign-up. Progress is saved in your browser. Log in only if you want to sync it across devices.'],
+      'Free, no sign-up. Progress is saved in your browser. Sign in with Google only if you want to sync it across devices.'],
     ['Does past paper analysis predict my exam?',
       'No. It counts what past papers asked, unit by unit. Every unit stays on the syllabus.'],
   ].map(([question, answer]) => ({ question, answer }));
@@ -93,10 +93,12 @@ export function landingMeta(s = loadStats()) {
 
 // Static copy of the shared header (common-chrome.js builds the live one after `defer`). Same elements,
 // classes and text, so the live header swaps in at the same size and nothing below it moves. The
-// controls that need the script (Search, Menu, theme, Log in) are there but invisible
+// controls that need the script (Search, Menu, theme, Sign in) are there but invisible
 // (.site-header-ph, visibility:hidden: no focus, not in the accessibility tree) to hold their width.
 // scripts/build-site.mjs writes it into every other page; `programme` drops the MAPC-only links on
 // BAPCH/MEG pages, as common-chrome.js does.
+// Google "G" mark, as in app-auth.js (the placeholder holds the signed-out "Sign in" button's width).
+const G_MARK = '<svg class="site-account-g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const SEARCH_ICON = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 export function siteHeaderHtml({ coursesHref = '#courses', programme = false, current = '' } = {}) {
   const links = programme ? [] : [['/coursework.html', 'Coursework', 'nav-md'], ['/assignments.html', 'Assignments', 'nav-md'], ['/practical-work.html', 'Practical work', 'nav-lg']];
@@ -105,7 +107,8 @@ export function siteHeaderHtml({ coursesHref = '#courses', programme = false, cu
     + `<nav class="site-nav" aria-label="Main navigation"><a class="site-courses-link" href="${esc(coursesHref)}">Courses</a>${nav}</nav>`
     + `<button class="site-search-trigger site-header-ph" type="button" tabindex="-1">${SEARCH_ICON}<span class="site-search-label">Search</span><kbd class="site-search-kbd">/</kbd></button>`
     + '<button class="site-menu-toggle site-header-ph" type="button" tabindex="-1">Menu</button>'
-    + '<div class="site-menu site-header-ph" hidden><button class="theme-toggle" type="button" tabindex="-1">Dark theme</button><button class="site-account" type="button" tabindex="-1">Log in</button></div></header>';
+    + '<div class="site-menu site-header-ph" hidden><button class="theme-toggle" type="button" tabindex="-1">Dark theme</button></div>'
+    + `<div class="site-account site-header-ph"><button class="site-account-button" type="button" tabindex="-1">${G_MARK}<span class="site-account-label">Sign in</span></button></div></header>`;
 }
 
 // Hero programme pills (assets/js/onboarding.js opens the study-kit sheet at step 2 with the programme picked).
@@ -262,6 +265,7 @@ ${faq}
 
 <footer class="site-footer" data-site-footer>${logoLink('site-footer-brand')}<p>Independent study aid. Not affiliated with or endorsed by IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav></footer>
 <script defer src="supabase-client.js"></script>
+<script defer src="account-sync.js"></script>
 <script defer src="app-auth.js"></script>
 <script defer src="study-progress.js"></script>
 <script defer src="course-registry.js"></script>

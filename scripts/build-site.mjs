@@ -19,7 +19,7 @@ const assets = [
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
-  'supabase-client.js', 'app-auth.js', 'study-progress.js',
+  'supabase-client.js', 'account-sync.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',

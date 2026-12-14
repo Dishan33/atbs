@@ -28,7 +28,7 @@ Open [the local coursework map](http://127.0.0.1:8766/coursework.html). The buil
 
 ## Accounts and publishing
 
-Canonical site address: https://igknow.com/. The older Vercel addresses are hosting aliases and are not the canonical URLs. The site includes an optional email-and-password account for syncing revision progress; see [the privacy policy](privacy.html).
+Canonical site address: https://igknow.com/. The older Vercel addresses are hosting aliases and are not the canonical URLs. The site includes optional Google sign-in (Supabase Auth, Google provider only) for syncing study progress across devices; see [the privacy policy](privacy.html).
 
 To verify the site in Google Search Console, set `googleSiteVerification` in the `site` object in `data/programmes.json`, or set the `GOOGLE_SITE_VERIFICATION` environment variable while building. The build emits the verification meta tag on the home page only when the value is non-empty. Leave it empty when no verification token is available.
 

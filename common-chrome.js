@@ -18,9 +18,10 @@
   const header = document.createElement('header');
   header.className = 'site-header';
   // The nav shows Coursework/Assignments from 720px and Practical work from 1080px (.nav-md/.nav-lg);
-  // below those widths the Menu panel holds the same links (.menu-sm/.menu-md), plus theme and login.
+  // below those widths the Menu panel holds the same links (.menu-sm/.menu-md), plus the theme toggle.
+  // The optional Google sign-in / account menu (.site-account, app-auth.js) stays in the bar at every width.
   const navLinks = [['/coursework.html', 'Coursework', 'sm'], ['/assignments.html', 'Assignments', 'sm'], ['/practical-work.html', 'Practical work', 'md']];
-  header.innerHTML = `<a class="site-brand" href="/" aria-label="igknow home">${LOGO}</a><nav class="site-nav" aria-label="Main navigation">${navLinks.map(([href, label, size]) => `<a class="nav-${size === 'sm' ? 'md' : 'lg'}" href="${href}">${label}</a>`).join('')}</nav><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu">${navLinks.map(([href, label, size]) => `<a class="menu-${size}" href="${href}">${label}</a>`).join('')}<button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button><button class="site-account" type="button">Log in</button></div>`;
+  header.innerHTML = `<a class="site-brand" href="/" aria-label="igknow home">${LOGO}</a><nav class="site-nav" aria-label="Main navigation">${navLinks.map(([href, label, size]) => `<a class="nav-${size === 'sm' ? 'md' : 'lg'}" href="${href}">${label}</a>`).join('')}</nav><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu">${navLinks.map(([href, label, size]) => `<a class="menu-${size}" href="${href}">${label}</a>`).join('')}<button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button></div><div class="site-account"></div>`;
   header.querySelectorAll('.site-nav a,.site-menu a').forEach(link => { if (pagePath === link.getAttribute('href')) link.setAttribute('aria-current', 'page'); });
   const landing = document.body.classList.contains('landing-page');
   const menuToggle = header.querySelector('.site-menu-toggle');
@@ -68,11 +69,10 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { menuToggle.setAttribute('aria-expanded','false'); menu.hidden = true; menuToggle.focus(); } });
   menu.hidden = matchMedia('(max-width: 1079px)').matches;
   matchMedia('(max-width: 1079px)').addEventListener?.('change', event => { if (!event.matches) { menu.hidden = false; menuToggle.setAttribute('aria-expanded','false'); } else menu.hidden = menuToggle.getAttribute('aria-expanded') !== 'true'; });
+  // Sign in with Google / account menu: rendered and kept up to date by app-auth.js. Without it the slot stays empty.
   const account = header.querySelector('.site-account');
-  account.addEventListener('click', () => { const auth = window.MapcAuth; if (auth?.getUser()) auth.signOut(); else auth?.openAuthDialog('signin'); });
-  const paintAccount = user => { account.textContent = user ? 'Log out' : 'Log in'; account.setAttribute('aria-label', user ? 'Log out of study profile' : 'Optional login to sync progress'); };
-  window.MapcAuth?.whenReady(paintAccount);
-  window.MapcAuth?.onChange?.(() => { if (window.MapcAuth.isReady()) paintAccount(window.MapcAuth.getUser()); });
+  try { window.MapcAuth?.mountHeader?.(account); } catch {}
+  if (!account.firstElementChild) account.remove();
   const theme = header.querySelector('.theme-toggle');
   const paintTheme = () => { const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); theme.textContent = dark ? 'Light theme' : 'Dark theme'; theme.setAttribute('aria-pressed', String(dark)); paintImages(); };
   // Light/dark screenshots (<source data-theme-dark media="(prefers-color-scheme: dark)">) follow a manual theme choice too.

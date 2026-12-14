@@ -15,7 +15,7 @@ npm run release
 python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
 ```
 
-The source checker needs Python with `pypdf`. The ordinary Node build packages already-generated content and checks local links against its public allowlist. `npm run release` produces `release/ignou-coursework.zip` and its SHA-256 checksum. Public output contains generated study pages, PDFs, assignment guides and prescribed-unit links. An optional email-and-password account can sync revision progress; see [the privacy policy](privacy.html).
+The source checker needs Python with `pypdf`. The ordinary Node build packages already-generated content and checks local links against its public allowlist. `npm run release` produces `release/ignou-coursework.zip` and its SHA-256 checksum. Public output contains generated study pages, PDFs, assignment guides and prescribed-unit links. Optional Google sign-in (Supabase Auth, Google provider only) can sync study progress; see [the privacy policy](privacy.html).
 
 ## Vercel publishing
 

@@ -2,11 +2,14 @@
 // idempotent: Vercel re-runs the build on already-built output.
 
 // Pages never include supabase-js; supabase-client.js loads it on demand.
+// Base of the CDN URL (the exact, pinned version is in supabase-client.js); the build fails if a page includes it.
 export const SUPABASE_LIBRARY = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
 const LIBRARY_TAG = /[ \t]*<script\b[^>]*\bsrc\s*=\s*["']https:\/\/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2[^"']*["'][^>]*>\s*<\/script>[ \t]*\r?\n?/gi;
 
 // Shared scripts every page needs, in dependency order.
-export const SHARED_SCRIPTS = ['supabase-client.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js'];
+// account-sync.js may land after study-progress.js on pages that list their own scripts; both
+// files look each other up at call time, so the order between them does not matter.
+export const SHARED_SCRIPTS = ['supabase-client.js', 'account-sync.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js'];
 
 // Inline calls into study-progress.js. That file is deferred, so the calls are
 // queued and run by it (see the end of study-progress.js).

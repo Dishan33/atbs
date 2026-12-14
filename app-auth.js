@@ -1,203 +1,119 @@
-// Optional study-profile auth. Study content never waits on this file:
-// signed-out visitors keep full access and progress falls back to this device.
+// Optional Google sign-in. Study content never waits on this file: signed-out visitors keep full
+// access and progress stays on this device. There are no pop-ups: the only entry point is the
+// header button (mountHeader, called by common-chrome.js) and the "Sign in to sync" link on
+// revision panels (study-progress.js), both of which call signIn().
 (() => {
-  const LOCAL_STORE_KEY = 'mapc-study-profile-v1';
-  const MIGRATION_FLAG = 'mapc-local-progress-migrated-v1';
-  const AUTH_TIMEOUT_MS = 5000;
+  const AUTH_TIMEOUT_MS = 6000;
+  const PROFILE_KEY = 'mapc-profile-synced-v1'; // fingerprint of the last profile upsert, to avoid one per page view
+  const PROFILE_REFRESH_MS = 7 * 24 * 3600 * 1000;
   let currentUser = null;
-  let currentProfile = null;
   let ready = false;
-  let dialogEl = null;
-  let lastFocus = null;
   const listeners = [];
+  const headers = [];
 
+  // Read before the library loads: supabase-js removes the PKCE verifier once it has used it.
+  const RETURNING = !!window.MapcSupabase?.isOAuthReturn?.();
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const supa = () => window.MapcSupabase || null;
+  const sync = () => window.MapcSync || null;
   const hasClient = () => !!(window.sb && window.sb.auth);
-  // The Supabase library is loaded lazily by supabase-client.js; resolve to the client or null.
-  const ensureClient = () => (hasClient() ? Promise.resolve(window.sb) : (window.MapcSupabase?.load?.() || Promise.resolve(null))).then(client => { if (client) connect(); return hasClient() ? window.sb : null; });
-  const UNAVAILABLE = 'Account saving is unavailable right now. Your progress is still saved on this device.';
-  const withTimeout = (promise, ms = AUTH_TIMEOUT_MS) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('Timed out')), ms))]);
-  const notify = () => listeners.slice().forEach(cb => { try { cb(currentUser); } catch (err) { console.warn('[MapcAuth] listener failed', err); } });
-  const displayName = () => currentProfile?.full_name || currentUser?.user_metadata?.full_name || '';
+  const withTimeout = (promise, ms = AUTH_TIMEOUT_MS) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
+  const notify = () => listeners.slice().forEach(cb => { try { cb(currentUser); } catch {} });
 
-  // One-time upload of the legacy v1 local profile (PYQ items) into the account.
-  async function migrateLegacyLocalProgress(userId) {
-    if (localStorage.getItem(MIGRATION_FLAG)) return;
-    try {
-      const raw = JSON.parse(localStorage.getItem(LOCAL_STORE_KEY) || '{}');
-      const items = raw.items || {};
-      const rows = Object.entries(items).map(([key, item]) => {
-        const match = key.match(/^(m\d{3})-(.+)$/);
-        if (!match) return null;
-        return { user_id: userId, course: match[1], item_key: `pyq-${match[2]}`, status: item.status || 'not-started', note: item.note || '' };
-      }).filter(Boolean);
-      if (rows.length) {
-        const { error } = await withTimeout(window.sb.from('progress').upsert(rows, { onConflict: 'user_id,course,item_key' }));
-        if (error) throw error;
-      }
-      localStorage.setItem(MIGRATION_FLAG, '1');
-    } catch (err) { console.warn('[MapcAuth] legacy progress migration skipped', err); }
-  }
+  // Google account details from the session (user_metadata is filled from Google's openid/email/profile).
+  const meta = () => currentUser?.user_metadata || {};
+  const displayName = () => String(meta().full_name || meta().name || '').trim();
+  const avatarUrl = () => { const url = String(meta().avatar_url || meta().picture || ''); return /^https:\/\//.test(url) ? url : ''; };
+  const brokenAvatars = new Set(); // pictures that failed to load are not requested again on this page
+  const userEmail = () => currentUser?.email || meta().email || '';
 
-  async function afterSignIn(userId) {
-    await migrateLegacyLocalProgress(userId);
-    try { await window.MapcProgressStore?.pushLocalToAccount?.(userId); } catch (err) { console.warn('[MapcAuth] local progress sync skipped', err); }
-  }
-
-  async function refreshProfile() {
-    if (!currentUser) { currentProfile = null; return; }
-    try {
-      const { data } = await withTimeout(window.sb.from('profiles').select('full_name').eq('id', currentUser.id).maybeSingle());
-      currentProfile = data || null;
-    } catch { currentProfile = null; }
-  }
-
-  function formHTML(mode, dismissible) {
-    const signup = mode === 'signup';
-    return `<form data-auth-form novalidate>
-      ${dismissible ? '<button type="button" class="auth-close" data-auth-close aria-label="Close">×</button>' : ''}
-      <p class="auth-kicker">Optional study profile</p>
-      <h2>${signup ? 'Create an account.' : 'Welcome back.'}</h2>
-      <p class="auth-copy">${signup
-        ? 'Everything stays open without an account. Sign up only if you want your revision status and notes saved across devices.'
-        : 'Log in to sync your revision status and notes. You can keep studying without logging in.'}</p>
-      ${signup ? '<label>Name<input required name="name" type="text" autocomplete="name" maxlength="80"></label>' : ''}
-      <label>Email<input required name="email" type="email" autocomplete="email"></label>
-      <label>Password<input required name="password" type="password" minlength="6" autocomplete="${signup ? 'new-password' : 'current-password'}">${signup ? '<small>At least 6 characters.</small>' : ''}</label>
-      <p class="auth-message" data-auth-message aria-live="polite"></p>
-      <button type="submit">${signup ? 'Create account' : 'Log in'}</button>
-      <p class="auth-switch">${signup
-        ? 'Already have an account? <button type="button" class="text-button" data-auth-switch="signin">Log in</button>'
-        : 'New here? <button type="button" class="text-button" data-auth-switch="signup">Create an account</button>'}</p>
-    </form>`;
-  }
-
-  function mountForm(container, { mode = 'signin', dismissible = false, onClose } = {}) {
-    container.innerHTML = formHTML(mode, dismissible);
-    const form = container.querySelector('[data-auth-form]');
-    const msg = container.querySelector('[data-auth-message]');
-    const say = (text, type) => { msg.textContent = text; if (type) msg.dataset.type = type; else delete msg.dataset.type; };
-    container.querySelector('[data-auth-switch]').addEventListener('click', event => {
-      mountForm(container, { mode: event.currentTarget.dataset.authSwitch, dismissible, onClose });
-      container.querySelector('input')?.focus();
-    });
-    container.querySelector('[data-auth-close]')?.addEventListener('click', () => onClose?.());
-    if (!hasClient()) {
-      ensureClient().then(client => { if (!client && form.isConnected) say(UNAVAILABLE, 'info'); });
+  // ---------- Polite announcements (one shared live region) ----------
+  let live = null;
+  function announce(text) {
+    if (!document.body) return;
+    if (!live) {
+      live = document.createElement('div');
+      live.className = 'visually-hidden';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      document.body.append(live);
     }
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      if (!(await ensureClient())) { say(UNAVAILABLE, 'error'); return; }
-      const values = new FormData(form);
-      const name = String(values.get('name') || '').trim();
-      const email = String(values.get('email') || '').trim();
-      const password = String(values.get('password') || '');
-      if (mode === 'signup' && !name) { say('Please enter your name.', 'error'); return; }
-      if (!email || !password) { say('Please enter your email and password.', 'error'); return; }
-      if (password.length < 6) { say('Password must be at least 6 characters.', 'error'); return; }
-      const button = form.querySelector('button[type="submit"]');
-      button.disabled = true;
-      say(mode === 'signup' ? 'Creating your account…' : 'Logging in…', 'info');
-      try {
-        if (mode === 'signup') {
-          const { data, error } = await withTimeout(window.sb.auth.signUp({ email, password, options: { data: { full_name: name } } }), 15000);
-          if (error) throw error;
-          if (data?.session && data.user) {
-            try { await window.sb.from('profiles').upsert({ id: data.user.id, full_name: name }); } catch {}
-            say('Account created. Your progress will now sync.', 'success');
-          } else {
-            mountForm(container, { mode: 'signin', dismissible, onClose });
-            const next = container.querySelector('[data-auth-message]');
-            next.textContent = 'Account created. Check your email to confirm it, then log in here.';
-            next.dataset.type = 'success';
-            const emailInput = container.querySelector('input[name="email"]');
-            if (emailInput) emailInput.value = email;
-          }
-        } else {
-          const { error } = await withTimeout(window.sb.auth.signInWithPassword({ email, password }), 15000);
-          if (error) throw error;
-          say('Logged in.', 'success');
-        }
-      } catch (err) {
-        say(err?.message === 'Timed out' ? 'The account service is slow to respond. Please try again; your study pages still work.' : (err?.message || 'Something went wrong.'), 'error');
-      } finally {
-        button.disabled = false;
-      }
-    });
+    live.textContent = '';
+    setTimeout(() => { live.textContent = text; }, 50);
   }
 
-  function renderSignedIn(container) {
-    const name = displayName() || 'Student';
-    const email = currentUser.email || '';
-    container.innerHTML = `<div class="profile-identity"><span class="profile-mark" aria-hidden="true">${esc((name || email || '?')[0].toUpperCase())}</span><p><strong>${esc(name)}</strong><small>${esc(email)} · progress syncs to your account</small></p></div><button type="button" data-auth-signout>Log out</button>`;
-    container.querySelector('[data-auth-signout]').addEventListener('click', async () => {
-      if (!window.confirm('Log out of your study profile?')) return;
-      try { await window.sb.auth.signOut(); } catch {}
-    });
+  // The library is loaded lazily by supabase-client.js; resolve to the client or null.
+  const ensureClient = () => (hasClient() ? Promise.resolve(window.sb) : (supa()?.load?.() || Promise.resolve(null)))
+    .then(client => { if (client) connect(); return hasClient() ? window.sb : null; });
+
+  // ---------- Actions ----------
+  // Google returns to this page's path (redirectTo); its query and hash are restored afterwards.
+  const RETURN_KEY = 'mapc-auth-return';
+  let signingIn = false;
+  async function signIn() {
+    if (signingIn) return false;
+    signingIn = true;
+    setTimeout(() => { signingIn = false; }, 4000);
+    try { sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: location.pathname, search: location.search, hash: location.hash })); } catch {}
+    paintHeaders({ busy: 'Opening Google…' });
+    const client = await ensureClient();
+    if (!client) {
+      paintHeaders();
+      announce('Sign-in is unavailable right now. Your progress is still saved on this device.');
+      return false;
+    }
+    try {
+      const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      announce('Opening Google sign-in.');
+      return true; // the browser now leaves for Google
+    } catch {
+      paintHeaders();
+      announce('Could not open Google sign-in. Please try again; your progress is still saved on this device.');
+      return false;
+    }
   }
 
-  // Homepage: profile bar for signed-in users only. Never hides the library.
-  function bindHomepageMarkup() {
-    const shell = document.querySelector('#auth-shell');
-    const bar = document.querySelector('#app-profile-bar');
-    if (!shell && !bar) return;
-    const render = () => {
-      if (currentUser) {
-        if (shell) shell.hidden = true;
-        if (bar) { bar.hidden = false; renderSignedIn(bar); }
+  async function signOut() {
+    if (!hasClient()) return;
+    // Best effort: send pending changes first, but never wait long. Data on this device is kept.
+    try { await withTimeout(sync()?.flush?.() || Promise.resolve(), 3000); } catch {}
+    try { await withTimeout(window.sb.auth.signOut({ scope: 'local' })); } catch {}
+    if (currentUser) setUser(null, 'SIGNED_OUT');
+  }
+
+  // Keeps public.profiles in step with the Google account (name and picture can change).
+  async function upsertProfile() {
+    if (!currentUser || !hasClient()) return;
+    const row = { id: currentUser.id, email: userEmail() || null, full_name: displayName() || null, avatar_url: avatarUrl() || null };
+    const fingerprint = JSON.stringify(row);
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      if (saved && saved.f === fingerprint && Date.now() - saved.t < PROFILE_REFRESH_MS) return;
+    } catch {}
+    try {
+      const { error } = await withTimeout(window.sb.from('profiles').upsert(row, { onConflict: 'id' }));
+      if (!error) localStorage.setItem(PROFILE_KEY, JSON.stringify({ f: fingerprint, t: Date.now() }));
+    } catch {}
+  }
+
+  function setUser(user, event) {
+    const previousId = currentUser?.id || null;
+    currentUser = user || null;
+    ready = true;
+    const id = currentUser?.id || null;
+    if (id !== previousId) {
+      if (id) {
+        upsertProfile();
+        sync()?.setUser?.(id);
+        if (event === 'SIGNED_IN') announce(`Signed in as ${displayName() || userEmail()}. Syncing your progress.`);
       } else {
-        if (bar) bar.hidden = true;
-        if (shell) {
-          // No inline login form on the homepage (main 4815dc3); the header
-          // account button opens the optional sign-in dialog instead.
-          shell.hidden = true;
-        }
+        sync()?.setUser?.(null);
+        if (event === 'SIGNED_OUT') announce('Signed out. Your progress stays on this device.');
       }
-    };
-    listeners.push(render);
-    render();
-  }
-
-  function injectDialogStyle() {
-    if (document.querySelector('#mapc-auth-dialog-style')) return;
-    const style = document.createElement('style');
-    style.id = 'mapc-auth-dialog-style';
-    // Colours come from assets/css/tokens.css (fallbacks keep the dialog legible without it).
-    style.textContent = `.mapc-auth-dialog{position:fixed;inset:0;z-index:9999;background:rgb(0 0 0 / 35%);display:grid;place-items:center;padding:20px}.mapc-auth-dialog .auth-shell{background:var(--surface,#fafafa);border:1px solid var(--line,#e5e5e5);border-radius:var(--radius-md,6px);max-height:calc(100svh - 40px);max-width:430px;overflow:auto;padding:28px;position:relative;width:100%;color:var(--text,#111);font-family:var(--font,Arial,sans-serif)}.mapc-auth-dialog .auth-close{background:transparent;border:1px solid var(--line-strong,#c9c9c9);border-radius:50%;color:var(--text,#111);cursor:pointer;font:400 1.2rem/1 var(--font,Arial,sans-serif);height:32px;margin:0;padding:0;position:absolute;right:14px;top:14px;width:32px}.mapc-auth-dialog .auth-kicker{color:var(--text-3,#686868);font-size:14px;font-weight:500}.mapc-auth-dialog h2{font-size:24px;font-weight:600;line-height:1.2;margin:8px 0 12px}.mapc-auth-dialog .auth-copy{color:var(--text-2,#454545);line-height:1.55;margin:0 0 16px}.mapc-auth-dialog label{display:block;font-size:15px;font-weight:600;margin-top:14px}.mapc-auth-dialog label small{color:var(--text-2,#454545);display:block;font-weight:400;margin-top:5px}.mapc-auth-dialog input{background:var(--bg,#fff);border:1px solid var(--line-strong,#c9c9c9);border-radius:var(--radius-md,6px);box-sizing:border-box;color:var(--text,#111);display:block;font:inherit;margin-top:6px;padding:11px;width:100%}.mapc-auth-dialog button[type=submit]{background:var(--primary,#0F5A52);border:0;border-radius:var(--radius-md,6px);color:#fff;cursor:pointer;font:600 15px var(--font,Arial,sans-serif);margin-top:18px;padding:11px 14px;width:100%}.mapc-auth-dialog button[disabled]{cursor:wait;opacity:.65}.mapc-auth-dialog .text-button{background:transparent;border:0;color:var(--primary,#0F5A52);cursor:pointer;font:inherit;padding:0;text-decoration:underline}.mapc-auth-dialog .auth-switch{color:var(--text-2,#454545);font-size:15px;margin:18px 0 0}.mapc-auth-dialog .auth-message{font-size:15px;margin:13px 0 0;min-height:1.2em}.mapc-auth-dialog .auth-message[data-type="error"]{color:var(--danger,#9d2525)}.mapc-auth-dialog .auth-message[data-type="success"]{color:var(--success,#1d5c37)}.mapc-auth-dialog .auth-message[data-type="info"]{color:var(--text-2,#454545)}`;
-    document.head.append(style);
-  }
-
-  function onDialogKey(event) { if (event.key === 'Escape') closeAuthDialog(); }
-
-  // Opened only by an explicit user click. Always dismissible (×, Escape, backdrop).
-  function openAuthDialog(mode = 'signin') {
-    if (dialogEl || currentUser) return;
-    injectDialogStyle();
-    lastFocus = document.activeElement;
-    dialogEl = document.createElement('div');
-    dialogEl.className = 'mapc-auth-dialog';
-    dialogEl.setAttribute('role', 'dialog');
-    dialogEl.setAttribute('aria-modal', 'true');
-    dialogEl.setAttribute('aria-label', 'Optional study profile');
-    dialogEl.innerHTML = '<div class="auth-shell"></div>';
-    dialogEl.addEventListener('click', event => { if (event.target === dialogEl) closeAuthDialog(); });
-    document.addEventListener('keydown', onDialogKey);
-    document.body.append(dialogEl);
-    mountForm(dialogEl.querySelector('.auth-shell'), { mode, dismissible: true, onClose: closeAuthDialog });
-    dialogEl.querySelector('input')?.focus();
-  }
-
-  function closeAuthDialog() {
-    if (!dialogEl) return;
-    dialogEl.remove();
-    dialogEl = null;
-    document.removeEventListener('keydown', onDialogKey);
-    lastFocus?.focus?.();
-  }
-
-  // Login and account controls live in the shared site header.
-  function renderAuthChip() {
-    return;
+    }
+    paintHeaders();
+    notify();
   }
 
   // Connects auth state once a client exists (immediately, or after lazy load).
@@ -205,35 +121,40 @@
   async function connect() {
     if (connected || !hasClient()) return;
     connected = true;
+    const returning = RETURNING;
+    let user = null;
     try {
-      const { data } = await withTimeout(window.sb.auth.getSession());
-      currentUser = data?.session?.user || null;
-      await refreshProfile();
-    } catch (err) {
-      console.warn('[MapcAuth] session check failed; continuing signed out', err);
-      currentUser = null;
-    }
-    ready = true;
-    notify();
-    if (currentUser) afterSignIn(currentUser.id).then(notify);
+      // getSession waits for supabase-js to finish reading the URL (detectSessionInUrl) on a return from Google.
+      const { data } = await withTimeout(window.sb.auth.getSession(), returning ? 15000 : AUTH_TIMEOUT_MS);
+      user = data?.session?.user || null;
+    } catch { user = null; }
+    if (returning) { supa()?.cleanUrl?.(); restoreReturnUrl(); }
+    setUser(user, returning && user ? 'SIGNED_IN' : 'INITIAL');
     try {
-      window.sb.auth.onAuthStateChange((_event, session) => {
+      window.sb.auth.onAuthStateChange((event, session) => {
         // Defer: Supabase recommends not awaiting other client calls inside this callback.
-        setTimeout(async () => {
-          const previousId = currentUser?.id || null;
-          currentUser = session?.user || null;
-          ready = true;
-          await refreshProfile();
-          if (currentUser) closeAuthDialog();
-          notify();
-          if (currentUser && currentUser.id !== previousId) afterSignIn(currentUser.id).then(notify);
+        // setUser ignores repeats (TOKEN_REFRESHED, USER_UPDATED with the same id), so no sync loops.
+        setTimeout(() => {
+          const next = session?.user || null;
+          if ((next?.id || null) === (currentUser?.id || null)) { if (next) currentUser = next; paintHeaders(); return; }
+          setUser(next, event);
         }, 0);
       });
-    } catch (err) { console.warn('[MapcAuth] auth listener unavailable', err); }
+    } catch {}
   }
 
-  // Runs cb once the page has loaded and the main thread is idle, so the
-  // optional account library never competes with first paint.
+  function restoreReturnUrl() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null');
+      sessionStorage.removeItem(RETURN_KEY);
+      if (saved && saved.path === location.pathname && !location.search && !location.hash && (saved.search || saved.hash)) {
+        history.replaceState(history.state, '', location.pathname + (saved.search || '') + (saved.hash || ''));
+      }
+    } catch {}
+  }
+
+  // Runs cb once the page has loaded and the main thread is idle, so the optional
+  // library never competes with first paint.
   function whenIdle(cb) {
     const idle = () => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 200));
     if (document.readyState === 'complete') idle();
@@ -242,40 +163,184 @@
 
   async function bootstrap() {
     if (hasClient()) { await connect(); return; }
-    // Pages never include the library. Fetch it (after load, at idle time) only
-    // if this browser has a saved session to restore; everyone else gets it on
-    // demand from the login dialog. Until then the visitor is treated as signed out
-    // for display, and progress keeps saving on this device.
-    if (window.MapcSupabase?.hasSavedSession?.()) {
-      whenIdle(async () => {
-        const client = await ensureClient();
-        if (!client) { ready = true; notify(); }
-      });
+    const s = supa();
+    // Back from Google with an error (for example the visitor cancelled): say so, tidy the URL.
+    const error = s?.oauthError?.() || '';
+    if (RETURNING && !new URLSearchParams(location.search).has('code') && error) {
+      s.cleanUrl?.();
+      restoreReturnUrl();
+      announce(/access_denied|cancel/i.test(error) ? 'Google sign-in was cancelled. You can keep studying signed out.' : 'Google sign-in did not complete. You can keep studying signed out.');
+    }
+    // The library is fetched only when needed: on the return from Google (right away, to finish
+    // sign-in) or when a saved session exists (at idle time). Everyone else gets it on demand.
+    if (RETURNING && new URLSearchParams(location.search).has('code')) {
+      const client = await ensureClient();
+      if (!client) { s.cleanUrl?.(); setUser(null, 'INITIAL'); }
       return;
     }
-    ready = true;
-    notify();
+    if (s?.hasSavedSession?.()) {
+      whenIdle(async () => { if (!(await ensureClient())) setUser(null, 'INITIAL'); });
+      return;
+    }
+    setUser(null, 'INITIAL');
+  }
+
+  // ---------- Header control ----------
+  // Google "G" mark (inline SVG, no external asset).
+  const G_MARK = '<svg class="site-account-g" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+  const ago = iso => {
+    const t = Date.parse(iso || '');
+    if (!Number.isFinite(t)) return '';
+    const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.round(s / 60)} min ago`;
+    return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  };
+  function syncText() {
+    const st = sync()?.status?.() || { state: 'idle' };
+    if (st.state === 'syncing') return 'Syncing…';
+    if (st.state === 'synced') return `Synced ${ago(st.at)}`.trim();
+    if (st.state === 'offline') return 'Offline: saved on this device, will sync when back online';
+    if (st.state === 'error') return 'Not synced yet: saved on this device, will retry';
+    return 'Waiting to sync';
+  }
+
+  function mountHeader(slot) {
+    if (!slot || slot.dataset.accountMounted) return;
+    slot.dataset.accountMounted = '1';
+    const uid = `site-account-${headers.length + 1}`;
+    slot.innerHTML = `<button class="site-account-button" type="button" id="${uid}-button"></button><div class="site-account-menu" id="${uid}-menu" role="menu" aria-labelledby="${uid}-button" hidden></div>`;
+    const button = slot.querySelector('.site-account-button');
+    const menu = slot.querySelector('.site-account-menu');
+    const items = () => [...menu.querySelectorAll('[role="menuitem"]')];
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+    const close = (focus = false) => {
+      if (!isOpen()) return;
+      button.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+      if (focus) button.focus();
+    };
+    const open = (which = 0) => {
+      renderMenu();
+      button.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+      const list = items();
+      list[which < 0 ? list.length - 1 : which]?.focus();
+    };
+    function renderMenu() {
+      // The "Signed in as" line is visual only (a menu may contain only menu items); the button's
+      // accessible name already says who is signed in.
+      menu.innerHTML = `<div class="site-account-who" role="none" aria-hidden="true">Signed in as<strong>${esc(userEmail() || displayName())}</strong></div>`
+        + `<button type="button" role="menuitem" tabindex="-1" data-account-sync><span>Sync status</span><small data-account-sync-text>${esc(syncText())}</small></button>`
+        + '<button type="button" role="menuitem" tabindex="-1" data-account-signout><span>Sign out</span><small>Your progress stays on this device</small></button>';
+    }
+    // Re-render the button only when its content changes (sync status updates repaint often).
+    let rendered = '';
+    const setHTML = html => { if (html === rendered) return false; rendered = html; button.innerHTML = html; return true; };
+    const header = {
+      slot,
+      paint(opts = {}) {
+        slot.classList.toggle('is-signed-in', !!currentUser);
+        if (!currentUser) {
+          close();
+          button.removeAttribute('aria-haspopup');
+          button.removeAttribute('aria-expanded');
+          button.removeAttribute('aria-controls');
+          button.setAttribute('aria-busy', String(!!opts.busy));
+          setHTML(`${G_MARK}<span class="site-account-label">${esc(opts.busy || 'Sign in')}</span><span class="visually-hidden"> with Google (optional, syncs your progress)</span>`);
+          return;
+        }
+        button.removeAttribute('aria-busy');
+        button.setAttribute('aria-haspopup', 'menu');
+        button.setAttribute('aria-controls', menu.id);
+        if (!button.hasAttribute('aria-expanded')) button.setAttribute('aria-expanded', 'false');
+        const name = displayName() || userEmail() || 'Account';
+        const initial = esc((name.trim()[0] || '?').toUpperCase());
+        const pic = brokenAvatars.has(avatarUrl()) ? '' : avatarUrl();
+        if (setHTML(`<span class="site-account-avatar" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="" width="28" height="28" referrerpolicy="no-referrer" decoding="async">` : ''}<span>${initial}</span></span><span class="site-account-label">${esc(name)}</span><span class="visually-hidden">: account menu, signed in as ${esc(userEmail() || name)}</span>`)) {
+          // If Google's picture fails to load, the initial underneath shows instead.
+          button.querySelector('img')?.addEventListener('error', event => { brokenAvatars.add(pic); event.currentTarget.remove(); }, { once: true });
+        }
+        const text = menu.querySelector('[data-account-sync-text]');
+        if (text) text.textContent = syncText();
+      },
+    };
+    button.addEventListener('click', () => {
+      if (!currentUser) { signIn(); return; }
+      if (isOpen()) close(); else open(0);
+    });
+    button.addEventListener('keydown', event => {
+      if (!currentUser) return;
+      if (event.key === 'ArrowDown') { event.preventDefault(); open(0); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); open(-1); }
+    });
+    menu.addEventListener('keydown', event => {
+      const list = items();
+      const at = list.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') { event.preventDefault(); list[(at + 1) % list.length]?.focus(); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); list[(at - 1 + list.length) % list.length]?.focus(); }
+      else if (event.key === 'Home') { event.preventDefault(); list[0]?.focus(); }
+      else if (event.key === 'End') { event.preventDefault(); list[list.length - 1]?.focus(); }
+      else if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(true); }
+      else if (event.key === 'Tab') close();
+    });
+    menu.addEventListener('click', async event => {
+      const item = event.target.closest('[role="menuitem"]');
+      if (!item) return;
+      if (item.hasAttribute('data-account-signout')) { close(true); await signOut(); return; }
+      if (item.hasAttribute('data-account-sync')) {
+        announce('Syncing your progress.');
+        const ok = await (sync()?.syncNow?.() || Promise.resolve(false));
+        announce(ok ? 'Your progress is synced.' : 'Could not sync right now. Your progress is saved on this device and will sync later.');
+      }
+    });
+    document.addEventListener('click', event => { if (!slot.contains(event.target)) close(); });
+    slot.addEventListener('focusout', event => { if (event.relatedTarget && !slot.contains(event.relatedTarget)) close(); });
+    headers.push(header);
+    header.paint();
+  }
+
+  function paintHeaders(opts) { headers.forEach(h => h.paint(opts)); }
+
+  // Sync status changes: refresh the menu text; announce only problems and recoveries.
+  let lastState = null;
+  function watchSync() {
+    if (!sync()?.onStatus || watchSync.done) return;
+    watchSync.done = true;
+    sync().onStatus(st => {
+      paintHeaders();
+      if (st.state === lastState) return;
+      if (st.state === 'offline' && currentUser) announce('You are offline. Changes are saved on this device and will sync when you are back online.');
+      if (st.state === 'synced' && (lastState === 'offline' || lastState === 'error')) announce('Back online. Your progress is synced.');
+      if (st.state !== 'syncing') lastState = st.state;
+    });
   }
 
   window.MapcAuth = {
     isReady: () => ready,
     isAvailable: hasClient,
     getUser: () => currentUser,
-    getProfile: () => currentProfile || (currentUser ? { full_name: displayName() || null } : null),
+    getProfile: () => (currentUser ? { full_name: displayName() || null, email: userEmail() || null, avatar_url: avatarUrl() || null } : null),
     onChange: cb => listeners.push(cb),
-    signOut: () => (hasClient() ? window.sb.auth.signOut() : Promise.resolve()),
+    signIn,
+    signOut,
     ensureClient,
-    openAuthDialog,
-    closeAuthDialog,
-    // Fires once auth state is known (signed in or out). Never prompts for login.
+    mountHeader,
+    // Fires once auth state is known (signed in or out). Never prompts for sign-in.
     whenReady(cb) {
       if (ready) { cb(currentUser); return; }
       let fired = false;
       listeners.push(() => { if (!fired && ready) { fired = true; cb(currentUser); } });
-    }
+    },
   };
 
-  const start = () => { bindHomepageMarkup(); renderAuthChip(); bootstrap(); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  // account-sync.js may load after this file (it is appended by the build on pages that list their
+  // own scripts); hand it the current user once it exists.
+  const start = () => {
+    watchSync();
+    if (!sync()) addEventListener('DOMContentLoaded', () => { watchSync(); if (currentUser) sync()?.setUser?.(currentUser.id); }, { once: true });
+    bootstrap();
+  };
+  start();
 })();
