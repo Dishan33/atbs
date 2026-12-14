@@ -1,0 +1,288 @@
+/* In-product feedback card and contextual sign-in prompt (feedback.js).
+   Self-contained so it renders consistently on the landing page and on legacy pages
+   where components.css applies global overrides. Brand teal (#0F5A52 / --primary)
+   and marigold (#F2A93B / --accent), AA contrast in light and dark, 44px targets. */
+body .igk-prompt {
+  background: var(--surface, #FFFFFF) !important;
+  background-color: var(--surface, #FFFFFF) !important;
+  border: 1px solid var(--line-strong, #CDBFA6) !important;
+  border-top: 3px solid var(--accent, #F2A93B) !important;
+  border-radius: var(--r-md, 14px) !important;
+  bottom: calc(var(--flash-bar-h, 0px) + 12px);
+  box-shadow: var(--e2, 0 18px 40px -18px rgb(16 32 30 / .28)) !important;
+  color: var(--text, #10201E) !important;
+  font: 400 15px/1.45 var(--font, system-ui, sans-serif) !important;
+  left: 12px;
+  margin: 0;
+  max-height: calc(100dvh - var(--flash-bar-h, 0px) - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 16px;
+  position: fixed;
+  right: 12px;
+  z-index: 35;
+}
+
+@media (min-width: 640px) {
+  body .igk-prompt {
+    bottom: calc(var(--flash-bar-h, 0px) + 20px);
+    left: auto;
+    right: 20px;
+    width: min(24.5rem, calc(100vw - 40px));
+  }
+}
+
+body .igk-prompt-head {
+  align-items: flex-start;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+body .igk-prompt .igk-prompt-title {
+  color: var(--text, #10201E) !important;
+  font-size: 16px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.3 !important;
+  margin: 6px 0 0 !important;
+}
+
+body .igk-prompt .igk-prompt-title:focus {
+  outline: none;
+}
+
+body .igk-prompt .igk-prompt-title:focus-visible {
+  outline: 3px solid var(--focus, #0F5A52) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--r-xs, 6px);
+}
+
+body .igk-prompt .igk-prompt-close {
+  align-items: center;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--r-sm, 10px) !important;
+  color: var(--text-2, #47524F) !important;
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font-size: 22px !important;
+  font-weight: 500 !important;
+  height: 44px;
+  justify-content: center;
+  line-height: 1 !important;
+  margin: -6px -8px 0 0;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 !important;
+  width: 44px;
+}
+
+body .igk-prompt .igk-prompt-close:hover {
+  background-color: var(--surface-2, #F3EDE1) !important;
+  border-color: var(--line, #E5DCCB) !important;
+  color: var(--text, #10201E) !important;
+}
+
+body .igk-prompt .igk-prompt-body {
+  color: var(--text-2, #47524F) !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+  margin: 0 0 12px !important;
+}
+
+body .igk-prompt .igk-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+body .igk-prompt .igk-prompt-btn {
+  align-items: center;
+  border-radius: var(--r-sm, 10px) !important;
+  cursor: pointer;
+  display: inline-flex;
+  font: 600 15px/1.2 var(--font, system-ui, sans-serif) !important;
+  justify-content: center;
+  margin: 0;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px !important;
+  transition: background-color var(--t-fast, 140ms) var(--ease, ease), border-color var(--t-fast, 140ms) var(--ease, ease);
+}
+
+body .igk-prompt .igk-prompt-primary {
+  background: var(--primary, #0F5A52) !important;
+  background-color: var(--primary, #0F5A52) !important;
+  border: 1px solid var(--primary, #0F5A52) !important;
+  color: var(--on-primary, #FFFFFF) !important;
+  -webkit-text-fill-color: var(--on-primary, #FFFFFF) !important;
+}
+
+body .igk-prompt .igk-prompt-primary:hover {
+  background: var(--primary-hover, #0B4640) !important;
+  background-color: var(--primary-hover, #0B4640) !important;
+  border-color: var(--primary-hover, #0B4640) !important;
+  color: var(--on-primary, #FFFFFF) !important;
+}
+
+body .igk-prompt .igk-prompt-secondary {
+  background: var(--surface, #FFFFFF) !important;
+  background-color: var(--surface, #FFFFFF) !important;
+  border: 1px solid var(--line-strong, #CDBFA6) !important;
+  color: var(--text, #10201E) !important;
+  -webkit-text-fill-color: var(--text, #10201E) !important;
+}
+
+body .igk-prompt .igk-prompt-secondary:hover {
+  border-color: var(--primary, #0F5A52) !important;
+  color: var(--primary, #0F5A52) !important;
+  -webkit-text-fill-color: var(--primary, #0F5A52) !important;
+}
+
+body .igk-prompt .igk-prompt-btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+body .igk-prompt .igk-fb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+body .igk-prompt .igk-fb-fieldset {
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body .igk-prompt .igk-fb-legend {
+  color: var(--text-2, #47524F) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+}
+
+body .igk-prompt .igk-fb-options {
+  display: grid;
+  gap: 2px;
+}
+
+body .igk-prompt .igk-fb-option {
+  align-items: center;
+  border-radius: var(--r-xs, 6px);
+  color: var(--text, #10201E) !important;
+  cursor: pointer;
+  display: flex;
+  font-size: 15px !important;
+  gap: 10px;
+  line-height: 1.35 !important;
+  margin: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+}
+
+body .igk-prompt .igk-fb-option:hover {
+  background-color: var(--surface-2, #F3EDE1) !important;
+}
+
+body .igk-prompt .igk-fb-option input[type="checkbox"] {
+  accent-color: var(--primary, #0F5A52);
+  background: var(--bg, #FAF6EE) !important;
+  border: 1px solid var(--line-strong, #CDBFA6) !important;
+  flex: none;
+  height: 20px;
+  margin: 0;
+  min-height: 20px;
+  padding: 0 !important;
+  width: 20px;
+}
+
+body .igk-prompt .igk-fb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+body .igk-prompt .igk-fb-field[hidden] {
+  display: none !important;
+}
+
+body .igk-prompt .igk-fb-label {
+  color: var(--text, #10201E) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+body .igk-prompt .igk-fb-hint {
+  color: var(--text-3, #5C6764) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+body .igk-prompt .igk-fb-input,
+body .igk-prompt .igk-fb-textarea {
+  background: var(--bg, #FAF6EE) !important;
+  background-color: var(--bg, #FAF6EE) !important;
+  border: 1px solid var(--line-strong, #CDBFA6) !important;
+  border-radius: var(--r-sm, 10px) !important;
+  color: var(--text, #10201E) !important;
+  font: 400 15px/1.4 var(--font, system-ui, sans-serif) !important;
+  min-height: 44px;
+  padding: 8px 10px !important;
+  width: 100%;
+}
+
+body .igk-prompt .igk-fb-textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+body .igk-prompt .igk-prompt-status {
+  color: var(--text-2, #47524F) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 1.4 !important;
+  margin: 6px 0 0 !important;
+}
+
+body .igk-prompt .igk-prompt-status:empty {
+  display: none;
+}
+
+body .igk-prompt .igk-prompt-status.is-error {
+  color: var(--danger, #B3261E) !important;
+}
+
+body .igk-prompt .igk-prompt-status.is-success {
+  color: var(--success, #23704A) !important;
+  font-weight: 600;
+}
+
+body .igk-prompt :is(button, input, textarea):focus-visible {
+  outline: 3px solid var(--focus, #0F5A52) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .igk-prompt,
+  body .igk-prompt * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  body .igk-prompt {
+    display: none !important;
+  }
+}

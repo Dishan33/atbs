@@ -35,4 +35,14 @@ The Git connection still targets `main`; a future push there may deploy through 
 
 Browser checks cover course/session filtering, correct guide selection, unusual question numbering, unit navigation and a 390-pixel layout. Static checks cover booklet hashes, all 360 question entries, section marks and source-page bounds, and packaged links. In-app PDF rendering has previously been blank despite valid HTTP responses and separately rendered source PDFs; do not claim that viewer was verified. Clinical/Counselling content and full historical answer review remain outside the completed coverage; see `coursework/COURSEWORK_AUDIT.md`.
 
+## Monthly retention cleanup (manual)
+
+Usage events (`public.events`) and submitted feedback (`public.feedback`) are kept for up to 12 months. `pg_cron` is not enabled. On the first Monday of each month, run the following in the Supabase SQL editor and note the date and deleted counts:
+
+```sql
+select public.purge_old_usage_data();
+```
+
+The function deletes only rows older than 12 months and returns `{ "events_deleted": <n>, "feedback_deleted": <n> }`. A missed month is harmless.
+
 Deployment outcome is recorded in the latest dated entry in `memory.md` after verification.

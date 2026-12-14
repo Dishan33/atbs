@@ -9,7 +9,7 @@ const LIBRARY_TAG = /[ \t]*<script\b[^>]*\bsrc\s*=\s*["']https:\/\/cdn\.jsdelivr
 // Shared scripts every page needs, in dependency order.
 // account-sync.js may land after study-progress.js on pages that list their own scripts; both
 // files look each other up at call time, so the order between them does not matter.
-export const SHARED_SCRIPTS = ['supabase-client.js', 'usage.js', 'account-sync.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js'];
+export const SHARED_SCRIPTS = ['supabase-client.js', 'usage.js', 'account-sync.js', 'app-auth.js', 'course-registry.js', 'common-chrome.js', 'feedback.js'];
 
 // Inline calls into study-progress.js. That file is deferred, so the calls are
 // queued and run by it (see the end of study-progress.js).

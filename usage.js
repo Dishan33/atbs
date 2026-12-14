@@ -8,7 +8,20 @@
   const SESSION_KEY = 'igknow-session-id';
   const UTM_KEY = 'igknow-utm-v1';
   const OPTOUT_KEY = 'igknow-usage-optout';
-  const ALLOWED = new Set(['page_view', 'progress_save', 'bookmark', 'share_click', 'sign_in_start', 'sign_in_complete']);
+  const ALLOWED = new Set([
+    'page_view',
+    'progress_save',
+    'bookmark',
+    'share_click',
+    'sign_in_start',
+    'sign_in_complete',
+    'feedback_shown',
+    'feedback_submitted',
+    'feedback_dismissed',
+    'sign_in_prompt_shown',
+    'sign_in_prompt_clicked',
+    'post_exam_link_click',
+  ]);
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const PROP_KEY_RE = /^[a-z0-9_]{1,32}$/i;
   const FLUSH_DELAY_MS = 2000;
@@ -204,7 +217,7 @@
         utm_campaign: attr.utm_campaign,
         props: cleanProps(props),
       });
-      if (name === 'sign_in_start' || queue.length >= MAX_BATCH) flush();
+      if (name === 'sign_in_start' || name === 'sign_in_prompt_clicked' || name === 'post_exam_link_click' || queue.length >= MAX_BATCH) flush();
       else schedule();
     } catch {}
   }
@@ -225,7 +238,7 @@
   }
 
   window.igkTrack = track;
-  window.igkUsage = { isDisabled, isOptedOut, hasPrivacySignal, setOptOut };
+  window.igkUsage = { isDisabled, isOptedOut, hasPrivacySignal, setOptOut, getDeviceId: () => (isDisabled() ? null : getDeviceId()) };
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flush(true);

@@ -9,7 +9,7 @@ import { isSearchable, searchEntry } from './search-index.mjs';
 import { statsUpToDate, STATS_PATH } from './site-stats.mjs';
 import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs';
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
-import { renderTeeStrip, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
+import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +19,7 @@ const assets = [
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
-  'supabase-client.js', 'usage.js', 'share.js', 'account-sync.js', 'app-auth.js', 'study-progress.js',
+  'supabase-client.js', 'usage.js', 'share.js', 'feedback.js', 'account-sync.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',
@@ -219,6 +219,7 @@ for (const file of files) {
     const prefix = file === '404.html' ? '/' : '../'.repeat(depth);
     const headAssets = `${FONT_FILES.map(name => fontPreload(prefix, name)).join('')}<link rel="stylesheet" href="${prefix}assets/css/tokens.css"><link rel="stylesheet" href="${prefix}assets/css/components.css">`;
     if (!html.includes('assets/css/tokens.css')) html = html.replace(/<\/head>/i, `${headAssets}</head>`);
+    if (!html.includes('assets/css/feedback.css')) html = html.replace(/<\/head>/i, `<link rel="stylesheet" href="${prefix}assets/css/feedback.css"></head>`);
     html = ensureFontPreloads(html, prefix);
     html = ensureFavicon(html);
     html = addSharedScripts(html, prefix);
@@ -239,8 +240,8 @@ for (const file of files) {
     html = ensureEarlyHead(html);
     html = ensureStaticHeader(html, file);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
-    // placeholder (or disappears once every listed exam date has passed); the WhatsApp share link.
-    html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE));
+    // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
+    html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));
     html = injectShare(html, meta);
     if (html.includes('class="igk-share') && !html.includes('share.js')) {
       html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script defer src="${prefix}share.js"></script></body>`);

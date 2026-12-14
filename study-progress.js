@@ -156,9 +156,14 @@
     return 'mapc';
   };
   const trackProgress = (tool, course) => {
+    const programme = programmeFor(course);
+    const code = String(course || '');
     if (typeof window.igkTrack === 'function') {
-      window.igkTrack('progress_save', { tool, programme: programmeFor(course), course: String(course || '') });
+      window.igkTrack('progress_save', { tool, programme, course: code });
     }
+    try {
+      dispatchEvent(new CustomEvent('igk:action', { detail: { type: 'progress_save', tool, programme, course: code } }));
+    } catch {}
   };
 
   // Controls render immediately from this device; account data is merged in when available.

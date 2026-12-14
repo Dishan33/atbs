@@ -99,6 +99,55 @@ export function renderTeeStrip(registry, scope, today = buildDateIndia(), id = '
     + `<p class="tee-note">Dates as per IGNOU’s revised date sheet dated ${shortDate(data.source.dated)} ${data.source.dated.slice(0, 4)}. Check <a href="${esc(data.source.url)}" target="_blank" rel="noopener">IGNOU’s official site${NEW_TAB}</a> for changes.</p></section>`;
 }
 
+// ---------- Post-exam block (from postExamFrom when the scope's exam strip is empty) ----------
+
+export const POST_EXAM_PATH = 'data/post-exam.json';
+
+function postExamLinks(scope) {
+  if (scope === 'MAPC') {
+    return [
+      { href: '/assignments.html', label: 'Official assignment booklets (MAPC)', target: 'mapc_assignments' },
+      { href: '/coursework.html', label: 'MAPC coursework map', target: 'mapc_coursework' },
+      { href: '#pyq-by-course-h', label: 'MAPC past-paper analysis', target: 'mapc_pyq' },
+      { href: '/ba-psychology/', label: 'BA Psychology (BAPCH) courses', target: 'june2027_bapch' },
+    ];
+  }
+  if (scope === 'BAPCH') {
+    return [
+      { href: '#pyq-by-course-h', label: 'BAPCH past-paper analysis (14 courses)', target: 'bapch_pyq' },
+      { href: '/mapc/', label: 'MA Psychology (MAPC) courses', target: 'june2027_mapc' },
+    ];
+  }
+  if (scope === 'all') {
+    return [
+      { href: '/mapc/', label: 'Start revising MAPC', target: 'june2027_mapc' },
+      { href: '/ba-psychology/', label: 'Start revising BAPCH', target: 'june2027_bapch' },
+      { href: '/assignments.html', label: 'Official assignment booklets (MAPC)', target: 'mapc_assignments' },
+      { href: '/coursework.html', label: 'MAPC coursework map', target: 'mapc_coursework' },
+      { href: '/ba-psychology/#pyq-by-course-h', label: 'BAPCH past-paper analysis', target: 'bapch_pyq' },
+    ];
+  }
+  return [];
+}
+
+// Replaces the exam strip for a scope only when (a) today >= postExamFrom and (b) renderTeeStrip is empty.
+export function renderPostExamBlock(registry, scope, today = buildDateIndia(), id = 'post-exam') {
+  const data = JSON.parse(readFileSync(path.join(root, POST_EXAM_PATH), 'utf8'));
+  if (!data.postExamFrom || today < data.postExamFrom) return '';
+  if (renderTeeStrip(registry, scope, today)) return '';
+  const links = postExamLinks(scope);
+  if (!links.length) return '';
+  const items = links
+    .map(l => `<li><a href="${esc(l.href)}" data-post-exam-target="${esc(l.target)}">${esc(l.label)}</a></li>`)
+    .join('');
+  return `<section class="post-exam-block" aria-labelledby="${id}-h">`
+    + `<h2 id="${id}-h">${esc(data.heading)}</h2>`
+    + `<p class="post-exam-next">${esc(data.nextCycle)}</p>`
+    + `<div class="post-exam-actions"><button type="button" class="post-exam-cta" data-feedback-trigger="post_exam">${esc(data.ctaLabel)}</button></div>`
+    + `<ul class="post-exam-links">${items}</ul>`
+    + `</section>`;
+}
+
 // ---------- Share with your batch ----------
 // Progressive enhancement: plain wa.me anchor works without JS; share.js upgrades it to a real
 // "Share with your batch" button (Web Share API with WhatsApp + Copy link fallback).
