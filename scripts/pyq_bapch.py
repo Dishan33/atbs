@@ -19,8 +19,8 @@ Same lane inputs and checks as the MAPC courses there, adjusted for a structure-
   unit of the course teaches it).
 - BAPCH has no unit pages on this site: unit names come from data/programmes/bapch-structure.json and link to
   their eGyanKosh unit pages. Pages are written to ba-psychology/<code>-pyq.html and link back to the
-  generated course page. The MAPC "Your revision" block (study-progress.js, account sync) and the MAPC paper
-  viewer are not used: BAPCH pages have no accounts or catalogue entry.
+  generated course page. Revision progress uses study-progress.js and account-sync.js (same unit-row pattern
+  as MAPC PYQ pages, keyed by course slug e.g. bpcc101). The MAPC paper viewer is not used.
 """
 import json
 import re
@@ -182,6 +182,20 @@ def build_papers(code, final, existing, h):
             entry['unmapped'] = unmapped
         out.append(entry)
     return out
+
+
+def course_key(code):
+    return code.lower().replace('-', '')
+
+
+def progress_scripts(key):
+    return ('<script defer src="../supabase-client.js"></script>\n'
+            '<script defer src="../app-auth.js"></script>\n'
+            '<script defer src="../study-progress.js"></script>\n'
+            '<script>(window.mapcInit = window.mapcInit || []).push(function () {\n'
+            'var rows=[].slice.call(document.querySelectorAll("#unit-table tbody tr")).sort(function(a,b){return a.dataset.order-b.dataset.order;});\n'
+            f'window.initStudyProgress?.({{course:"{key}",keys:rows.map(function(r){{return "pyq-unit-"+r.dataset.order;}}),targets:function(){{return rows.map(function(r){{return r.cells[0];}});}}}});\n'
+            '});</script>\n')
 
 
 def page_heading(code, title):
@@ -393,7 +407,7 @@ def page(code, cfg, papers, final, h):
 <div class="table-wrap"><table><thead><tr><th scope="col">Session</th><th scope="col" class="num">Pages</th><th scope="col">Format</th><th scope="col" class="num">Questions</th><th scope="col" class="num">Mapped</th><th scope="col">Official PDF</th><th scope="col">SHA-256 (first 12)</th></tr></thead><tbody>{src_rows}</tbody></table></div>
 </main>
 <script>{h.JS}</script>
-</body>
+{progress_scripts(course_key(code))}</body>
 </html>
 '''
     (ROOT / FOLDER / cfg['file']).write_text(pyq_layout.apply(html))
@@ -402,7 +416,7 @@ def page(code, cfg, papers, final, h):
 
 
 def sync_headings():
-    """Update <title> and <h1> on existing BAPCH PYQ pages from bapch-structure.json without _lane_papers."""
+    """Update <title>, <h1> and study-progress wiring on existing BAPCH PYQ pages without _lane_papers."""
     data = json.loads(STRUCTURE.read_text())
     titles = {c['code']: (c.get('title') or '').strip() for c in data['courses']}
     updated = 0
@@ -415,6 +429,9 @@ def sync_headings():
         next_html, n1 = re.subn(r'<title>[^<]*</title>', f'<title>{heading}</title>', html, count=1)
         next_html, n2 = re.subn(r'<h1>[^<]*</h1>', f'<h1>{heading}</h1>', next_html, count=1)
         assert n1 == 1 and n2 == 1, (code, n1, n2)
+        ckey = course_key(code)
+        if f'window.initStudyProgress?.({{course:"{ckey}"' not in next_html:
+            next_html = next_html.replace('</body>', progress_scripts(ckey) + '</body>', 1)
         next_html = pyq_layout.apply(next_html)
         if next_html != html:
             path.write_text(next_html)

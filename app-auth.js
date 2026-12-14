@@ -56,12 +56,21 @@
   // ---------- Actions ----------
   // Google returns to this page's path (redirectTo); its query and hash are restored afterwards.
   const RETURN_KEY = 'mapc-auth-return';
+  const SIGNIN_PENDING_KEY = 'igknow-signin-pending';
+  const SIGNIN_TRACKED_KEY = 'igknow-signin-tracked';
+  let trackedSignIn = false;
   let signingIn = false;
   async function signIn() {
     if (signingIn) return false;
     signingIn = true;
     setTimeout(() => { signingIn = false; }, 4000);
-    try { sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: location.pathname, search: location.search, hash: location.hash })); } catch {}
+    trackedSignIn = false;
+    try {
+      sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: location.pathname, search: location.search, hash: location.hash }));
+      sessionStorage.setItem(SIGNIN_PENDING_KEY, '1');
+      sessionStorage.removeItem(SIGNIN_TRACKED_KEY);
+    } catch {}
+    if (window.igkTrack) window.igkTrack('sign_in_start', { method: 'google' });
     paintHeaders({ busy: 'Opening Google…' });
     const client = await ensureClient();
     if (!client) {
@@ -86,6 +95,8 @@
     // Best effort: send pending changes first, but never wait long. Data on this device is kept.
     try { await withTimeout(sync()?.flush?.() || Promise.resolve(), 3000); } catch {}
     try { await withTimeout(window.sb.auth.signOut({ scope: 'local' })); } catch {}
+    trackedSignIn = false;
+    try { sessionStorage.removeItem(SIGNIN_PENDING_KEY); sessionStorage.removeItem(SIGNIN_TRACKED_KEY); } catch {}
     if (currentUser) setUser(null, 'SIGNED_OUT');
   }
 
@@ -114,7 +125,19 @@
       if (id) {
         upsertProfile();
         sync()?.setUser?.(id);
-        if (event === 'SIGNED_IN') announce(`Signed in as ${displayName() || userEmail()}. Syncing your progress.`);
+        if (event === 'SIGNED_IN') {
+          announce(`Signed in as ${displayName() || userEmail()}. Syncing your progress.`);
+          let pending = false, already = false;
+          try {
+            pending = sessionStorage.getItem(SIGNIN_PENDING_KEY) === '1';
+            already = sessionStorage.getItem(SIGNIN_TRACKED_KEY) === id;
+          } catch {}
+          if (!trackedSignIn && !already && (RETURNING || pending)) {
+            trackedSignIn = true;
+            try { sessionStorage.removeItem(SIGNIN_PENDING_KEY); sessionStorage.setItem(SIGNIN_TRACKED_KEY, id); } catch {}
+            if (window.igkTrack) window.igkTrack('sign_in_complete', { method: 'google' });
+          }
+        }
       } else {
         sync()?.setUser?.(null);
         if (event === 'SIGNED_OUT') announce('Signed out. Your progress stays on this device.');
@@ -177,6 +200,7 @@
     if (RETURNING && !new URLSearchParams(location.search).has('code') && error) {
       s.cleanUrl?.();
       restoreReturnUrl();
+      try { sessionStorage.removeItem(SIGNIN_PENDING_KEY); } catch {}
       announce(/access_denied|cancel/i.test(error) ? 'Google sign-in was cancelled. You can keep studying signed out.' : 'Google sign-in did not complete. You can keep studying signed out.');
     }
     // The library is fetched only when needed: on the return from Google (right away, to finish

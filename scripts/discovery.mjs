@@ -99,13 +99,15 @@ export function renderTeeStrip(registry, scope, today = buildDateIndia(), id = '
     + `<p class="tee-note">Dates as per IGNOU’s revised date sheet dated ${shortDate(data.source.dated)} ${data.source.dated.slice(0, 4)}. Check <a href="${esc(data.source.url)}" target="_blank" rel="noopener">IGNOU’s official site${NEW_TAB}</a> for changes.</p></section>`;
 }
 
-// ---------- WhatsApp share ----------
-// A plain wa.me link (no script, no third-party request until tapped) with the page's canonical
-// https://igknow.com URL. Styled as a quiet secondary button (components.css .igk-share), hidden in print.
-const SHARE_ICON = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>';
-export const whatsappHref = (text, url) => `https://wa.me/?text=${encodeURIComponent(`${text}: ${url}`)}`;
-export function shareLink({ code, text, url }, extraClass = '') {
-  return `<p class="igk-share${extraClass ? ` ${extraClass}` : ''}"><a class="igk-share-link" href="${esc(whatsappHref(text, url))}" target="_blank" rel="noopener noreferrer">${SHARE_ICON}<span>Share <span class="visually-hidden">${esc(code)} </span>on WhatsApp</span>${NEW_TAB}</a></p>`;
+// ---------- Share with your batch ----------
+// Progressive enhancement: plain wa.me anchor works without JS; share.js upgrades it to a real
+// "Share with your batch" button (Web Share API with WhatsApp + Copy link fallback).
+const SHARE_ICON = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+export const shareUrl = (url, medium) => `${String(url).split(/[?#]/)[0]}?ref=share&utm_source=share&utm_medium=${encodeURIComponent(medium)}`;
+export const whatsappHref = (text, url) => `https://wa.me/?text=${encodeURIComponent(`${text}: ${shareUrl(url, 'whatsapp')}`)}`;
+export function shareLink({ code, text, title, url }, extraClass = '') {
+  const baseUrl = String(url).split(/[?#]/)[0];
+  return `<div class="igk-share${extraClass ? ` ${extraClass}` : ''}" data-share-url="${esc(baseUrl)}" data-share-text="${esc(text)}" data-share-title="${esc(title || text)}"><a class="igk-share-link" href="${esc(whatsappHref(text, baseUrl))}" target="_blank" rel="noopener noreferrer">${SHARE_ICON}<span>Share with your batch<span class="visually-hidden">${code ? ` (${esc(code)})` : ''} on WhatsApp</span></span>${NEW_TAB}</a></div>`;
 }
 
 // Where the share link goes: course pages at the end of the course header; revision sheets under the

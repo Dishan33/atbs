@@ -1,0 +1,236 @@
+// First-party, privacy-safe usage events posted directly to Supabase PostgREST without loading supabase-js.
+// Skips framed/embedded views (matching the Vercel Web Analytics rule), honours Do Not Track,
+// Global Privacy Control and the local opt-out key (igknow-usage-optout=1), and fails silently.
+(() => {
+  try { if (window.self !== window.top) return; } catch { return; }
+
+  const DEVICE_KEY = 'igknow-device-id';
+  const SESSION_KEY = 'igknow-session-id';
+  const UTM_KEY = 'igknow-utm-v1';
+  const OPTOUT_KEY = 'igknow-usage-optout';
+  const ALLOWED = new Set(['page_view', 'progress_save', 'bookmark', 'share_click', 'sign_in_start', 'sign_in_complete']);
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const PROP_KEY_RE = /^[a-z0-9_]{1,32}$/i;
+  const FLUSH_DELAY_MS = 2000;
+  const MAX_BATCH = 10;
+
+  let queue = [];
+  let timer = null;
+  let memDeviceId = null;
+  let memSessionId = null;
+
+  function hasPrivacySignal() {
+    try {
+      const signals = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack];
+      if (signals.some(v => { const s = String(v ?? '').toLowerCase(); return s === '1' || s === 'yes'; })) return true;
+      if (navigator.globalPrivacyControl === true) return true;
+    } catch {}
+    return false;
+  }
+
+  function isOptedOut() {
+    try { return localStorage.getItem(OPTOUT_KEY) === '1'; } catch { return false; }
+  }
+
+  const isDisabled = () => hasPrivacySignal() || isOptedOut();
+
+  function makeUuid() {
+    try {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+      if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        const b = new Uint8Array(16);
+        crypto.getRandomValues(b);
+        b[6] = (b[6] & 0x0f) | 0x40;
+        b[8] = (b[8] & 0x3f) | 0x80;
+        const hex = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+      }
+    } catch {}
+    return null;
+  }
+
+  function getDeviceId() {
+    try {
+      const saved = localStorage.getItem(DEVICE_KEY);
+      if (saved && UUID_RE.test(saved)) return saved;
+      const fresh = makeUuid();
+      if (fresh) { localStorage.setItem(DEVICE_KEY, fresh); return fresh; }
+    } catch {}
+    if (!memDeviceId) memDeviceId = makeUuid();
+    return memDeviceId;
+  }
+
+  function getSessionId() {
+    try {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved && UUID_RE.test(saved)) return saved;
+      const fresh = makeUuid();
+      if (fresh) { sessionStorage.setItem(SESSION_KEY, fresh); return fresh; }
+    } catch {}
+    if (!memSessionId) memSessionId = makeUuid();
+    return memSessionId;
+  }
+
+  const cleanTag = value => {
+    if (typeof value !== 'string') return null;
+    const trimmed = value.trim();
+    return trimmed ? trimmed.slice(0, 60) : null;
+  };
+
+  // First-touch attribution per tab session: read from URL on landing, never strip query params.
+  function getAttribution() {
+    const empty = { ref: null, utm_source: null, utm_medium: null, utm_campaign: null };
+    try {
+      const raw = sessionStorage.getItem(UTM_KEY);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            ref: cleanTag(parsed.ref),
+            utm_source: cleanTag(parsed.utm_source),
+            utm_medium: cleanTag(parsed.utm_medium),
+            utm_campaign: cleanTag(parsed.utm_campaign),
+          };
+        }
+      }
+      const params = new URLSearchParams(location.search);
+      const attr = {
+        ref: cleanTag(params.get('ref')),
+        utm_source: cleanTag(params.get('utm_source')),
+        utm_medium: cleanTag(params.get('utm_medium')),
+        utm_campaign: cleanTag(params.get('utm_campaign')),
+      };
+      sessionStorage.setItem(UTM_KEY, JSON.stringify(attr));
+      return attr;
+    } catch {
+      return empty;
+    }
+  }
+
+  // Read signed-in user id + JWT from the saved Supabase session without loading supabase-js.
+  function getAuthSession(cfg) {
+    try {
+      const key = cfg?.sessionKey;
+      if (!key) return null;
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const session = JSON.parse(raw);
+      const token = session?.access_token;
+      const userId = session?.user?.id;
+      if (typeof token !== 'string' || !token || typeof userId !== 'string' || !UUID_RE.test(userId)) return null;
+      if (session.expires_at && Number(session.expires_at) * 1000 <= Date.now() + 60000) return null;
+      return { token, userId };
+    } catch {
+      return null;
+    }
+  }
+
+  function cleanProps(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
+    const out = {};
+    try {
+      for (const [key, value] of Object.entries(input)) {
+        if (!PROP_KEY_RE.test(key) || value === null || value === undefined) continue;
+        if (typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))) {
+          out[key] = value;
+        } else if (typeof value === 'string') {
+          const v = value.trim().slice(0, 60);
+          if (v && !v.includes('@')) out[key] = v;
+        }
+      }
+      if (JSON.stringify(out).length > 900) return {};
+    } catch {
+      return {};
+    }
+    return out;
+  }
+
+  function flush(drain = false) {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (!queue.length) return;
+    if (isDisabled()) { queue = []; return; }
+    const cfg = window.MapcSupabase;
+    if (!cfg?.url || !cfg?.key || typeof fetch !== 'function') { queue = []; return; }
+    do {
+      const batch = queue.splice(0, MAX_BATCH);
+      const auth = getAuthSession(cfg);
+      const headers = {
+        'Content-Type': 'application/json',
+        'apikey': cfg.key,
+        'Prefer': 'return=minimal',
+      };
+      if (auth) headers.Authorization = `Bearer ${auth.token}`;
+      const payload = batch.map(row => ({
+        ...row,
+        user_id: auth ? (row.user_id && row.user_id === auth.userId ? row.user_id : auth.userId) : null,
+      }));
+      try {
+        fetch(`${cfg.url}/rest/v1/events`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload),
+          keepalive: true,
+          mode: 'cors',
+          credentials: 'omit',
+        }).catch(() => {});
+      } catch {}
+    } while (drain && queue.length);
+    if (queue.length) schedule();
+  }
+
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(flush, FLUSH_DELAY_MS);
+  }
+
+  function track(name, props) {
+    try {
+      if (isDisabled() || !ALLOWED.has(name)) return;
+      const deviceId = getDeviceId();
+      const sessionId = getSessionId();
+      if (!deviceId || !sessionId) return;
+      const attr = getAttribution();
+      const auth = getAuthSession(window.MapcSupabase);
+      const path = String(location.pathname || '/').slice(0, 300);
+      queue.push({
+        device_id: deviceId,
+        session_id: sessionId,
+        user_id: auth ? auth.userId : null,
+        name,
+        path,
+        ref: attr.ref,
+        utm_source: attr.utm_source,
+        utm_medium: attr.utm_medium,
+        utm_campaign: attr.utm_campaign,
+        props: cleanProps(props),
+      });
+      if (name === 'sign_in_start' || queue.length >= MAX_BATCH) flush();
+      else schedule();
+    } catch {}
+  }
+
+  function setOptOut(optOut) {
+    try {
+      if (optOut) {
+        localStorage.setItem(OPTOUT_KEY, '1');
+        localStorage.removeItem(DEVICE_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(UTM_KEY);
+        queue = [];
+        if (timer) { clearTimeout(timer); timer = null; }
+      } else {
+        localStorage.removeItem(OPTOUT_KEY);
+      }
+    } catch {}
+  }
+
+  window.igkTrack = track;
+  window.igkUsage = { isDisabled, isOptedOut, hasPrivacySignal, setOptOut };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flush(true);
+  });
+  addEventListener('pagehide', () => flush(true));
+
+  if (!isDisabled()) track('page_view');
+})();

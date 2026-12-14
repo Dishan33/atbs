@@ -8,9 +8,11 @@
 // outputs, so `node scripts/build-registry.mjs --check` covers them.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { shareLink } from './discovery.mjs';
 
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const SITE_NAME = 'igknow';
+const SITE_ORIGIN = String(JSON.parse(readFileSync(new URL('../data/programmes.json', import.meta.url), 'utf8')).site?.canonicalOrigin || 'https://igknow.com').replace(/\/+$/, '');
 export const DISCLAIMER = 'Independent study aid. Not affiliated with IGNOU.';
 const NEW_TAB = '<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span>';
 const fit = (s, max) => s.length <= max ? s : s.slice(0, max - 1).replace(/[\s,;:·—–-]+\S*$/, '') + '…';
@@ -182,6 +184,15 @@ const HUB_END = '<!-- registry:end -->';
 
 export function renderHubPage(programme, region) {
   const meta = programmePageMeta(programme);
+  let bodyRegion = region;
+  if (programme.slug === 'bapch' && !bodyRegion.includes('class="igk-share')) {
+    const share = shareLink({
+      code: programme.code,
+      text: `IGNOU ${programme.shortName} – free course outlines, study planners and past papers`,
+      url: `${SITE_ORIGIN}/${pageUrl(programme.homePage)}`,
+    });
+    bodyRegion = bodyRegion.replace(/(<p class="hero-links">[\s\S]*?<\/p>)/, `$1\n    ${share}`);
+  }
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -195,7 +206,7 @@ export function renderHubPage(programme, region) {
 <body class="home-page programme-hub">
   <main>
     ${HUB_START}
-${region}
+${bodyRegion}
     ${HUB_END}
   </main>
 </body>
@@ -264,11 +275,11 @@ function renderChecklist(programme, course) {
     const id = `check-${ids[i]}`;
     return `<li><input type="checkbox" id="${id}" data-key="${ids[i]}"><label for="${id}">Block ${escapeHtml(b.block)}: ${escapeHtml(tidyTitle(b.title))}${units}</label></li>`;
   }).join('');
-  return `<h3>Block checklist</h3><p class="ct-note">Tick a block when you have finished reading it. Ticks are saved only in this browser on this device. Nothing is sent anywhere.</p><ul class="ct-checklist" data-checklist="${escapeHtml(course.slug)}">${items}</ul><p><button type="button" class="ct-print" hidden>Print this checklist</button></p>`;
+  return `<h3>Block checklist</h3><p class="ct-note">Tick a block when you have finished reading it. Your progress saves in this browser. Sign in with Google to sync it across your devices.</p><ul class="ct-checklist" data-checklist="${escapeHtml(course.slug)}" data-programme="${escapeHtml(programme.slug)}">${items}</ul><p><button type="button" class="ct-print" hidden>Print this checklist</button></p>`;
 }
 
 // Inline, dependency-free: restores and saves ticks in localStorage under one key.
-const CHECKLIST_SCRIPT = '<script>(()=>{const list=document.querySelector("[data-checklist]");if(!list)return;const KEY="ignou-block-checklist-v1",id=list.dataset.checklist;let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{}const mine=all[id]||{};list.querySelectorAll("input[data-key]").forEach(box=>{box.checked=!!mine[box.dataset.key];box.addEventListener("change",()=>{let next={};try{next=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{}const row=next[id]||{};if(box.checked)row[box.dataset.key]=1;else delete row[box.dataset.key];next[id]=row;try{localStorage.setItem(KEY,JSON.stringify(next))}catch{}})});const print=document.querySelector(".ct-print");if(print){print.hidden=false;const root=document.documentElement;addEventListener("afterprint",()=>root.classList.remove("print-checklist"));print.addEventListener("click",()=>{root.classList.add("print-checklist");window.print()})}})();</script>';
+const CHECKLIST_SCRIPT = '<script>(()=>{const list=document.querySelector("[data-checklist]");if(!list)return;const KEY="ignou-block-checklist-v1",id=list.dataset.checklist,prog=list.dataset.programme||"";let all={};try{all=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{}const mine=all[id]||{};list.querySelectorAll("input[data-key]").forEach(box=>{box.checked=!!mine[box.dataset.key];box.addEventListener("change",()=>{let next={};try{next=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{}const row=next[id]||{};if(box.checked)row[box.dataset.key]=1;else delete row[box.dataset.key];next[id]=row;try{localStorage.setItem(KEY,JSON.stringify(next))}catch{}if(box.checked&&window.igkTrack)window.igkTrack("progress_save",{tool:"checklist",programme:prog,course:id})})});const print=document.querySelector(".ct-print");if(print){print.hidden=false;const root=document.documentElement;addEventListener("afterprint",()=>root.classList.remove("print-checklist"));print.addEventListener("click",()=>{root.classList.add("print-checklist");window.print()})}})();</script>';
 
 export function renderCoursePage(programme, course) {
   const meta = programmePageMeta(programme, course);
@@ -318,7 +329,14 @@ export function renderCoursePage(programme, course) {
   body += section('sources', 'Official sources', `<ul class="ct-links">${sources.join('')}</ul><p class="ct-note">${escapeHtml(programme.courseSourceNote)} ${DISCLAIMER}</p>`);
 
   const tocHtml = `<nav class="ct-toc" aria-label="On this page"><ul>${toc.map(([id, label]) => `<li><a href="#${id}">${escapeHtml(label)}</a></li>`).join('')}</ul></nav>`;
-  const head = `<header class="ct-head"><p class="ct-kicker">${escapeHtml(programme.code)} · ${escapeHtml(course.code)}</p><h1>${escapeHtml(course.title)}</h1><p class="ct-facts">${escapeHtml(facts.join(' · '))}</p>${tocHtml}</header>`;
+  const shareHtml = programme.slug === 'bapch'
+    ? shareLink({
+        code: course.code,
+        text: `IGNOU ${course.code} ${course.title} – free course outline${course.pyq ? ', study planner and past papers' : ' and study planner'}`,
+        url: `${SITE_ORIGIN}/${course.href}`,
+      })
+    : '';
+  const head = `<header class="ct-head"><p class="ct-kicker">${escapeHtml(programme.code)} · ${escapeHtml(course.code)}</p><h1>${escapeHtml(course.title)}</h1><p class="ct-facts">${escapeHtml(facts.join(' · '))}</p>${tocHtml}${shareHtml}</header>`;
   const crumbs = `<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="${escapeHtml(hub)}">${escapeHtml(programme.code)}</a> <span aria-hidden="true">/</span> <span aria-current="page">${escapeHtml(course.code)}</span></nav>`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

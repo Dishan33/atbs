@@ -215,7 +215,7 @@
       const status = button.dataset.flashState;
       // setStatus saves on this device synchronously; the account sync finishes in the background.
       if (window.MapcFlashcardProgress?.setStatus) window.MapcFlashcardProgress.setStatus(status);
-      else if (code) { try { const data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); (data[code] ||= {})[fallbackKey()] = { status, note: '', updated_at: new Date().toISOString() }; store.setItem('mapc-progress-local-v2', JSON.stringify(data)); } catch {} }
+      else if (code) { try { const data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); (data[code] ||= {})[fallbackKey()] = { status, note: '', updated_at: new Date().toISOString() }; store.setItem('mapc-progress-local-v2', JSON.stringify(data)); } catch {} if (window.igkTrack) window.igkTrack('progress_save', { tool: 'flashcards', programme: 'mapc', course: code }); }
       button.setAttribute('aria-pressed', 'true'); paintStats();
       setTimeout(() => button.setAttribute('aria-pressed', 'false'), 600);
     });
@@ -265,7 +265,7 @@
     document.addEventListener('keydown',event=>{ if(event.key==='Escape'&&sizeToggle.getAttribute('aria-expanded')==='true'){ event.stopImmediatePropagation(); closeSize(true); } });
     document.addEventListener('click',event=>{ if(!sizeWrap.contains(event.target)) closeSize(); });
     sizeWrap.addEventListener('focusout',event=>{ if(event.relatedTarget&&!sizeWrap.contains(event.relatedTarget)) closeSize(); });
-    tools.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button===sizeToggle)return;if(button.dataset.size){size=Math.max(90,Math.min(130,size+Number(button.dataset.size)));try{store.setItem('ignou-reader-size',String(size))}catch{}applySize()}else if(button.classList.contains('site-bookmark')){let items=[];try{items=JSON.parse(store.getItem('ignou-bookmarks')||'[]')}catch{}const on=!items.includes(pageKey);items=on?[...items,pageKey]:items.filter(x=>x!==pageKey);try{store.setItem('ignou-bookmarks',JSON.stringify(items))}catch{}button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',markLabel(on));button.title=markLabel(on);button.innerHTML=bookmarkIcon(on)}});
+    tools.addEventListener('click',event=>{const button=event.target.closest('button');if(!button||button===sizeToggle)return;if(button.dataset.size){size=Math.max(90,Math.min(130,size+Number(button.dataset.size)));try{store.setItem('ignou-reader-size',String(size))}catch{}applySize()}else if(button.classList.contains('site-bookmark')){let items=[];try{items=JSON.parse(store.getItem('ignou-bookmarks')||'[]')}catch{}const on=!items.includes(pageKey);items=on?[...items,pageKey]:items.filter(x=>x!==pageKey);try{store.setItem('ignou-bookmarks',JSON.stringify(items))}catch{}button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',markLabel(on));button.title=markLabel(on);button.innerHTML=bookmarkIcon(on);if(on&&window.igkTrack){const prog=location.pathname.startsWith('/ba-psychology/')?'bapch':location.pathname.startsWith('/ma-english/')?'meg':'mapc';window.igkTrack('bookmark',{programme:prog})}}});
   }
 
   // Site search: header button + "/" or Ctrl/Cmd+K opens a modal combobox. Two tiers, so typing never

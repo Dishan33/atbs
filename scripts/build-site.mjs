@@ -19,7 +19,7 @@ const assets = [
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
-  'supabase-client.js', 'account-sync.js', 'app-auth.js', 'study-progress.js',
+  'supabase-client.js', 'usage.js', 'share.js', 'account-sync.js', 'app-auth.js', 'study-progress.js',
   'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',
@@ -242,6 +242,9 @@ for (const file of files) {
     // placeholder (or disappears once every listed exam date has passed); the WhatsApp share link.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE));
     html = injectShare(html, meta);
+    if (html.includes('class="igk-share') && !html.includes('share.js')) {
+      html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script defer src="${prefix}share.js"></script></body>`);
+    }
     bytes = Buffer.from(html);
   }
   if (/\.(html|js|json|md|txt|css)$/.test(file)) bytes = Buffer.from(rewriteBlobLinks(bytes.toString(), file));

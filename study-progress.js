@@ -145,6 +145,22 @@
     });
   }
 
+  const programmeFor = course => {
+    const c = String(course || '').toLowerCase();
+    if (/^bpc[ce]/.test(c)) return 'bapch';
+    if (/^meg/.test(c)) return 'meg';
+    if (/^m(pc|0)/.test(c)) return 'mapc';
+    const p = location.pathname;
+    if (p.startsWith('/ba-psychology/')) return 'bapch';
+    if (p.startsWith('/ma-english/')) return 'meg';
+    return 'mapc';
+  };
+  const trackProgress = (tool, course) => {
+    if (typeof window.igkTrack === 'function') {
+      window.igkTrack('progress_save', { tool, programme: programmeFor(course), course: String(course || '') });
+    }
+  };
+
   // Controls render immediately from this device; account data is merged in when available.
   window.initStudyProgress = config => {
     addStyle();
@@ -174,6 +190,7 @@
         byKey[key] = { status: select.value, note: note.value };
         paint(node, box, select.value);
         writeLocal(course, key, select.value, note.value);
+        trackProgress(/answer/i.test(location.pathname) ? 'pyq_answers' : 'pyq', course);
         renderProfile();
         pill.track(saveRemote().then(result => {
           source = result === 'account' ? 'account' : 'device';
@@ -246,6 +263,7 @@
       const key = keyFor(currentIndex);
       byKey[key] = { status: select.value, note: note.value };
       writeLocal(course, key, select.value, note.value);
+      trackProgress('flashcards', course);
       pill.track(saveRemote().then(result => {
         showSource(result === 'account' ? 'account' : 'device');
         return result;

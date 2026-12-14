@@ -94,6 +94,6 @@
     } catch {}
   };
 
-  window.MapcSupabase = { load, hasSavedSession, isOAuthReturn, oauthError, cleanUrl };
+  window.MapcSupabase = { url: SUPABASE_URL, key: SUPABASE_KEY, sessionKey: SESSION_KEY, load, hasSavedSession, isOAuthReturn, oauthError, cleanUrl };
   create();
 })();

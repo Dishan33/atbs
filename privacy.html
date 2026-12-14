@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101827">
   <title>Privacy policy</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>.legal{max-width:46rem}.legal h2{margin-top:2.25rem}.legal li{margin:.35rem 0}.legal .updated{color:var(--text-3)}.legal code{overflow-wrap:anywhere}</style>
+  <style>.legal{max-width:46rem}.legal h2{margin-top:2.25rem}.legal li{margin:.35rem 0}.legal .updated{color:var(--text-3)}.legal code{overflow-wrap:anywhere}.usage-optout{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md,10px);margin:1rem 0 1.25rem;padding:1rem}.usage-optout-row{align-items:center;display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.65rem}.usage-optout button{min-height:44px;min-width:44px}.usage-optout-status{color:var(--text-2);font-size:var(--text-sm,.9rem);margin:0}</style>
 </head>
 <body>
 <main id="content" class="legal">
@@ -24,11 +24,20 @@
   <h3>1. If you only read the site (no account)</h3>
   <ul>
     <li><strong>Saved in your browser only (local storage).</strong> Your colour theme, reading text size, bookmarked pages, the last course and page you opened (for “Continue where you left off”), and the revision status and notes you set on flashcards and past-question pages. This stays on your device; we do not receive it unless you sign in (see below). Clearing your browser's site data deletes it.</li>
+    <li><strong>First-party usage statistics.</strong> On top-level pages (not embedded views), the site records basic usage events so we can see which pages and study tools are used: page paths, progress saves, bookmarks, share clicks and sign-in events, plus any referral or campaign tags (<code>ref</code>, <code>utm_*</code>) from the landing URL for that tab session. To count returning visits across days without personal details, your browser stores an anonymous random device ID in <code>localStorage</code> (<code>igknow-device-id</code>) and a random session ID in <code>sessionStorage</code> (<code>igknow-session-id</code>). No personal details, revision note text or emails are collected in usage events; your account user ID is attached only while you are signed in with Google. These events are stored in our Supabase database in its Mumbai (ap-south-1) region and kept for up to 12 months.</li>
+    <li><strong>Do Not Track, Global Privacy Control and opt-out.</strong> If your browser sends Do Not Track (DNT) or Global Privacy Control (GPC), the site creates no device or session ID and sends no usage events. You can also opt out in this browser at any time with the button below, which sets <code>igknow-usage-optout=1</code> in <code>localStorage</code> and clears any stored device or session ID.</li>
     <li><strong>Page-view statistics.</strong> The site loads Vercel Web Analytics on top-level pages. The script is cookieless and is used to count page views. Vercel receives page and browser request information to provide this service.</li>
     <li><strong>Hosting.</strong> The site and some PDF files are served through Vercel. Like any web host, Vercel receives technical information such as your IP address and browser details when your browser requests a page or file. Some linked PDFs are served from their original sources.</li>
   </ul>
+  <div class="usage-optout" id="usage-optout">
+    <p><strong>Usage statistics in this browser</strong></p>
+    <p>Choose whether this browser sends anonymous first-party usage events. Turning this off sets <code>igknow-usage-optout=1</code> in <code>localStorage</code> and deletes the random device and session IDs from this browser.</p>
+    <div class="usage-optout-row">
+      <button type="button" id="usage-optout-btn" aria-pressed="false" hidden>Opt out of usage statistics</button>
+      <p class="usage-optout-status" id="usage-optout-status" role="status" aria-live="polite">Enable JavaScript to toggle here, or set <code>igknow-usage-optout</code> to <code>1</code> in your browser's local storage.</p>
+    </div>
+  </div>
   <p>We do not set advertising or tracking cookies, we do not show ads, and we do not sell or share your data for marketing. Fonts are served from this site, not from a third-party font service.</p>
-  <!-- Note: amplitude.js is not loaded by any page and is not included in the release build. Its code would only initialise on ignou-seven.vercel.app; update this policy if it is ever connected to a page. -->
 
   <h3>2. If you sign in with Google (optional)</h3>
   <p>Signing in is optional and exists to sync your study progress across devices. The only way to sign in is with a Google account; there are no passwords on this site. When you sign in, Google asks you to share your basic profile and email address with the site (the sign-in scopes are openid, email and profile only). The site does not read your Gmail, contacts, Google Drive or any other Google data.</p>
@@ -49,7 +58,7 @@
   <ul>
     <li><strong>Vercel</strong>: website hosting, PDF storage and page-view statistics.</li>
     <li><strong>Google</strong>: sign-in (only if you choose to sign in with Google) and your profile picture.</li>
-    <li><strong>Supabase</strong>: sign-in sessions, account details and storage of synced progress, in its Mumbai (ap-south-1) region (only if you sign in).</li>
+    <li><strong>Supabase</strong>: anonymous first-party usage statistics (unless Do Not Track, Global Privacy Control or the opt-out is active), and — if you choose to sign in — sign-in sessions, account details and storage of synced progress, in its Mumbai (ap-south-1) region.</li>
     <li><strong>jsDelivr</strong>: delivers the sign-in library (only when it is needed, as described above).</li>
   </ul>
   <p>These providers may store or process data outside India. Links to IGNOU websites (for example official question papers and eGyanKosh) take you to sites with their own privacy policies.</p>
@@ -57,6 +66,7 @@
   <h2>How long we keep it</h2>
   <ul>
     <li>Data in your browser stays until you clear it or sign out (for the sign-in token). Signing out leaves your saved progress on that device.</li>
+    <li>Anonymous first-party usage events are kept for up to 12 months and then deleted.</li>
     <li>Account details and synced progress are kept while your account exists. To delete your account and synced progress, email <a href="mailto:dishansraao@gmail.com">dishansraao@gmail.com</a> from the Google email address you sign in with, asking for account and data deletion; we delete them within 30 days of your request.</li>
     <li>Page-view statistics and hosting logs are kept by Vercel under its own retention settings.</li>
   </ul>
@@ -80,5 +90,53 @@
   <p>If what the site collects changes, we will update this page and the date at the top before the change goes live.</p>
   <p>See also the <a href="/terms.html">terms of use</a> and the <a href="/refunds.html">refunds policy</a>.</p>
 </main>
+<script>
+(() => {
+  const KEY = 'igknow-usage-optout';
+  const btn = document.getElementById('usage-optout-btn');
+  const status = document.getElementById('usage-optout-status');
+  if (!btn || !status) return;
+  const hasSignal = () => {
+    try {
+      const signals = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack];
+      return signals.some(v => { const s = String(v ?? '').toLowerCase(); return s === '1' || s === 'yes'; }) || navigator.globalPrivacyControl === true;
+    } catch { return false; }
+  };
+  const isOptedOut = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const paint = () => {
+    const off = isOptedOut();
+    const signal = hasSignal();
+    btn.hidden = false;
+    btn.setAttribute('aria-pressed', String(off));
+    btn.textContent = off ? 'Allow usage statistics again' : 'Opt out of usage statistics';
+    if (off) {
+      status.textContent = 'Usage statistics are off in this browser (igknow-usage-optout=1). No device ID is stored and no events are sent.';
+    } else if (signal) {
+      status.textContent = 'Your browser sends Do Not Track or Global Privacy Control, so usage statistics are already off.';
+    } else {
+      status.textContent = 'Anonymous usage statistics are on in this browser.';
+    }
+  };
+  btn.addEventListener('click', () => {
+    const next = !isOptedOut();
+    if (window.igkUsage?.setOptOut) {
+      window.igkUsage.setOptOut(next);
+    } else {
+      try {
+        if (next) {
+          localStorage.setItem(KEY, '1');
+          localStorage.removeItem('igknow-device-id');
+          sessionStorage.removeItem('igknow-session-id');
+          sessionStorage.removeItem('igknow-utm-v1');
+        } else {
+          localStorage.removeItem(KEY);
+        }
+      } catch {}
+    }
+    paint();
+  });
+  paint();
+})();
+</script>
 </body>
 </html>

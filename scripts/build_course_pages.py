@@ -497,6 +497,8 @@ def main():
         'MPC 001 - Cognitive Psychology/MPC001_PYQ_Analysis.html': 'm001',
         'MPCE 046 - Applied Positive Psychology/MPCE046_PYQ_Analysis.html': 'mpce046',
     }
+    for bapch_pyq in sorted((ROOT / 'ba-psychology').glob('bpcc-*-pyq.html')):
+        legacy_pyq_pages[bapch_pyq.relative_to(ROOT).as_posix()] = bapch_pyq.stem.replace('-pyq', '').replace('-', '')
     for relative, course_key in legacy_pyq_pages.items():
         legacy_pyq = ROOT / relative
         if not legacy_pyq.exists():
