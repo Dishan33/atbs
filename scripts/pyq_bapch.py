@@ -184,9 +184,15 @@ def build_papers(code, final, existing, h):
     return out
 
 
+def page_heading(code, title):
+    title = (title or '').strip()
+    return f'{code} {title} — past-paper analysis' if title else f'{code} past-paper analysis'
+
+
 def page(code, cfg, papers, final, h):
     course, units, blocks = course_structure(code)
-    title = course['title']
+    title = (course.get('title') or '').strip()
+    heading = page_heading(code, title)
     n = len(papers)
     chron = sorted(papers, key=lambda p: h.key(p['id']))
     total_q = sum(len(p['topics']) for p in papers)
@@ -322,7 +328,7 @@ def page(code, cfg, papers, final, h):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{code} PYQ Analysis</title>
+<title>{escape(heading)}</title>
 <meta name="description" content="{code} {escape(title)}: unit counts and exam format from {n} official IGNOU term-end papers ({h.short(chron[0]['id'])} to {h.short(chron[-1]['id'])}), each question linked to its PDF.">
 <style>{h.CSS}
 .pq .table-wrap{{position:relative}}
@@ -334,7 +340,7 @@ def page(code, cfg, papers, final, h):
 <body>
 <main id="main" class="pq">
 <p class="eyebrow">BAPCH · {code} · {escape(title)}</p>
-<h1>{code} past-paper analysis</h1>
+<h1>{escape(heading)}</h1>
 <p class="lead">Unit-by-unit counts from {n} official IGNOU term-end question papers, {h.short(chron[0]['id'])} to {h.short(chron[-1]['id'])}.{gap_note} These counts describe past papers; they do not predict the next exam, and every unit stays on the syllabus.</p>
 <div class="stats">
 <div class="stat"><b>{n}</b><span>official papers (all “answer any five of eight”)</span></div>
@@ -393,3 +399,28 @@ def page(code, cfg, papers, final, h):
     (ROOT / FOLDER / cfg['file']).write_text(pyq_layout.apply(html))
     return dict(papers=n, first=h.short(chron[0]['id']), last=h.short(chron[-1]['id']), questions=total_q, mapped=mapped_q,
                 unmapped=len(unmapped), kinds=kinds, heat=counts, missing=missing)
+
+
+def sync_headings():
+    """Update <title> and <h1> on existing BAPCH PYQ pages from bapch-structure.json without _lane_papers."""
+    data = json.loads(STRUCTURE.read_text())
+    titles = {c['code']: (c.get('title') or '').strip() for c in data['courses']}
+    updated = 0
+    for code, cfg in COURSES.items():
+        path = ROOT / FOLDER / cfg['file']
+        if not path.exists():
+            continue
+        heading = escape(page_heading(code, titles.get(code, '')))
+        html = path.read_text()
+        next_html, n1 = re.subn(r'<title>[^<]*</title>', f'<title>{heading}</title>', html, count=1)
+        next_html, n2 = re.subn(r'<h1>[^<]*</h1>', f'<h1>{heading}</h1>', next_html, count=1)
+        assert n1 == 1 and n2 == 1, (code, n1, n2)
+        next_html = pyq_layout.apply(next_html)
+        if next_html != html:
+            path.write_text(next_html)
+            updated += 1
+    return updated
+
+
+if __name__ == '__main__':
+    print(f'Synced headings on {sync_headings()} BAPCH PYQ page(s).')

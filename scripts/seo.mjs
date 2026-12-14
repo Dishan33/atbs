@@ -116,7 +116,11 @@ export const TITLES = {
     `${course.code} Previous Year Question Papers – IGNOU`,
   ]),
   bapchPyq: (course, programmeCode) => pickTitle([
-    ...withNames(course, n => `${course.code} Previous Year Question Papers – IGNOU ${programmeCode} ${n}`),
+    ...withNames(course, n => `${course.code} ${n} – IGNOU ${programmeCode} Past Papers`),
+    ...withNames(course, n => `${course.code} ${n} – IGNOU Past Papers`),
+    ...withNames(course, n => `${course.code} ${n} – IGNOU ${programmeCode} PYQs`),
+    ...withNames(course, n => `${course.code} ${n} – IGNOU PYQs`),
+    ...withNames(course, n => `IGNOU ${course.code} ${n} PYQ`),
     `${course.code} Previous Year Question Papers – IGNOU ${programmeCode}`,
     `${course.code} Previous Year Question Papers – IGNOU`,
   ]),

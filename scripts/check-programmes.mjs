@@ -126,7 +126,8 @@ for (const prog of PROGRAMMES) {
         const paperUrls = new Set(list.map(p => p.url));
         checkUrls(pyqFile, pyq, paperUrls);
         const h1s = [...pyq.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(m => text(m[1]));
-        if (h1s.length !== 1 || h1s[0] !== `${c.code} past-paper analysis`) fail(`${where}/${pyqFile}`, `h1 ${JSON.stringify(h1s)}`);
+        const wantH1 = c.title ? `${c.code} ${c.title} — past-paper analysis` : `${c.code} past-paper analysis`;
+        if (h1s.length !== 1 || h1s[0] !== wantH1) fail(`${where}/${pyqFile}`, `h1 ${JSON.stringify(h1s)}`);
         for (const p of list) {
           if (!pyq.includes(`href="${p.url}"`)) fail(`${where}/${pyqFile}`, `paper ${p.id} not linked`);
           if (!pyq.includes(`<code>${p.sha256.slice(0, 12)}</code>`)) fail(`${where}/${pyqFile}`, `paper ${p.id} checksum missing`);

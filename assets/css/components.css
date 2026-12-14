@@ -35,8 +35,6 @@ body pre,body:where(:not(.landing-page)) code{max-width:100%;overflow:auto}
 .home-page .course-progress{font-size:var(--text-xs);font-weight:400;margin-top:.5rem}
 .home-page .course-progress i{background:var(--surface-2)!important;border-radius:0;display:block;height:4px;margin-top:.4rem}
 .home-page .course-progress b{background:var(--primary)!important}
-.home-page .profile-bar{border:0;margin:0;padding:0}
-.home-page .profile-bar button{width:auto}
 .site-footer{border-top:1px solid var(--line);color:var(--text-3)!important;font-size:var(--text-xs);margin:3rem auto 0;max-width:1120px;padding:1rem 1rem 2rem}
 .site-footer p{color:var(--text-3)!important;margin:0}
 .site-skip{background:var(--bg)!important;border:1px solid var(--line);left:1rem;padding:.6rem .9rem;position:absolute;top:-10rem;z-index:99}
@@ -346,8 +344,11 @@ body .site-header .site-menu .site-account{color:var(--primary)!important;justif
 }
 /* Optional Google sign-in / account menu (app-auth.js): in the bar at every width, rightmost. Below 480px
    the label is visually hidden (still read out) so the bar fits a 360-390px phone: G mark or avatar only. */
-body .site-header .site-account{flex:0 0 auto;margin:0;position:relative}
-body .site-header .site-account-button{align-items:center;background:transparent!important;background-color:transparent!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-pill)!important;box-shadow:none!important;color:var(--text)!important;cursor:pointer;display:inline-flex;font:var(--w-strong) var(--fs-sm)/1.2 var(--font)!important;gap:var(--s2);justify-content:center;margin:0;min-height:var(--tap);min-width:var(--tap);padding:0 var(--s3)!important;white-space:nowrap}
+body .site-header .site-account{align-items:center;display:inline-flex;flex:0 0 auto;margin:0;position:relative}
+body .site-header .site-account-button[hidden],body .site-header .site-account-placeholder[hidden]{display:none!important}
+body .site-header .site-account-placeholder{background:var(--surface-2)!important;background-color:var(--surface-2)!important;border:1px solid var(--line)!important;border-radius:var(--r-pill)!important;display:inline-flex;height:var(--tap);min-height:var(--tap);min-width:var(--tap);width:6.25rem}
+body .site-header .site-account.is-loading .site-account-placeholder{animation:igk-pulse 1.2s var(--ease) infinite alternate}
+body .site-header .site-account-button{align-items:center;background:transparent!important;background-color:transparent!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-pill)!important;box-shadow:none!important;color:var(--text)!important;cursor:pointer;display:inline-flex;font:var(--w-strong) var(--fs-sm)/1.2 var(--font)!important;gap:var(--s2);justify-content:center;margin:0;min-height:var(--tap);min-width:6.25rem;padding:0 var(--s3)!important;white-space:nowrap}
 body .site-header .site-account-button:hover{background-color:var(--surface-2)!important}
 body .site-header .site-account-button[aria-expanded="true"]{background-color:var(--primary-soft)!important;border-color:var(--primary)!important}
 body .site-header .site-account-button[aria-busy="true"]{cursor:progress}
@@ -371,7 +372,8 @@ body .site-header .site-account-menu [role="menuitem"] small{color:var(--text-3)
 }
 @media(max-width:479px){
   body .site-header .site-account-label{border:0!important;clip:rect(0 0 0 0);height:1px;margin:-1px;overflow:hidden;padding:0!important;position:absolute;white-space:nowrap;width:1px}
-  body .site-header .site-account-button,body .site-header .site-account.is-signed-in .site-account-button{padding:0!important;width:var(--tap)}
+  body .site-header .site-account-button,body .site-header .site-account.is-signed-in .site-account-button{min-width:var(--tap);padding:0!important;width:var(--tap)}
+  body .site-header .site-account-placeholder{width:var(--tap)}
 }
 /* Search dialog controls: own styles so they work where the legacy button/input rules are off (landing). */
 body .site-search-dialog :is(.site-search-close,.site-search-input){background-color:var(--surface)!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-sm)!important;color:var(--text)!important;font-family:var(--font)!important;min-height:var(--tap)}
@@ -385,7 +387,7 @@ body .site-footer :is(.site-programmes,.site-legal) a{align-items:center;color:v
 body .site-footer :is(.site-programmes,.site-legal) a:hover{color:var(--text)!important}
 body .site-footer .site-footer-brand{align-items:center;color:var(--text)!important;display:inline-flex;min-height:var(--tap)}
 @media(min-width:720px){body .site-footer{padding-inline:max(32px,calc((100% - 1120px)/2 + 32px))}}
-@media(prefers-reduced-motion:reduce){body .logo .logo-dot{animation:none!important}}
+@media(prefers-reduced-motion:reduce){body .logo .logo-dot,body .site-header .site-account.is-loading .site-account-placeholder{animation:none!important}}
 /* Tap targets: every control and stand-alone link is at least 44x44 CSS px (links inside a sentence excepted). */
 body .site-footer :is(.site-programmes,.site-legal) a{justify-content:center;min-width:var(--tap)}
 body :is(.programme-picker,.hero-links) a{align-items:center;display:inline-flex;min-height:var(--tap)}

@@ -8,8 +8,15 @@
   const PROFILE_REFRESH_MS = 7 * 24 * 3600 * 1000;
   let currentUser = null;
   let ready = false;
+  let fallbackTimer = null;
   const listeners = [];
   const headers = [];
+
+  const clearFallback = () => { if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; } };
+  const scheduleFallback = ms => {
+    clearFallback();
+    fallbackTimer = setTimeout(() => { if (!ready) setUser(null, 'INITIAL'); }, ms);
+  };
 
   // Read before the library loads: supabase-js removes the PKCE verifier once it has used it.
   const RETURNING = !!window.MapcSupabase?.isOAuthReturn?.();
@@ -98,6 +105,7 @@
   }
 
   function setUser(user, event) {
+    clearFallback();
     const previousId = currentUser?.id || null;
     currentUser = user || null;
     ready = true;
@@ -162,7 +170,7 @@
   }
 
   async function bootstrap() {
-    if (hasClient()) { await connect(); return; }
+    if (hasClient()) { scheduleFallback(AUTH_TIMEOUT_MS + 2000); await connect(); return; }
     const s = supa();
     // Back from Google with an error (for example the visitor cancelled): say so, tidy the URL.
     const error = s?.oauthError?.() || '';
@@ -174,12 +182,24 @@
     // The library is fetched only when needed: on the return from Google (right away, to finish
     // sign-in) or when a saved session exists (at idle time). Everyone else gets it on demand.
     if (RETURNING && new URLSearchParams(location.search).has('code')) {
-      const client = await ensureClient();
-      if (!client) { s.cleanUrl?.(); setUser(null, 'INITIAL'); }
+      scheduleFallback(18000);
+      try {
+        const client = await ensureClient();
+        if (!client) { s.cleanUrl?.(); setUser(null, 'INITIAL'); }
+      } catch {
+        if (!ready) setUser(null, 'INITIAL');
+      }
       return;
     }
     if (s?.hasSavedSession?.()) {
-      whenIdle(async () => { if (!(await ensureClient())) setUser(null, 'INITIAL'); });
+      scheduleFallback(12000);
+      whenIdle(async () => {
+        try {
+          if (!(await ensureClient())) setUser(null, 'INITIAL');
+        } catch {
+          if (!ready) setUser(null, 'INITIAL');
+        }
+      });
       return;
     }
     setUser(null, 'INITIAL');
@@ -210,7 +230,8 @@
     if (!slot || slot.dataset.accountMounted) return;
     slot.dataset.accountMounted = '1';
     const uid = `site-account-${headers.length + 1}`;
-    slot.innerHTML = `<button class="site-account-button" type="button" id="${uid}-button"></button><div class="site-account-menu" id="${uid}-menu" role="menu" aria-labelledby="${uid}-button" hidden></div>`;
+    slot.innerHTML = `<span class="site-account-placeholder" aria-hidden="true"></span><button class="site-account-button" type="button" id="${uid}-button" hidden></button><div class="site-account-menu" id="${uid}-menu" role="menu" aria-labelledby="${uid}-button" hidden></div>`;
+    const placeholder = slot.querySelector('.site-account-placeholder');
     const button = slot.querySelector('.site-account-button');
     const menu = slot.querySelector('.site-account-menu');
     const items = () => [...menu.querySelectorAll('[role="menuitem"]')];
@@ -241,6 +262,22 @@
     const header = {
       slot,
       paint(opts = {}) {
+        // While a saved session or OAuth return is still resolving, hold the slot with a neutral,
+        // non-focusable placeholder instead of flashing "Sign in" (no misleading button or SR text).
+        if (!ready && !opts.busy) {
+          close();
+          slot.classList.add('is-loading');
+          slot.classList.remove('is-signed-in');
+          slot.setAttribute('aria-busy', 'true');
+          placeholder.hidden = false;
+          button.hidden = true;
+          setHTML('');
+          return;
+        }
+        slot.classList.remove('is-loading');
+        slot.removeAttribute('aria-busy');
+        placeholder.hidden = true;
+        button.hidden = false;
         slot.classList.toggle('is-signed-in', !!currentUser);
         if (!currentUser) {
           close();
