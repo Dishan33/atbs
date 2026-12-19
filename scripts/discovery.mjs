@@ -106,7 +106,7 @@ export const POST_EXAM_PATH = 'data/post-exam.json';
 function postExamLinks(scope) {
   if (scope === 'MAPC') {
     return [
-      { href: '/assignments.html', label: 'Official assignment booklets (MAPC)', target: 'mapc_assignments' },
+      { href: '/assignments.html', label: 'MAPC assignment guides and booklets', target: 'mapc_assignments' },
       { href: '/coursework.html', label: 'MAPC coursework map', target: 'mapc_coursework' },
       { href: '#pyq-by-course-h', label: 'MAPC past-paper analysis', target: 'mapc_pyq' },
       { href: '/ba-psychology/', label: 'BA Psychology (BAPCH) courses', target: 'june2027_bapch' },
@@ -122,7 +122,7 @@ function postExamLinks(scope) {
     return [
       { href: '/mapc/', label: 'Start revising MAPC', target: 'june2027_mapc' },
       { href: '/ba-psychology/', label: 'Start revising BAPCH', target: 'june2027_bapch' },
-      { href: '/assignments.html', label: 'Official assignment booklets (MAPC)', target: 'mapc_assignments' },
+      { href: '/assignments.html', label: 'MAPC assignment guides and booklets', target: 'mapc_assignments' },
       { href: '/coursework.html', label: 'MAPC coursework map', target: 'mapc_coursework' },
       { href: '/ba-psychology/#pyq-by-course-h', label: 'BAPCH past-paper analysis', target: 'bapch_pyq' },
     ];
@@ -145,6 +145,9 @@ export function renderPostExamBlock(registry, scope, today = buildDateIndia(), i
     + `<p class="post-exam-next">${esc(data.nextCycle)}</p>`
     + `<div class="post-exam-actions"><button type="button" class="post-exam-cta" data-feedback-trigger="post_exam">${esc(data.ctaLabel)}</button></div>`
     + `<ul class="post-exam-links">${items}</ul>`
+    + (scope === 'all'
+      ? `<p class="post-exam-bapch">BA Psychology student? <button type="button" class="post-exam-bapch-ask" data-feedback-trigger="post_exam">Tell us which course notes you want next.</button></p>`
+      : '')
     + `</section>`;
 }
 

@@ -1,5 +1,25 @@
 (() => {
   'use strict';
+  // Mirrors usage.js: before a client-side redirect, store first-touch attribution in the tab session
+  // (igknow-utm-v1) and apply ?internal=, so the dashboard's own ?view= redirect cannot lose them.
+  // Skipped under Do Not Track, Global Privacy Control or the local opt-out.
+  function persistLandingAttribution(params) {
+    try {
+      const dnt = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1', 'yes'].includes(String(v ?? '').toLowerCase()));
+      if (dnt || navigator.globalPrivacyControl === true || localStorage.getItem('igknow-usage-optout') === '1') return;
+      const internal = params.get('internal');
+      if (internal === '1') localStorage.setItem('igknow-internal', '1');
+      else if (internal === '0') localStorage.removeItem('igknow-internal');
+      if (sessionStorage.getItem('igknow-utm-v1') !== null) return;
+      const tag = k => { const v = (params.get(k) || '').trim(); return v ? v.slice(0, 60) : null; };
+      let referrer_host = null;
+      try {
+        const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase().slice(0, 60) : '';
+        if (host && host !== String(location.hostname || '').toLowerCase() && host !== 'igknow.com' && host !== 'www.igknow.com') referrer_host = host;
+      } catch {}
+      sessionStorage.setItem('igknow-utm-v1', JSON.stringify({ ref: tag('ref'), utm_source: tag('utm_source'), utm_medium: tag('utm_medium'), utm_campaign: tag('utm_campaign'), referrer_host, referrer_sent: false }));
+    } catch {}
+  }
   const data = window.COURSEWORK;
   const main = document.getElementById('content');
   if (!data) { main.textContent = 'The coursework catalogue could not load. Reload this page or return to the study library.'; return; }
@@ -13,7 +33,9 @@
     const route = {desk:'units', sheets:'cheatsheets', analysis:'analysis', answers:'answers'}[view] || view;
     dashboard.searchParams.set('view', route);
     if (params.has('session')) dashboard.searchParams.set('session',params.get('session'));
+    ['ref','utm_source','utm_medium','utm_campaign','internal'].forEach(k => { if (params.has(k)) dashboard.searchParams.set(k, params.get(k)); });
     dashboard.hash=location.hash;
+    persistLandingAttribution(params);
     location.replace(dashboard.href);
     return;
   }
