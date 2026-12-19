@@ -8,6 +8,9 @@
   const SESSION_KEY = 'igknow-session-id';
   const UTM_KEY = 'igknow-utm-v1';
   const OPTOUT_KEY = 'igknow-usage-optout';
+  const INTERNAL_KEY = 'igknow-internal';
+  const SAME_SITE_HOSTS = new Set(['igknow.com', 'www.igknow.com']);
+  const BOT_UA_RE = /HeadlessChrome|Headless|PhantomJS|Playwright|Puppeteer|Lighthouse|bot|crawl|spider/i;
   const ALLOWED = new Set([
     'page_view',
     'progress_save',
@@ -90,34 +93,112 @@
     return trimmed ? trimmed.slice(0, 60) : null;
   };
 
+  const ATTR_FIELDS = ['ref', 'utm_source', 'utm_medium', 'utm_campaign'];
+
+  function urlAttribution() {
+    const params = new URLSearchParams(location.search);
+    const attr = {};
+    for (const k of ATTR_FIELDS) attr[k] = cleanTag(params.get(k));
+    return attr;
+  }
+
+  const hasTags = attr => ATTR_FIELDS.some(k => attr[k]);
+
+  // Hostname only (never the full URL or path) of an external referrer; null when empty or same-site.
+  function externalReferrerHost() {
+    try {
+      if (!document.referrer) return null;
+      const host = new URL(document.referrer).hostname.toLowerCase().slice(0, 60);
+      if (!host || host === String(location.hostname || '').toLowerCase() || SAME_SITE_HOSTS.has(host)) return null;
+      return host;
+    } catch {
+      return null;
+    }
+  }
+
+  function readSessionEntry() {
+    try {
+      const raw = sessionStorage.getItem(UTM_KEY);
+      if (raw === null) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSessionEntry(entry) {
+    try { sessionStorage.setItem(UTM_KEY, JSON.stringify(entry)); } catch {}
+  }
+
   // First-touch attribution per tab session: read from URL on landing, never strip query params.
+  // The external referrer hostname is captured in the same entry when it is first created.
   function getAttribution() {
     const empty = { ref: null, utm_source: null, utm_medium: null, utm_campaign: null };
     try {
-      const raw = sessionStorage.getItem(UTM_KEY);
-      if (raw !== null) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') {
-          return {
-            ref: cleanTag(parsed.ref),
-            utm_source: cleanTag(parsed.utm_source),
-            utm_medium: cleanTag(parsed.utm_medium),
-            utm_campaign: cleanTag(parsed.utm_campaign),
-          };
+      let entry = readSessionEntry();
+      if (!entry) {
+        entry = { ...urlAttribution(), referrer_host: externalReferrerHost(), referrer_sent: false };
+        writeSessionEntry(entry);
+      } else {
+        const saved = {};
+        for (const k of ATTR_FIELDS) saved[k] = cleanTag(entry[k]);
+        // A saved all-null attribution adopts tags from the current URL (e.g. carried over a redirect).
+        if (!hasTags(saved)) {
+          const fromUrl = urlAttribution();
+          if (hasTags(fromUrl)) { entry = { ...entry, ...fromUrl }; writeSessionEntry(entry); }
         }
       }
-      const params = new URLSearchParams(location.search);
-      const attr = {
-        ref: cleanTag(params.get('ref')),
-        utm_source: cleanTag(params.get('utm_source')),
-        utm_medium: cleanTag(params.get('utm_medium')),
-        utm_campaign: cleanTag(params.get('utm_campaign')),
-      };
-      sessionStorage.setItem(UTM_KEY, JSON.stringify(attr));
+      const attr = {};
+      for (const k of ATTR_FIELDS) attr[k] = cleanTag(entry[k]);
       return attr;
     } catch {
       return empty;
     }
+  }
+
+  // Referrer hostname for the first page_view of the tab session only; marked as sent afterwards.
+  function takeReferrerHost() {
+    const entry = readSessionEntry();
+    if (!entry || entry.referrer_sent) return null;
+    const host = typeof entry.referrer_host === 'string' && entry.referrer_host ? entry.referrer_host.slice(0, 60) : null;
+    writeSessionEntry({ ...entry, referrer_sent: true });
+    return host;
+  }
+
+  function isInternal() {
+    try { return localStorage.getItem(INTERNAL_KEY) === '1'; } catch { return false; }
+  }
+
+  function detectBot() {
+    try {
+      if (navigator.webdriver === true) return true;
+      return BOT_UA_RE.test(String(navigator.userAgent || ''));
+    } catch {
+      return false;
+    }
+  }
+  const IS_BOT = detectBot();
+
+  // Explicit test-traffic flag: ?internal=1 sets it, ?internal=0 clears it. Only called when tracking is enabled.
+  function applyInternalParam() {
+    try {
+      const v = new URLSearchParams(location.search).get('internal');
+      if (v === '1') localStorage.setItem(INTERNAL_KEY, '1');
+      else if (v === '0') localStorage.removeItem(INTERNAL_KEY);
+    } catch {}
+  }
+
+  // Merged after cleanProps: never dropped by its size check and never overridden by caller props.
+  function systemProps(name) {
+    const out = {};
+    if (name === 'page_view') {
+      const host = takeReferrerHost();
+      if (host) out.referrer_host = host;
+    }
+    if (isInternal()) out.internal = true;
+    if (IS_BOT) out.bot = true;
+    return out;
   }
 
   // Read signed-in user id + JWT from the saved Supabase session without loading supabase-js.
@@ -215,7 +296,7 @@
         utm_source: attr.utm_source,
         utm_medium: attr.utm_medium,
         utm_campaign: attr.utm_campaign,
-        props: cleanProps(props),
+        props: { ...cleanProps(props), ...systemProps(name) },
       });
       if (name === 'sign_in_start' || name === 'sign_in_prompt_clicked' || name === 'post_exam_link_click' || queue.length >= MAX_BATCH) flush();
       else schedule();
@@ -245,5 +326,8 @@
   });
   addEventListener('pagehide', () => flush(true));
 
-  if (!isDisabled()) track('page_view');
+  if (!isDisabled()) {
+    applyInternalParam();
+    track('page_view');
+  }
 })();
