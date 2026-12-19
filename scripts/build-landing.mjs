@@ -1,4 +1,4 @@
-// Landing page at / (index.html): the designer's v2 landing (igknow brand), rendered from
+// Landing page at / (index.html): Brand v2, "Quiet editorial study desk" (dither art, Newsreader body copy), rendered from
 // data/site-stats.json, data/programmes.json and the constants below. The whole file is generated: edit this script, not index.html.
 //
 //   node scripts/build-landing.mjs          rewrite index.html
@@ -45,13 +45,6 @@ export const PROGRAMMES = [
   { name: 'BA Psychology', code: 'BAPCH', statsKey: 'BAPCH', href: 'ba-psychology/' },
   { name: 'MA English', code: 'MEG', statsKey: 'MAEG', href: 'ma-english/' },
 ];
-
-// Pages shown in the screenshots (assets/landing/*.webp) and linked from the hero and tiles.
-const PAGES = {
-  flashcards: 'MPC 003 - Personality/Flashcards & Notes/MPC003_Flashcards.html',
-  revision: 'MPC 004 - Social Psychology/Cheat Sheets/MPC004_Block1_Revision.html',
-  pyq: 'MPC 003 - Personality/MPC003_PYQ_Analysis.html',
-};
 
 // One array for the visible FAQ and the FAQPage JSON-LD (scripts/seo.mjs). Answers are HTML;
 // the JSON-LD gets their plain text.
@@ -113,34 +106,40 @@ export function siteHeaderHtml({ coursesHref = '#courses', programme = false, cu
 // Hero programme pills (assets/js/onboarding.js opens the study-kit sheet at step 2 with the programme picked).
 const PILLS = [['mapc', 'MAPC', 'MA Psychology'], ['bapch', 'BAPCH', 'BA Psychology'], ['meg', 'MEG', 'MA English']];
 
-// Light/dark screenshot. The dark <source> is marked data-theme-dark so common-chrome.js can
-// follow a manual theme choice (it rewrites the media query); otherwise it follows the system.
-const picture = (name, width, height, alt, extra) => `<picture><source srcset="assets/landing/${name}-dark.webp" media="(prefers-color-scheme: dark)" data-theme-dark width="${width}" height="${height}"><img src="assets/landing/${name}.webp" width="${width}" height="${height}" ${extra} alt="${esc(alt)}"></picture>`;
+// Brand v2 dither art (assets/landing/dither/*.png, Bayer grain, drawn pixelated). Each piece is a light/dark
+// <img> pair; landing.css shows the one matching the theme (data-theme first, then prefers-color-scheme), so the
+// header theme toggle swaps it at once. Decorative, so alt="". Lazy pairs only fetch the visible image.
+const DITHER = 'assets/landing/dither';
+const dither = (name, width, height, extra) => ['light', 'dark'].map(t => `<img class="dither dither-${t}" src="${DITHER}/${name}-${t}.png" width="${width}" height="${height}" ${extra} alt="">`).join('');
+
+// "How it works": [title, one-line description].
+const STEPS = [
+  ['Pick your programme', 'MAPC, BAPCH or MEG, and the year or semester you are in.'],
+  ['Get your study kit', 'Your courses, flashcards and past papers, pinned in one place.'],
+  ['Revise a little each day', 'Progress stays on this device. No account needed.'],
+];
 
 export function renderLanding(s = loadStats()) {
   const courses = loadMapcCourses();
   const papers = s.verifiedPapers;
-  const pyq = papers.perCourse['MPC-003'];
-  const unit1 = pyq.units.b1u1;
-  // Heat bands on the analysis pages: asked in 75% or more of the papers is "Very high".
-  const pyqAlt = `MPC-003 past-paper analysis table: Unit 1 asked in ${unit1} of ${pyq.papers} papers${unit1 / pyq.papers >= 0.75 ? ', marked Very high' : ''}.`;
   const lazy = 'loading="lazy" decoding="async"';
-  const tiles = [
-    [PAGES.flashcards, 'tile-flashcards', 'Revealed flashcard answer quoting Allport’s 1937 definition of personality.', 'Flashcards', 'Recall, reveal, mark it.'],
-    [PAGES.revision, 'tile-revision', 'MPC-004 Block 1 revision sheet: Foundations of social psychology.', 'Revision sheets', 'One page per block.'],
-    [PAGES.pyq, 'tile-pyq', pyqAlt, 'Past paper analysis', 'What past papers asked, by unit.'],
-  ].map(([page, img, alt, title, text], i) => `        <li class="tile">
-          <a href="/${href(page)}">
-            <div class="deck deck-tile">${picture(img, 640, 800, alt, lazy)}</div>
-            <h3><span class="num">${String(i + 1).padStart(2, '0')}</span>${title}</h3>
-            <p>${text}</p>
+  const arrow = '<span class="row-arrow" aria-hidden="true">→</span>';
+  // The six core MAPC courses as dithered tiles; every other study desk follows in the ruled catalogue below.
+  const core = courses.filter(c => /^MPC-00[1-6]$/.test(c.code));
+  const electives = courses.filter(c => !core.includes(c));
+  const tileMeta = code => [
+    s.flashcards.perCourse?.[code] && `${num(s.flashcards.perCourse[code])} flashcards`,
+    papers.perCourse?.[code]?.papers && `${num(papers.perCourse[code].papers)} past papers`,
+  ].filter(Boolean).join(' · ');
+  const tiles = core.map(c => `        <li class="course-tile">
+          <a href="/${href(c.href)}">
+            <span class="course-art" aria-hidden="true">${dither(c.code.toLowerCase(), 720, 480, lazy)}</span>
+            <div class="course-body"><span class="course-code">${esc(c.code)}</span><h3 class="course-name">${esc(c.name)}</h3>${tileMeta(c.code) ? `<p class="course-meta">${tileMeta(c.code)}</p>` : ''}</div>
           </a>
         </li>`).join('\n');
-  const tileCount = tiles.split('<li class="tile">').length - 1;
-  const stats = [
-    [s.flashcards.value, 'flashcards'], [s.revisionSheets.value, 'revision sheets'], [s.unitPages.value, 'unit pages'], [papers.value, 'past papers'],
-  ].map(([n, label]) => `        <li><strong>${num(n)}</strong><span>${label}</span></li>`).join('\n');
-  const courseList = courses.map(c => `            <li><a href="/${href(c.href)}"><span class="code">${esc(c.code)}</span>${esc(c.name)}</a></li>`).join('\n');
+  const catRow = (url, code, name) => `            <li><a class="cat-row" href="${url}"><span class="course-code">${code}</span><span class="cat-name">${name}</span>${arrow}</a></li>`;
+  const electiveRows = electives.map(c => catRow(`/${href(c.href)}`, esc(c.code), esc(c.name))).join('\n');
+  const programmeRows = PROGRAMMES.map(p => catRow(`/${href(p.href)}`, esc(p.code), `${esc(p.name)}<span class="cat-badge">Outlines · ${num(s.hubs[p.statsKey].value)} courses</span>`)).join('\n');
   // Past-paper analysis now also exists for some structure-only courses (data/site-stats.json programmeHubs).
   const hubPyq = PROGRAMMES.filter(p => s.hubs[p.statsKey].pyqAnalysisPages).map(p => {
     const n = s.hubs[p.statsKey].pyqAnalysisPages.value;
@@ -149,14 +148,17 @@ export function renderLanding(s = loadStats()) {
   const outlinesNote = hubPyq.length
     ? `Outlines list each course’s blocks and units, with a study planner. Flashcards and sheets are MAPC only; past-paper analysis covers MAPC and ${hubPyq.join(' and ')}.`
     : 'Outlines list each course’s blocks and units, with a study planner. Flashcards, sheets and past papers are MAPC only.';
-  const outlines = PROGRAMMES.map(p => `          <a class="prog prog-row" href="/${href(p.href)}"><span><b>${esc(p.name)}</b> <span class="code">${esc(p.code)}</span></span><span class="badge">Outlines · ${num(s.hubs[p.statsKey].value)} courses</span></a>`).join('\n');
+  const stats = [
+    [papers.value, 'verified past papers'], [s.flashcards.value, 'flashcards'], [s.revisionSheets.value, 'revision sheets'], [s.unitPages.value, 'unit pages'],
+  ].map(([n, label]) => `            <li><strong>${num(n)}</strong><span>${label}</span></li>`).join('\n');
+  const steps = STEPS.map(([title, text], i) => `        <li class="step"><span class="step-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('\n');
   const faq = landingFaq().map(({ question, answer }) => `        <details><summary>${esc(question)}</summary><p>${answer}</p></details>`).join('\n');
   const meta = landingMeta(s);
   const logoLink = cls => `<a class="${cls}" href="/" aria-label="igknow home">${LOGO}</a>`;
   const pills = PILLS.map(([key, code, name]) => `          <button type="button" class="programme-pill" data-onboarding-programme="${key}"><span class="programme-pill-code">${code}</span><span class="programme-pill-name">${name}</span></button>`).join('\n');
 
-  // No font preload here: it competed with the hero image (brand.md §7 lever 1). Text paints in the
-  // metric-matched fallbacks (tokens.css: one for body text, one for the display heading) and swaps to Bricolage.
+  // No font preload: it competed with the hero art (brand.md §7 lever 1). Text paints in the metric-adjusted
+  // fallbacks (tokens.css) and swaps to Bricolage Grotesque / Newsreader.
   return `<!doctype html>
 <!-- Generated by scripts/build-landing.mjs from data/site-stats.json and data/programmes.json. Edit the script, not this file. -->
 <html lang="en">
@@ -165,8 +167,6 @@ export function renderLanding(s = loadStats()) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.description)}">
-<link rel="preload" href="assets/landing/hero-flashcard.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-color-scheme: light)">
-<link rel="preload" href="assets/landing/hero-flashcard-dark.webp" as="image" type="image/webp" fetchpriority="high" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/css/tokens.css"><link rel="stylesheet" href="assets/css/components.css"><link rel="stylesheet" href="assets/css/landing.css"><link rel="stylesheet" href="assets/css/onboarding.css">
 </head>
 <body class="landing-page">
@@ -178,8 +178,8 @@ ${siteHeaderHtml()}
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="kicker"><span class="tick" aria-hidden="true"></span>Free · No sign-up</p>
-        <h1 id="hero-title">Revise for your IGNOU <span class="hl">exam.</span></h1>
-        <p class="lede">Flashcards, revision sheets and <span class="nowrap">past-paper</span> analysis. Pick your programme to start.</p>
+        <h1 id="hero-title"><span class="h1-line">Revise for your</span> <span class="h1-line">IGNOU exam,</span> <em class="h1-line hero-accent">calmly.</em></h1>
+        <p class="lede">Free flashcards, revision sheets and <span class="nowrap">past-paper</span> analysis for IGNOU psychology.</p>
         <p class="pick-label" id="pick-label">Choose your programme</p>
         <div class="programme-pills" role="group" aria-labelledby="pick-label">
 ${pills}
@@ -188,11 +188,8 @@ ${pills}
           <button type="button" class="btn-primary" data-onboarding-trigger>Build my study kit <span class="btn-arrow" aria-hidden="true">→</span></button>
           <a class="link" href="#courses">Browse all courses</a>
         </div>
-        <p class="fine">Independent study aid. Not affiliated with IGNOU.</p>
       </div>
-      <figure class="deck deck-hero">
-        ${picture('hero-flashcard', 480, 682, `An MPC-003 flashcard: card 1 of ${s.flashcards.perCourse['MPC-003']}, ‘Concept and definition of personality’, with Reveal, Forgot and Recalled buttons.`, 'fetchpriority="high" decoding="async"')}
-      </figure>
+      <figure class="hero-art" aria-hidden="true">${dither('hero', 1200, 840, 'fetchpriority="high" decoding="async"')}</figure>
     </div>
   </section>
   <div id="igknow-study-kit-mount" hidden></div>
@@ -201,47 +198,55 @@ ${pills}
 
   ${teePlaceholder('all')}
 
-  <section class="stats" aria-label="What is in the MAPC library">
+  <section class="section" id="courses" aria-labelledby="courses-title">
     <div class="wrap">
-      <ul class="stats-row">
-${stats}
-      </ul>
-      <p class="stats-note">MAPC only. Past papers: verified IGNOU term-end papers, ${esc(shortSession(papers.first))} – ${esc(shortSession(papers.last))}, mapped unit by unit for ${num(papers.courses)} courses.</p>
-    </div>
-  </section>
-
-  <section class="section" id="inside" aria-labelledby="inside-title">
-    <div class="wrap">
-      <h2 id="inside-title">See it before you open it</h2>
-      <p class="swipe-hint">${tileCount} screens · swipe for more</p>
-      <ol class="tiles">
+      <div class="section-head">
+        <h2 id="courses-title">Pick your course</h2>
+        <p class="section-sub">MA Psychology core courses, each with flashcards, revision sheets and unit pages. <a class="link" href="/mapc/">All MAPC courses</a></p>
+      </div>
+      <ul class="course-tiles">
 ${tiles}
-      </ol>
-      <ul class="also" aria-label="Also included">
-        <li>Unit pages</li>
-        <li>Answer frameworks · ${num(s.answerBanks.value)} courses</li>
-        <li>Progress saved on your device</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="courses" aria-labelledby="courses-title">
-    <div class="wrap">
-      <h2 id="courses-title">Pick your course</h2>
-      <div class="courses">
-        <article class="prog prog-full" aria-labelledby="p-mapc">
-          <header class="prog-head">
-            <h3 id="p-mapc"><a href="/mapc/">MA Psychology <span class="code">MAPC</span></a></h3>
-            <span class="badge badge-full">Full library</span>
-          </header>
-          <ul class="course-list">
-${courseList}
+      <div class="catalogue">
+        <div class="cat-group">
+          <h3 class="cat-title" id="cat-electives">MAPC electives</h3>
+          <ul class="cat-list" aria-labelledby="cat-electives">
+${electiveRows}
           </ul>
-        </article>
-        <div class="outlines">
-${outlines}
+        </div>
+        <div class="cat-group">
+          <h3 class="cat-title" id="cat-programmes">Other programmes</h3>
+          <ul class="cat-list" aria-labelledby="cat-programmes">
+${programmeRows}
+          </ul>
           <p class="note">${outlinesNote}</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+${steps}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="pyq" aria-labelledby="pyq-title">
+    <div class="wrap">
+      <div class="pyq-panel">
+        <div class="pyq-copy">
+          <h2 id="pyq-title">Previous year questions</h2>
+          <p class="pyq-desc">Verified IGNOU term-end papers, ${esc(shortSession(papers.first))} – ${esc(shortSession(papers.last))}, mapped unit by unit for ${num(papers.courses)} MAPC courses${hubPyq.length ? `, plus ${hubPyq.join(' and ')}` : ''}.</p>
+          <ul class="pyq-stats" aria-label="What is in the MAPC library">
+${stats}
+          </ul>
+          <a class="btn-primary" href="#past-papers">Browse past papers <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <p class="note">Counts are for MA Psychology (MAPC) only.</p>
+        </div>
+        <figure class="pyq-art" aria-hidden="true">${dither('pyq', 480, 480, lazy)}</figure>
       </div>
     </div>
   </section>
@@ -262,7 +267,7 @@ ${faq}
   </section>
 </main>
 
-<footer class="site-footer" data-site-footer>${logoLink('site-footer-brand')}<p>Independent study aid. Not affiliated with or endorsed by IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav></footer>
+<footer class="site-footer" data-site-footer>${logoLink('site-footer-brand')}<nav class="site-programmes" aria-label="Footer"><a href="#courses">Courses</a><a href="#past-papers">Past papers</a><a href="/mapc/">MA Psychology</a><a href="/ba-psychology/">BA Psychology</a><a href="/ma-english/">MA English</a></nav><p>Independent study aid. Not affiliated with IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav></footer>
 <script defer src="supabase-client.js"></script>
 <script defer src="account-sync.js"></script>
 <script defer src="app-auth.js"></script>
