@@ -167,3 +167,8 @@ body.landing-page .site-footer p{font-family:var(--font-serif);font-size:1rem!im
   .landing-page *,.landing-page *::before,.landing-page *::after{animation:none!important;transition:none!important}
   .landing-page .btn-arrow,.landing-page .row-arrow{transform:none!important}
 }
+/* Inline "IGNOU's official site" link in the TEE note: 44px tap area on touch screens.
+   Vertical padding grows the hit box; inline padding does not change line boxes, so the text and underline stay put. */
+@media (pointer:coarse), (max-width:640px){
+  .landing-page .tee-note a{padding-block:14px}
+}
