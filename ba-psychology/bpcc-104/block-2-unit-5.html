@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-104 · Unit 5: Computation of Measures of Variability · igknow</title>
+<meta name="description" content="IGNOU BPCC-104 Block 2 Unit 5: Computation of Measures of Variability. Step-by-step formulas and worked examples for range, quartile deviation, average deviation and standard deviation, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-104.html#block-2">BPCC-104</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 5</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-104 · Block 2 · Unit 5</p><h1>Computation of Measures of Variability</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>compute range;</li><li>compute quartile deviation, for ungrouped and grouped data;</li><li>compute average deviation, for ungrouped and grouped data; and</li><li>compute standard deviation, for ungrouped and grouped data and with the help of short method.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 5 (<a href="https://egyankosh.ac.in/handle/123456789/65184" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>An average alone is not fully representative unless we know how individual scores scatter around it. A country's average income may be high while most people live below the poverty line. For accurate and meaningful comparison between groups, use variability along with central tendency. This unit is about computation: range, quartile deviation (QD), average deviation (AD) and standard deviation (SD), each expressing variability as a single number.</p>
+
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Formula sheet for Unit 5</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Ungrouped data</th><th scope="col">Grouped data</th></tr></thead>
+<tbody>
+<tr><th scope="row">Range</th><td><code>R = H − L</code></td><td>—</td></tr>
+<tr><th scope="row">Quartile deviation</th><td><code>QD = (Q<sub>3</sub> − Q<sub>1</sub>)/2</code>; Q<sub>1</sub> at the (N+1)/4th position, Q<sub>3</sub> at the 3(N+1)/4th position</td><td><code>Q<sub>1</sub> = l + i(N/4 − cum f)/f<sub>q</sub></code>; <code>Q<sub>3</sub> = l + i(3N/4 − cum f)/f<sub>q</sub></code></td></tr>
+<tr><th scope="row">Average deviation</th><td><code>AD = Σ|x| / N</code></td><td><code>AD = Σ|fx| / N</code></td></tr>
+<tr><th scope="row">Standard deviation</th><td><code>SD = √(Σx² / N)</code></td><td>Long: <code>SD = √(Σfx² / N)</code>; short: <code>SD = i √[Σfx′²/N − (Σfx′/N)²]</code></td></tr>
+<tr><th scope="row">Coefficient of QD</th><td colspan="2"><code>(Q<sub>3</sub> − Q<sub>1</sub>) / (Q<sub>3</sub> + Q<sub>1</sub>)</code></td></tr>
+</tbody></table></div>
+<p class="ct-note">x = deviation of a score (or midpoint) from the mean. x′ = (X − AM)/i. Sign check: Σx about the mean is always 0, which is why AD ignores signs and SD squares the deviations.</p>
+
+<h3>5.2.1 Range</h3>
+<p>The difference between the highest and lowest scores: <code>R = H − L</code>.</p>
+<ol><li>Arrange the scores in ascending order (42, 45, 46, 50, 54, 55, 59, 60, 62, 64).</li><li>Identify the lowest (42) and highest (64) scores.</li><li>R = 64 − 42 = <strong>22</strong>.</li></ol>
+
+<h3>5.2.2 Quartile deviation (QD)</h3>
+<ul>
+<li>The <strong>interquartile range</strong> is Q<sub>3</sub> − Q<sub>1</sub>. Half of it is the <strong>semi-interquartile range</strong>, or quartile deviation: <code>QD = (Q<sub>3</sub> − Q<sub>1</sub>)/2</code>.</li>
+<li>Each quartile represents one-fourth of the group. <strong>Q<sub>1</sub></strong> (the 25th percentile) is the point below which 25% of scores lie; <strong>Q<sub>3</sub></strong> (the 75th percentile) is the point below which 75% lie.</li>
+<li>The range median ± QD contains approximately 50% of the data. QD is an absolute measure; its relative measure is the coefficient of quartile deviation, <code>(Q<sub>3</sub> − Q<sub>1</sub>)/(Q<sub>3</sub> + Q<sub>1</sub>)</code>.</li>
+</ul>
+<h4>QD for ungrouped data (5.2.2.1)</h4>
+<ol>
+<li>Arrange the data in ascending order: 23, 24, 25, 26, 27, 28, 29, 30, 34, 35, 36 (N = 11).</li>
+<li>Q<sub>1</sub> = (N + 1)/4th position = 12/4 = 3rd position = <strong>25</strong>.</li>
+<li>Q<sub>3</sub> = 3(N + 1)/4th position = 9th position = <strong>34</strong>.</li>
+<li>QD = (34 − 25)/2 = 9/2 = <strong>4.5</strong>.</li>
+</ol>
+<h4>QD for grouped data (5.2.2.2)</h4>
+<p><code>Q<sub>1</sub> = l + i[(N/4 − cum f)] / f<sub>q</sub></code> and <code>Q<sub>3</sub> = l + i[(3N/4 − cum f)] / f<sub>q</sub></code></p>
+<ul><li>l = exact lower limit of the interval containing the quartile</li><li>i = length of the interval</li><li>cum f = cumulative frequency up to the interval containing the quartile</li><li>f<sub>q</sub> = frequency of the interval containing the quartile</li></ul>
+<p class="ct-note">Worked example (N = 50, i = 5, intervals 140–144 to 195–199):<br>
+Q<sub>1</sub>: N/4 = 12.5, which falls in 160–164, so l = 159.5, cum f = 10 and f<sub>q</sub> = 4. Q<sub>1</sub> = 159.5 + 5(12.5 − 10)/4 = <strong>162.62</strong>.<br>
+Q<sub>3</sub>: 3N/4 = 37.5, which falls in 175–179, so l = 174.5, cum f = 30 and f<sub>q</sub> = 8. Q<sub>3</sub> = 174.5 + 5(37.5 − 30)/8 = <strong>179.19</strong>.<br>
+QD = (179.19 − 162.62)/2 = <strong>8.28</strong>.</p>
+
+<h3>5.2.3 Average deviation (AD)</h3>
+<h4>AD for ungrouped data (5.2.3.1)</h4>
+<p><code>AD = Σ|x| / N</code>, where Σ|x| is the total of the deviations from the mean, ignoring signs.</p>
+<ol><li>Compute the mean: scores 6, 8, 10, 12, 14; M = 50/5 = 10.</li><li>Compute each deviation from the mean: −4, −2, 0, +2, +4.</li><li>Total them ignoring signs: 12.</li><li>AD = 12/5 = <strong>2.4</strong>.</li></ol>
+<h4>AD for grouped data (5.2.3.2)</h4>
+<p><code>AD = Σ|fx| / N</code>, where Σ|fx| is the sum of all fx without regard to sign.</p>
+<ol><li>Find the midpoint (X) of each class interval.</li><li>Multiply each frequency by its midpoint (fX).</li><li>Compute the mean: M = ΣfX/N = 5500/60 = 91.67.</li><li>Compute each midpoint's deviation from the mean (x), then fx.</li><li>AD = Σ|fx|/N = 463.93/60 = <strong>7.73</strong>.</li></ol>
+
+<h3>5.2.4 Standard deviation (SD)</h3>
+<p>SD is the most stable measure of variability, so it is the one most commonly used in research.</p>
+<h4>SD for ungrouped data (5.2.4.1)</h4>
+<p><code>SD = √(Σx² / N)</code></p>
+<ol><li>Add the scores and divide by N to find the mean (480/8 = 60).</li><li>Find each deviation from the mean (x).</li><li>Square each deviation (x²).</li><li>Add the squared deviations (Σx² = 382).</li><li>SD = √(382/8) = √47.7 = <strong>6.91</strong>.</li></ol>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Worked example: SD for ungrouped data</caption>
+<thead><tr><th scope="col">X</th><th scope="col">x (deviation from mean 60)</th><th scope="col">x²</th></tr></thead>
+<tbody>
+<tr><td>52</td><td>−8</td><td>64</td></tr><tr><td>50</td><td>−10</td><td>100</td></tr><tr><td>56</td><td>−4</td><td>16</td></tr><tr><td>68</td><td>8</td><td>64</td></tr><tr><td>65</td><td>5</td><td>25</td></tr><tr><td>62</td><td>2</td><td>4</td></tr><tr><td>57</td><td>−3</td><td>9</td></tr><tr><td>70</td><td>10</td><td>100</td></tr>
+<tr><th scope="row">ΣX = 480</th><td></td><td>Σx² = 382</td></tr>
+</tbody></table></div>
+<h4>SD for grouped data, long method (5.2.4.2)</h4>
+<p><code>SD = √(Σfx² / N)</code>, where Σfx² is the total of each frequency multiplied by its squared deviation.</p>
+<ol><li>Compute the midpoint (X) of each interval.</li><li>Compute fX.</li><li>Mean: M = ΣfX/N = 2760/25 = 110.4.</li><li>Deviation of each midpoint: x = X − M.</li><li>Square it: x².</li><li>Multiply by the frequency: fx².</li><li>Add: Σfx² = 1588.</li><li>SD = √(1588/25) = √63.52 = <strong>7.97</strong>.</li></ol>
+<h4>SD for grouped data, short method (5.2.4.3)</h4>
+<p><code>SD = i √[ Σfx′²/N − (Σfx′/N)² ]</code>, where <code>x′ = (X − AM)/i</code></p>
+<ol><li>Find the midpoint of each class interval.</li><li>Assume a mean (AM = 116).</li><li>Compute x′ = (X − AM)/i for each interval.</li><li>Multiply each x′ by its frequency to get fx′ (Σfx′ = −20).</li><li>Multiply fx′ by x′ to get fx′², and add (Σfx′² = 352).</li><li>SD = 3 √[352/25 − (−20/25)²] = 3 √(14.08 − 0.64) = 3 √3.44 ≈ 3 × 1.85 = <strong>5.55</strong>.</li></ol>
+<p class="ct-note">This example uses a class interval of i = 3 (for example, 127–129).</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>In this unit, we covered the computation of different measures of variability, like the range, average deviation, quartile deviation and standard deviation. Computation of each of the measures of dispersion was discussed with the help of steps and examples.</p>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 5, section 5.3 “Let Us Sum Up”. This unit has no Key Words section.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 1 Check Your Progress box. Answers are from section 5.5 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress 1</p><ol><li>What is the formula for range?</li><li>List the steps in computation of standard deviation for ungrouped data.</li></ol>
+<details><summary>Answers</summary><ol>
+<li>R=H-L</li>
+<li>The steps in computation of standard deviation for ungrouped data are: Step 1: Add all the scores (∑x) and divide this sum by the number of scores (N) and find out mean. Step 2: Find out deviation x by computing X- x. Step 3: Square all the deviation to get x2. Step 4: Add all the squared deviation to get ∑x2. Step 5: Compute standard deviation with the help of the formula.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Compute the range, average deviation and standard deviation from the following ungrouped data: a) 30, 35, 36, 39, 42, 46, 38, 34, 35; b) 52, 50, 56, 68, 65, 62, 57, 70</li>
+<li>Calculate quartile deviation for the following scores: 6, 3, 9, 9, 5, 7, 9, 6, 8, 4, 8, 5, 7, 9, 3, 2, 9, 5, 7</li>
+<li>Calculate Average deviation of the following scores (class interval: frequency): 40–44: 3; 35–39: 4; 30–34: 6; 25–29: 12; 20–24: 7; 15–19: 5; 10–14: 1</li>
+<li>Calculate the Quartile deviation and Standard Deviation for the following frequency distribution (scores: frequency): 70–71: 2; 68–69: 2; 66–67: 3; 64–65: 4; 62–63: 6; 60–61: 7; 58–59: 5; 56–57: 1; 54–55: 2; 52–53: 3; 50–51: 1</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 5, sections 5.5 and 5.6.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-104-pyq.html">BPCC-104 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-104 Statistical Methods for Psychological Research-I, Block 2 (Measures of Central Tendency and Variability), Unit 5 (“Computation of Measures of Variability”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/65184" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-2-unit-4.html">← Unit 4: Introduction to Measures of Variability</a> <a rel="next" href="block-3-unit-6.html">Unit 6: Correlation: An Introduction →</a></nav>
+</main>
+</body></html>

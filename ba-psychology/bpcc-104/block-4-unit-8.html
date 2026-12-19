@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-104 · Unit 8: Normal Probability Distribution · igknow</title>
+<meta name="description" content="IGNOU BPCC-104 Block 4 Unit 8: Normal Probability Distribution. Notes on probability, properties of the normal curve, z-scores, kurtosis and skewness, with formulas and IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-104.html#block-4">BPCC-104</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 8</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-104 · Block 4 · Unit 8</p><h1>Normal Probability Distribution</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>describe the concept and nature of probability;</li><li>discuss the concept, nature, properties and relevance of normal distribution curve;</li><li>elucidate the concept, properties, uses and computation of z- scores; and</li><li>explain divergence from normality.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 4, Unit 8 (<a href="https://egyankosh.ac.in/handle/123456789/65190" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Measure a variable such as height or intelligence across a large population and most scores fall in the middle, with fewer at the extremes. Plotted, this gives the normal curve. This unit covers probability, the normal probability curve, standard (z) scores, and two ways a distribution can depart from normality: kurtosis and skewness.</p>
+
+<h3>8.2 Concept of probability</h3>
+<ul>
+<li><strong>Probability</strong> means chance or likelihood. In statistics it is the expected frequency (chance) of an event among all possible similar events, based on knowledge of the conditions that determine it.</li>
+<li>Probability helps researchers formulate hypotheses and serves as a baseline to start and conclude research. It also matters in finance, gambling, artificial intelligence, mathematics and game theory.</li>
+<li><code>Probability ratio = desired outcome(s) / total number of outcomes</code>. Coin: 1/2. Die: 1/6.</li>
+<li>A probability ratio ranges from <strong>0.00</strong> (impossibility: the Sun setting in the east) to <strong>1.00</strong> (certainty: the Sun setting in the west). The higher the probability, the more likely the event.</li>
+</ul>
+<h4>Concepts related to probability (8.2.1)</h4>
+<dl>
+<dt>Sample space, events and power set</dt><dd><strong>Sample space</strong>: the set of all possible outcomes (a die: 1 to 6). A subset of it, such as the even numbers {2, 4, 6}, is an <strong>event</strong> and an element of the <strong>power set</strong>. The power set is formed from all the different collections of possible results.</dd>
+<dt>Mutually exclusive (disjoint) events</dt><dd>Both cannot occur at the same time in a single trial; one prevents the other. Heads and tails on one toss: P(HT) = 0.</dd>
+<dt>Exhaustive (collective) events</dt><dd>Together they include all possible outcomes, so at least one occurs in each trial (1–6 on a die; 7 is impossible).</dd>
+<dt>Independent and dependent events</dt><dd><strong>Independent</strong>: one outcome neither affects nor is affected by the other (a coin toss and a die throw). <strong>Dependent</strong>: one event changes the probability of the next. From a basket of 5 apples and 5 oranges, after one apple is taken the chance of another apple is 4/9; after an orange, it is 5/9.</dd>
+<dt>Equally likely events</dt><dd>Each event has a fair chance of occurring about the same number of times (the faces of an unbiased coin).</dd>
+<dt>Complementary events</dt><dd>Two events that are both mutually exclusive and exhaustive (even {2, 4, 6} and odd {1, 3, 5} on a die).</dd>
+</dl>
+
+<h3>8.3 Normal probability distribution</h3>
+<ul>
+<li>A <strong>continuous probability distribution</strong> for a variable, also called the <strong>Gaussian, Gauss or Laplace–Gauss distribution</strong>.</li>
+<li>It is determined by two parameters: <strong>mean and variance</strong>. It represents real-valued random variables whose distributions are unknown, and is used widely in the natural and social sciences.</li>
+<li>Drawn as a graph, it is the <strong>normal curve</strong>: bell shaped, bilaterally symmetrical, a continuous frequency distribution curve, formed by plotting the frequencies of a continuous variable in a large sample.</li>
+<li>It is called a <em>probability</em> curve because its y ordinates give relative frequencies (probabilities) rather than observed frequencies. A variable is normally distributed if the histogram of its relative frequencies has this shape.</li>
+</ul>
+<h4>Importance of the normal distribution (8.3.1)</h4>
+<ul>
+<li>It is a continuous distribution with a significant role in statistical theory and inference.</li>
+<li>Its mathematical properties make it convenient for expressing a frequency distribution in the simplest form.</li>
+<li>It is a useful method of sampling distribution.</li>
+<li>Many behavioural variables (weight, height, achievement, intelligence) are distributed approximately normally.</li>
+<li>It is necessary for inferential statistics such as the z-test, t-test and F-test.</li>
+</ul>
+<h4>Properties of the normal probability curve (NPC) (8.3.2)</h4>
+<ul>
+<li>Bell shaped, bilaterally symmetrical, a continuous frequency distribution curve; a continuous probability distribution for a random variable.</li>
+<li>Two equal halves, with <strong>mean = median = mode</strong> at the middle.</li>
+<li><strong>Asymptotic</strong>: it approaches but never touches the x-axis.</li>
+<li>The total area of the curve lies within ±3σ of the mean.</li>
+<li>Total area = 1 (N = 1), σ = 1, σ² = 1, µ = 0.</li>
+<li><strong>Inflection points</strong> are where the curve changes from curving upward to curving downward.</li>
+<li>z-scores to the right of the mean are positive; to the left, negative.</li>
+<li><strong>About 68%</strong> of the area lies within ±1σ, <strong>about 95%</strong> within ±2σ and <strong>about 99.7%</strong> within ±3σ.</li>
+<li>No skewness: the coefficient of skewness is zero.</li>
+<li>The area between the mean and a given z is the same in both halves (for example +1z and −1z), and the ordinates at +1z and −1z have equal height.</li>
+</ul>
+
+<h3>8.4 Standard scores (z-scores)</h3>
+<p>A <strong>standard score</strong>, or z-score, is a transformed score that shows how many standard deviation units a raw score lies above or below the mean. A raw score alone says nothing about its position in a distribution; the z-score gives the value <em>and</em> where it lies. It helps find the probability of a score in a normal distribution, compare scores from different normal distributions, and standardise an entire distribution.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>z-scores: properties and uses</caption>
+<thead><tr><th scope="col">Properties (8.4.2)</th><th scope="col">Uses (8.4.3)</th></tr></thead>
+<tbody><tr>
+<td><ul><li>The mean of z-scores is always <strong>0</strong>.</li><li>The SD of z-scores is always <strong>1</strong>.</li><li>The z distribution has the same shape as the original distribution: it is normal only if the raw scores were normal. Converting to z does <strong>not</strong> normalise data.</li><li>z above 0 means above the mean; z below 0 means below it.</li></ul></td>
+<td><ul><li>Locating an observation in a population distribution and, if the distribution is normal, estimating the proportion above or below it. Used, for example, in child nutrition studies of height, weight and age.</li><li>Standardising raw data so that scores on different tests can be compared.</li><li>Comparing scores from different normal distributions (for example, IQ scores from two tests).</li></ul></td>
+</tr></tbody></table></div>
+<h4>Computation (8.4.4)</h4>
+<p><code>z = (X − M) / SD</code> or <code>z = (X − M) / σ</code>, where X = raw score, M = mean and SD (σ) = standard deviation.</p>
+<p class="ct-note">Example (maths marks, M = 65, SD = 12.04): student A (50) has z = −1.24, 1.24 SD below the mean; student E (80) has z = 1.24. For X = 70: z = (70 − 65)/12.04 = 5/12.04 = 0.42 (the unit's table shows 0.41). z-scores range from about −3 SD (far left of the curve) to +3 SD (far right).</p>
+
+<h3>8.5 Divergence from normality: kurtosis and skewness</h3>
+<p>When a frequency curve is more peaked or flatter than the NPC, the distribution has <strong>diverged from normality</strong>. The two kinds of divergence are:</p>
+<ul><li><strong>Kurtosis</strong>: a measure of the “tailedness” of a distribution, that is, whether data are heavy-tailed or light-tailed compared with the normal distribution.</li><li><strong>Skewness</strong>: a measure of the asymmetry of a distribution about its mean.</li></ul>
+<h4>Kurtosis (8.5.1)</h4>
+<p>Kurtosis concerns the tails, not the peak or height. The kurtosis of a normal distribution is 3, and other distributions are compared with this value.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Three types of kurtosis</caption>
+<thead><tr><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr><th scope="row">Leptokurtic</th><td>Narrower than the NPC; area shifts to the centre, with longer tails at both ends. Called <strong>positive kurtosis</strong>: heavier tails than normal.</td></tr>
+<tr><th scope="row">Mesokurtic</th><td>Neither too flat nor too peaked; resembles the normal curve (Mangal, 2002).</td></tr>
+<tr><th scope="row">Platykurtic</th><td>Flatter than normal, with fewer and less extreme outliers. Called <strong>negative kurtosis</strong>.</td></tr>
+</tbody></table></div>
+<p><code>Ku = Q / (P<sub>90</sub> − P<sub>10</sub>)</code>, where Q = quartile deviation, P<sub>90</sub> = 90th percentile and P<sub>10</sub> = 10th percentile.</p>
+<p class="ct-note">With this formula a normal curve gives <strong>0.263</strong>. Below 0.263 the curve is leptokurtic; above 0.263 it is platykurtic (Mangal, 2002).</p>
+<h4>Skewness (8.5.2)</h4>
+<p>In a skewed distribution the mean, median and mode fall at different points and the centre of gravity shifts to one side. The NPC is symmetrical, so it has zero skewness. Skewness can be measured by Pearson’s measure or by percentiles.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Positive and negative skewness</caption>
+<thead><tr><th scope="col">Positive skewness</th><th scope="col">Negative skewness</th></tr></thead>
+<tbody><tr>
+<td>Scores are concentrated at the <strong>left</strong> end; more people score below the mean. The median is less than the mean, so the mean lies to the right of the median (order from left: mode, median, mean).</td>
+<td>Scores are concentrated towards the <strong>right</strong>; more people score above the mean. The median is greater than the mean, so the mean lies to the left of the median (order from left: mean, median, mode).</td>
+</tr></tbody></table></div>
+<p><code>Sk = 3(M − Md) / SD</code>, or, when percentiles are known, <code>Sk = (P<sub>90</sub> + P<sub>10</sub>)/2 − P<sub>50</sub></code>.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To sum up, in the present unit we discussed about the concept of probability. Probability refers to chance or likelihood. For example, if you say that, “it will probably be hot tomorrow” or “Probably the teacher might not come tomorrow”, the sentences reveal that there are chances for the events to occur tomorrow but there is no certainty. Some of the significant concepts related to probability were also discussed like, sample space, events and power set, mutually exclusive/ disjoint events, exhaustive/collective events independent and dependent events, equality likely events and complementary events were also discussed. Further, the concept and nature of normal probability distribution were also highlighted with the help of a figure showing normal curve.</p>
+<p>A normal curve is bell shaped curve, bilaterally symmetrical and continuous frequency distribution curve. Such a curve is formed as a result of plotting frequencies of scores of a continuous variable in a large sample. The curve is known as normal probability distribution curve because its y ordinates provides relative frequencies or the probabilities instead of the observed frequencies. Standard score or z-score was also discussed in detail and the discussion covered concept, properties, uses and computation of z-score. Lastly, the unit explained divergence from normality, where kurtosis and skewness, with their types was discussed with help of figures.</p>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 4, Unit 8, section 8.6 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Events</strong>: A set of outcomes of an experiment. It is the sub set of the sample space.</li>
+<li><strong>Kurtosis</strong>: Kurtosis is a measure of “tailedness” of the probability distribution of a random variable. In other words, it is a measure whether a data is heavy tailed or light tailed in relation to normal distribution.</li>
+<li><strong>Normal Probability Curve</strong>: A normal curve is a bell shaped curve, bilaterally symmetrical and continuous frequency distribution curve.</li>
+<li><strong>Normal Probability Distribution</strong>: A continuous probability distribution for a variable is called as normal probability distribution or simply normal distribution. It is also known as Gaussian/ Gauss or LAPlace – Gauss distribution.</li>
+<li><strong>Probability</strong>: In statistics, the term ‘Probability’ refers to the expected frequency (chance) of occurrence of an event among all possible similar events.</li>
+<li><strong>Skewness</strong>: Skewness is a measure of asymmetry of the probability distribution of a random variable about its mean.</li>
+<li><strong>Standard score</strong>: Standard score or z-score is a transformed score which shows the number of standard deviation units by which the value of observation (the raw score) is above or below the mean.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 4, Unit 8, section 8.8 “Key Words”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 4 Check Your Progress boxes, in this order. Answers are from section 8.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><p>State whether the statements are True or False:</p><ol type="A">
+<li>Events are said to be equally likely events if each event has a fair enough chance to occur approximately the same number of times.</li>
+<li>A probability ratio always ranges between the limit of -1.00 to +1.00.</li>
+<li>Two events are said to be mutually exclusive if both occur simultaneously in a single trial.</li>
+<li>Two or more events are said to be independent events if the outcome of one event does not effect as well as is not affected by the outcome of the other event.</li>
+<li>If two events are mutually exclusive and exhaustive, they both are said to complement each other.</li></ol>
+<details><summary>Answers</summary><ol type="A"><li>True</li><li>False</li><li>False</li><li>True</li><li>True</li></ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><p>Fill in the blanks:</p><ol type="a">
+<li>The __________ is considered as an ideal degree of peak or kurtosis.</li>
+<li>In a normal probability curve, the value of mean, median and mode are __________.</li>
+<li>The normal distribution is a __________ distribution and plays significant role in statistical theory and inference.</li>
+<li>The area of unit under the normal curve is said to be equal to __________.</li>
+<li>The normal distribution is determined by two parameters __________ and __________.</li></ol>
+<details><summary>Answers</summary><ol type="a"><li>Normal Probability Curve</li><li>equal</li><li>continuous</li><li>one</li><li>mean and variance</li></ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><p>Fill in the blanks:</p><ol type="a">
+<li>The mean of the z-scores is always __________.</li>
+<li>__________ is used for standardising the raw data.</li>
+<li>The variation of z-scores ranges from __________ to __________ standard deviations.</li>
+<li>The standard deviation of the z-scores is always __________.</li>
+<li>The standard score is a score that informs about the __________.</li></ol>
+<details><summary>Answers</summary><ol type="a"><li>zero</li><li>z- score</li><li>-3 standard deviations (which would fall to the far left of the normal distribution curve) up to +3 standard deviations.</li><li>one</li><li>The standard score is a score that informs about the value and also where the value lies in the distribution.</li></ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress IV</p><ol>
+<li>What is the meaning of divergence from normality?</li><li>What is Kurtosis?</li><li>What is Skewness?</li><li>What is the difference between Kurtosis and Skewness?</li><li>What is the difference between positive skewness and negative skewness?</li></ol>
+<details><summary>Answers</summary><ol>
+<li>When the frequency curve is more peaked or flatter than the normal probability distribution curve, the distribution is said to be diverged from normality.</li>
+<li>Kurtosis is a measure of “tailedness” of the probability distribution of a random variable. It is a measure of whether a data is heavy tailed or light tailed in relation to normal distribution.</li>
+<li>Skewness determines the lack of symmetry in the curve and can be measured in terms of Pearson’s measure and percentiles.</li>
+<li>Kurtosis is a measure of “tailedness” of the probability distribution of a random variable. In other words, it is a measure of whether a data is heavy tailed or light tailed in relation to normal distribution. On the other hand, Skewness is a measure of asymmetry of the probability distribution of a random variable about its mean.</li>
+<li>A distribution curve is said to be positively skewed when the distribution of scores are more at the left end. In a positively skewed distribution the median is less than the mean which means that the mean lies to the right of the median. On the other hand, if the distribution of the scores fall more towards the right side, the distribution is said to be negatively skewed. The median here is greater than the mean and that is why, the mean lies to the left of the median.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol><li>Discuss the concept and related aspects of probability.</li><li>Differentiate between mutual exclusive and exhaustive events.</li><li>Discuss the concept, nature and properties of Normal Distribution Curve.</li><li>Discuss the computation of z-scores and its properties.</li><li>Discuss the different types of divergence from normality.</li></ol>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 4, Unit 8, sections 8.9 and 8.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-104-pyq.html">BPCC-104 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-104 Statistical Methods for Psychological Research-I, Block 4 (Normal Probability Distribution), Unit 8 (“Normal Probability Distribution”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/65190" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-7.html">← Unit 7: Computation of Coefficient of Correlation</a></nav>
+</main>
+</body></html>

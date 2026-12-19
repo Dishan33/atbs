@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-104 · Unit 4: Introduction to Measures of Variability · igknow</title>
+<meta name="description" content="IGNOU BPCC-104 Block 2 Unit 4: Introduction to Measures of Variability. Notes on range, quartile deviation, average deviation, standard deviation, variance and coefficient of variation, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-104.html#block-2">BPCC-104</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 4</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-104 · Block 2 · Unit 4</p><h1>Introduction to Measures of Variability</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>explain the concept of variability in data;</li><li>describe the main properties limitation and uses of the range, quartile deviation, average deviation and standard deviation; and</li><li>explain variance and coefficient of variance.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 4 (<a href="https://egyankosh.ac.in/handle/123456789/65183" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Two groups can have the same mean and still differ in how their scores are spread. In the unit's example, Group A (5, 4, 38, 38, 20, 36, 17, 19, 18, 5) and Group B (22, 18, 19, 21, 20, 23, 17, 20, 18, 22) both have a mean of 20, but A ranges from 5 to 38 and B from 17 to 23. A measure of central tendency summarises scores; a measure of dispersion summarises their <em>spread</em>. To describe a distribution adequately we need both.</p>
+
+<h3>4.2 Concept of variability</h3>
+<ul>
+<li><strong>Variability (dispersion)</strong> is the deviation of the scores in a group from their mean: the spread or scatter of scores around the mean.</li>
+<li>High variability means widely spread, non-homogeneous scores. Low variability means similar, homogeneous scores concentrated in the middle.</li>
+<li>According to Minium, King and Bear (2001), measures of variability express quantitatively how far the scores in a distribution scatter around or cluster together. They describe the spread of the whole set, not how far one score lies from the centre, and they say nothing about the shape of a distribution or the group's level of performance.</li>
+<li>Variability is also called the <strong>average of the second degree</strong>, because it takes the arithmetic mean of the deviations from the mean.</li>
+<li>Dispersion shows how far the sample varies from the universe population, and it tells us about the standard error of the mean.</li>
+</ul>
+<p><strong>Purposes of measures of variability:</strong></p>
+<ul>
+<li>They test how well an average represents the data. Small variation means high uniformity and a representative average; large variation means an unreliable average.</li>
+<li>They identify the nature and cause of variation, which helps control it.</li>
+<li>They compare the spread, uniformity or consistency of two or more data sets.</li>
+<li>They make other techniques possible (correlation, regression).</li>
+</ul>
+<h4>Functions of variability (4.2.1)</h4>
+<ul>
+<li>Calculating other statistics: analysis of variance, correlation, regression.</li>
+<li>Comparing variability in data such as socio-economic status, income and education.</li>
+<li>Checking whether the mean, median or mode is reliable (small variation = reliable average).</li>
+<li>Showing whether variability is adversely affecting the data, which helps control it.</li>
+</ul>
+<h4>Absolute and relative dispersion (4.2.2)</h4>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Absolute and relative measures of dispersion</caption>
+<thead><tr><th scope="col"></th><th scope="col">Absolute dispersion</th><th scope="col">Relative dispersion</th></tr></thead>
+<tbody>
+<tr><th scope="row">Measures</th><td>The amount of variation</td><td>The degree of variation</td></tr>
+<tr><th scope="row">Units</th><td>The original units of the data (for example, SD in cm or kg)</td><td>A ratio of an absolute measure to a central value, expressed as a quotient or a percentage of the mean</td></tr>
+<tr><th scope="row">Examples</th><td>Range, mean deviation, standard deviation, variance</td><td>Coefficient of variation, coefficient of quartile deviation, coefficient of mean deviation (and coefficient of range)</td></tr>
+<tr><th scope="row">Use</th><td>Widely used, but unsuitable for comparing variables in different units (height in cm vs weight in kg) or sets in the same unit whose means diverge widely</td><td>Suitable for comparing sets in different units, and sets in the same unit with widely diverging means</td></tr>
+</tbody></table></div>
+<p class="ct-note">Example: SD 6.0 with mean 30 gives a coefficient of variation of 6.0/30 = 0.2 (about 20%); the same SD with mean 60 gives 6.0/60 = 0.1 (10%). With measurements on both sides of zero and a mean close to zero, relative dispersion can be greater than 1.</p>
+
+<h3>4.3 Types of measures of dispersion</h3>
+<p>The five measures most used in psychological statistics are the range, quartile deviation, average (mean) deviation, standard deviation and variance. <strong>Range and QD</strong> measure the spread within which values fall; <strong>AD and SD</strong> measure how far values differ from the average.</p>
+
+<h4>4.3.1 The range (R)</h4>
+<p>The difference between the highest and the lowest score: <code>R = H − L</code>. Example: for 4, 10, 12, 20, 25, 50, R = 50 − 4 = 46. It is a rough measure, because it reflects only the two extreme scores.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Range: merits, limitations and uses</caption>
+<thead><tr><th scope="col">Merits</th><th scope="col">Limitations</th><th scope="col">Uses</th></tr></thead>
+<tbody><tr>
+<td><ol><li>Easiest to compute; its meaning is direct.</li><li>Ideal for preliminary work where precision is not needed (Minium et al., 2001).</li><li>Useful for finding extreme variation (temperature, rainfall).</li><li>Used in tests of significance with small samples.</li></ol></td>
+<td><ol><li>Based only on the two extreme values.</li><li>Sensitive to sampling fluctuation.</li><li>Influenced by sample size; sampling variance rises rapidly with sample size.</li><li>Cannot be computed for open-ended class intervals.</li><li>No further mathematical calculation is possible.</li><li>Misses the magnitude or frequency of intermediate scores.</li><li>Does not show the form of the distribution (skewness, kurtosis, modality).</li><li>A single extreme score can increase it disproportionately.</li></ol></td>
+<td><ul><li>Areas with small fluctuations (stock market, exchange rates).</li><li>Day-to-day activities (daily sales, monthly wages).</li><li>Weather forecasts.</li><li>When only the extremes or total spread matter.</li><li>When data are too scant or scattered for a better measure.</li></ul></td>
+</tr></tbody></table></div>
+
+<h4>4.3.2 The quartile deviation (QD)</h4>
+<ul>
+<li><strong>Garrett (1966):</strong> half the scale distance between the 75th and 25th per cent in a frequency distribution. <strong>Guilford (1963):</strong> the semi-interquartile range is one half the range of the middle 50 per cent of cases.</li>
+<li><strong>Interquartile range (IQR):</strong> <code>IQR = Q<sub>3</sub> − Q<sub>1</sub></code>, the range of the middle 50%. It is not affected by extreme values.</li>
+<li><strong>Semi-interquartile range (SIQR), or QD:</strong> <code>QD = (Q<sub>3</sub> − Q<sub>1</sub>) / 2</code>. It is an absolute measure, in the same unit as the scores.</li>
+<li>QD is closely related to the <strong>median</strong>: neither is affected by extreme values. In a symmetrical distribution, Q<sub>1</sub> and Q<sub>3</sub> are equidistant from the median. In a normal distribution, QD is called the <strong>Probable Error (PE)</strong>.</li>
+<li>In a skewed distribution, Q<sub>1</sub> and Q<sub>3</sub> are not equidistant from Q<sub>2</sub> (the median). The degree and direction of skewness can be assessed from QD and the relative distances between Q<sub>1</sub>, Q<sub>2</sub> and Q<sub>3</sub>.</li>
+<li><strong>Kurtosis and QD:</strong> a small QD means scores are concentrated in the middle (high peak, narrow body). A large QD means widely dispersed scores (low peak, broad body).</li>
+</ul>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Quartile deviation: merits, limitations and uses</caption>
+<thead><tr><th scope="col">Merits</th><th scope="col">Limitations</th><th scope="col">Uses</th></tr></thead>
+<tbody><tr>
+<td><ol><li>Better than the range: it uses 50% of the data, not two values.</li><li>Not affected by extreme scores (it ignores the first and last 25%).</li><li>The only measure that can be computed for a frequency distribution with open-end classes.</li></ol></td>
+<td><ol><li>Not based on all observations, so not a stable measure.</li><li>Affected by sampling fluctuation.</li><li>Not affected by how individual values are distributed within the middle 50%.</li></ol></td>
+<td><ol><li>When the distribution has a few very extreme scores.</li><li>When the median is the measure of central tendency.</li><li>When the main interest is concentration around the median.</li></ol></td>
+</tr></tbody></table></div>
+
+<h4>4.3.3 The average deviation (AD) or mean deviation (MD)</h4>
+<ul>
+<li><strong>Deviation score:</strong> <code>x = X − Mean</code>, the position of a score relative to the mean.</li>
+<li><strong>Garrett (1971, cited in Mangal, 2002):</strong> “The average deviation is the mean of the deviation of all of the separate scores is a series taken from their mean”. <strong>Guilford (1963):</strong> the mean of all deviations when algebraic signs are ignored.</li>
+<li>Signs are ignored because the algebraic sum of deviations from the mean is zero. AD is an absolute measure, in the units of the raw scores.</li>
+<li>AD is computed about the mean or the median (the mode is ill defined). AD about the median is less than AD about the mean or mode.</li>
+<li>In a symmetrical distribution, MD about the mean or median covers <strong>57.5%</strong> of the observations, somewhat more than QD (50%).</li>
+</ul>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Average deviation: merits, limitations and uses</caption>
+<thead><tr><th scope="col">Merits</th><th scope="col">Limitations</th><th scope="col">Uses</th></tr></thead>
+<tbody><tr>
+<td><ol><li>Easy to understand and compute.</li><li>Based on all observations.</li><li>Accurate, since it averages absolute deviations.</li><li>Less affected by extreme observations.</li><li>Better for comparing the formation of different distributions.</li></ol></td>
+<td><ol><li>Ignores signs, so it is not used in inferential statistics.</li><li>Cannot be computed for open-end classes.</li><li>Tends to increase with sample size.</li></ol></td>
+<td><ul><li>Used by economists and business statisticians, and for the distribution of personal wealth. The National Bureau of Economic Research calls MD the most practical measure for this (Mohanty and Misra, 2016).</li><li>To weight all deviations by size.</li><li>When SD is unduly influenced by extreme scores.</li><li>When the distribution is not near normal.</li></ul></td>
+</tr></tbody></table></div>
+
+<h4>4.3.4 The standard deviation (SD)</h4>
+<ul>
+<li>First used in writing by <strong>Karl Pearson in 1894</strong>. Symbol <strong>σ</strong> for a population and <strong>s</strong> for a sample.</li>
+<li>The positive square root of the mean of the squared deviations from the mean, which is the positive square root of the variance. Also called the <strong>root mean square deviation</strong>. <strong>Mangal (2002):</strong> “the square root of the average of the squares of the deviations of each score from the mean”.</li>
+<li>Unlike variance, it is in the same unit as the data. It is the most widely used, most stable and most reliable measure of variability, and an absolute measure.</li>
+<li>A low SD means the data are close to the mean (homogeneous). A high SD means the data are spread over a large range. A mean with a smaller SD is more reliable.</li>
+<li>It is the only measure of dispersion capable of algebraic treatment, so it is used in further analysis.</li>
+</ul>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Standard deviation: merits, limitations and uses</caption>
+<thead><tr><th scope="col">Merits</th><th scope="col">Limitations</th><th scope="col">Uses</th></tr></thead>
+<tbody><tr>
+<td><ol><li>The best measure of variation, by its mathematical characteristics.</li><li>Based on all observations.</li><li>Gives the most accurate estimate of the population parameter.</li><li>Least affected by sampling fluctuation.</li><li>A combined SD can be calculated.</li><li>Basis for correlation, regression and tests of significance.</li><li>The coefficient of variation is based on the mean and SD.</li></ol></td>
+<td><ol><li>Gives more weight to extreme values, because deviations are squared: deviations of 2 and 10 are in the ratio 1:5, but their squares (4 and 100) are 1:25.</li><li>Harder to compute than other measures.</li></ol></td>
+<td><ol><li>When a more reliable and accurate measure is needed; recommended when the distribution is normal or near normal.</li><li>When correlation, regression or tests of significance are to follow.</li></ol></td>
+</tr></tbody></table></div>
+
+<h4>4.3.5 Variance</h4>
+<ul>
+<li><strong>R. A. Fisher (1913)</strong> used the term variance for the square of the standard deviation.</li>
+<li>Variance (s²), or mean square (MS), is the arithmetic mean of the squared deviations of individual scores from their mean: <code>V = SD²</code>.</li>
+<li>It matters in advanced work where the total variation can be split into parts attributable to different factors, and it is used in ANOVA to test the significance of differences between sample means.</li>
+<li><strong>Merits:</strong> rigidly defined and based on all observations; amenable to algebraic treatment; not affected by sampling fluctuation; less erratic.</li>
+<li><strong>Demerits:</strong> difficult to understand and calculate; gives greater weight to extreme values.</li>
+</ul>
+<h4>Coefficient of variation (CV) (4.3.5.2)</h4>
+<p>The relative measure corresponding to SD, developed by Karl Pearson: SD expressed as a percentage of the mean. It compares the variability of series even when their means differ drastically, so it is more suitable than SD or variance for that purpose.</p>
+<p><code>V = 100 × σ / M</code></p>
+<p class="ct-note">Example: SD = 10, mean = 79, so V = 100 × 10/79 = 1000/79 = 12.65.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To summarise, the measures of central tendency are not sufficient to describe data. Thus, to describe distribution adequately, we must provide a measure of variability or dispersion. The measures of variability are summary figures that express quantitatively, the extent to which, scores in a distribution scatter around or cluster together. The measures of variability are range, quartile deviation, average deviation, standard deviation and variance. Range is easy to calculate and useful for preliminary work. But this is based on extreme items only, and does not consider intermediate scores. Thus, it is not useful as a descriptive measure. Quartile deviation is related to the median in its properties. It takes into consideration the number of scores lying above or below the outer quartile point but not to their magnitude. This is useful with open ended distribution. The average deviation takes into account the exact position of each score in the distribution. The means deviation gives a more precise measure of the spread of scores but is mathematically inadequate. The average deviation is less affected by sampling fluctuation. The standard deviation is the most stable measure of variability. Standard deviation shows how much the score departs from the mean. It is expressed in original scores unit. Thus, it is most widely used measure of variability in descriptive statistics. The variance (s2) or mean square (MS) is the arithmetic mean of the squared deviations of individual scores from their means. In other words, it the mean of the squared deviation of scores. The relative measure corresponding to SD is the coefficient of variation. It is a useful measure of relative variation.</p>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 4, section 4.4 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Average Deviation or Mean Deviation</strong>: A measure of dispersion that gives the average difference (ignoring plus and minus sign) between each item and the mean.</li>
+<li><strong>Dispersion</strong>: The spread or variability is a set of data.</li>
+<li><strong>Deviation</strong>: The difference between raw score and mean.</li>
+<li><strong>Quartile Deviation</strong>: A measure of dispersion that can be obtained by dividing the difference between Q3 and Q1 by two.</li>
+<li><strong>Range</strong>: Difference between the largest and smallest value in a data.</li>
+<li><strong>Standard deviation</strong>: The square root of the variance in a series.</li>
+<li><strong>Variance</strong>: Variance is a measure of the dispersion of a set of data points around their mean value. It is a mathematical expectation of the average squared deviations from the mean.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 4, section 4.6 “Key Words”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 2 Check Your Progress boxes, in this order. Answers are from section 4.7 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol><li>State any one function of variability.</li><li>List the two broad classes of the measures of dispersion.</li></ol>
+<details><summary>Answers</summary><ol>
+<li>Variability is used for calculating other statistics such as analysis of variance, degree of correlation, regression etc.</li>
+<li>Absolute dispersion; Relative dispersion.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol><li>What is range?</li><li>List the merits of quartile deviation.</li><li>What is variance?</li></ol>
+<details><summary>Answers</summary><ol>
+<li>Range can be defined as the difference between the highest and lowest score in the distribution.</li>
+<li>Quartile deviation is a better measure of dispersion than range because it takes into account 50 percent of the data, unlike the range which is based on two values of the data, that is highest value and the lowest value. Secondly, quartile deviation is not affected by extreme scores since it does not consider 25 percent data from the beginning and 25 percent from the end of the data. Lastly, quartile deviation is the only measure of dispersion which can be computed from the frequency distribution with open-end class.</li>
+<li>Variance is a measure of the dispersion of a set of data points around their mean value. It is a mathematical expectation of the average squared deviations from the mean. The variance (s2) or mean square (MS) is the arithmetic mean of the squared deviations of individual scores from their means. In other words, it is the mean of the squared deviation of scores.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol><li>Explain the concept and significance of variability.</li><li>Discuss the merits and limitation of range and quartile deviation.</li><li>List the merits and limitations of standard deviation.</li><li>Elucidate average deviation or mean deviation.</li><li>Explain coefficient of variance with example.</li></ol>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 2, Unit 4, sections 4.7 and 4.8.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-104-pyq.html">BPCC-104 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-104 Statistical Methods for Psychological Research-I, Block 2 (Measures of Central Tendency and Variability), Unit 4 (“Introduction to Measures of Variability”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/65183" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-2-unit-3.html">← Unit 3: Introduction to Measures of Central Tendency</a> <a rel="next" href="block-2-unit-5.html">Unit 5: Computation of Measures of Variability →</a></nav>
+</main>
+</body></html>

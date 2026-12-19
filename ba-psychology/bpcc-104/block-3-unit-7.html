@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-104 · Unit 7: Computation of Coefficient of Correlation · igknow</title>
+<meta name="description" content="IGNOU BPCC-104 Block 3 Unit 7: Computation of Coefficient of Correlation. Pearson’s product moment correlation and Spearman’s rank order correlation: assumptions, uses, formulas and worked examples, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-104.html#block-3">BPCC-104</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 7</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-104 · Block 3 · Unit 7</p><h1>Computation of Coefficient of Correlation</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>learn to compute coefficient of correlation with the help of Pearson’s product moment coefficient of correlation and Spearman’s rank order correlation.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 3, Unit 7 (<a href="https://egyankosh.ac.in/handle/123456789/65187" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>This unit computes the coefficient of correlation (range −1 to +1) in two ways. <strong>Pearson’s product moment correlation</strong> is a <em>parametric</em> statistic; <strong>Spearman’s rank order correlation</strong> is <em>nonparametric</em>.</p>
+
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Table 7.1: Difference between parametric and nonparametric statistics</caption>
+<thead><tr><th scope="col">Parametric</th><th scope="col">Nonparametric</th></tr></thead>
+<tbody>
+<tr><td>The assumed distribution is normal.</td><td>The distribution may not be normal; it can be any distribution.</td></tr>
+<tr><td>The variance is homogeneous.</td><td>The variance may be heterogeneous, or no assumption is made about it.</td></tr>
+<tr><td>Scales: interval or ratio.</td><td>Scales: nominal or ordinal.</td></tr>
+<tr><td>The relationship between the data needs to be independent.</td><td>No assumption about the independence of the relationship.</td></tr>
+<tr><td>Uses the mean.</td><td>Uses the median.</td></tr>
+<tr><td>More complex to compute.</td><td>Simple to calculate.</td></tr>
+<tr><td>Can be affected by outliers.</td><td>Comparatively less affected by outliers.</td></tr>
+</tbody></table></div>
+
+<h3>7.2 Pearson’s product moment correlation (r)</h3>
+<p>Used when the assumptions of parametric statistics are met. It is named after <strong>Karl Pearson</strong>, who invented it, and is denoted by <strong>r</strong>.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Pearson’s r: assumptions and uses</caption>
+<thead><tr><th scope="col">Assumptions (7.2.1)</th><th scope="col">Uses (7.2.2)</th></tr></thead>
+<tbody><tr>
+<td><ol><li>The variables are continuous, measured on interval and ratio scales.</li><li>The distribution is unimodal and close to symmetrical; it need not be normal.</li><li>The pairs of scores are independent and in no way connected with each other.</li><li>The relationship is linear: the scatter gram shows a straight line.</li><li>r gives the sign and size of the correlation (positive, negative or zero; −1 to +1).</li></ol></td>
+<td><ol><li>Determines the relationship between two variables quantitatively, which allows comparison.</li><li>A regression equation can be computed from r, to see whether one variable can be predicted from another.</li><li>Computing the reliability and validity of psychological tests.</li><li>Assists in factor analysis.</li></ol></td>
+</tr></tbody></table></div>
+
+<h4>Method 1: deviations from the mean</h4>
+<p><code>r<sub>xy</sub> = Σxy / (N σ<sub>x</sub> σ<sub>y</sub>)</code>. Because σ<sub>x</sub> = √(Σx²/N) and σ<sub>y</sub> = √(Σy²/N), this simplifies to:</p>
+<p><code>r = Σxy / √(Σx² × Σy²)</code></p>
+<ul><li>x = deviation of a score of X from the mean of X; y = deviation of a score of Y from the mean of Y</li><li>Σxy = sum of the products of paired deviations</li><li>σ<sub>x</sub>, σ<sub>y</sub> = standard deviations of X and Y; N = number of participants</li></ul>
+<ol><li>Total X and Y separately (ΣX = 30, ΣY = 40, N = 10).</li><li>Compute the means (X̄ = 3, Ȳ = 4).</li><li>Compute deviations x = X − 3 and y = Y − 4.</li><li>Compute xy, x² and y², and total them (Σxy = 8, Σx² = 10, Σy² = 8).</li><li>r = 8/√(10 × 8) = 8/√80 = 8/8.94 = <strong>0.89</strong>: a positive and high relationship.</li></ol>
+
+<h4>Method 2: raw scores</h4>
+<p><code>r = [NΣXY − (ΣX)(ΣY)] / √{[NΣX² − (ΣX)²] [NΣY² − (ΣY)²]}</code></p>
+<p>No deviations are computed; raw scores are used directly.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Worked example used for both Pearson methods (N = 10)</caption>
+<thead><tr><th scope="col">Participant</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">x</th><th scope="col">y</th><th scope="col">xy</th><th scope="col">XY</th><th scope="col">X²</th><th scope="col">Y²</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3</td><td>4</td><td>0</td><td>0</td><td>0</td><td>12</td><td>9</td><td>16</td></tr>
+<tr><td>2</td><td>2</td><td>3</td><td>−1</td><td>−1</td><td>1</td><td>6</td><td>4</td><td>9</td></tr>
+<tr><td>3</td><td>4</td><td>5</td><td>1</td><td>1</td><td>1</td><td>20</td><td>16</td><td>25</td></tr>
+<tr><td>4</td><td>4</td><td>5</td><td>1</td><td>1</td><td>1</td><td>20</td><td>16</td><td>25</td></tr>
+<tr><td>5</td><td>3</td><td>5</td><td>0</td><td>1</td><td>0</td><td>15</td><td>9</td><td>25</td></tr>
+<tr><td>6</td><td>2</td><td>3</td><td>−1</td><td>−1</td><td>1</td><td>6</td><td>4</td><td>9</td></tr>
+<tr><td>7</td><td>2</td><td>3</td><td>−1</td><td>−1</td><td>1</td><td>6</td><td>4</td><td>9</td></tr>
+<tr><td>8</td><td>3</td><td>4</td><td>0</td><td>0</td><td>0</td><td>12</td><td>9</td><td>16</td></tr>
+<tr><td>9</td><td>5</td><td>5</td><td>2</td><td>1</td><td>2</td><td>25</td><td>25</td><td>25</td></tr>
+<tr><td>10</td><td>2</td><td>3</td><td>−1</td><td>−1</td><td>1</td><td>6</td><td>4</td><td>9</td></tr>
+<tr><th scope="row">Σ</th><td>30</td><td>40</td><td></td><td></td><td>8</td><td>128</td><td>100</td><td>168</td></tr>
+</tbody></table></div>
+<p class="ct-note">Method 2: r = (10 × 128 − 30 × 40)/√[(10 × 100 − 30²)(10 × 168 − 40²)] = 80/√(100 × 80) = 80/89.44 = <strong>0.89</strong>. Both methods give the same r.</p>
+
+<h3>7.3 Spearman’s rank order correlation (rho, ρ)</h3>
+<p>Used when the assumptions of parametric statistics are <em>not</em> met. It is named after <strong>Charles Spearman</strong>, also known for his work on factor analysis and the theory of intelligence.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Spearman’s rho: assumptions and uses</caption>
+<thead><tr><th scope="col">Assumptions (7.3.1)</th><th scope="col">Uses (7.3.2)</th></tr></thead>
+<tbody><tr>
+<td><ol><li>The variables are measured on an ordinal scale.</li><li>The relationship is linear.</li><li>Observations are independent, so the sample must be randomly selected.</li><li>Pairs of scores are independent and in no way connected with other pairs.</li></ol></td>
+<td><ol><li>When data are measured on an ordinal scale.</li><li>Especially when the sample is small, under 25–30 (Mohanty and Misra, 2016).</li><li>When traits cannot be measured directly and are ranked instead; the two data sets are ranked separately and then correlated.</li><li>To study the degree of a <strong>monotonic</strong> relationship: one in which the variables show a consistent but one-directional relationship.</li></ol></td>
+</tr></tbody></table></div>
+
+<h4>Method 1: without tied ranks</h4>
+<p><code>ρ = 1 − [6Σd² / N(N² − 1)]</code>, where Σd² is the sum of the squared rank differences and N is the number of participants.</p>
+<ol><li>Rank each data set separately, in the same direction for both (here rank 1 = lowest, rank 10 = highest).</li><li>Find each rank difference, ignoring signs: |d| = R<sub>1</sub> − R<sub>2</sub>.</li><li>Square the differences and total them: Σd² = 18.</li><li>ρ = 1 − (6 × 18)/[10(100 − 1)] = 1 − 108/990 = 1 − 0.11 = <strong>0.89</strong>.</li></ol>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Worked example: Spearman’s rho without tied ranks</caption>
+<thead><tr><th scope="col">Participant</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">R<sub>1</sub></th><th scope="col">R<sub>2</sub></th><th scope="col">|d|</th><th scope="col">d²</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>45</td><td>40</td><td>9</td><td>9</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>34</td><td>33</td><td>8</td><td>8</td><td>0</td><td>0</td></tr>
+<tr><td>3</td><td>23</td><td>25</td><td>3</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>22</td><td>21</td><td>2</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>5</td><td>65</td><td>60</td><td>10</td><td>10</td><td>0</td><td>0</td></tr>
+<tr><td>6</td><td>33</td><td>30</td><td>7</td><td>5</td><td>2</td><td>4</td></tr>
+<tr><td>7</td><td>30</td><td>31</td><td>5</td><td>6</td><td>1</td><td>1</td></tr>
+<tr><td>8</td><td>25</td><td>32</td><td>4</td><td>7</td><td>3</td><td>9</td></tr>
+<tr><td>9</td><td>32</td><td>29</td><td>6</td><td>4</td><td>2</td><td>4</td></tr>
+<tr><td>10</td><td>21</td><td>20</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Σd²</th><td colspan="5"></td><td>18</td></tr>
+</tbody></table></div>
+
+<h4>Method 2: with tied ranks</h4>
+<p>The formula is the same; only the ranking changes. Tied scores share the <strong>average</strong> of the ranks they occupy, and the next score takes the next unused rank.</p>
+<ul>
+<li>Two scores of 23 occupy ranks 2 and 3, so each gets (2 + 3)/2 = <strong>2.5</strong>; the next score gets rank 4.</li>
+<li>Two scores of 25 occupy ranks 4 and 5, so each gets (4 + 5)/2 = <strong>4.5</strong>; the next score (32) gets rank 6.</li>
+<li>Three scores of 60 occupy ranks 8, 9 and 10, so each gets (8 + 9 + 10)/3 = <strong>9</strong>.</li>
+</ul>
+<p class="ct-note">In the unit's example, Σd² = 92, so ρ = 1 − (6 × 92)/[10(100 − 1)] = 1 − 552/990 = 1 − 0.56 = <strong>0.44</strong>, a positive correlation.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>In the present unit, we mainly discussed about the two methods of computing coefficient of correlation. The first method is Pearson’s product moment correlation and the other is Spearman’s rank order correlation. Pearson’s product moment correlation is one of the methods to compute coefficient of correlation. This is mainly used when the assumptions of parametric statistics are met. This method is named after Karl Pearson, who invented this method. It is denoted by ‘r’. Spearman’s rank order correlation is used when the assumptions of parametric statistics are not met. The method is named after Charles Spearman, who is known for his significant work on factor analysis and theory of intelligence. The assumptions and uses of these method were also discussed. The formula and computation for the two methods were discussed with the help of examples.</p>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 3, Unit 7, section 7.4 “Let Us Sum Up”. This unit has no Key Words section.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 2 Check Your Progress boxes, in this order. Answers are from section 7.6 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol><li>Pearson Product Moment Correlation is denoted as __________.</li><li>The variables used to compute ‘r’ are continuous in nature and the scales of measurement are __________ and __________.</li><li>The formula for the first method of computing Pearson’s product moment correlation is __________.</li></ol>
+<details><summary>Answers</summary><ol>
+<li>r</li>
+<li>interval and ratio</li>
+<li>r<sub>xy</sub> = Σxy/ N σ<sub>x</sub>σ<sub>y</sub></li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol><li>The variables in Spearman’s Rho are measured in terms of __________ scale.</li><li>A relationship is termed as monotonic when</li><li>The formula for the first method of computing Spearman’s rho is</li></ol>
+<details><summary>Answers</summary><ol>
+<li>Ordinal</li>
+<li>the variables display consistent but one directional relationship.</li>
+<li>ρ = 1- [(6Σd²) / [N (N² - 1)]</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol><li>Differentiate between Parametric and Nonparametric Statistics.</li><li>Discuss the assumptions of Pearson’s product moment correlation.</li><li>Describe the uses of Pearson’s product moment correlation.</li><li>Discuss the assumptions of Spearman’s rank order correlation.</li><li>Describe the steps involved in computation of Spearman’s rho with the help of an example.</li></ol>
+<p class="ct-note">Source: IGNOU BPCC-104 Block 3, Unit 7, sections 7.6 and 7.7.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-104-pyq.html">BPCC-104 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-104 Statistical Methods for Psychological Research-I, Block 3 (Correlation), Unit 7 (“Computation of Coefficient of Correlation”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/65187" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-6.html">← Unit 6: Correlation: An Introduction</a> <a rel="next" href="block-4-unit-8.html">Unit 8: Normal Probability Distribution →</a></nav>
+</main>
+</body></html>

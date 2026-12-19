@@ -6,7 +6,7 @@
 // entry and no unit pages: they are marked `structureOnly` and link (`href`) to a
 // course page generated here. build-registry.mjs adds every page to its GENERATED
 // outputs, so `node scripts/build-registry.mjs --check` covers them.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { shareLink } from './discovery.mjs';
 
@@ -40,6 +40,17 @@ export function relativeHref(fromFile, target) {
 }
 
 const isStructureCourse = course => !!course.structureOnly;
+
+// Unit study notes written for a structure-only course live at <folder>/<code>/block-B-unit-U.html.
+// When such a page exists, the course page links the unit to it instead of to eGyanKosh (the block
+// header and the unit page itself keep the eGyanKosh links).
+const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+export const unitPageFile = (programme, course, block, unit) => `${programme.folder}/${course.code.toLowerCase()}/block-${block}-unit-${unit}.html`;
+const hasUnitPage = (programme, course, block, unit) => existsSync(path.join(REPO_ROOT, unitPageFile(programme, course, block, unit)));
+const unitNotesComplete = (programme, course) => {
+  const units = course.blockList.flatMap(b => (b.units || []).map(u => [b.block, u.unit]));
+  return units.length > 0 && units.every(([b, u]) => hasUnitPage(programme, course, b, u));
+};
 
 // Past-paper (PYQ) analysis of a structure-only course: written by scripts/build_pyq_analysis.py
 // (scripts/pyq_bapch.py) to <folder>/<code>-pyq.html from the course's verified records in
@@ -256,6 +267,7 @@ function renderBlocks(programme, course) {
     if (b.units?.length) {
       inner = `<ol class="ct-units">${b.units.map(u => {
         const label = `<span class="ct-unit-no">Unit ${escapeHtml(u.unit)}</span> ${escapeHtml(tidyTitle(u.title))}`;
+        if (hasUnitPage(programme, course, b.block, u.unit)) return `<li><a href="${escapeHtml(relativeHref(course.href, unitPageFile(programme, course, b.block, u.unit)))}">${label}</a></li>`;
         return `<li>${u.egyankoshUrl ? `<a href="${escapeHtml(u.egyankoshUrl)}" target="_blank" rel="noopener">${label}${NEW_TAB}</a>` : label}</li>`;
       }).join('')}</ol>`;
     } else if (isPracticalBlock(b)) {
@@ -296,6 +308,8 @@ export function renderCoursePage(programme, course) {
   } else if (programme.slug === 'meg') {
     overview = `<p>This page lists the blocks of ${escapeHtml(course.code)} as published in the MAEG Programme Guide${course.egyankoshUrl ? ', with a link to the official study material on eGyanKosh' : ''}.</p>`;
     if (!course.egyankoshUrl) overview += `<p class="ct-empty">No study material (SLM) for ${escapeHtml(course.code)} is on eGyanKosh yet. The block titles below come from the Programme Guide only.</p>`;
+  } else if (unitNotesComplete(programme, course)) {
+    overview = `<p>This page lists the blocks and units of ${escapeHtml(course.code)} as published on eGyanKosh, IGNOU's official repository of study material. Each block links to its eGyanKosh page, and each unit links to its study notes page: objectives, study notes, the IGNOU summary and key words, the unit's self-assessment questions and a link to the unit on eGyanKosh.</p>`;
   } else {
     overview = `<p>This page lists the blocks and units of ${escapeHtml(course.code)} as published on eGyanKosh, IGNOU's official repository of study material. Each block and unit links to its eGyanKosh page.</p>`;
   }
@@ -316,8 +330,14 @@ export function renderCoursePage(programme, course) {
     body += section('past-papers', 'Past-paper analysis', `<p>Which units the term-end exams asked about, counted from ${papers} official IGNOU ${escapeHtml(course.code)} question papers (${escapeHtml(first)} to ${escapeHtml(last)}). Every question links to its official PDF, and sessions whose paper could not be found are listed.</p><p class="ct-cta"><a href="${escapeHtml(href)}">Open the ${escapeHtml(course.code)} past-paper analysis</a></p>`);
   }
   // Coming soon
-  const missing = course.pyq ? 'Study notes, flashcards, revision sheets and assignment guides' : 'Study notes, flashcards, revision sheets, past-paper analysis and assignment guides';
-  body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Until then, read the official material linked on this page and check assignments and exam notices on ignou.ac.in.</p></div>`);
+  if (programme.slug === 'bapch' && unitNotesComplete(programme, course)) {
+    const units = course.blockList.reduce((n, b) => n + (b.units?.length || 0), 0);
+    const missing = course.pyq ? 'Flashcards, revision sheets and assignment guides' : 'Flashcards, revision sheets, past-paper analysis and assignment guides';
+    body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>Unit notes for all ${units} units of ${escapeHtml(course.code)} are now available: open any unit above. ${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Read the official material linked on this page alongside the notes, and check assignments and exam notices on ignou.ac.in.</p></div>`);
+  } else {
+    const missing = course.pyq ? 'Study notes, flashcards, revision sheets and assignment guides' : 'Study notes, flashcards, revision sheets, past-paper analysis and assignment guides';
+    body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Until then, read the official material linked on this page and check assignments and exam notices on ignou.ac.in.</p></div>`);
+  }
   // Sources
   const sources = [];
   if (course.egyankoshUrl) sources.push(`<li><a href="${escapeHtml(course.egyankoshUrl)}" target="_blank" rel="noopener">${escapeHtml(course.code)} on eGyanKosh${NEW_TAB}</a> <span class="ct-note">official study material${programme.slug === 'bapch' ? ' (blocks and units)' : ''}</span></li>`);

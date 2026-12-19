@@ -196,6 +196,32 @@ function describeProgrammePage(file, { programme, course }) {
   return { title, description, canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: !!course, courseCode: course?.code ?? programme.code };
 }
 
+// Unit study-notes page of a structure-only BAPCH course (ba-psychology/<code>/block-B-unit-U.html):
+// title from the unit <h1>, BAPCH breadcrumb, and the unit as a LearningResource part of the course page.
+const PROGRAMME_UNIT = /^ba-psychology\/(bpcc-\d+|bpce-\d+)\/block-(\d+)-unit-(\d+)\.html$/;
+function describeProgrammeUnitPage(file, html, courses, m) {
+  const course = courses.byCode.get(m[1].toUpperCase());
+  if (!course) throw new Error(`SEO: no registry course for ${file}`);
+  const programme = courses.programmeOf.get(course.code);
+  const h1 = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
+  const [block, unit] = [Number(m[2]), Number(m[3])];
+  const canonical = urlFor(file);
+  const label = `IGNOU ${course.code} ${course.title}`;
+  let desc = existingDescription(html) || `${label}, Block ${block} Unit ${unit}: ${h1}. Unit study notes with links to the course material.`;
+  if (desc.length < 70) desc = `${desc} ${DISCLAIMER}`;
+  const description = fit(desc, 160);
+  const items = [{ name: 'Home', item: `${ORIGIN}/` }, { name: programme.shortName, item: urlFor(programme.homePage) },
+    { name: `${course.code}: ${course.title}`, item: urlFor(course.href) }, { name: `Block ${block} Unit ${unit}: ${h1}`, item: canonical }];
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) },
+    { '@context': 'https://schema.org', '@type': 'LearningResource', name: `IGNOU ${course.code} Block ${block} Unit ${unit}: ${h1}`, description, url: canonical, inLanguage: 'en',
+      isPartOf: { '@type': 'Course', name: `${course.code}: ${course.title}`, courseCode: course.code, url: urlFor(course.href), provider: PROVIDER },
+      publisher: { '@type': 'Organization', name: SITE, url: `${ORIGIN}/` } },
+  ];
+  return { title: TITLES.unit(course, block, unit, h1), description, canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: false,
+    courseCode: course.code, pageType: 'unit', unit: { block, unit, title: h1 } };
+}
+
 function existingDescription(html) {
   const tag = html.match(/<meta\b(?=[^>]*\bname\s*=\s*["']description["'])[^>]*>/i);
   return tag ? decode(tag[0].match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i)?.[2] || '') : '';
@@ -211,6 +237,8 @@ export function describe(file, html, courses) {
   const programmePage = courses.pages?.get(file);
   if (programmePage?.pyq) return describeProgrammePyqPage(file, html, programmePage);
   if (programmePage) return describeProgrammePage(file, programmePage);
+  const programmeUnit = file.match(PROGRAMME_UNIT);
+  if (programmeUnit) return describeProgrammeUnitPage(file, html, courses, programmeUnit);
   const result = { canonical: urlFor(canonicalFile), noindex: file === '404.html' || redirectStub, jsonld: [], legacy: !!LEGACY_COPIES[file] };
   if (OVERRIDES[file]) {
     [result.title, result.description] = OVERRIDES[file];
