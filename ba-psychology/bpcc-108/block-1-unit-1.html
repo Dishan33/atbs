@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 1: Introduction to Inferential Statistics · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 1 Unit 1: Introduction to Inferential Statistics. Study notes on inferential statistics, point and interval estimation, hypothesis testing, null and alternative hypotheses, levels of significance, one-tailed and two-tailed tests, Type I and Type II errors, power of a test and the four-step procedure, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-1">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 1</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 1 · Unit 1</p><h1>Introduction to Inferential Statistics</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>discuss the concept and meaning of inferential statistics;</li><li>describe inferential procedures; and</li><li>explain the procedure for testing hypothesis.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 1 (<a href="https://egyankosh.ac.in/handle/123456789/79646" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Opening Block 1 (“Inferential Statistics: an Introduction”), this unit bridges from the descriptive statistics covered in BPCC-104 to inferential statistics. It defines inferential statistics, explains its two procedures—estimation and hypothesis testing (including types of hypotheses, significance levels, one-tailed and two-tailed tests, Type I and Type II errors, and power of a test)—and sets out the four-step procedure for testing a hypothesis.</p>
+
+<h3>1.1 Introduction</h3>
+<ul>
+<li><strong>Statistics</strong> is a branch or sub-field of mathematics that deals with the organisation, analysis and interpretation of a group of numbers (Aron, Aron and Coups, 2009). It is applied in policy planning, management, education, marketing, agriculture, medicine and especially research.</li>
+<li>Statistics is categorised into <strong>descriptive</strong> and <strong>inferential</strong> statistics. Descriptive statistics (Box 1.1; Mohanty and Misra, 2016) summarises prominent characteristics of a distribution in three categories:
+<ul>
+<li><strong>Statistics of location:</strong> measures of central tendency (mean, median, mode), frequency distribution, percentiles.</li>
+<li><strong>Statistics of dispersion:</strong> quartile deviation, standard deviation, range, average deviation, variance.</li>
+<li><strong>Statistics of correlation:</strong> Pearson’s product moment correlation, Spearman’s rank order correlation and Kendall’s rank correlation.</li>
+</ul></li>
+<li>Descriptive techniques are mainly relevant in <strong>univariate analysis</strong> (one variable). When conducting <strong>bivariate analysis</strong> (two variables), working with multiple independent and dependent variables, or studying cause-and-effect relationships, inferential statistics is used.</li>
+</ul>
+
+<h3>1.2 Concept and meaning of inferential statistics</h3>
+<p>The unit opens with three research examples showing which inferential tests apply:</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Research examples and applicable inferential techniques (section 1.2)</caption>
+<thead><tr><th scope="col">Study example</th><th scope="col">Parametric test</th><th scope="col">Non-parametric alternative</th></tr></thead>
+<tbody>
+<tr><td>Organisational citizenship behaviour of 100 junior vs 100 senior managers in an MNC (two independent groups)</td><td>Independent t test</td><td>Mann-Whitney U test</td></tr>
+<tr><td>Effectiveness of Therapy A on depression (Beck’s Depression Inventory, N = 50, pretest–posttest after 6 months)</td><td>Paired t test</td><td>—</td></tr>
+<tr><td>Emotional maturity of early, middle and late adolescents (200 in each of three groups)</td><td>One-Way Analysis of Variance (ANOVA)</td><td>Kruskal-Wallis One-Way ANOVA</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Meaning:</strong> in inferential statistics, inferences are drawn about a population from a representative sample (Salkind, 2014). After data are collected, organised and summarised, inferential statistics is used to analyse data, draw conclusions, make estimations and predictions, and generalise beyond the sample to the whole population (Mohanty and Mishra, 2016).</li>
+<li><strong>Veeraraghavan and Shetgovekar (2016, page 5):</strong> “Inferential statistics refers to the mathematical methods based on probability theory and helps in reasoning and inferring the characteristic features of the sample drawn from the larger population”.</li>
+<li><strong>Aron, Aron and Coups (2013, page 2):</strong> employed by psychologists to make inferences and draw conclusions based on data. <strong>King and Minium (2008, page 4):</strong> “the purpose of inferential statistics is to draw conclusions about the conditions that exist in a population from study of a sample”.</li>
+<li><strong>Process (Figure 1.1):</strong> Selection of a representative sample → Data collection → Data analysis → Draw conclusions and make inferences about the population (illustrated by sampling N = 500 adolescents in Mumbai to study environmental attitude with a standardised psychological test).</li>
+</ul>
+
+<h3>1.3 Inferential procedures</h3>
+<p>There are two procedures under inferential statistics: <strong>estimation</strong> and <strong>hypothesis testing</strong>.</p>
+
+<h4>1.3.1 Estimation</h4>
+<p>Estimating the probability of a phenomenon is called <strong>estimation</strong> (Veeraraghavan and Shetgovekar, 2016). The estimate drawn from a representative sample needs to be close to the true population value.</p>
+<ul>
+<li><strong>Point estimation:</strong> a single-point value (e.g., a sample mean of 46.8 expected to equal the population mean). It includes the sample mean (<code>x̄</code> for population mean <code>μ</code>) and the sample proportion (<code>p</code> for population proportion <code>P</code>).</li>
+<li><strong>Interval estimation:</strong> an interval of two numbers within which the population parameter could lie: for population mean <code>μ</code>, <code>a &lt; x &lt; b</code> (e.g., 45–47), held with <strong>95% or 99% level of confidence</strong>. It includes confidence intervals for mean and for proportions.</li>
+<li><strong>Sources of fluctuation in estimates:</strong>
+<ul>
+<li><strong>Chance factors:</strong> inferences must be free of chance factors. In the unit’s job-satisfaction example (government vs private bank employees), if the difference falls within the range <code>± 1.96</code>, the significant difference is described as real and not due to chance factors.</li>
+<li><strong>Sampling error:</strong> occurs when the sample is not representative of the population and does not share its characteristics, so results cannot be generalised to the population. Avoided by careful sample selection and by having a <strong>larger sample</strong>.</li>
+</ul></li>
+</ul>
+
+<h4>1.3.2 Hypothesis testing</h4>
+<p>A <strong>hypothesis</strong> is a tentative, theory-based statement about a phenomenon investigated during research and accepted or rejected based on data. <strong>Hypothesis testing</strong> is “a process involving statistical decision making with regard to population value that is based on the sample value” (Veeraraghavan and Shetgovekar, 2016, page 9), guarding against wrong decisions caused by chance or confounding factors.</p>
+
+<h4>1.3.2.1 Types of hypothesis</h4>
+<ul>
+<li><strong>Null hypothesis (H<sub>0</sub>):</strong> the hypothesis of ‘no difference’, stating that no difference exists between two groups (e.g., ‘No significant difference exists in job satisfaction of public and private bank employees’). Researchers attempt to reject it.</li>
+<li><strong>Alternative / research hypothesis (H<sub>a</sub> or H<sub>1</sub>):</strong> a counter proposition to the null hypothesis based on theory, stating that a significant difference exists (Veeraraghavan and Shetgovekar, 2016).
+<ul>
+<li><strong>Non-directional (neutral):</strong> specifies no direction (‘There will be a significant difference in job satisfaction of public and private bank employees’).</li>
+<li><strong>Directional:</strong> specifies direction based on review of literature (‘Public bank employees have higher (or lower) job satisfaction when compared with private bank employees’).</li>
+</ul></li>
+</ul>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Differences between null and alternative hypotheses (Salkind, 2014, page 139)</caption>
+<thead><tr><th scope="col">Basis</th><th scope="col">Null hypothesis (H<sub>0</sub>)</th><th scope="col">Alternative hypothesis (H<sub>1</sub> / H<sub>a</sub>)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Relationship</th><td>Equality: states no relationship between the variables</td><td>Inequality: states a relationship exists between the variables</td></tr>
+<tr><th scope="row">Reference</th><td>Refers to the population</td><td>Refers to the sample</td></tr>
+<tr><th scope="row">Testing</th><td>Tested indirectly (inferred from the sample)</td><td>Tested directly</td></tr>
+<tr><th scope="row">Symbols</th><td>Greek symbols, e.g. <code>H<sub>0</sub>: μ<sub>1</sub> = μ<sub>2</sub></code></td><td>Roman symbols, e.g. <code>H<sub>1</sub>: x̄<sub>1</sub> &lt; x̄<sub>2</sub></code></td></tr>
+<tr><th scope="row">Nature</th><td>Implied hypothesis (cannot be directly tested)</td><td>Explicit hypothesis</td></tr>
+</tbody></table></div>
+<p><strong>Characteristics of a good hypothesis:</strong> (1) stated in declarative form, not as a question; (2) states an expected relationship between variables; (3) reflects the theory or literature on which it is based; (4) clear, to the point and brief; (5) testable.</p>
+
+<h4>1.3.2.2 Level of significance</h4>
+<ul>
+<li>In statistics, <strong>significance</strong> implies ‘probably true’—that results are free from chance factors at a specified level, typically <strong>0.05</strong> (95% confidence, <code>P &lt; 0.05</code>; 5% chance of chance/confounding factors) or <strong>0.01</strong> (99% confidence, <code>P &lt; 0.01</code>; 1% chance). With human participants, 100% accuracy cannot be achieved.</li>
+<li><strong>Decision rule:</strong> compare the obtained statistical value with the table value at the chosen level (0.05 or 0.01). If the obtained value is <strong>higher</strong> than the table value, <strong>reject</strong> H<sub>0</sub>; if it is <strong>less</strong> than the table value, <strong>accept</strong> H<sub>0</sub>.</li>
+</ul>
+
+<h4>1.3.2.3 One-tailed and two-tailed tests</h4>
+<ul>
+<li><strong>One-tailed test:</strong> used for a <strong>directional</strong> hypothesis (e.g., “Females have higher emotional intelligence than males” or “Males have higher emotional intelligence than females”). At the 0.05 level, the score must fall in the top 5% (upper tail; can be tested in either direction).</li>
+<li><strong>Two-tailed test:</strong> used for a <strong>non-directional</strong> hypothesis (e.g., “Gender difference will exist with regard to emotional intelligence”). At the 0.05 level, H<sub>0</sub> is rejected if the score falls in either extreme 2.5% of the distribution.</li>
+<li><strong>Critical z-scores in Figure 1.2:</strong> at the <strong>0.05 level</strong>, 1.64 (one-tailed, 0.05) and 1.96 (two-tailed, 0.025 in each tail); at the <strong>0.01 level</strong>, 2.33 (one-tailed, 0.01) and 2.58 (two-tailed, 0.005 in each tail).</li>
+</ul>
+
+<h4>1.3.2.4 Errors in hypothesis testing (numbered 1.3.2.3 in text)</h4>
+<p>Because inferences about a population are made from limited sample information, errors are possible even with a representative sample (Table 1.1):</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Table 1.1: Type I and Type II errors</caption>
+<thead><tr><th scope="col">Decision</th><th scope="col">Null hypothesis is true</th><th scope="col">Null hypothesis is false</th></tr></thead>
+<tbody>
+<tr><th scope="row">Null hypothesis is rejected</th><td><strong>Type I error</strong> (α)</td><td>Decision is correct</td></tr>
+<tr><th scope="row">Null hypothesis is accepted</th><td>Decision is correct</td><td><strong>Type II error</strong> (β)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Correct decision:</strong> rejecting a false H<sub>0</sub> or accepting a true H<sub>0</sub>.</li>
+<li><strong>Type I error (α):</strong> rejecting a null hypothesis that is actually true. Its probability is linked to the alpha level (level of significance): a higher alpha level increases the chance of Type I error; a stricter (more stringent) alpha level lowers it.</li>
+<li><strong>Type II error (β):</strong> accepting a null hypothesis that is actually false.</li>
+<li><strong>Trade-off:</strong> Type I and Type II errors have an <strong>inverse relationship</strong>—making α more stringent lowers Type I error but increases the likelihood of Type II error (Mohanty and Misra, 2016). Increasing the <strong>sample size</strong> helps avoid both errors.</li>
+</ul>
+
+<h4>1.3.2.5 Power of a test (numbered 1.3.2.4 in text)</h4>
+<ul>
+<li><strong>Power of a test</strong> measures how sensitive an experiment or research is in detecting the real effect of the independent variable on the dependent variable (Mohanty and Misra, 2016)—i.e., the probability of rejecting a null hypothesis that is actually false.</li>
+<li>Formulas: <code>Power = 1 − probability of Type II error</code>, i.e. <code>Power = 1 − β</code> (or <code>β = 1 − Power</code>), and <code>Power = P(rejection of null hypothesis) = 1 − β</code>.</li>
+<li>Values range from <strong>0.00 to 1.00</strong> (Mohanty and Misra, 2016): higher values mean greater sensitivity to detect a real effect. Increasing the <strong>sample size</strong> increases the power of a test.</li>
+</ul>
+
+<h3>1.4 Procedure for testing hypothesis</h3>
+<ol>
+<li><strong>Step 1:</strong> Specify the null hypothesis(es) and alternative hypothesis(es), based on the objectives, nature of the study and literature review.</li>
+<li><strong>Step 2:</strong> Select a level of significance (alpha level), stated before starting the research process.</li>
+<li><strong>Step 3:</strong> Calculate a suitable statistic from a representative sample based on the parameter specified in the null hypothesis(es) to estimate the population parameter.</li>
+<li><strong>Step 4:</strong> Decide whether to accept or reject the null hypothesis(es) based on the P value / probability level selected in Step 2.</li>
+</ol>
+<p class="ct-note">Source anomalies: section 1.2 states that parametric and non-parametric tests will be discussed “in unit 4 of this course” (they are actually covered in Unit 2); the Structure lists sections 1.3.2.3, 1.3.2.4 and 1.3.2.5, whereas the text numbers both One-tailed/Two-tailed Tests and Errors in Hypothesis Testing as 1.3.2.3 and Power of a Test as 1.3.2.4; the numbered differences between null and alternative hypotheses on page 21 repeat “1)” twice (1, 1, 2, 3, 4); Figure 1.2 labels the two-tailed regions “0.5 two-tailed” in both panels, and the text below Figure 1.2 swaps/misstates the significance levels (“-1.64 or 1.64 at 0.01 level and -2.33 or 2.33 at 0.05 level” and “-1.96 or 1.96 at 0.01 level and -2.58 or 2.58 at 0.01 level”); section 1.5 prints “rrors in hypothesis testing”; section 1.7 is headed “KEY WORD” (singular) and prints “Alternativehypothesis”; section 1.8 Check Your Progress II prints “Point Power of a test”, “experiment on research” and “test effect”, while Check Your Progress III omits “in” (“List the steps hypothesis testing.”); and 1.6 References spells Aron as “Aaron” and omits Aron, Aron &amp; Coups (2009) cited in 1.1.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To summarise, in inferential statistics, inferences are drawn about the population based on a representative sample. After the data is collected, it is organised and summarised and once this is done, inferential statistics can be carried out in order to analyse the data and draw conclusions and make inferences. The types of procedures under inferential statistics, namely estimation and hypothesis testing were also discussed in the unit. Point estimation is a type of estimation in which the value is a single point. Whereas an interval estimate is an interval or two numbers within which the population parameter could lie. Hypothesis testing is referred to as a process involving statistical decision making with regard to population value that is based on the sample value. The unit also covered the types of hypotheses, level of significance, one tail and two tail test, rrors in hypothesis testing and power of a test. Lastly the procedure for hypothesis testing was also highlighted.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 1, section 1.5 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Alternativehypothesis</strong>: Alternative hypothesis can be termed as a counter proposition to the null hypothesis.</li>
+<li><strong>Inferential statistics</strong>: In inferential statistics, inferences are drawn about the population based on a representative sample. With the help of inferential statistics, inferences can be drawn about the population of the study based on the characteristics of the sample on whom the study was carried out (Salkind, 2014).</li>
+<li><strong>Interval estimation</strong>: An interval estimate is an interval or two numbers within which the population parameter could lie.</li>
+<li><strong>Null hypothesis</strong>: Null hypothesis is also referred to as hypothesis of ‘no difference’ as null hypothesis implies that there is no difference between two groups.</li>
+<li><strong>Point estimation</strong>: This is a type of estimation in which the value is a single point.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 1, section 1.7 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 3 Check Your Progress boxes, in this order. Answers are from section 1.8 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>What is inferential statistics?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>As stated by Veeraraghavan and Shetgovekar (2016, page 5) “Inferential statistics refers to the mathematical methods based on probability theory and helps in reasoning and inferring the characteristic features of the sample drawn from the larger population”.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>What is power of test?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Point Power of a test can be explained as a measure of how sensitive the experiment on research is in detecting the test effect that the independent variable has on the dependent variable.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>List the steps in hypothesis testing.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The steps in testing the hypothesis are as follows: Step 1: Null hypothesis(es)/ alternative hypothesis(es) are specified. Step 2: A level of significance is selected. Step 3: Based on the parameter specified in the null hypothesis (es), a suitable statistic is calculated. Step 4: Decision is made whether to accept or reject the null hypothesis (es).</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Discuss the concept and meaning of inferential statistics.</li>
+<li>Explain the types of hypothesis and level of significance.</li>
+<li>Discuss one-tailed and two-tailed test with the help of a diagram.</li>
+<li>Explain the types of errors in hypothesis testing with suitable examples.</li>
+<li>Discuss the procedure for hypothesis testing.</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 1, sections 1.8 and 1.9.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 1 (Inferential Statistics: an Introduction), Unit 1 (“Introduction to Inferential Statistics”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79646" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="next" href="block-1-unit-2.html">Unit 2: Introduction to Parametric and Non-Parametric Statistics →</a></nav>
+</main>
+</body></html>

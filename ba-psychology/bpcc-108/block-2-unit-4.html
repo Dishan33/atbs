@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 4: Test of Significance of Difference between More than Two Means · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 2 Unit 4: Test of Significance of Difference between More than Two Means. Study notes on variance, Analysis of Variance (ANOVA), assumptions, one-way ANOVA steps and worked example, factorial designs, main and interaction effects (parallel, additive, crossover), and two-way ANOVA computation, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-2">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 4</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 2 · Unit 4</p><h1>Test of Significance of Difference between More than Two Means</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After going through this unit, you will be able to:</p>
+<ul><li>discuss the concept of variance;</li><li>describe the computation of one way Analysis of Variance (ANOVA);</li><li>discuss factorial designs; and</li><li>describe the computation of two way Analysis of Variance (ANOVA).</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 4 (<a href="https://egyankosh.ac.in/handle/123456789/79665" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>The second unit of Block 2 introduces Analysis of Variance (ANOVA) for comparing more than two group means simultaneously. It reviews the concept of variance, states the assumptions of ANOVA, walks step by step through one-way ANOVA, explains factorial designs and interaction graphs, and demonstrates the computation of two-way ANOVA.</p>
+
+<h3>4.1 Introduction</h3>
+<ul>
+<li>When comparing more than two groups—such as emotional intelligence across early, middle and late adolescence (N = 600, 200 per group in Chennai)—running repeated pairwise t-tests becomes cumbersome (especially with many groups) and does not partition variance around the group means.</li>
+<li><strong>One-way ANOVA</strong> and <strong>two-way ANOVA</strong> are <strong>parametric</strong> techniques, so parametric assumptions must be met before using them.</li>
+</ul>
+
+<h3>4.2 Concept of variance</h3>
+<ul>
+<li><strong>R. A. Fisher (1913)</strong> used the term <strong>variance</strong> for the square of the standard deviation: <code>V = SD²</code> (or <code>s²</code>, Mean Square / MS), the arithmetic mean of the squared deviations of individual scores from their mean. It separates variability into random and systematic factors (Veeraraghavan and Shetgovekar, 2016).</li>
+<li><strong>Between-group variance:</strong> variance existing between group means (e.g., among early, middle and late adolescents). <strong>Within-group variance:</strong> variance existing among members within a single group (e.g., among early adolescents).</li>
+<li><strong>Four characteristics of variance:</strong>
+<ol>
+<li>It is a measure of variability, indicating spread of scores.</li>
+<li>On the normal probability curve, variance is represented as an <strong>area</strong> (left or right of the curve), whereas standard deviation is represented as a direction.</li>
+<li>Its value is always <strong>positive</strong>.</li>
+<li>It remains unchanged if a constant is added to or subtracted from every score.</li>
+</ol></li>
+<li><strong>Advantages/limitations:</strong> rigidly defined, based on all observations, amenable to algebraic treatment, unaffected by sampling fluctuations, less erratic; however, difficult to calculate and gives greater weight to extreme values.</li>
+</ul>
+
+<h3>4.3 Concept of Analysis of Variance (ANOVA) (numbered 4.4 in text)</h3>
+<ul>
+<li>Reported by <strong>Ronald A. Fisher in 1923</strong>; named the <strong>F-test</strong> by <strong>George W. Snedecor</strong> in honour of Fisher (Mohanty and Misra, 2016).</li>
+<li>Compares two or more sample means simultaneously by dividing total variance into smaller components (Mohanty and Misra, 2016). Can be computed for <strong>independent measures</strong> (between-group design, separate sample per condition; the focus of this unit) or <strong>repeated measures</strong> (same sample across conditions).</li>
+<li><strong>Between-treatments variance:</strong> measures how sample means differ from one another, due to treatment effects or chance factors (individual differences, experimental error).</li>
+<li><strong>Within-treatments variance:</strong> measures variance within a single treatment group receiving the same intervention, reflecting chance differences alone.</li>
+<li><strong>Four assumptions of ANOVA:</strong>
+<ol>
+<li>The F distribution of the dependent variable is normal.</li>
+<li><strong>Homogeneity of variance:</strong> populations from which samples are drawn have equal variance.</li>
+<li>Observations are <strong>independent</strong>.</li>
+<li>Effects of various factors on total variation are <strong>additive</strong> (not multiplicative), so variation can be split into independent, additive components.</li>
+</ol></li>
+</ul>
+
+<h3>4.4 Computation of one-way Analysis of Variance (ANOVA)</h3>
+<p>Used when there is <strong>one categorical independent variable</strong> with more than two levels and <strong>one continuous dependent variable</strong> (worked example: low, middle and high SES, n = 10 per group, N = 30; group totals 26, 38, 28; grand total ΣX = 92; ΣX² = 72 + 162 + 88 = 322).</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Steps and worked example for one-way ANOVA (Tables 4.1–4.3)</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Formula</th><th scope="col">Unit’s worked values</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Group means</th><td><code>M = ΣX / n</code></td><td>Low SES = 2.6, Middle SES = 3.8, High SES = 2.8</td></tr>
+<tr><th scope="row">2. Correction term (C)</th><td><code>C = (ΣX)² / N</code></td><td><code>92² / 30 = 8464 / 30 = 282.13</code></td></tr>
+<tr><th scope="row">3. Total Sum of Squares (SS<sub>t</sub>)</th><td><code>SS<sub>t</sub> = (ΣX<sub>1</sub>² + ΣX<sub>2</sub>² + ΣX<sub>3</sub>²) − C</code></td><td><code>(72 + 162 + 88) − 282.13 = 322 − 282.13 = 39.87</code></td></tr>
+<tr><th scope="row">4. Between-groups SS (SS<sub>b</sub>)</th><td><code>SS<sub>b</sub> = (ΣX<sub>1</sub>)²/N<sub>1</sub> + (ΣX<sub>2</sub>)²/N<sub>2</sub> + (ΣX<sub>3</sub>)²/N<sub>3</sub> − C</code></td><td><code>(26²/10 + 38²/10 + 28²/10) − 282.13 = 290.4 − 282.13 = 8.27</code></td></tr>
+<tr><th scope="row">5. Within-groups SS (SS<sub>w</sub>)</th><td><code>SS<sub>w</sub> = SS<sub>t</sub> − SS<sub>b</sub></code></td><td><code>39.87 − 8.27 = 31.6</code></td></tr>
+<tr><th scope="row">6. Degrees of freedom</th><td>Total: <code>N − 1</code>; Between: <code>K − 1</code>; Within: <code>N − K</code></td><td>Total = 29; Between = 2; Within = 27</td></tr>
+<tr><th scope="row">7. Mean Squares &amp; F-ratio</th><td><code>MSS = SS / df</code>; <code>F = MSS<sub>between</sub> / MSS<sub>within</sub></code></td><td>MSS<sub>b</sub> = 8.27 / 2 = 4.14; MSS<sub>w</sub> = 31.6 / 27 = 1.17; <code>F = 4.14 / 1.17 = 3.54</code> (df = 2, 27)</td></tr>
+<tr><th scope="row">8. Interpretation</th><td>Compare F with critical F-table values at 0.05 and 0.01</td><td>Unit concludes F = 3.54 is non-significant (see source anomalies on df lookup)</td></tr>
+</tbody></table></div>
+
+<h3>4.5 Factorial designs</h3>
+<ul>
+<li>Used to study the effect of multiple categorical independent variables on one continuous dependent variable—capturing both <strong>main effects</strong> (mean difference among the levels of a single factor; Mohanty and Misra, 2016, page 572) and <strong>interaction effects</strong> (combined effect of the independent variables on the DV).</li>
+<li><strong>Types of factorial designs:</strong>
+<ul>
+<li><code>2 × 2</code> (two IVs, 2 levels each, e.g. gender × junior/senior managers)</li>
+<li><code>2 × 3</code> (e.g. gender × high/middle/low SES)</li>
+<li><code>3 × 3</code> (e.g. SES × early/middle/late adolescence)</li>
+<li><code>n × k</code> (two IVs with n and k levels)</li>
+<li><code>2 × 2 × 2</code> (three IVs, 2 levels each, e.g. gender × managers × SES)</li>
+<li><code>3 × 3 × 3</code> (three IVs, 3 levels each, e.g. SES × adolescence stages × religion)</li>
+<li><code>n × k × l</code> (three IVs with n, k and l levels)</li>
+</ul></li>
+<li><strong>Three types of interaction on line graphs (Figures 4.1–4.3):</strong>
+<ul>
+<li><strong>Parallel (Fig. 4.1):</strong> parallel lines → <strong>no interaction</strong> between the IVs.</li>
+<li><strong>Additive (Fig. 4.2):</strong> lines are not parallel, indicating <strong>some interaction</strong> (not complete crossover).</li>
+<li><strong>Crossover interaction (Fig. 4.3):</strong> lines cross, indicating <strong>complete interaction</strong> (e.g., high-SES males score lower than high-SES females, while low-SES males score higher than low-SES females).</li>
+</ul></li>
+</ul>
+
+<h3>4.6 Computation of two-way Analysis of Variance (ANOVA)</h3>
+<p>Worked example (Table 4.5): two categorical IVs—<strong>Gender</strong> (Variable A: males a<sub>1</sub>, females a<sub>2</sub>; r = 2) and <strong>Stages of adolescence</strong> (Variable B: early b<sub>1</sub>, middle b<sub>2</sub>, late b<sub>3</sub>; c = 3)—on perceived parental behaviour (k = 6 cells, n = 5 per cell, N = 30; cell totals: males 14, 21, 16 [row total 51]; females 12, 17, 12 [row total 41]; column totals: 26, 38, 28; grand total ΣΣX = 92; ΣΣX² = 322).</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Steps and worked results for two-way ANOVA (section 4.6, values as printed in unit)</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Formula</th><th scope="col">Unit’s worked values</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Correction term (C)</th><td><code>C = (ΣX)² / N</code></td><td><code>92² / 30 = 282.13</code></td></tr>
+<tr><th scope="row">2. Total SS (SS<sub>t</sub>)</th><td><code>SS<sub>t</sub> = ΣΣX² − C</code></td><td><code>322 − 282.13 = 39.7</code> (Table 4.6: 39.8667)</td></tr>
+<tr><th scope="row">3. Between-group SS</th><td><code>SS<sub>between</sub> = Σ[(ΣX<sub>cell</sub>)² / n] − C</code></td><td><code>(14² + 21² + 16² + 12² + 17² + 12²)/5 − 282.13 = 294 − 282.13 = 11.87</code></td></tr>
+<tr><th scope="row">4. Within-group SS (SS<sub>w</sub>)</th><td><code>SS<sub>w</sub> = SS<sub>t</sub> − SS<sub>between</sub></code></td><td>Printed <code>39.7 − 12.87 = 27.43</code> (Table 4.6: SSE = 28)</td></tr>
+<tr><th scope="row">5. Variable A SS (SS<sub>a</sub>)</th><td><code>SS<sub>a</sub> = (ΣX<sub>a1</sub>)²/n<sub>a1</sub> + (ΣX<sub>a2</sub>)²/n<sub>a2</sub> − C</code></td><td><code>(51² + 41²)/15 − 282.13 = 285.47 − 282.13 = 3.34</code></td></tr>
+<tr><th scope="row">6. Variable B SS (SS<sub>b</sub>)</th><td><code>SS<sub>b</sub> = (ΣX<sub>b1</sub>)²/n<sub>b1</sub> + (ΣX<sub>b2</sub>)²/n<sub>b2</sub> + (ΣX<sub>b3</sub>)²/n<sub>b3</sub> − C</code></td><td><code>(26² + 38² + 28²)/10 − 282.13 = 290.4 − 282.13 = 8.27</code></td></tr>
+<tr><th scope="row">7. AB Interaction SS (SS<sub>ab</sub>)</th><td><code>SS<sub>ab</sub> = SS<sub>between</sub> − SS<sub>a</sub> − SS<sub>b</sub></code></td><td><code>11.87 − 3.34 − 8.27 = 0.26</code> (Table 4.6: 0.27)</td></tr>
+<tr><th scope="row">8. Degrees of freedom</th><td><code>df<sub>t</sub> = N − 1</code>; <code>df<sub>between</sub> = k − 1</code>; <code>df<sub>w</sub> = N − k</code>; <code>df<sub>a</sub> = r − 1</code>; <code>df<sub>b</sub> = c − 1</code>; <code>df<sub>ab</sub> = (r − 1)(c − 1)</code></td><td>df<sub>t</sub> = 29, df<sub>between</sub> = 5, df<sub>w</sub> = 24; df<sub>a</sub> = 1, df<sub>b</sub> = 2, df<sub>ab</sub> = 2</td></tr>
+<tr><th scope="row">9. Mean Squares (MS)</th><td><code>MS = SS / df</code></td><td>MS<sub>a</sub> = 3.34; MS<sub>b</sub> = 4.14; MS<sub>ab</sub> = 0.13; MS<sub>w</sub> = 27.43 / 24 = 1.14</td></tr>
+<tr><th scope="row">10–11. F-ratios &amp; interpretation</th><td><code>F = MS<sub>effect</sub> / MS<sub>w</sub></code></td><td><strong>F<sub>a</sub> = 2.93</strong> (df 1, 24; table 4.26 / 7.82) → non-significant.<br><strong>F<sub>b</sub> = 3.63</strong> (df 2, 24; table 3.40 / 5.61) → <strong>significant at 0.05</strong>, not 0.01.<br><strong>F<sub>ab</sub> = 0.11</strong> (df 2, 24; table 3.40 / 5.61) → non-significant.</td></tr>
+</tbody></table></div>
+<p class="ct-note">Source anomalies: section 4.1 writes that t-test is used “when there are more than two groups” (slip for two groups); section 4.2 prints the variance formula as σ² = Σ(X−M)/N (missing the square) and defines N as “Total of the raw scores”; section 4.3 (Concept of ANOVA) is misnumbered 4.4 in the text (creating two 4.4 headings); in 4.4 the DV alternates between achievement motivation and self-concept, Step 4 prints “14.44” for 144.4 (though the sum 290.4 is correct), Table 4.3 prints Total SS as 543.47 instead of 39.87, and Step 8 swaps the numerator and denominator df (looking up df = 27, 2 to get critical values 19.50 and 99.50); section 4.5 says factorial designs study “more than two” IVs (for two or more), Table 4.4 labels the middle-adolescence female cell “Mean a2 and b3= 65”, and the text refers to both main effects as “independent variable A”; in 4.6, Table 4.5 prints row means as 8.07 and 7.6 (actually 3.4 and 2.73) and grand N as “nb2=30”, the summary table prints “Pases of Adolescents” and “Rpw Total”, Step 2 evaluates 322 − 282.13 as 39.7 (39.87), Step 4 subtracts 12.87 instead of 11.87 to get 27.43 while Table 4.6 prints SSE = 28 and SST = 39.8667; section 4.9 is headed “KEY WORD”; Check Your Progress I answer prints “can be terms as”; and Unit End Questions is numbered 4.12 in the text (4.11 in Structure).</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To sum up, in the present unit we mainly discussed about the concept of variance. The variance (s2) or mean square (MS) is the arithmetic mean of the squared deviations of individual scores from their means. In other words, it is the mean of the squared deviation of scores.Variance is expressed as V = SD2. The characteristics of variance were also discussed. Further, in the unit we explained the concept of ANOVA. In 1923, Ronald. A. Fisher reported about ANOVA, though the name F test was given to it by George W. Snedecor in honour of Fisher. The assumptions of ANOVA were also described. The unit then focused on the computation of one way ANOVA with the help of steps and example. The unit later discussed about factorial designs. Factorial designs are mainly used to study the effectof more than two independent variable (s)on the dependent variable. The main effect (of each variable separately) as well as interactional effect (of all the IVs) studied with the help of this design. Various types of factorial design were also discussed. Lastly, the unit described the computation of two way ANOVA with the help of steps and example.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 4, section 4.7 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Factorial designs</strong>: Factorial designs are mainly used to study the effectof more than two independent variable (s)on the dependent variable. The main effect (of each variable separately) as well as interactional effect (of all the IVs) studied with the help of this design.</li>
+<li><strong>Variance</strong>: The variance (s2) or mean square (MS) is the arithmetic mean of the squared deviations of individual scores from their means. In other words, it is the mean of the squared deviation of scores.Variance is expressed as V = SD2.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 4, section 4.9 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 5 Check Your Progress boxes, in this order. Answers are from section 4.10 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>State any one characteristic of variance.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Variance can be terms as a measure of variability and it provides information about variance in the scores in similar way as other measures of variability.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>What is between treatment variance?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The main focus of between treatments variance is measuring how the sample means differ from each other.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>What is the formula for correction term?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The formula for correction term is C = (ΣX)2/ N</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress IV</p><ol>
+<li>What is crossover interaction?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>In crossover interaction, there is complete interaction between the independent variables with regard to their effect on dependent variable.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress V</p><ol>
+<li>What is the formula for total Sum of Squares?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>SSt =ΣΣX2 – C</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Explain the concept of variance.</li>
+<li>What is Analysis of Variance (ANOVA)</li>
+<li>Describe factorial designs with suitable examples.</li>
+<li>The achievement motivation scores of individuals belonging to high, middle and low Socio Economic Status are given below. Compute One way ANOVA.
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Achievement motivation scores by Socio Economic Status">
+<thead><tr><th scope="col">High Socio Economic Status</th><th scope="col">Middle Socio Economic Status</th><th scope="col">Low Socio Economic Status</th></tr></thead>
+<tbody>
+<tr><td>17</td><td>34</td><td>34</td></tr>
+<tr><td>23</td><td>32</td><td>32</td></tr>
+<tr><td>34</td><td>45</td><td>22</td></tr>
+<tr><td>32</td><td>43</td><td>24</td></tr>
+<tr><td>23</td><td>22</td><td>25</td></tr>
+<tr><td>14</td><td>23</td><td>32</td></tr>
+<tr><td>17</td><td>34</td><td>25</td></tr>
+<tr><td>18</td><td>23</td><td>32</td></tr>
+<tr><td>23</td><td>32</td><td>33</td></tr>
+<tr><td>22</td><td>13</td><td>34</td></tr>
+</tbody></table></div></li>
+<li>A researcher wanted to study the effect of gender (male and female ) and area of residence (rural and urban) on self-concept of individuals. The data is as follows:
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Self-concept scores by gender and area of residence">
+<thead><tr><th scope="col">Gender</th><th scope="col">Rural</th><th scope="col">Urban</th></tr></thead>
+<tbody>
+<tr><th scope="row" rowspan="5">Males</th><td>2</td><td>3</td></tr>
+<tr><td>14</td><td>6</td></tr>
+<tr><td>12</td><td>7</td></tr>
+<tr><td>7</td><td>4</td></tr>
+<tr><td>6</td><td>9</td></tr>
+<tr><th scope="row" rowspan="5">Females</th><td>6</td><td>3</td></tr>
+<tr><td>6</td><td>3</td></tr>
+<tr><td>8</td><td>4</td></tr>
+<tr><td>3</td><td>7</td></tr>
+<tr><td>1</td><td>3</td></tr>
+</tbody></table></div></li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 4, sections 4.10 and 4.12 (numbered 4.11 in Structure).</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 2 (Parametric Statistics), Unit 4 (“Test of Significance of Difference between More than Two Means”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79665" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-2-unit-3.html">← Unit 3: Test of Significance of Difference between Two Means</a> <a rel="next" href="block-3-unit-5.html">Unit 5: Chi-Square →</a></nav>
+</main>
+</body></html>

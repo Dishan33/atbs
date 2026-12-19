@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 3: Test of Significance of Difference between Two Means · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 2 Unit 3: Test of Significance of Difference between Two Means. Study notes on significance of mean differences, null hypothesis, standard error, degrees of freedom, significance levels, one- and two-tailed tests, Type I/II errors, independent t-test and correlated means (single group, difference method, matched pairs and matched groups), with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-2">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 3</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 2 · Unit 3</p><h1>Test of Significance of Difference between Two Means</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>discuss the need and importance of the significance of the difference between means;</li><li>explain what is null hypothesis, standard error, degrees of freedom, level of significance, two tailed and one tailed test of significance, type I error and type II error; and</li><li>calculate the significance of difference between mean ( t-test) when groups are independent, when there are correlated groups, groups matched by pair and groups matched by mean and standarddeviation.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 3 (<a href="https://egyankosh.ac.in/handle/123456789/79661" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Opening Block 2 (“Parametric Statistics”), this unit explains how to test whether the difference between two sample means represents a real difference between populations rather than sampling fluctuation. It reviews the foundational concepts behind the t-test and works through computation procedures for two independent groups and for correlated means (single group, difference method, matched pairs, and groups matched for mean and standard deviation).</p>
+
+<h3>3.1 Introduction</h3>
+<ul>
+<li>Psychological research often compares two conditions or groups (e.g., T-4 blood cell counts in AIDS patients given AZT vs not given AZT; typist error rates in noisy vs quiet environments; lecture method vs lecture-cum-discussion method).</li>
+<li>After computing the two group means (M<sub>1</sub> and M<sub>2</sub>), the researcher must decide whether their difference is genuine or due to sampling fluctuation / sampling error.</li>
+<li>To test the significance of a difference between two means, the <strong>z-test</strong> is used when the sample size is large, and the <strong>t-test</strong> when the sample is small. This unit focuses on the t-test.</li>
+</ul>
+
+<h3>3.2 Need and importance of the significance of the difference between means</h3>
+<ul>
+<li>Many psychological questions compare group means (e.g., linguistic ability of 10-year-old boys and girls, academic achievement of high vs low SES children, agility of different groups). A large sample means <strong>30 or more</strong> persons.</li>
+<li>Even when two population means are identical, sample means can differ because of sampling fluctuation. Testing significance therefore requires the <strong>standard error (SE) of the difference</strong>.</li>
+<li><strong>Significant difference (Garrett, 1981):</strong> a difference with a high probability that it cannot be attributed to chance (temporary and accidental factors), thus representing a true difference between population means.</li>
+<li><strong>Non-significant difference:</strong> a difference that could reasonably have arisen from sampling fluctuation, implying no real difference between population means.</li>
+</ul>
+
+<h3>3.3 Fundamental concepts in determining the significance of the difference between means</h3>
+<h4>3.3.1 Null hypothesis</h4>
+<p>Asserts that there is no true difference between two population means and any observed sample difference is accidental or unimportant (Garrett, 1981), e.g. “There exists no significant difference between the linguistic ability of boys and girls.” It is formulated so it can be tested for possible rejection.</p>
+
+<h4>3.3.2 Standard error</h4>
+<ul>
+<li>Measures (1) <strong>error of sampling</strong> and (2) <strong>error of measurement</strong>. Described as the standard deviation (SD) of the statistics computed across samples randomly drawn from the same population (illustrated by multiple researchers each drawing a 1% random sample of public-sector bank employees and obtaining slightly different means).</li>
+<li>Formula for standard error of the mean: <code>SE<sub>m</sub> or σ<sub>m</sub> = σ / √N</code>, where <code>σ</code> is the standard deviation and <code>N</code> is the number of cases in the sample.</li>
+<li>A larger standard error indicates greater sampling error and less likelihood that the sample represents the population.</li>
+</ul>
+
+<h4>3.3.3 Degrees of freedom (df)</h4>
+<ul>
+<li>When a statistic estimates a parameter, <strong>df</strong> depends on the restrictions imposed on the observations; <strong>one df is lost for each restriction</strong>.</li>
+<li>Example: for five scores (5, 6, 7, 8, 9; mean = 7), deviations (−2, −1, 0, 1, 2) must sum to zero. Once four deviations are known, the fifth is fixed, leaving <code>N − 1 = 4</code> df.</li>
+<li>For the difference between means of two independent groups (deviations computed from two means, imposing two restrictions), <code>df = (N<sub>1</sub> − 1) + (N<sub>2</sub> − 1)</code>.</li>
+</ul>
+
+<h4>3.3.4 Level of significance</h4>
+<ul>
+<li>Social sciences most commonly use the <strong>0.05 (5%)</strong> or <strong>0.01 (1%)</strong> level of significance, set by the researcher <em>before</em> collecting data.</li>
+<li>Rejecting H<sub>0</sub> at 0.05 means 95 chances in 100 that the null hypothesis is not true (and 5 in 100 that it is); at 0.01, 99 chances in 100 that it is not true (and 1 in 100 that it is).</li>
+</ul>
+
+<h4>3.3.5 Two-tailed and one-tailed tests of significance</h4>
+<ul>
+<li><strong>Two-tailed (non-directional) test:</strong> H<sub>0</sub>: <code>M<sub>1</sub> − M<sub>2</sub> = 0</code>; the researcher only tests whether a difference exists in either direction without predicting which group is higher.</li>
+<li><strong>One-tailed (directional) test:</strong> used when the direction of the difference is specified (e.g., gain in vocabulary from weekly reading assignments; reduction in tension after yoga training).</li>
+</ul>
+
+<h4>3.3.6 Errors in testing</h4>
+<ul>
+<li><strong>Type I error (alpha error):</strong> rejecting a null hypothesis (H<sub>0</sub>) that is actually true (finding a significant difference when <code>μ<sub>1</sub> − μ<sub>2</sub> = 0</code>).</li>
+<li><strong>Type II error (beta error):</strong> retaining a null hypothesis that is actually false (failing to detect a true population difference).</li>
+</ul>
+
+<h3>3.4 Methods to test the significance of difference between the means of two independent groups (t-test)</h3>
+<h4>3.4.1 Uncorrelated or independent means</h4>
+<ol>
+<li>Compute the mean of each group (M<sub>1</sub>, M<sub>2</sub>).</li>
+<li>Compute the combined (pooled) standard deviation:
+<ul>
+<li>From deviations (<code>x<sub>1</sub> = X<sub>1</sub> − M<sub>1</sub></code>, <code>x<sub>2</sub> = X<sub>2</sub> − M<sub>2</sub></code>): <code>SD = √[(Σx<sub>1</sub>² + Σx<sub>2</sub>²) / ((N<sub>1</sub> − 1) + (N<sub>2</sub> − 1))]</code>.</li>
+<li>From group SDs (Example 2): <code>SD = √[(SD<sub>1</sub>²(N<sub>1</sub> − 1) + SD<sub>2</sub>²(N<sub>2</sub> − 1)) / ((N<sub>1</sub> − 1) + (N<sub>2</sub> − 1))]</code>.</li>
+</ul></li>
+<li>Compute the standard error of the difference: <code>SE<sub>D</sub> = SD √[(N<sub>1</sub> + N<sub>2</sub>) / (N<sub>1</sub>N<sub>2</sub>)]</code> (equivalent to <code>SD √(1/N<sub>1</sub> + 1/N<sub>2</sub>)</code>).</li>
+<li>Compute t: <code>t = ((M<sub>1</sub> − M<sub>2</sub>) − 0) / SE<sub>D</sub></code>.</li>
+<li>Compute degrees of freedom: <code>df = (N<sub>1</sub> − 1) + (N<sub>2</sub> − 1)</code>.</li>
+<li>Compare computed t with the critical t-table value at 0.05 and 0.01 (two-tailed). If computed t ≥ table value, it is significant; otherwise non-significant.</li>
+</ol>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Worked examples for independent t-test (section 3.4.1, values as printed in unit)</caption>
+<thead><tr><th scope="col">Example</th><th scope="col">Groups &amp; data</th><th scope="col">Unit’s printed results</th></tr></thead>
+<tbody>
+<tr><th scope="row">Example 1 (Table 3.1)</th><td>Interest test: 6 boys (ΣX = 180) vs 10 girls (ΣY = 240, M<sub>Y</sub> = 24, Σy² = 352)</td><td>Printed M<sub>X</sub> = 31.66, SD = 5.74, SE<sub>d</sub> = 2.98, t = 2.58, df = 14 (concluded non-significant; see source anomalies)</td></tr>
+<tr><th scope="row">Example 2 (Table 3.2)</th><td>Academic achievement: Boys (M = 40.39, SD = 8.69, N = 31) vs Girls (M = 35.81, SD = 8.33, N = 42)</td><td>Pooled SD = 8.48, SE<sub>d</sub> = 2.03, t = 2.26, df = 71 (table: 2.00 at 0.05, 2.65 at 0.01) → significant at 0.05, not 0.01</td></tr>
+</tbody></table></div>
+
+<h3>3.5 Significance of the difference between two correlated means</h3>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Summary of correlated-means methods in section 3.5 (formulas and df as printed)</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">When used</th><th scope="col">Key steps / formula (as printed)</th><th scope="col">df</th></tr></thead>
+<tbody>
+<tr><th scope="row">3.5.1 Single group method</th><td>Same group tested twice (before and after training; large sample)</td><td><code>SE<sub>D</sub> or σ<sub>D</sub> = [σ²<sub>M1</sub> + σ²<sub>M2</sub> − 2r σ<sub>M1</sub> σ<sub>M2</sub>]</code>; <code>t = ((M<sub>1</sub> − M<sub>2</sub>) − 0) / σ<sub>D</sub></code>. Example (Table 3.3, N = 100 maths students, M<sub>1</sub> = 55.4, M<sub>2</sub> = 56.9, r = 0.64): printed SE<sub>D</sub> = 0.42, t = 3.57 (text cites 2.35), significant at 0.05.</td><td><code>N − 1</code> (99)</td></tr>
+<tr><th scope="row">3.5.2 Difference method</th><td>Single group tested twice when the sample is <strong>small</strong></td><td>Compute <code>D = Cond 2 − Cond 1</code>, <code>M<sub>D</sub> = ΣD / N</code>, <code>x = D − M</code>, <code>SD<sub>D</sub> = √[Σx² / (N − 1)]</code>, <code>SE<sub>MD</sub> = SD<sub>D</sub> / √N</code>, <code>t = (M<sub>D</sub> − 0) / SE<sub>MD</sub></code>. Example (Table 3.4, N = 12 attitude scores): ΣD = 96, M = 8, Σx² = 354, SD<sub>D</sub> = 5.67, SE<sub>MD</sub> = 1.64, t = 4.88 (table: 2.20 at 0.05, 3.11 at 0.01) → significant at 0.01.</td><td><code>N − 1</code> (11)</td></tr>
+<tr><th scope="row">3.5.3–3.5.4 Equivalent groups: matching by pairs</th><td>Experimental and control groups matched person-to-person on confounding variables (age, intelligence, interest, SES)</td><td><code>SE<sub>D</sub> or σ<sub>D</sub> = [(σ<sub>M1</sub>)² + (σ<sub>M2</sub>)² − 2r × σ<sub>M1</sub> × σ<sub>M2</sub>]</code>; <code>t = ((M<sub>1</sub> − M<sub>2</sub>) − 0) / SE<sub>D</sub></code>. Example (Table 3.5, 72 pairs praised vs control, M = 88.63 vs 83.24, r = 0.65): printed SE<sub>D</sub> = 6.11, t = 0.88 (table: 2.00 at 0.05, 2.65 at 0.01) → non-significant.</td><td><code>N − 1</code> (71)</td></tr>
+<tr><th scope="row">3.5.5 Equivalent groups: matched for mean and SD</th><td>Two groups equated on overall mean and SD rather than pair-by-pair</td><td><code>SE<sub>D</sub> = [(σ<sub>M1</sub>)² / N<sub>1</sub>] + [(σ<sub>M2</sub>)² / N<sub>2</sub>] − (1 − r²)</code>; <code>t = ((M<sub>1</sub> − M<sub>2</sub>) − 0) / SE<sub>D</sub></code>. Example (Table 3.6, 58 academic vs 72 technical college students matched on intelligence, compared on mechanical aptitude): printed SE<sub>D</sub> = 4.46, t = 0.63 (table for df ≈ 125: 1.98 at 0.05, 2.62 at 0.01) → non-significant.</td><td><code>(N<sub>1</sub> − 1) + (N<sub>2</sub> − 1)</code> (128)</td></tr>
+</tbody></table></div>
+<p class="ct-note">Source anomalies: section 3.3.3 prints “df is (N- 1+N-2)” instead of “(N1-1)+(N2-1)”; section 3.3.5 calls a one-tailed test “one tailed or non directional test”; section 3.4.1 Step 3 prints “SED = SD / √(1/N1+1/N2)” (division instead of multiplication); in 3.4.1 Example 1, 180/6 is computed as 31.66 (not 30), Table 3.1 prints Σx² = 130 while the formula substitutes 110, and the interpretation prints critical values “2.58 at the .05 and 2.58 at the .01 level, since our t is less than 2.14” despite t = 2.58; in Example 2, the text says “31 girls and 42 boys” while Table 3.2 assigns N = 31 to boys and 42 to girls; sections 3.5.1, 3.5.4 and 3.5.5 omit the square-root sign in their SE<sub>D</sub> formulas, 3.5.1 computes t = 3.57 then writes “Our obtained value is 2.35”, 3.5.4 evaluates the bracketed expression as 6.11, and 3.5.5 substitutes 15.35 (Table 3.6: 15.36), 53.61 (Table 3.6: 53.51) and r² = 0.25 (Table 3.6: r² = 0.50) and prints t = 0.63; Check Your Progress II item 5 prints “critical clue”; Check Your Progress III says “Ten persons” but lists 11 score pairs; section 3.8 is headed “KEY WORD”; and 3.7 References lists Garrett (1971) while the text cites Garrett (1981).</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>In the field of psychology some time we are interested in testing the significance of difference between two sample means.</p>
+<p>The sample may comprise of two independent groups and single groups tested twice. Some time we have two groups matched by pair or matched for means and standard deviations. The process of determining the significance of difference between the means is different in different conditions. We may broadly summarise the procedure of calculating significance of differences between means as under.</p>
+<ul>
+<li>Establish a null hypothesis.</li>
+<li>Decide a suitable level of significance 0.05 or 0.01</li>
+<li>Determine the standard error of the difference between means of two samples.</li>
+<li>Compute the value of t.</li>
+<li>Find out the degrees of freedom.</li>
+<li>Determine the critical value of t from the ’t’ table (that is given in appendix of textbook on statistics).</li>
+<li>If the computed value is same or more than the value given in the table then it is taken to be significant if the computed valued is less than the given value it is considered as non significant.</li>
+<li>When the t-value is significant we reject the null hypothesis and when t-value is not significant we retain the null hypothesis.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 3, section 3.6 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Null Hypothesis</strong>: A zero difference hypothesis. A statement about the status quo about a population parameter that is being tested.</li>
+<li><strong>Alternative Hypotheses</strong>: A hypothesis that takes a value of population parameter different from that used in the null hypothesis. It states that there is a difference in the groups on a certain characteristic that is being tested.</li>
+<li><strong>Type I error</strong>: An error caused by rejecting a null hypothesis when it is true.</li>
+<li><strong>Type II error</strong>: An error caused by failing to reject a null hypotheses when it is not true.</li>
+<li><strong>One tailed t test</strong>: A statistical hypothesis test in which the alternative hypothesis is specified such that only one direction of the possible distribution of values is considered. It would state there will be an increase in the performance of students after training.</li>
+<li><strong>Two tailed t test</strong>: A statistical hypothesis test in which the alternative hypothesis is stated in such way that it included both the higher and the lower values of a parameter than the value specified in the null hypothesis, It would state that there will be a difference (can be an increase or decrease) in the group that undergoes training.</li>
+<li><strong>Significance level</strong>: The probability that a given difference arises because of a chance factor or it is a true difference.</li>
+<li><strong>Standard error</strong>: The standard deviation of a sampling distributions.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 3, section 3.8 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 3 Check Your Progress boxes, in this order. Answers are from section 3.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>When is a difference called significant?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>According to Garrett (1981) a difference is called significant when the probability is high and that it cannot be attributed to chance that is (Temporary and accidental factors) and hence represent a true difference between population mean.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p>
+<p>Given below are some statements. Indicate whether the statement is true or false:</p>
+<ol>
+<li>We commit a type I error when we reject a null hypothesis when it is really true.</li>
+<li>In testing a hypothesis, one can make three types of error.</li>
+<li>An exercise in hypothesis testing enables us to draw conclusions about the estimated parameters.</li>
+<li>For a given level of significance, we find that as the sample size increases, the critical values of t get closer to zero.</li>
+<li>If the standardised sample mean exceeds the critical clue, we should accept Ho.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>True</li>
+<li>False</li>
+<li>True</li>
+<li>True</li>
+<li>False</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>Ten persons are tested before and after the experimental procedure, their scores are given below. Test the hypothesis that there is nochange.</li>
+</ol>
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Scores before and after experimental procedure (Check Your Progress III)">
+<thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><td>60</td><td>72</td></tr>
+<tr><td>52</td><td>50</td></tr>
+<tr><td>61</td><td>71</td></tr>
+<tr><td>36</td><td>45</td></tr>
+<tr><td>45</td><td>40</td></tr>
+<tr><td>52</td><td>62</td></tr>
+<tr><td>70</td><td>78</td></tr>
+<tr><td>51</td><td>61</td></tr>
+<tr><td>80</td><td>94</td></tr>
+<tr><td>65</td><td>73</td></tr>
+<tr><td>72</td><td>82</td></tr>
+</tbody></table></div>
+<details><summary>Answers</summary><ol>
+<li>t value = 4.37, significant at 0.01 level</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Differentiate between: a) Null hypothesis and alternative hypothesis. b) One tailed test and two tailed test. c) Type I error and Type II error.</li>
+<li>Explain the concept of Standard error and level of significance.</li>
+<li>In the first trial of a practice period, 25 twelve-year-olds have a mean score of 80.00 and a SD of 8.00 upon a digit-symbol learning test. On the tenth trial, the mean is 84.00 and the SD is 10.00. The r between scores on the first and tenth trials is .40. Our hypothesis is that practice leads to gain.</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 2, Unit 3, sections 3.9 and 3.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 2 (Parametric Statistics), Unit 3 (“Test of Significance of Difference between Two Means”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79661" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-1-unit-2.html">← Unit 2: Introduction to Parametric and Non-Parametric Statistics</a> <a rel="next" href="block-2-unit-4.html">Unit 4: Test of Significance of Difference between More than Two Means →</a></nav>
+</main>
+</body></html>

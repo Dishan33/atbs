@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 6: Computation of Chi-Square · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 3 Unit 6: Computation of Chi-Square. Step-by-step formulas and worked examples for chi-square goodness of fit (equal probability and normal distribution), test of independence in contingency tables, 2x2 fold tables and Yates’ correction for continuity, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-3">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 6</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 3 · Unit 6</p><h1>Computation of Chi-Square</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to,</p>
+<ul><li>identify chi-square as a test of goodness of fit;</li><li>apply testing of equal probability hypothesis;</li><li>use testing of normal probability hypothesis;</li><li>calculate chi-square as a test of independence in contingency tables; and</li><li>apply chi-square test when table entries are small.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 6 (<a href="https://egyankosh.ac.in/handle/123456789/79668" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Building on the concepts in Unit 5, this unit demonstrates how to compute chi-square (χ²) across four practical scenarios: goodness of fit under equal probability and under a normal distribution, test of independence in general and 2 × 2 contingency tables, and Yates’ correction for continuity when cell frequencies are small.</p>
+
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Formula sheet for Unit 6</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Formula</th><th scope="col">df</th></tr></thead>
+<tbody>
+<tr><th scope="row">General χ² (goodness of fit &amp; r × c independence)</th><td><code>χ² = Σ[(f<sub>o</sub> − f<sub>e</sub>)² / f<sub>e</sub>]</code></td><td><code>(r − 1)(c − 1)</code> (or <code>k − 1</code> for 1-way)</td></tr>
+<tr><th scope="row">2 × 2 contingency table (cells A, B, C, D)</th><td><code>χ² = N(AD − BC)² / [(A + B)(C + D)(A + C)(B + D)]</code></td><td>1</td></tr>
+<tr><th scope="row">Yates’ correction (1-way / small entries)</th><td><code>χ² = Σ[(|f<sub>o</sub> − f<sub>e</sub>| − 0.5)² / f<sub>e</sub>]</code></td><td><code>k − 1</code></td></tr>
+<tr><th scope="row">Yates’ correction in 2 × 2 table</th><td><code>χ² = N(|AD − BC| − N/2)² / [(A + B)(C + D)(A + C)(B + D)]</code></td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>6.1 Introduction &amp; 6.2 Computation of chi-square</h3>
+<p>Chi-square compares experimentally observed frequencies (f<sub>o</sub>) with theoretically expected frequencies (f<sub>e</sub>) for data at nominal or ordinal measurement levels.</p>
+
+<h4>6.2.1 Chi-square as a test of goodness of fit</h4>
+<ul>
+<li>Determines how well an expected theoretical distribution (normal, binomial, Poisson or equal probability) fits an empirical frequency distribution.</li>
+<li><strong>H<sub>0</sub>:</strong> no significant difference between observed and expected values. <strong>H<sub>1</sub>:</strong> significant difference exists between observed and expected values.</li>
+<li>Compute χ², look up the critical value for the given df at 0.05 or 0.01, and reject H<sub>0</sub> if computed χ² exceeds the table value (accept H<sub>0</sub> otherwise).</li>
+</ul>
+
+<h4>6.2.2 Testing hypothesis of equal probability &amp; normal distribution</h4>
+<ul>
+<li><strong>Equal probability worked example (Table 6.1):</strong> 240 students’ attitudes toward co-education: Favourable = 70, Neutral = 50, Unfavourable = 120. Under equal probability, <code>f<sub>e</sub> = 240 / 3 = 80</code> each. Contributions: <code>(−10)²/80 = 1.25</code>, <code>(−30)²/80 = 11.25</code>, <code>40²/80 = 20</code> → <code>χ² = 32.50</code>, <code>df = 2</code>. Greater than critical values → reject H<sub>0</sub>.</li>
+<li><strong>General steps (equal probability):</strong> (1) set H<sub>0</sub>; (2) record f<sub>o</sub>; (3) compute f<sub>e</sub> = total / number of categories; (4) compute <code>f<sub>o</sub> − f<sub>e</sub></code>; (5) square it; (6) divide by f<sub>e</sub>; (7) sum quotients; (8) find df and critical value; (9) reject H<sub>0</sub> if calculated χ² &gt; table value, accept if less.</li>
+<li><strong>Testing divergence from a normal distribution:</strong> divide the normal curve baseline (−3σ to +3σ, total 6σ) into equal segments matching the number of categories, use the normal probability table to obtain the percentage of cases in each segment, multiply by N/100 to get f<sub>e</sub>, and apply <code>χ² = Σ[(f<sub>o</sub> − f<sub>e</sub>)² / f<sub>e</sub>]</code>:
+<ul>
+<li><strong>Example 1 (Tables 6.2–6.3):</strong> 180 school teachers across 6 performance categories (1σ segments: 2.28%, 13.59%, 34.13%, 34.13%, 13.59%, 2.28% → f<sub>e</sub> = 3.6, 25.2, 61.2, 61.2, 25.2, 3.6; f<sub>o</sub> = 15, 25, 45, 50, 35, 10). Computed <code>χ² = 57.63</code>, df = 5 (critical: 11.070 at 0.05, 15.086 at 0.01) → significant; reject H<sub>0</sub>.</li>
+<li><strong>Example 2 (Tables 6.4–6.5):</strong> 200 salesmen across 5 performance categories (6/5 = 1.2σ segments: +3σ to +1.8σ = 3.45%; +1.8σ to +0.6σ = 23.84%; +0.6σ to −0.6σ = 45.14%; −0.6σ to −1.8σ = 23.84%; −1.8σ to −3σ = 3.45% → rounded f<sub>e</sub> = 7, 48, 90, 48, 7; f<sub>o</sub> = 30, 45, 65, 40, 20). Computed <code>χ² = 108.17</code>, df = 4 (critical: 9.49 at 0.05, 13.29 at 0.01) → significant; reject H<sub>0</sub>.</li>
+</ul></li>
+</ul>
+
+<h4>6.2.3 Chi-square as a test of independence</h4>
+<ul>
+<li>Tests whether two categorical variables in a <strong>contingency table</strong> (double-entry / two-way table) are independent or related.</li>
+<li>Expected frequency for each cell: <code>(Row Total × Column Total) / Grand Total</code>.</li>
+<li><strong>Worked example (Tables 6.6–6.8):</strong> 100 boys and 100 girls on “There should be same syllabus in all the universities of the country”: Boys (Agree 20, Neutral 30, Disagree 50), Girls (Agree 50, Neutral 20, Disagree 30); column totals 70, 50, 80 (N = 200). Expected frequencies: Agree 35, Neutral 25, Disagree 40 for both boys and girls. Computed <code>χ² = 6.43 + 1 + 2.5 + 6.43 + 1 + 2.5 = 19.86</code>, df = 2 (critical: 5.99 at 0.05, 9.21 at 0.01) → reject H<sub>0</sub>; gender influences opinion.</li>
+</ul>
+
+<h4>6.2.4 2 × 2 fold contingency table</h4>
+<ul>
+<li>For a 2 × 2 table (cells A, B, C, D), χ² can be calculated directly without first finding expected frequencies: <code>χ² = N(AD − BC)² / [(A + B)(C + D)(A + C)(B + D)]</code> with <code>df = (2 − 1)(2 − 1) = 1</code>.</li>
+<li><strong>Worked example:</strong> 180 mothers of adolescents (Graduate: Agree A = 30, Disagree B = 50, total 80; Non-graduate: Agree C = 70, Disagree D = 30, total 100; column totals 100, 80). <code>χ² = 180(30×30 − 50×70)² / (80×100×100×80) = 180(2600)² / 64000000 = 19.01</code>, df = 1 (critical: 3.84 at 0.05, 6.63 at 0.01) → significant at 0.01; attitude is related to education.</li>
+</ul>
+
+<h3>6.3 Chi-square test when table entries are small (Yates’ correction)</h3>
+<ul>
+<li>When any cell frequency is <strong>less than 5</strong>—especially in a 2 × 2 contingency table (df = 1)—χ² becomes unstable and overestimates significance. <strong>Yates’ correction for continuity</strong> reduces the absolute difference <code>|f<sub>o</sub> − f<sub>e</sub>|</code> by <strong>0.5</strong> before squaring.</li>
+<li><strong>1-way example (Tables 6.9–6.10):</strong> 10 objective yes/no questions (Yes = 7, No = 3; f<sub>e</sub> = 5 each). With Yates’ correction: <code>|f<sub>o</sub> − f<sub>e</sub>| − 0.5 = 1.5</code>, <code>1.5²/5 = 0.45</code> each (total χ² = 0.90). Without correction, omitting Yates’ correction increases the chance of falsely calling χ² significant.</li>
+<li><strong>2 × 2 contingency table with Yates’ correction (Table 6.11):</strong> 60 students (50 urban: 20 positive, 30 negative; 10 rural: 3 positive, 7 negative) on attitude toward dating. Formula: <code>χ² = N(|AD − BC| − N/2)² / [(A + B)(C + D)(A + C)(B + D)] = 60(|20×7 − 30×3| − 30)² / (50×10×23×37) = 60 × 20² / 425500 = 0.056</code>, df = 1 (critical at 0.05 = 3.841) → retain H<sub>0</sub>; attitude toward dating is not influenced by rural/urban background.</li>
+</ul>
+<p class="ct-note">Source anomalies: heading 6.2 prints “CHI- SQAURE”; Table 6.1 title prints “attitude\te”; section 6.2.2 gives critical χ² for df = 2 as 5.59 (0.05) and 9.19 (0.01) (actually 5.99 and 9.21, printed correctly in 6.2.3), writes “we retain the null hypothesis” then “so we reject the null hypothesis”, and refers to an unprinted “II example 100/5=20”; Table 6.2 row 6 prints “-2.00 σ to -1.00 σ” (for -3.00 σ) and “2.58%” (for 2.28%); Table 6.4 column header says “out of 180” for 200 salesmen, and Step 3 on p. 103 writes “5/6= 1.2” (for 6/5); Table 6.8 prints f<sub>o</sub> rows 4–6 as 20, 30, 20 (instead of 50, 20, 30) and f<sub>e</sub> = 40 in row 5 (instead of 25); section 6.3 and Check Your Progress I answer (d) state “subtract 0.05” instead of 0.5 (Table 6.9 uses 0.5); Table 6.10 prints 4/5 = 0.20 (actually 0.80) and df = 2 (actually 1); Table 6.11 prints cell C as “30 (C)” (actually 3, as used in the calculation); section 6.4 prints the Yates formula for standard 2×2 and omits the square in the Yates 2×2 formula; References is numbered 5.5 instead of 6.5; and 6.6 Key Words prints “32 Expected Frequency” appended to Critical value and defines Yates’ correction as “-.5 in expected frequency”.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>The chi-square test is used for two broad purposes. It is used as a test of goodness of fit and second as a test of independence. As a test of goodness of fit χ2 tries to determine how the observed frequencies are different from the frequency expected theoretically by hypothesis of equal probability and hypothesis of normal probability. The formula of χ2 is χ2=∑[(fo- fe)2/fe]. As a test of independence χ2is applied for testing the relationship between two variables in two ways. In the 2 × 2 contingency table there are four cells A,B,C,D, and χ2is calculated with the help of formula, χ2= N{(AD-BC) – N/2/}2 / (A+B(C+D)(A+C)(B+D). When in any cells entries are less than 5, Yate’s correction is applied and the formulaused to calculate is χ2=∑[{(fo- fe) -.5}2/fe]. Yates Correction in 2 ×2 fold contingency table When we have 2×2 fold contingency table (where df=1) sometimes it happens that in any one of the cell frequencies are less than five than Yates correction for continuity have to be applied. The formula isχ2= N(|AD-BC|)-N/2/(A+B(C+D)(A+C)(B+D). The vertical lines {AD-BC} mean that the difference is to be taken as positive.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 6, section 6.4 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Critical value</strong>: Table value according to the given df value. 32 Expected Frequency : The expected scores in a given class.</li>
+<li><strong>Expected frequencies</strong>: The frequencies for different categories which are expected to occur on the assumption that the given hypothesis is true.</li>
+<li><strong>Observed frequencies</strong>: The frequencies actually obtained from the performance of an experiment.</li>
+<li><strong>Yate’s correction</strong>: The correction of -.5 in expected frequency.</li>
+<li><strong>Contingency table</strong>: A table having rows and columns where in each row corresponds to a level of one variable and each column to a level of another variable.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 6, section 6.6 “Key Words”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 1 Check Your Progress box. Answers are from section 6.7 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><p>Complete the sentences:</p><ol>
+<li>The chi-square test is a useful method ……………………………………………………………………………………………………………………</li>
+<li>Contingency table is a double entry or two way table in which ……………………………………………………………………………………………………………………</li>
+<li>When the contingency table is 2 x 2 fold χ2may be calculated ……………………………………………………………………………………………………………………</li>
+<li>To apply the Yates correction ……………………………………………………………………………………………………………………</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The chi-square test is a useful method of comparing experimentally obtained results with those to be expected theoretically on some hypothesis.</li>
+<li>Contingency table is a double entry or two way table in which the possession by a group of varying degree of the characteristics is represented.</li>
+<li>When the contingency table is 2 x 2 fold χ2 may be calculated without first computing the four expected frequencies.</li>
+<li>To apply the Yates correction we subtract 0.05 from the absolute value of thedifference between observed and expected frequency.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Describe the properties of chi-square test.</li>
+<li>What do you understand by the goodness of fit test ? Describe with examples.</li>
+<li>What is the chi-square test for independence ? Explain with examples.</li>
+<li>What precautions would you keep in mind while using chi-square.</li>
+<li>Write short notes on: Yates correction and expected frequencies in contingency table.</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 6, sections 6.7 and 6.8.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 3 (Non-Parametric Statistics), Unit 6 (“Computation of Chi-Square”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79668" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-5.html">← Unit 5: Chi-Square</a> <a rel="next" href="block-3-unit-7.html">Unit 7: Mann Whitney U Test →</a></nav>
+</main>
+</body></html>

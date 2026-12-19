@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 5: Chi-Square · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 3 Unit 5: Chi-Square. Study notes on the concept of chi-square, assumptions, chi-square distribution and degrees of freedom, properties, applications (goodness of fit, independence, homogeneity) and precautions, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-3">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 5</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 3 · Unit 5</p><h1>Chi-Square</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to,</p>
+<ul><li>explain what is chi-square;</li><li>describe for the application of χ2 test;</li><li>explain chi-square distribution;</li><li>discuss the properties of chi-square distribution;</li><li>explain the application of chi-square; and</li><li>discuss the precautions about using the chi-square test.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 5 (<a href="https://egyankosh.ac.in/handle/123456789/79667" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Opening Block 3 (“Non-Parametric Statistics”), this unit introduces the chi-square (χ²) test conceptually: what it is, the assumptions required to apply it, the chi-square sampling distribution and its properties, its three major applications (goodness of fit, independence and homogeneity), and precautions when using it.</p>
+
+<h3>5.1 Introduction</h3>
+<p>Researchers often have frequency data—counts of cases falling into categories (e.g., whether soft-drink preference relates to consumer age, or whether people show equal preference among four colours). Comparing the actual observed frequencies against hypothetical expected frequencies to test whether the discrepancies are statistically significant is done with the <strong>Chi-square</strong> test.</p>
+
+<h3>5.2 What is chi-square?</h3>
+<ul>
+<li>One of the most important <strong>non-parametric</strong> statistics. The Greek letter <em>chi</em> (χ) is pronounced “ki”. Developed by <strong>Karl Pearson in 1900</strong> (sometimes called Pearson Chi-square).</li>
+<li><strong>Garrett (1981):</strong> the difference between observed and expected frequencies is squared and divided by the expected frequency in each case, and the sum of these quotients is chi-square.</li>
+<li><strong>Guilford (1973):</strong> a χ² is the sum of ratios, each ratio being that between a squared discrepancy of difference and an expected frequency.</li>
+</ul>
+
+<h4>5.2.1 Assumptions for the application of χ² test</h4>
+<ul>
+<li>Data must be in the form of <strong>frequencies</strong> (conceptually a test about proportions).</li>
+<li>Applied only to <strong>discrete data</strong> (continuous data may be reduced to categories first).</li>
+<li>Applied when there is quantitative data (as stated in the unit).</li>
+<li><strong>Independence of observations:</strong> one individual’s choice must not be predictable from another’s; correlated/matched-pair data cannot be subjected to chi-square.</li>
+<li>Sample must be drawn <strong>randomly</strong> from the population.</li>
+<li><strong>Minimum expected frequencies:</strong> with only two cells, each expected frequency should be <strong>5 or more</strong> (smaller values overestimate χ² and cause false rejection of H<sub>0</sub>). With more than two cells, <strong>no more than 20%</strong> of expected frequencies may be less than 5, and <strong>no expected frequency may be less than 1</strong>.</li>
+<li><strong>Sufficiently large sample size:</strong> small samples yield inaccurate inferences; larger samples are less affected by chance.</li>
+<li>Data must be in <strong>original units</strong> (raw counts), not percentages or ratios.</li>
+</ul>
+
+<h4>5.2.2 χ² distribution</h4>
+<ul>
+<li>The sampling distribution of χ² is the <strong>χ² distribution</strong>. Computed χ² is compared with its critical (table) value to test H<sub>0</sub>.</li>
+<li>Its shape depends on the <strong>degrees of freedom (df)</strong>. For a contingency table with <em>r</em> rows and <em>k</em> columns, <code>df = (r − 1)(k − 1)</code> (e.g., a 3 × 3 table has <code>(3 − 1)(3 − 1) = 4</code> df).</li>
+<li>χ² assumes <strong>positive values only</strong>, so the curve starts at zero and lies entirely to the right of the vertical axis.</li>
+<li>Skewed for small df; as df increases, it approaches the shape of a normal distribution. Total area under the curve is <strong>1.0</strong>.</li>
+</ul>
+
+<h3>5.3 Properties of chi-square distribution</h3>
+<ul>
+<li><strong>Non-negative:</strong> always ≥ 0 because all discrepancies are squared.</li>
+<li><strong>Zero only in exact match:</strong> χ² = 0 only when every observed frequency exactly equals its expected frequency.</li>
+<li><strong>Right-skewed (asymmetrical):</strong> because all values lie on the positive side.</li>
+<li><strong>Non-parametric:</strong> its density function contains no population parameter and does not depend on the shape of the parent population.</li>
+<li><strong>Family of distributions:</strong> there is a distinct χ² distribution for each value of df.</li>
+</ul>
+<p><strong>Reading the χ² table (worked examples):</strong></p>
+<ul>
+<li><strong>Example 1:</strong> df = 10, right-tail area = 0.05 → <strong>18.307</strong>.</li>
+<li><strong>Example 2:</strong> df = 20, left-tail area = 0.10 → convert to right-tail area <code>1 − 0.10 = 0.90</code> → <strong>12.443</strong>.</li>
+</ul>
+
+<h3>5.4 Applications of chi-square test</h3>
+<p>Used for categorical data (unordered categories such as colours or political affiliation) in three main ways:</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Three applications of the chi-square test (section 5.4)</caption>
+<thead><tr><th scope="col">Application</th><th scope="col">Purpose</th><th scope="col">Unit’s example &amp; key points</th></tr></thead>
+<tbody>
+<tr><th scope="row">5.4.1 Test of goodness of fit</th><td>Tests how well an observed sample distribution matches a hypothesised theoretical distribution (binomial, Poisson, normal, equal preference)</td><td>100 consumers tasting 4 glucose-biscuit brands: H<sub>0</sub> expects 1/4 = 25 each; observed = 20, 18, 30, 32. Value of χ² depends on (a) size of discrepancies, (b) size relative to expected frequency (5-head discrepancy in 12 vs 1000 coin tosses), and (c) number of categories/df (4 categories → df = 3; 3 categories → df = 2).</td></tr>
+<tr><th scope="row">5.4.2 Test of independence</th><td>Tests whether two categorical variables in a bivariate cross-tabulation (<strong>contingency table</strong>) are independent or related</td><td>60 senior high-school students (male vs female) rating whether a college degree is more important (25, 10), less important (6, 4) or about the same (8, 7). Small (f<sub>o</sub> − f<sub>e</sub>) suggests independence; large χ² indicates a contingency relationship. A 2 × 2 table tests the difference between two proportions from independent samples.</td></tr>
+<tr><th scope="row">5.4.3 Test of homogeneity</th><td>Verifies whether several populations are homogeneous with respect to a characteristic (whether different samples come from the same population)</td><td>Movie producer testing whether a new movie appeals equally to all age groups. Differs from independence by drawing <strong>two or more independent random samples</strong> (one from each population), determining category proportions in each, and arranging them in a contingency table; hypothesis-testing computation is the same.</td></tr>
+</tbody></table></div>
+
+<h3>5.5 Precautions about using the chi-square test</h3>
+<ol>
+<li><strong>Sufficient sample size / cell counts:</strong> too-small expected frequencies overestimate χ²; ensure observed frequency in any contingency cell is not less than 5 (Yates’ correction is mentioned in Let Us Sum Up for cells under 5).</li>
+<li><strong>Interpreting χ² = 0:</strong> reject H<sub>0</sub> when calculated χ² exceeds the critical value and do not reject when it is smaller; if χ² equals exactly zero, check carefully whether faulty data-collection methods produced the apparent exact match.</li>
+</ol>
+<p class="ct-note">Source anomalies: the Structure prints “What is Ch- square?”; Objectives print “describe for the application of χ2 test” (omitting “assumptions”); section 5.2.1 says χ² is applied to “quantitative data” (and 5.4 says “unordered quantitative categories”); section 5.2.2 writes that χ² is smaller when agreement between f<sub>o</sub> and f<sub>e</sub> is “smaller” (slip for larger agreement), and prints “Mena=45”, “the he shape” and “worth nothing”; section 5.4.1 states two different critical values at 0.05 for df = 4 (“9.48” and “7.81”; 7.81 is for df = 3); Check Your Progress III prints “List the the important application”; and 5.7 References lists Garrett (1971) while 5.2 cites Garrett (1981).</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To summarise, the chi-square test is the most commonly used non-parametric test. Non parametric techniques are used when a researcher works with ordinal or nominal data or with a small number of cases representing a highly asymmetrical underlying distribution. The chi-square test is used as a test of significance when we have data that are given in frequencies or categories. The chi-square test is used for two broad purposes. Firstly it is used as a test of goodness of fit and secondly as a test of independence. As a test of goodness of fit chi-square tells us whether the frequencies observed among the categories of a variable are tested to determine whether they differ from a set of expected hypothetical frequencies. As a test of independence chi-square is usually applied for testing the relationship between two variables in two way. First by testing the null hypothesis of independence and second by computing the value of contingency coefficient, a measurement of relationship existing between the two variable. When we have less than 5 observed frequencies in any cell then we use the Yate's correction.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 5, section 5.6 “Let us Sum up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Chi-square distribution</strong>: A distribution with degree of freedom as the only parameter. It is skewed to the right for small degree of freedom.</li>
+<li><strong>Chi-square test</strong>: A statistical techniques used to test significance in the analysis of frequency distribution.</li>
+<li><strong>Contingency table</strong>: A table having rows and column wherein each row corresponds to a level of one variable and each column to a level of another variable.</li>
+<li><strong>Expected frequencies</strong>: The frequencies for different categories which are expected to occur on the assumption that the given hypothesis is true.</li>
+<li><strong>Observed frequencies</strong>: The frequencies actually obtained from the performance of an experiment.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 5, section 5.8 “Key Words”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 4 Check Your Progress boxes, in this order. Answers are from section 5.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>State any one assumption for the Application of χ2Test.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>In χ2 test, data should be in the form of frequencies. Although the chi-square test is conducted in terms of frequencies or data that can be readily transformed into frequency, it is best viewed conceptually as a test about proportions.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>State any one property of chi-square test statistic are to be kept in mind when we analyse its sampling distribution.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Chi-square is non-negative in value; it positively valued, because all discrepancies are squared, both positive and negative discrepancies make a positive contribution to the value of χ2.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>List the the important application of χ2test.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The important application of χ2 test are test of goodness of fit, test of independence and test for homogeneity.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress IV</p><ol>
+<li>Fill in the blanks: a) When the expected frequencies are too small, the value of chi-square gets _____________. b) When the chi-square value is less than the critical theoretical value, the null hypothesis is ________________________.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>a) When the expected frequencies are too small, the value of chi-square gets over estimated. b) When the chi-square value is less than the critical theoretical value, the null hypothesis is not rejected.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Describe the properties of chi-square test.</li>
+<li>What do you understand by the goodness of fit test ? Describe with examples.</li>
+<li>What is the chi-square test for independence? Explain with examples.</li>
+<li>What precautions would you keep in mind while using chi-square.</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 5, sections 5.9 and 5.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 3 (Non-Parametric Statistics), Unit 5 (“Chi-Square”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79667" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-2-unit-4.html">← Unit 4: Test of Significance of Difference between More than Two Means</a> <a rel="next" href="block-3-unit-6.html">Unit 6: Computation of Chi-Square →</a></nav>
+</main>
+</body></html>

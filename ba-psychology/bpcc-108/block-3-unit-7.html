@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 7: Mann Whitney U Test · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 3 Unit 7: Mann Whitney U Test. Study notes on the concept and assumptions of the Mann-Whitney U test and step-by-step computation with worked examples for small samples, moderately large samples (9–20) and large samples (>20, z-approximation), with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-3">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 7</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 3 · Unit 7</p><h1>Mann Whitney U Test</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to</p>
+<ul><li>discuss Mann Whitney U test; and</li><li>compute Mann Whitney U test for small sample, moderately large sample and large sample.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 7 (<a href="https://egyankosh.ac.in/handle/123456789/79670" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>This unit introduces the Mann-Whitney U test—the non-parametric counterpart to the independent t-test—covers its assumptions, and demonstrates its step-by-step computation for three sample-size regimes: small samples (fewer than 8 per group), moderately large samples (9 to 20), and large samples (more than 20, using the normal z-approximation).</p>
+
+<h3>7.1 Introduction &amp; 7.2 Mann-Whitney U test</h3>
+<ul>
+<li>Used to test whether a significant difference exists between two independent sample subgroups when parametric assumptions for the independent t-test are not met (e.g., comparing work motivation of junior and senior managers).</li>
+<li><strong>Properties:</strong> a powerful non-parametric alternative to the independent t-test; works with continuous or discrete variables and small samples. Less powerful than the independent t-test, but <strong>more powerful than the median test and Wilcoxon rank sum test</strong>. Helps determine whether two subgroups come from the same population and examines data distribution relative to its median (Veeraraghavan and Shetgovekar, 2016).</li>
+<li><strong>Four assumptions (Mohanty and Misra, 2016):</strong>
+<ol>
+<li>Observations are independent.</li>
+<li>The dependent variable displays continuity.</li>
+<li>The two sample subgroups are independent and the data are <strong>ordinal</strong> (interval or ratio data are converted into rank order).</li>
+<li>The two sample subgroups are independent and not correlated.</li>
+</ol></li>
+</ul>
+
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Formula sheet for Unit 7</caption>
+<thead><tr><th scope="col">Check / statistic</th><th scope="col">Formula</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rank-sum check</th><td><code>ΣR<sub>1</sub> + ΣR<sub>2</sub> = N(N + 1) / 2</code>, where <code>N = N<sub>1</sub> + N<sub>2</sub></code></td></tr>
+<tr><th scope="row">U statistic</th><td><code>U = N<sub>1</sub>N<sub>2</sub> + [N<sub>1</sub>(N<sub>1</sub> + 1)] / 2 − ΣR<sub>1</sub></code></td></tr>
+<tr><th scope="row">U′ statistic</th><td><code>U′ = N<sub>1</sub>N<sub>2</sub> + [N<sub>2</sub>(N<sub>2</sub> + 1)] / 2 − ΣR<sub>2</sub></code></td></tr>
+<tr><th scope="row">Relationship check</th><td><code>U + U′ = N<sub>1</sub>N<sub>2</sub></code> (so <code>U = N<sub>1</sub>N<sub>2</sub> − U′</code>)</td></tr>
+<tr><th scope="row">Large-sample z</th><td><code>z = [U − (N<sub>1</sub>N<sub>2</sub> / 2)] / √[N<sub>1</sub>N<sub>2</sub>(N<sub>1</sub> + N<sub>2</sub> + 1) / 12]</code></td></tr>
+</tbody></table></div>
+
+<h3>7.3 Computation of Mann-Whitney U test for small sample</h3>
+<p>Applied when each subgroup has <strong>fewer than 8 participants</strong>. Worked example: mathematical ability scores of 5 males (A: 6, 13, 7, 11, 5) and 5 females (B: 10, 16, 12, 14, 17).</p>
+<ol>
+<li><strong>Formulate H<sub>0</sub>:</strong> no significant difference between males and females in mathematical ability.</li>
+<li><strong>Combine and order ascending with group labels:</strong> 5(A), 6(A), 7(A), 10(B), 11(A), 12(B), 13(A), 14(B), 16(B), 17(B).</li>
+<li><strong>Count lower-ranked opposing scores:</strong>
+<ul>
+<li>For <strong>U</strong>, count A scores below each B score: below 10 → 3; below 12 → 4; below 14 → 5; below 16 → 5; below 17 → 5 → <code>U = 3 + 4 + 5 + 5 + 5 = 22</code>.</li>
+<li>For <strong>U′</strong>, count B scores below each A score: below 5 → 0; below 6 → 0; below 7 → 0; below 11 → 1; below 13 → 2 → <code>U′ = 0 + 0 + 0 + 1 + 2 = 3</code>.</li>
+<li>Check: <code>U = N<sub>1</sub>N<sub>2</sub> − U′ = 5 × 5 − 3 = 22</code>.</li>
+</ul></li>
+<li><strong>Interpret:</strong> compare against the U table for N<sub>1</sub> = 5, N<sub>2</sub> = 5 (unit concludes H<sub>0</sub> is accepted; samples come from the same population).</li>
+</ol>
+
+<h3>7.4 Computation of Mann-Whitney U test for moderately large samples</h3>
+<p>Applied when sample size falls between <strong>9 and 20</strong>. Worked example (Tables 7.3–7.4): academic performance under two teaching methods—Group A (N<sub>1</sub> = 11) and Group B (N<sub>2</sub> = 9).</p>
+<ol>
+<li><strong>Formulate H<sub>0</sub>:</strong> no significant difference between the two groups in academic performance.</li>
+<li><strong>Combine scores, order ascending and assign ranks (1 = lowest):</strong> tied scores receive the average of their rank positions (two 51s share ranks 9 and 10 → 9.5; three 65s share ranks 14, 15, 16 → 15).</li>
+<li><strong>Sum ranks in each group:</strong> <code>ΣR<sub>1</sub> = 119</code>, <code>ΣR<sub>2</sub> = 91</code>. Check: <code>119 + 91 = 210 = 20(21)/2</code>.</li>
+<li><strong>Compute U:</strong> <code>U = 11 × 9 + [11(12)/2] − 119 = 99 + 66 − 119 = 46</code>.</li>
+<li><strong>Compute U′:</strong> <code>U′ = 11 × 9 + [9(10)/2] − 91 = 99 + 45 − 91 = 53</code>. Check: <code>99 − 53 = 46</code>.</li>
+<li><strong>Interpret:</strong> in the Mann-Whitney U table (N<sub>1</sub> = 11, N<sub>2</sub> = 9), critical values are <strong>27</strong> (0.05) and <strong>18</strong> (0.01). Because obtained U = 46 is higher than the table values, <strong>accept H<sub>0</sub></strong> (no significant difference between teaching methods).</li>
+</ol>
+
+<h3>7.5 Computation of Mann-Whitney U test for large samples</h3>
+<p>When sample size is <strong>more than 20</strong>, the sampling distribution of U approaches a normal distribution, so a <strong>z-score</strong> is computed. Worked example (Table 7.5): attitude toward environment of rural (N<sub>1</sub> = 20) vs urban (N<sub>2</sub> = 20) residents.</p>
+<ol>
+<li><strong>Tabulate and rank combined scores (1 to 40)</strong> with averaged ranks for ties.</li>
+<li><strong>Sum ranks:</strong> <code>ΣR<sub>1</sub> = 326</code>, <code>ΣR<sub>2</sub> = 494</code>. Check: <code>326 + 494 = 820 = 40(41)/2</code>.</li>
+<li><strong>Compute U and U′:</strong>
+<ul>
+<li><code>U = 20×20 + 20(21)/2 − 326 = 400 + 210 − 326 = 284</code>.</li>
+<li><code>U′ = 20×20 + 20(21)/2 − 494 = 400 + 210 − 494 = 116</code>. Check: <code>400 − 116 = 284</code>.</li>
+</ul></li>
+<li><strong>Compute z:</strong> <code>z = (284 − 200) / √[(20)(20)(41)/12] = 84 / √1366.67 = 84 / 36.97 = 2.27</code> (using U′ gives the same magnitude, 2.27).</li>
+<li><strong>Interpret z:</strong> critical values for two-tailed tests are <strong>1.96</strong> (0.05) and <strong>2.58</strong> (0.01); for one-tailed tests, <strong>1.64</strong> (0.05) and <strong>2.33</strong> (0.01). Since <code>2.27 &gt; 1.96</code> (but &lt; 2.58), U is <strong>significant at the 0.05 level</strong> → reject H<sub>0</sub>; rural and urban residents differ significantly in environmental attitude.</li>
+</ol>
+<p class="ct-note">Source anomalies: section 7.3 prints “The same size was quiet sample” (for “sample size was quite small”), labels both tables “Table 7.1” (skipping Table 7.2), and compares U = 22 against “.579” (a probability entry rather than a critical U value); section 7.4 introduces Group B as “group discussion method” but labels it “Audio-video method” in Table 7.4; section 7.5 Table 7.5 prints “tiowards”, Step 3 says “The value obtained is 210” right after computing 820, Step 4 cites “table 7.3” instead of Table 7.5, there are two “Step 5” headings, and the U′ substitution prints 116 − 200 as positive 84 (omitting the minus sign); section 7.8 is headed “KEY WORD”; and Unit End Question 3 prints “The date is given” (for data).</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>In the present unit, we discussed about Mann Whitney U test. Mann Whitney U test can be explained as a powerful Non-parametric test and an effective alternative to independent t test. It can be used adequately with variables that are continuous and discrete and can be effectively used with small sample. Though in terms of power, it is less powerful compared to independent t test, but its power is higher than other Non-parametric tests like median test (that will be discussed in the next unit) and Wilcoxon rank sum test. After understanding the test, we also discussed about its assumptions. Further, we learnt to compute Mann Whitney U test for small sample, moderately large sample and large sample with the help of steps and examples.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 7, section 7.6 “Let us Sum up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Mann Whitney U Test</strong>: Mann Whitney U test can be explained as a powerful Non-parametric test and an effective alternative to independent t test. It can be used adequately with variables that are continuous and discrete and can be effectively used with small sample.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 7, section 7.8 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 4 Check Your Progress boxes, in this order. Answers are from section 7.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>State any one assumption of Mann Whitney U Test.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The observations need to be independent.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>List the steps in computation of Mann Whitney U test for small sample.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The steps in computation of Mann Whitney U test for small sample are: Step 1: Null hypothesis is to be formulated. Step 2: Arranging the scores obtained by males and females in an ascending order, that is from lowest to highest. Step 3: U is computed. Step 4: Interpretation of the U value</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>What is the formula to compute U.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>U = N1 N2 + [N1 (N1 + 1)]/ 2 - ∑R1</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress IV</p><ol>
+<li>What is the formula for z?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>z = U – [(n1n2) /2] / √ {(n1)(n2)(n1+n2+1)/ 12}</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Explain Mann Whitney U test with a focus on its assumptions.</li>
+<li>Compute Mann Whitney U test for the following data:
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Data A and Data B (Unit end question 2)">
+<thead><tr><th scope="col">Data A</th><th scope="col">Data B</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>9</td></tr>
+<tr><td>6</td><td>3</td></tr>
+<tr><td>7</td><td>16</td></tr>
+<tr><td>2</td><td>8</td></tr>
+</tbody></table></div></li>
+<li>A researcher was carrying out a study on emotional intelligence of early and late adolescents. The date is given as follows: Compute Mann Whitney U test for the same.
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Emotional intelligence scores of early and late adolescents (Unit end question 3)">
+<thead><tr><th scope="col">Early Adolescents</th><th scope="col">Late Adolescents</th></tr></thead>
+<tbody>
+<tr><td>23</td><td>56</td></tr>
+<tr><td>23</td><td>65</td></tr>
+<tr><td>45</td><td>43</td></tr>
+<tr><td>43</td><td>45</td></tr>
+<tr><td>37</td><td>65</td></tr>
+<tr><td>43</td><td>56</td></tr>
+<tr><td>67</td><td></td></tr>
+<tr><td>87</td><td></td></tr>
+<tr><td>65</td><td></td></tr>
+<tr><td>45</td><td></td></tr>
+</tbody></table></div></li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 7, sections 7.9 and 7.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 3 (Non-Parametric Statistics), Unit 7 (“Mann Whitney U Test”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79670" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-6.html">← Unit 6: Computation of Chi-Square</a> <a rel="next" href="block-3-unit-8.html">Unit 8: Median Test →</a></nav>
+</main>
+</body></html>

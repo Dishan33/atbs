@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 8: Median Test · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 3 Unit 8: Median Test. Study notes on the concept and assumptions of the median test, and step-by-step computation with worked examples for the one-sample median test, two independent samples, and more than two independent samples, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-3">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 8</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 3 · Unit 8</p><h1>Median Test</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to,</p>
+<ul><li>discuss median test and its assumptions; and</li><li>compute one sample median test, compute median test with two independent samples and median test for more than two independent samples.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 8 (<a href="https://egyankosh.ac.in/handle/123456789/79672" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>This unit explains the median test—a non-parametric alternative to the t-test—its assumptions, and its computation in three cases: testing one sample against an assumed population median, comparing two independent samples, and comparing more than two independent samples.</p>
+
+<h3>8.1 Introduction &amp; 8.2 Median test</h3>
+<ul>
+<li>The <strong>median test</strong> is a non-parametric alternative to the t-test. It tests whether a sample median equals an assumed population median (<strong>one-sample median test</strong>), or whether two or more independent samples (equal or unequal in size) differ in their medians.</li>
+<li>Can be used with normal or non-normal distributions, continuous or discontinuous variables, and small samples. However, it is <strong>less powerful than the Mann-Whitney U test</strong>.</li>
+<li><strong>Four assumptions (Mohanty and Misra, 2016):</strong>
+<ol>
+<li>Scores in the samples (two or more) can be measured on an <strong>ordinal scale</strong>.</li>
+<li>Every score in the sample occurs randomly.</li>
+<li>Every score is independent of other scores.</li>
+<li>The samples (two or more) are independent and not correlated with each other.</li>
+</ol></li>
+</ul>
+
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Formula summary for the three median tests (Unit 8)</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Chi-square formula</th><th scope="col">df</th></tr></thead>
+<tbody>
+<tr><th scope="row">One-sample median test</th><td><code>χ² = Σ[(f<sub>o</sub> − f<sub>e</sub>)² / f<sub>e</sub>]</code>, with <code>f<sub>e</sub> = (1/2) × N</code></td><td>1</td></tr>
+<tr><th scope="row">Two independent samples</th><td><code>χ² = n(|ad − bc| − n/2)² / [(a + b)(c + d)(a + c)(b + d)]</code></td><td>1</td></tr>
+<tr><th scope="row">More than two independent samples</th><td><code>χ² = Σ[(f<sub>o</sub> − f<sub>e</sub>)² / f<sub>e</sub>]</code>, with <code>f<sub>e</sub> = (Row Total × Col Total) / n</code></td><td><code>(r − 1)(k − 1)</code></td></tr>
+</tbody></table></div>
+
+<h3>8.3 Computation of one-sample median test</h3>
+<p>Tests whether a sample median equals an assumed population median (Veeraraghavan and Shetgovekar, 2016). Worked example: years of experience of 14 newly appointed junior managers (2, 3, 6, 4, 3, 2, 4, 6, 10, 9, 7, 8, 3, 2; assumed median = 5).</p>
+<ol>
+<li><strong>Formulate H<sub>0</sub>:</strong> sample median equals the assumed median.</li>
+<li><strong>State the assumed median:</strong> 5 years.</li>
+<li><strong>Code scores:</strong> below assumed median = <code>0</code>; above assumed median = <code>1</code>; values equal to the assumed median are excluded.</li>
+<li><strong>Rearrange counts:</strong> Above assumed median = <strong>6</strong>; Below assumed median = <strong>8</strong> (N = 14).</li>
+<li><strong>Compute expected frequencies:</strong> <code>f<sub>e</sub> = (1/2) × 14 = 7</code> for each category.</li>
+<li><strong>Compute χ²:</strong> <code>(6 − 7)²/7 + (8 − 7)²/7 = 0.14 + 0.14 = 0.28</code>.</li>
+<li><strong>Interpret:</strong> for df = 1, critical χ² = 3.841 (0.05) and 6.635 (0.01). Since 0.28 is lower, <strong>accept H<sub>0</sub></strong> (no significant difference between sample and assumed median).</li>
+</ol>
+
+<h3>8.4 Computation of median test for two independent samples</h3>
+<p>Worked example: work motivation scores of private bank (n<sub>1</sub> = 12) and public bank (n<sub>2</sub> = 11) employees (total n = 23).</p>
+<ol>
+<li><strong>Formulate H<sub>0</sub>:</strong> scores of private and public sector bank employees do not differ from the common median.</li>
+<li><strong>Compute the common median:</strong> combine all 23 scores in ascending order; median is the <code>(23 + 1)/2 = 12th</code> score = <strong>19</strong>.</li>
+<li><strong>Assign signs:</strong> <code>+</code> if above the median (19); <code>−</code> if below or equal to the median.</li>
+<li><strong>Build 2 × 2 contingency table:</strong> Private banks: 4 (+) [a], 8 (−) [b], total 12; Public banks: 7 (+) [c], 4 (−) [d], total 11; column totals 11 and 12; n = 23.</li>
+<li><strong>Compute χ²:</strong> using <code>χ² = n(|ad − bc| − n/2)² / [(a + b)(c + d)(a + c)(b + d)]</code> (unit obtains <code>χ² = 2.61</code>; see source anomalies).</li>
+<li><strong>Interpret:</strong> for df = 1, critical χ² = 3.841 (0.05) and 6.635 (0.01). Since 2.61 is lower, <strong>accept H<sub>0</sub></strong> (scores do not differ from the common median).</li>
+</ol>
+
+<h3>8.5 Computation of median test for more than two independent samples</h3>
+<p>Worked example: achievement motivation scores of three groups of students—Group A, Group B and Group C (n = 10 each, total n = 30).</p>
+<ol>
+<li><strong>Formulate H<sub>0</sub>:</strong> scores of the three groups do not differ from the common median.</li>
+<li><strong>Compute common median:</strong> median position = <code>(30 + 1)/2 = 15.5th</code> score = average of 15th (10) and 16th (12) scores = <strong>11</strong>.</li>
+<li><strong>Assign signs:</strong> <code>+</code> for scores above 11; <code>−</code> for scores below or equal to 11.</li>
+<li><strong>Build 3 × 2 contingency table:</strong> Group A: 2 (+), 8 (−); Group B: 6 (+), 4 (−); Group C: 7 (+), 3 (−); column totals 15 and 15; row totals 10 each; n = 30.</li>
+<li><strong>Compute expected frequencies and χ²:</strong> each cell has <code>f<sub>e</sub> = (10 × 15) / 30 = 5</code>. Contributions: <code>1.8 + 0.2 + 0.8 + 1.8 + 0.2 + 0.8 = 5.6</code>. Degrees of freedom: <code>df = (3 − 1)(2 − 1) = 2</code>.</li>
+<li><strong>Interpret:</strong> for df = 2, critical χ² at 0.05 is <strong>5.99</strong> (unit prints 13.82 at 0.01). Since 5.6 is lower, <strong>accept H<sub>0</sub></strong> (no significant difference among the three groups).</li>
+</ol>
+<p class="ct-note">Source anomalies: section 8.3 Step 3 repeats a clause and Step 7 prints “significsnt”; sections 8.4 and 8.5 print “Median = n=1/ 2th score” (for (n+1)/2); section 8.4 Step 2 omits one “14” when listing the 23 ordered scores, Step 4 prints “Purivate banks”, and Step 5 evaluates |16 − 56| − 11.5 as −44.5 (giving 2.61) instead of 40 − 11.5 = 28.5 (which gives 1.07); section 8.5 Step 2 places “7” between “3” and “4” and “17” before “16” in the sorted list, prints “t16h” and “(10 +12)/2+ 11”, Step 4 calls the 3 × 2 table a “2 x 2 contingency table”, and Step 6 gives the 0.01 critical value for df = 2 as 13.82 (actually 9.21; 13.82 is the 0.001 level); section 8.8 is headed “KEY WORD”; Check Your Progress I answer begins “Median can be used” (omitting “test”); and Unit End Question 4 prints “dats”.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To summarise, median test is a non parametric alternative of t test. It can be employed to know if the median of a certain data is same as that of assumed median in which case one sample median test can be used. It can also be used to know whether two or more samples that are independent and equal or not equal with regard to their size, have different median or not. Thus, medians of two sample sub groups are compared and these samples can be equal or unequal in size. The assumptions for median test were also discussed. The unit then focused on the computation one sample median test. compute median test with two independent samples and median test for more than two independent samples.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 8, section 8.6 “Let us Sum up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Median test</strong>: Median test is a non parametric alternative of t test. It can be employed to know if the median of a certain data is same as that of assumed median in which case one sample median test can be used. It can also be used to know whether two or more samples that are independent and equal or not equal with regard to their size, have different median or not.</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 8, section 8.8 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 4 Check Your Progress boxes, in this order. Answers are from section 8.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>When can the median test be used?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Median can be used to know if the median of a certain data is same as that of assumed median in which case one sample median test can be used. It can also be used to know whether two or more samples that are independent and equal or not equal with regard to their size, have different median or not.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>List the steps in computation of one sample median test.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The steps in computation of one sample median test are: Step 1: Null hypothesis is to be formulated. Step 2: Assuming median Step 3: Coding the scores Step 4: Rearranging the data Step 5:Frequency expected (fe) is computed Step 6: Chi Square is computed Step 7: Interpretation</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>State the formula for chi- square while computing median test for two independent samples.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Χ2 = n (|ad-bc-|-n/2)2 (a+b) (c+d) (a+c) (b +d)</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress IV</p><ol>
+<li>State the formula for chi- square while computing median test for more than two independent samples.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>∑[(f0 – fe )² / fe ]</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Explain median test with a focus on its assumptions.</li>
+<li>Compute one sample median test for the following data: 34 32 22 34 43 45 56 54 56 43 22 36 43 33</li>
+<li>Explain the computation of median test for two independent samples with the help of steps and examples.</li>
+<li>Compute median test for more than two independent samples for the following dats:
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Scores for four samples (Unit end question 4)">
+<tbody>
+<tr><th scope="row">Sample A</th><td>4</td><td>5</td><td>4</td><td>6</td><td>8</td><td>22</td><td>14</td><td>45</td><td>32</td><td>2</td></tr>
+<tr><th scope="row">Sample B</th><td>6</td><td>7</td><td>45</td><td>5</td><td>6</td><td>32</td><td>16</td><td>6</td><td>4</td><td>7</td></tr>
+<tr><th scope="row">Sample C</th><td>4</td><td>8</td><td>3</td><td>6</td><td>44</td><td>34</td><td>32</td><td>4</td><td>10</td><td>12</td></tr>
+<tr><th scope="row">Sample D</th><td>3</td><td>3</td><td>4</td><td>6</td><td>5</td><td>12</td><td>12</td><td>8</td><td>9</td><td>13</td></tr>
+</tbody></table></div></li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 8, sections 8.9 and 8.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 3 (Non-Parametric Statistics), Unit 8 (“Median Test”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79672" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-7.html">← Unit 7: Mann Whitney U Test</a> <a rel="next" href="block-3-unit-9.html">Unit 9: Kruskal-Wallis Analysis of Variance →</a></nav>
+</main>
+</body></html>

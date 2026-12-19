@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 9: Kruskal-Wallis Analysis of Variance · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 3 Unit 9: Kruskal-Wallis Analysis of Variance. Study notes on the Kruskal-Wallis one-way ANOVA by ranks, its assumptions, step-by-step H computation for small and large samples (chi-square approximation), side-by-side comparison with parametric ANOVA, and F as a function of H, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-3">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 9</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 3 · Unit 9</p><h1>Kruskal-Wallis Analysis of Variance</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to:</p>
+<ul><li>explain Kruskal- Wallis ANOVA;</li><li>enumerate the conditions when this test can be applied;</li><li>compute Kruskal-Wallis ANOVA test; and</li><li>Compare Kruskal- Wallis Anova with one way ANOVA of parametric test.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 9 (<a href="https://egyankosh.ac.in/handle/123456789/79673" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Closing Block 3 (“Non-Parametric Statistics”), this unit introduces the Kruskal-Wallis one-way Analysis of Variance by ranks—the non-parametric counterpart to one-way ANOVA—details its assumptions, demonstrates the computation of H for both small and large samples, and compares parametric ANOVA with Kruskal-Wallis ANOVA on the same dataset.</p>
+
+<h3>9.1 Introduction</h3>
+<p>Comparing more than two groups via repeated two-sample tests quickly becomes unfeasible (5 groups require 10 pairwise tests, and even more for 6 groups), adding unnecessary calculations and inflating <strong>Type I error</strong>. Analysis of Variance addresses multi-group comparisons (&gt; 2 groups).</p>
+
+<h3>9.2 Kruskal-Wallis ANOVA test</h3>
+<ul>
+<li><strong>Recap of parametric ANOVA (Sir Ronald Fisher):</strong> examines variability in a quantitative response variable <em>y</em> across groups <em>x</em>. H<sub>0</sub>: population means are equal; H<sub>1</sub>: population means are not equal. For two groups, one-way ANOVA gives identical results to the t-test. Assumes (1) random, independent sampling from <em>k</em> populations (crucial), (2) normal population distributions, and (3) equal variances (assumptions 2 and 3 can be relaxed for large samples, and 3 when group sizes are roughly equal).</li>
+</ul>
+
+<h4>9.2.1 Kruskal-Wallis ANOVA test</h4>
+<ul>
+<li>Developed by <strong>Kruskal (1952)</strong> and <strong>Kruskal and Wallis (1952)</strong>. It is the <strong>non-parametric analogue of one-way between-subjects ANOVA</strong>, based on rank-transformed data, and compares <strong>medians</strong> of two or more (usually &gt; 2) independent populations.</li>
+<li><strong>Hypotheses:</strong> H<sub>0</sub>: population medians are equal; H<sub>1</sub>: population medians differ. A significant result indicates that at least two sample medians differ significantly.</li>
+<li>Extends the <strong>Mann-Whitney U test</strong> to more than two independent samples (when <code>k = 2</code>, it yields a result equivalent to Mann-Whitney U).</li>
+<li>Used when data are inherently <strong>ordinal (rank order)</strong>, or when interval/ratio data are transformed into ranks because parametric ANOVA assumptions are clearly violated. Ranking sacrifices some information, but reduces or eliminates the impact of <strong>outliers</strong>.</li>
+<li><strong>Four assumptions</strong> (Conover, 1980, 1999; Daniel, 1990; Marascuilo and McSweeney, 1977):
+<ol>
+<li>Each sample is randomly selected from its population.</li>
+<li>The <em>k</em> samples are independent of one another.</li>
+<li>The dependent variable is a continuous random variable (though often applied in practice to discrete variables).</li>
+<li>Underlying population distributions have the <strong>same shape</strong> (they need <em>not</em> be normal). Maxwell and Delaney (1990) note that identical shapes imply equal dispersion (homogeneity of variance), though empirical research suggests H is less affected by variance heterogeneity than F.</li>
+</ol></li>
+</ul>
+
+<h3>9.3 Computation of Kruskal-Wallis ANOVA</h3>
+<p><strong>Formula:</strong> <code>H = [12 / (N(N + 1))] × [Σ((ΣR)² / n)] − 3(N + 1)</code>, where <em>N</em> = total cases, <em>n</em> = cases in a given group, and <em>ΣR</em> (also denoted T<sub>1</sub>, T<sub>2</sub>, …, T<sub>k</sub>) = sum of ranks for each group.</p>
+<p><strong>Steps:</strong> (1) Rank all scores across all samples combined from smallest to largest, using average ranks for ties. (2) Total the ranks for each sample (T<sub>1</sub>, …, T<sub>k</sub>). (3) Compute H. (4) Find the critical / p-value. (5) Decide whether to reject H<sub>0</sub>.</p>
+<ul>
+<li><strong>Small-sample worked example:</strong> 12 participants in 3 noise conditions (n = 4 each): A (Low Noise: 3, 5, 6, 3 → T<sub>1</sub> = 14), B (Average Noise: 2, 7, 9, 8 → T<sub>2</sub> = 26), C (Loud Noise: 10, 8, 7, 11 → T<sub>3</sub> = 38).
+<br><code>H = [12 / (12×13)] × [(14²/4) + (26²/4) + (38²/4)] − 3(13) = (12/156)(49 + 169 + 361) − 39 = 5.537</code>.
+<br>From the Kruskal-Wallis table for <code>k = 3</code> (sample sizes 4, 4, 4), the critical value at 0.05 is <strong>5.692</strong>. Because <code>5.537 &lt; 5.692</code>, <strong>accept H<sub>0</sub></strong> (no difference across noise levels).</li>
+</ul>
+
+<h3>9.4 Considerations for large sample</h3>
+<ul>
+<li>The exact Table H only covers small samples (e.g., up to 8 when k = 3, 4 when k = 4, 3 when k = 5). For larger samples, the <strong>chi-square distribution</strong> with <code>df = k − 1</code> is used to find the critical value; its accuracy improves as <em>k</em> and <em>N</em> increase.</li>
+<li>For small samples (e.g., k = 3 and any n ≤ 5; Beyer, 1968; Daniel; Siegel and Castellan, 1988), exact Kruskal-Wallis tables are preferred because the chi-square approximation slightly decreases the <strong>power</strong> of the test.</li>
+<li><strong>Large-sample worked example:</strong> 24 court coordinators across three counties rating training need (1–7 Likert scale): County A (n = 8, ΣR = 67.0, (ΣR)² = 4489), County B (n = 10, ΣR = 153.5, (ΣR)² = 23562.25), County C (n = 6, ΣR = 79.5, (ΣR)² = 6320.25).
+<br><code>H = [12 / (24×25)] × [4489/8 + 23562.25/10 + 6320.25/6] − 3(25) = (0.02)(3970.725) − 75 = 4.42</code>.
+<br>For <code>df = 3 − 1 = 2</code>, critical χ² at α = 0.05 is <strong>5.991</strong>. Since <code>4.42 &lt; 5.991</code>, <strong>accept H<sub>0</sub></strong> (no difference in training needs across the three counties).</li>
+</ul>
+
+<h3>9.5 Comparison of ANOVA and Kruskal-Wallis ANOVA test</h3>
+<ul>
+<li>One-way ANOVA compares <strong>means</strong> using raw scores and assumes normality; Kruskal-Wallis ANOVA compares <strong>medians</strong> using <strong>ranks</strong> (ANOVA by ranks), extends the Wilcoxon-Mann-Whitney (WMW) two-sample test, and assumes equal spreads and identical distribution shapes without normality.</li>
+<li><strong>Worked comparison (3 groups: n<sub>1</sub> = 6, n<sub>2</sub> = 7, n<sub>3</sub> = 5; N = 18):</strong>
+<ul>
+<li><strong>One-way ANOVA:</strong> SS<sub>between</sub> = 70.038 (df = 2, MS = 35.019), SS<sub>within</sub> = 63.962 (df = 15, MS = 4.264), SS<sub>total</sub> = 134.000 (df = 17) → <strong>F = 8.213</strong> (F<sub>critical</sub> = 3.68) → <strong>reject H<sub>0</sub></strong>.</li>
+<li><strong>Kruskal-Wallis H test:</strong> rank sums 29.5, 68, 73.5 → <code>H = [12/(18×19)][29.5²/6 + 68²/7 + 73.5²/5] − 3(19) = 66.177 − 57 = 9.177</code> (critical χ² at df = 2 is 5.99) → <strong>reject H<sub>0</sub></strong>.</li>
+</ul></li>
+<li><strong>F ratio as a function of H (Iman and Conover, 1981):</strong> rank-transform relation <code>F = [{(k − 1)/(N − k)} {((N − 1)/H) − 1}]⁻¹</code> (unit substitutes k = 3, N = 18, H = 9.177 and obtains F = 8.231, close to ANOVA’s F = 8.213).</li>
+</ul>
+<p class="ct-note">Source anomalies: sections 9.2 and 9.2.1 carry the identical heading “Kruskal-Wallis ANOVA Test”; 9.2.1 prints “Mann-Whitney U test (Test 12)”; 9.3 includes an unused line “(ΣR)² = (14+26+38)² = 6084”, prints “(ab = 0.05)” for α = 0.05, and rounds H to 5.537; 9.4 concatenates words without spaces in Step 1, prints “should, in actuality, are a little lower”, and rounds 4.4145 to 4.42; heading 9.5 prints “A NOVA” and “KRUSKAL-WALL IS A NOVA”, and the F-from-H arithmetic prints 0.133 × 0.852 = 0.1214 and F = 8.231 (0.133 × 0.852 = 0.1133); section 9.8 is headed “KEY WORD”; Check Your Progress IV answers are lettered b), c), d) instead of a), b), c); and Kruskal (1952), Kruskal &amp; Wallis (1952), Conover (1980, 1999), Marascuilo &amp; McSweeney (1977), Maxwell &amp; Delaney (1990) and Beyer (1968) are cited in text but omitted from 9.7 References.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>Kruskal-Wallis one way Analysis of Variance (KW ANOVA) is a non-parametric analogue of ANOVA one way variance for independent sample. Kruskal-Wallis ANOVA is used when there are more than 2 groups (k &gt; 2). The assumption of KW ANOVA are that: a) Each sample has been randomly selected from the population it represents; b) The k samples are independent of one another; c) The dependent variable (which is subsequently ranked) is a continuous random variable. In truth, this assumption, which is common to many non-parametric tests, is often not adhered to, in that such tests are often employed with a dependent variable which represents a discrete random variable; and d) the underlying distributions from which the samples are derived are identical in shape.</p>
+<p>The ANOVA or F test and KW ANOVA Or H test are equivalent to each other and can be appropriately used depending upon the type of population in question.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 9, section 9.6 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Kruskal-Wallis One way Analysis of Variance (KW ANOVA)</strong>: Kruskal-Wallis One way Analysis of Variance (KW ANOVA) is a Non-parametric Analogue of ANOVA one way variance for independent sample. Kruskal-Wallis ANOVA is used when there are more than 2 groups (k &gt; 2).</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 9, section 9.8 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 4 Check Your Progress boxes, in this order. Answers are from section 9.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>List any one assumption of Kruskal- Wallis one way ANOVA.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>One of the assumptions of Kruskal-Wallis One Way ANOVA is: Each sample has been randomly selected from the population it represents;</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>What is the formula for Kruskal-Wallis test statistic?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>H=[12/N(N+1)][Σ((ΣR)2 /n)]–3(N+1)</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><p>Fill in the blanks</p><ol>
+<li>a) As the values of k and N increase, the …………… provides a more accurate estimate of the exact Kruskal-Wallis distribution.</li>
+<li>b) Use of the chi-square distribution for …………… will generally result in a slight decrease in the power of the test</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>a) As the values of k and N increase, the chi-square distribution provides a more accurate estimate of the exact Kruskal-Wallis distribution.</li>
+<li>b) Use of the chi-square distribution for small sample sizes will generally result in a slight decrease in the power of the test</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress IV</p><p>Fill in the blanks:</p><ol>
+<li>a) The Kruskal- Wallis (KW)ANOVAis the non-parametric equivalent of a ………………………...</li>
+<li>b) The ……………………….. is basically an extension of the Wilcoxon-Mann-Whitney (WMW) 2 sample test, and so has the same assumptions: 1) the groups have the same spreads; and 2) the data distributions have the same shape.</li>
+<li>c) ANOVA compares ……………………….. to indicate the similarity between the populations KWANOVA compares medians of these populations.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>b) The Kruskal-Wallis (KW)ANOVAis the non-parametric equivalent of a one-way ANOVA.</li>
+<li>c) The KWANOVA is basically an extension of the Wilcoxon-Mann-Whitney (WMW) 2 sample test, and so has the same assumptions: 1) the groups have the same spreads; and 2) the data distributions have the same shape.</li>
+<li>d) ANOVAcompares means of different populations to indicate the similarity between the populations KWANOVA compares medians of these populations.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Explain Kruskal–Wallis ANOVA test.</li>
+<li>A firm wishes to compare four programs for training workers to perform a certain manual task. Twenty new employees are assigned to the training programs, with 5 in each program. At the end of the training period, a test is conducted to see how quickly trainees can perform the task. The number of times the task is performed per minute is recorded for each trainee, with the following results:
+<div class="ct-table-wrap"><table class="ct-table" aria-label="Tasks performed per minute across four training programs (Unit end question 2)">
+<thead><tr><th scope="col">Observation</th><th scope="col">Program 1</th><th scope="col">Program 2</th><th scope="col">Program 3</th><th scope="col">Program 4</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>9</td><td>10</td><td>12</td><td>9</td></tr>
+<tr><th scope="row">2</th><td>12</td><td>6</td><td>14</td><td>8</td></tr>
+<tr><th scope="row">3</th><td>14</td><td>9</td><td>11</td><td>11</td></tr>
+<tr><th scope="row">4</th><td>11</td><td>9</td><td>13</td><td>7</td></tr>
+<tr><th scope="row">5</th><td>13</td><td>10</td><td>11</td><td>8</td></tr>
+</tbody></table></div>
+Calculate H, and report your results appropriately.</li>
+<li>Compare between ANOVA and Kruskal-Wall is ANOVA Test</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 3, Unit 9, sections 9.9 and 9.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 3 (Non-Parametric Statistics), Unit 9 (“Kruskal-Wallis Analysis of Variance”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79673" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-8.html">← Unit 8: Median Test</a> <a rel="next" href="block-4-unit-10.html">Unit 10: Introduction to Statistical Package for Social Sciences (SPSS) →</a></nav>
+</main>
+</body></html>

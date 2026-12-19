@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 2: Introduction to Parametric and Non-Parametric Statistics · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 1 Unit 2: Introduction to Parametric and Non-Parametric Statistics. Study notes on definitions, parametric vs non-parametric counterparts, assumptions (normality, scales of measurement, independence, homogeneity of variance and homoscedasticity), applications, uses and comparison, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-1">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 2</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 1 · Unit 2</p><h1>Introduction to Parametric and Non-Parametric Statistics</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to,</p>
+<ul><li>explain the concept of parametric and non-parametric statistics;</li><li>describe the assumptions of parametric and non-parametric statistics;</li><li>discuss the application and uses of parametric and non-parametric statistics; and</li><li>differentiate between parametric and non-parametric tests.</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 2 (<a href="https://egyankosh.ac.in/handle/123456789/79649" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>The second unit of Block 1 explains the distinction between parametric and non-parametric statistical techniques, lists their assumptions (including normality, measurement scales, independence of observations, homogeneity of variance and homoscedasticity), describes when each is applied, and summarises their differences side by side.</p>
+
+<h3>2.1 Introduction</h3>
+<ul>
+<li>The unit opens with a classroom dialogue led by Prof. Anuradha (an IGNOU study centre academic counsellor) introducing the core contrasts: parametric statistics requires specific assumptions (normal distribution, homogeneous variance, interval/ratio scales, independent observations), uses the <strong>mean</strong> as central tendency and is more influenced by outliers; non-parametric statistics is distribution-free (allows skewed or kurtotic distributions), makes no assumptions on variance or independence, uses nominal/ordinal scales and the <strong>median</strong>, is less affected by outliers, and is easier to calculate.</li>
+<li>Scales of measurement revisited from BPCC-104: <strong>nominal</strong> (qualitative, exclusive categories, e.g. football jersey numbers), <strong>ordinal</strong> (ranked data, e.g. class test ranks), <strong>interval</strong> (ranked, exclusive, equal intervals between adjacent points; most common for psychological variables, e.g. emotional intelligence scores), and <strong>ratio</strong> (all properties plus an absolute zero, e.g. errors on a memory test).</li>
+<li>Examples linking BPCC-104 and BPCC-108: Pearson product moment correlation, t test and ANOVA are parametric; Spearman’s rank order correlation, Mann-Whitney U test and Kruskal-Wallis test are non-parametric.</li>
+</ul>
+
+<h3>2.2 Concept of parametric and non-parametric statistics</h3>
+<h4>2.2.1 Parametric statistics</h4>
+<ul>
+<li>Techniques such as <strong>Pearson’s Product Moment Correlation, t test and ANOVA</strong>; they work with absolute numbers/values rather than ranks.</li>
+<li>A <strong>parameter</strong> is “a measure of the population and refers to the indices of a central value, dispersion, correlation and so on of all the individuals of the population” (Mohanty and Misra, 2016, page 3); thus parametric statistics depends on population characteristics.</li>
+<li><strong>Salkind (2014, page 468):</strong> “statistics used for the inference from a sample to a population that assume the variances of each group are similar and that the sample is large enough to represent the population”.</li>
+<li><strong>Mohanty and Misra (2016, page 675):</strong> “a test whose model specifies certain conditions about the parameters of the population from which the research sample was drawn”.</li>
+</ul>
+
+<h4>2.2.2 Non-parametric statistics</h4>
+<ul>
+<li>Techniques such as <strong>Spearman’s rank order correlation, chi-square and Mann-Whitney U test</strong>. They are <strong>distribution-free</strong> tests, work with ranks of observations, and specify no conditions about population parameters or model structure (Mohanty and Misra, 2016).</li>
+<li><strong>King and Minium (2013):</strong> tests that do not involve testing of hypotheses related to population parameters.</li>
+<li><strong>Salkind (2014, page 46):</strong> “distribution-free statistics that do not require the same assumptions as do parametric statistics”.</li>
+</ul>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Table 2.1: Parametric statistical techniques and their non-parametric counterparts</caption>
+<thead><tr><th scope="col">Category</th><th scope="col">Parametric statistical techniques</th><th scope="col">Non-parametric statistical techniques</th></tr></thead>
+<tbody>
+<tr><th scope="row">Correlation</th><td>Pearson Product Moment Coefficient of Correlation (r)</td><td>Spearman Rank Coefficient Correlation (Rho), Kendall’s Tau</td></tr>
+<tr><th scope="row">Two groups, independent measures</th><td>Independent t-test</td><td>Mann-Whitney ‘U’ test</td></tr>
+<tr><th scope="row">More than two groups, independent measures</th><td>One-way ANOVA</td><td>Kruskal-Wallis one-way ANOVA</td></tr>
+<tr><th scope="row">Two groups, repeated measures</th><td>Paired t-test</td><td>Wilcoxon matched pair signed rank test</td></tr>
+<tr><th scope="row">More than two groups, repeated measures</th><td>One-way, repeated measures ANOVA</td><td>Friedman’s two-way Analysis of Variance</td></tr>
+</tbody></table></div>
+
+<h3>2.3 Assumptions of parametric and non-parametric statistics</h3>
+<h4>2.3.1 Assumptions of parametric statistics</h4>
+<ol>
+<li><strong>Normality of the population (Mangal, 2010, page 276):</strong> the population from which the sample is drawn is normally distributed. A <strong>normal distribution</strong> (Gaussian / Laplace–Gauss distribution) is a continuous probability distribution determined by two parameters—<strong>mean</strong> and <strong>variance</strong>. Its graph (normal probability distribution curve / normal curve) is bell-shaped, bilaterally symmetrical and continuous, with y-ordinates giving relative frequencies or probabilities.</li>
+<li><strong>Interval or ratio scale of measurement:</strong> variables are measured on an interval scale (ranked, exclusive, equal intervals) or a ratio scale (adds an absolute zero).</li>
+<li><strong>Independence of observations:</strong> including or deleting any case must not affect results; selecting one case must not influence another’s chance of inclusion, and one score must not bias another (Mohanty and Misra, 2016). Reflects random sampling and unbiased scoring.</li>
+<li><strong>Homogeneity of variance:</strong> populations from which samples are drawn must have equal variance (or a known variance ratio). Variance (<code>s²</code>, MS, or <code>V = SD²</code>) is the mean of squared deviations from the mean.
+<ul>
+<li>In independent t-test and ANOVA, t and F are robust to some violations only when group sizes are equal (described in the unit as a ratio less than 1:5 between smallest and largest group). Small groups with large variances underestimate the significance level (risking incorrect rejection of H<sub>0</sub>); large groups with large variances overestimate the significance level and lower the <strong>power</strong> of the test.</li>
+<li><strong>Homoscedasticity vs homogeneity of variance:</strong> homoscedasticity denotes equal variance across rows and columns (samples from different populations having equal variance), mainly used in <strong>linear regression</strong>; homogeneity of variance is mainly used in <strong>ANOVA</strong>. Without homoscedasticity, regression coefficient estimates lose accuracy/precision. On a scatterplot, homogeneous data show uniform scatter, whereas heterogeneous/heteroscedastic data show uneven scatter.</li>
+</ul></li>
+<li><strong>Few outliers:</strong> parametric statistics also requires few extreme values (outliers) in the data.</li>
+</ol>
+
+<h4>2.3.2 Assumptions of non-parametric statistics</h4>
+<ol>
+<li><strong>No assumption of normality:</strong> distribution-free; sample size can also be small (e.g., N = 4 or 6; Mangal, 2010).</li>
+<li><strong>Nominal or ordinal scale:</strong> qualitative/exclusive categories (nominal) or ranked magnitude data (ordinal).</li>
+<li><strong>No assumption of independence:</strong> observations need not be independent of each other.</li>
+<li><strong>No assumption of homogeneous variance:</strong> samples and variances may be heterogeneous.</li>
+</ol>
+<p>Non-parametric statistics uses the <strong>median</strong> as its measure of central tendency and is less influenced by outliers.</p>
+
+<h3>2.4 Application and uses of parametric and non-parametric statistics</h3>
+<ul>
+<li><strong>Choosing between them:</strong> use parametric statistics when its assumptions are met; otherwise use non-parametric statistics.</li>
+<li><strong>When parametric tests are used:</strong> Independent t test (two independent groups), Paired t test (two groups with repeated measures), ANOVA (more than two independent groups), and Pearson product moment correlation (relationship between two variables). <strong>Advantage:</strong> uses full population information and is <strong>more powerful</strong> when assumptions are met, though assumptions are harder to satisfy and calculations are more complex.</li>
+<li><strong>When non-parametric tests are used:</strong> when data violate parametric assumptions (e.g. skewed data, where parametric tests lose power), when the sample size is small, for categorical data, or for samples from a heterogeneous population. Techniques include Mann-Whitney U test (independent groups), Wilcoxon matched pair test and sign test (dependent/related groups), and Spearman’s rank order correlation and Kendall’s tau (correlation). <strong>Advantage/trade-off:</strong> few assumptions and simple to compute, but <strong>less sensitive and less powerful</strong> than parametric tests.</li>
+</ul>
+
+<h3>2.5 Difference between parametric and non-parametric statistics</h3>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Table 2.2: Parametric vs non-parametric statistics</caption>
+<thead><tr><th scope="col">Parametric statistics</th><th scope="col">Non-parametric statistics</th></tr></thead>
+<tbody>
+<tr><td>Assumed distribution is normal</td><td>Assumed distribution may not be normal; can be any distribution</td></tr>
+<tr><td>Variance is homogeneous</td><td>Variance may be heterogeneous, or no assumption is made about variance</td></tr>
+<tr><td>Measured on interval or ratio scale</td><td>Measured on nominal or ordinal scale</td></tr>
+<tr><td>Observations need to be independent of each other</td><td>No assumption regarding independence of observations</td></tr>
+<tr><td>Mean is the measure of central tendency</td><td>Median is the measure of central tendency</td></tr>
+<tr><td>More complex to compute</td><td>Simple to calculate</td></tr>
+<tr><td>Can be affected by outliers</td><td>Comparatively less affected by outliers</td></tr>
+</tbody></table></div>
+<p class="ct-note">Source anomalies: the text prints “Let us us” three times (pages 29, 33, 34), “Salil” then “Sahil” in the classroom dialogue, “Ventakatesh”, “LAPlace”, “from themean”, “is a certain case is selected”, “for instance is the data is skewed... the it will become less powerful”, and “less than 1:5” for the group-size ratio in 2.3.1; Table 2.2 and Check Your Progress IV (1)(c) print “need to independent” (missing “be”); Check Your Progress II answer prints “The population which the research sample is taken need not display variance needs to be homogeneous.”; section 2.8 is headed “KEY WORD” (singular); 2.10 Unit End Questions repeats “1)” twice (1, 1, 2, 3, 4); King &amp; Minium (2013) and Mangal (2010) are cited in text while 2.7 References list King &amp; Minium (2008) and Mangal (2002); and 2.7 prints “Aaron”, “Wandsworth Learning” and “Macmillion Co.”.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>To summarise, in the present unit we discussed about parametric and non parametric statistics. Salkind (2014, page 468) described parametric statistics as “statistics used for the inference from a sample to a population that assume the variances of each group are similar and that the sample is large enough to represent the population” Statistical techniques like Pearson’s Product Moment Correlation, t test and ANOVA can be termed as parametric statistical techniques. On the other hand, non-parametric statistics can also be described as tests that do not involve testing of hypotheses related to population parameters (King and Minium, 2013). Salkind (2014, page 46) described Non-parametric statistics as “distribution- free statistics that do not require the same assumptions as do parametric statistics”. Statistical techniques like Spearman’s rank order correlation, chi- square, Mann Whitney U test can be termed as non-parametric statistical techniques. Various assumptions of parametric and non-parametric statistics were also discussed. The unit also focused on the application and uses of parametric and non-parametric statistics and difference between parametric and non-parametric statistics was also discussed.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 2, section 2.6 “Let Us Sum Up”.</p></section>
+
+<section class="ct-section" id="ignou-keywords" aria-labelledby="ignou-keywords-h"><h2 id="ignou-keywords-h">IGNOU key words</h2>
+<ul>
+<li><strong>Homoscedasticity</strong>: Homoscedasticity denotes the variance between columns and rows display equality.</li>
+<li><strong>Parametric Statistics</strong>: Salkind (2014, page 468) described parametric statistics as “statistics used for the inference from a sample to a population that assume the variances of each group are similar and that the sample is large enough to represent the population”</li>
+<li><strong>Non-parametric statistics</strong>: Non-parametric statistics can be described as tests that do not involve testing of hypotheses related to population parameters (King and Minium, 2013). Salkind (2014, page 46) described non-parametric statistics as “distribution- free statistics that do not require the same assumptions as do parametric statistics”</li>
+</ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 2, section 2.8 “Key Word”.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 4 Check Your Progress boxes, in this order. Answers are from section 2.9 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>Define parametric statistics.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Salkind (2014, page 468) described parametric statistics as “statistics used for the inference from a sample to a population that assume the variances of each group are similar and that the sample is large enough to represent the population”</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>List the assumptions of non-parametric statistics.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The following are the assumptions of non-parametric statistics. There is no assumptions of normality of the data; The variables are measured in terms of nominal or ordinal scales: The observations need not be independent of each other; The population which the research sample is taken need not display variance needs to be homogeneous.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress III</p><ol>
+<li>State any one use of non-parametric statistics.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>Non-parametric statistics can be effectively used with categorical data and for sample that is drawn from a heterogeneous population.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your progress IV</p><ol>
+<li>Fill in the blanks: a) In parametric statistics, the assumed distribution is ____________. b) In non parametric statistics, the scales of measurement used are _______________________. c) In parametric statistics, the observations need to __________ _____of each other.</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>a) In parametric statistics, the assumed distribution is normal. b) In non parametric statistics, the scales of measurement used are nominal and ordinal. c) In parametric statistics, the observations need to independent of each other.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Discuss the concepts of parametric and non-parametric statistics.</li>
+<li>Explain the assumptions of parametric statistics.</li>
+<li>What are the assumptions of non-parametric statistics?</li>
+<li>Differentiate between parametric and non-parametric statistics</li>
+<li>Discuss the application of parametric and non-parametric statistics.</li>
+</ol>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 1, Unit 2, sections 2.9 and 2.10.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 1 (Inferential Statistics: an Introduction), Unit 2 (“Introduction to Parametric and Non-Parametric Statistics”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79649" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-1-unit-1.html">← Unit 1: Introduction to Inferential Statistics</a> <a rel="next" href="block-2-unit-3.html">Unit 3: Test of Significance of Difference between Two Means →</a></nav>
+</main>
+</body></html>

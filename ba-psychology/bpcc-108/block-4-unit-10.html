@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BPCC-108 · Unit 10: Introduction to Statistical Package for Social Sciences (SPSS) · igknow</title>
+<meta name="description" content="IGNOU BPCC-108 Block 4 Unit 10: Introduction to Statistical Package for Social Sciences (SPSS). Study notes on statistical analysis in Microsoft Excel (sum, mean, SD, charts, Pearson correlation, independent t-test), SPSS history, creating and importing SPSS files, menu bar functions, Data/Variable/Output views, and coding/recoding variables, with IGNOU questions.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/components.css">
+<link rel="stylesheet" href="../../assets/css/course-template.css?v=4">
+</head><body class="course-template">
+<main id="content" class="ct-main">
+<nav class="ct-crumbs" aria-label="Breadcrumb"><a href="../">BAPCH</a> <span aria-hidden="true">/</span> <a href="../bpcc-108.html#block-4">BPCC-108</a> <span aria-hidden="true">/</span> <span aria-current="page">Unit 10</span></nav>
+<header class="ct-head"><p class="ct-kicker">BPCC-108 · Block 4 · Unit 10</p><h1>Introduction to Statistical Package for Social Sciences (SPSS)</h1></header>
+
+<section class="ct-section" id="objectives" aria-labelledby="objectives-h"><h2 id="objectives-h">Objectives</h2>
+<p>After reading this unit, you will be able to</p>
+<ul><li>explain statistical analysis using Microsoft Excel; and</li><li>describe Statistical Package for Social Sciences (SPSS).</li></ul>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 4, Unit 10 (<a href="https://egyankosh.ac.in/handle/123456789/79678" target="_blank" rel="noopener">eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a>)</p></section>
+
+<section class="ct-section" id="summary" aria-labelledby="summary-h"><h2 id="summary-h">Summary</h2>
+<p>Opening Block 4 (“Statistical Package for Social Sciences”), this unit introduces computer-assisted statistical analysis for large datasets. Using a shared 20-participant dataset (Gender, Socio-Economic Status, Emotional Intelligence and Achievement Motivation), it walks through computations and charts in Microsoft Excel and then introduces IBM SPSS: creating or importing files, the menu bar, Data/Variable/Output views, and data entry, coding and recoding.</p>
+
+<h3>10.1 Introduction</h3>
+<ul>
+<li>Manual calculation on large datasets (e.g., 1,000 adolescents in Mumbai) is slow, error-prone and difficult to cross-check. Statistical software analyses data quickly and accurately, though the researcher must still know which statistical test to choose, how to enter data and how to interpret output.</li>
+<li><strong>SPSS</strong> (Statistical Package for Social Sciences) was developed in <strong>1968</strong> by <strong>Norman H. Nie</strong> and <strong>C. Hadlai Hull</strong> (printed “C HaldaiHul”), and acquired by <strong>IBM in 2009</strong>, now called <strong>IBM SPSS</strong> (Veeraraghavan and Shetgovekar, 2016).</li>
+<li><strong>Sample dataset used across Units 10–12 (Table 10.1):</strong> 20 participants with 5 columns—Serial Number, Gender (Male/Female, categorical), Socio-Economic Status (High/Medium/Low, categorical), Emotional Intelligence (continuous) and Achievement Motivation (continuous).</li>
+</ul>
+
+<h3>10.2 Statistical analysis using Microsoft Excel</h3>
+<p>Enter raw participant data in rows and columns and save the file. Excel’s Menu Bar includes <strong>File, Home, Insert, Page Layout, Formulas, Data, Review, View and Help</strong> (varies by version). Under <strong>Formulas → Insert Function</strong>, select the <strong>Statistical</strong> category to access statistical functions.</p>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Computations and graphs in Microsoft Excel (sections 10.2.1–10.2.6; sample results from Fig. 10.20)</caption>
+<thead><tr><th scope="col">Task</th><th scope="col">Excel function / menu path</th><th scope="col">Key steps &amp; example output (Table 10.1)</th></tr></thead>
+<tbody>
+<tr><th scope="row">10.2.1 Sum (Total)</th><td><code>SUM</code> (or <strong>AutoSum</strong>)</td><td>Select output cell → Insert Function → <code>Sum</code> → drag scores into <code>Number1</code> → OK. EI = <strong>1071</strong>, AM = <strong>1113</strong>.</td></tr>
+<tr><th scope="row">10.2.2 Mean</th><td><code>AVERAGE</code> (same pattern for median, mode)</td><td>Select output cell → Insert Function (Statistical) → <code>Average</code> → drag scores into <code>Number1</code> → OK. EI = <strong>53.55</strong>, AM = <strong>55.65</strong>.</td></tr>
+<tr><th scope="row">10.2.3 Standard deviation</th><td><code>STDEVA</code></td><td>Select output cell → Insert Function (Statistical) → <code>STDEVA</code> → drag scores into <code>Value1</code> → OK. EI = <strong>13.92</strong>, AM = <strong>13.46</strong>.</td></tr>
+<tr><th scope="row">10.2.4 Graphs</th><td><strong>Insert → Charts</strong> (e.g. 2D Column)</td><td>Arrange summary data (e.g., mean EI for High, Medium, Low SES) → select data → Insert → pick chart → customise colours/layout in <strong>Format Chart Area</strong>.</td></tr>
+<tr><th scope="row">10.2.5 Pearson correlation</th><td><code>PEARSON</code></td><td>Select output cell → Insert Function (Statistical) → <code>Pearson</code> → drag EI into <code>Array1</code>, AM into <code>Array2</code> → OK. Result = <strong>−0.26115</strong>.</td></tr>
+<tr><th scope="row">10.2.6 Independent t-test</th><td><code>T.TEST</code></td><td>First sort data by gender (10 females, then 10 males) → Insert Function (Statistical) → <code>T Test</code> → drag female EI into <code>Array1</code>, male EI into <code>Array2</code>, specify <code>Tails</code> (1 = one-tailed, 2 = two-tailed) and <code>Type</code> → OK. Output shown: <strong>0.378103</strong>.</td></tr>
+</tbody></table></div>
+
+<h3>10.3 Statistical Package for Social Sciences (SPSS)</h3>
+<p>Working with SPSS involves three main stages: <strong>Data Entry</strong>, <strong>Data Analysis</strong> and <strong>Interpretation of Results</strong>.</p>
+
+<h4>10.3.1 How an SPSS file is created</h4>
+<p>Two methods after tabulating raw participant scores:</p>
+<ol>
+<li><strong>Direct entry in SPSS:</strong> open IBM SPSS Statistics (e.g. version 23) and type data directly into the spreadsheet.</li>
+<li><strong>Import from Microsoft Excel:</strong> save raw data in Excel → in SPSS go to <code>File → Open → Data</code> → set <em>Files of type</em> to <strong>Excel</strong> → choose the workbook (e.g. <code>Book 1.xlsx</code>) and click Open → in <em>Read Excel File</em> select the worksheet (e.g. <code>Sheet 1</code>) → click OK.</li>
+</ol>
+
+<h4>10.3.2 Menu bar of SPSS</h4>
+<div class="ct-table-wrap"><table class="ct-table">
+<caption>Main menus of SPSS and key functions (Table 10.2)</caption>
+<thead><tr><th scope="col">Menu</th><th scope="col">Relevant functions</th></tr></thead>
+<tbody>
+<tr><th scope="row">File</th><td>New (data, syntax, output), Open (data, internet data, syntax, output, script), Save, Save As, Export, Print Preview, Print</td></tr>
+<tr><th scope="row">Edit</th><td>Undo, Redo, Cut, Copy, Paste, <strong>Go to Case</strong>, <strong>Go to Variable</strong></td></tr>
+<tr><th scope="row">View</th><td>Status bar, Toolbars, Menu Editor, Fonts, Grid Lines, Value Labels, Variables view</td></tr>
+<tr><th scope="row">Data</th><td>Define Variable Properties, Sort Cases/Variables, Transpose, Merge Files, Restructure, Split Files, Select Cases, Weight Cases, Identify Duplicate/Unusual Cases</td></tr>
+<tr><th scope="row">Transform</th><td>Compute Variable, Count Values within Cases, Recode into Same/Different Variables, Automatic Recode, Visual/Optimal Binning, Rank Cases, Replace Missing Values, Random Number Generators</td></tr>
+<tr><th scope="row">Analyze</th><td>Reports, Descriptive Statistics, Bayesian Statistics, Tables, Compare Means, General/Generalized Linear Model, Mixed Models, Correlate, Regression, Scale, Nonparametric Tests, Dimension Reduction, Forecasting, Survival, ROC Curve</td></tr>
+<tr><th scope="row">Graphs</th><td>Chart Builder, Graphboard Template Chooser, Weibull Plot, Compare Subgroups, Legacy Dialogs</td></tr>
+<tr><th scope="row">Utilities</th><td>Variables, OMS Control Panel, Scoring Wizard, Data File Comments, Define Variable Sets, Run Script, Spelling</td></tr>
+<tr><th scope="row">Extensions</th><td>Extension Hub, Install Local Extension Bundle, Custom Dialog Builder</td></tr>
+<tr><th scope="row">Window</th><td>Minimize All Windows, switch between designated Viewer/Syntax windows, Reset Dialog Sizes and Positions</td></tr>
+<tr><th scope="row">Help</th><td>Topics, SPSS Support, Forum, PDF Documentation, Command Syntax Reference, Diagnostic Tool, About</td></tr>
+</tbody></table></div>
+
+<h4>10.3.3 Data View, Variable View and Output View</h4>
+<ul>
+<li><strong>Data View:</strong> spreadsheet grid where rows represent participants (cases; case number in leftmost column, plus an optional separate serial-number variable) and columns represent variables (initially labelled <code>Var</code>).</li>
+<li><strong>Variable View:</strong> accessed via the bottom-left tab; each row defines one variable across 11 columns: <strong>Name</strong> (short variable name), <strong>Type</strong> (Numeric, Comma, Dot, Scientific notation, Date, Dollar, Custom Currency, String), <strong>Width</strong>, <strong>Decimals</strong>, <strong>Label</strong> (display name in output tables), <strong>Values</strong> (nominal numeric codes for categorical variables, e.g. 1 = Male, 2 = Female), <strong>Missing</strong> (missing-value codes), <strong>Columns</strong> (column display width), <strong>Align</strong>, <strong>Measure</strong> (scale of measurement) and <strong>Role</strong> (input/independent, target/dependent or both). The main menu remains accessible from Variable View.</li>
+<li><strong>Output View:</strong> displays tables and charts generated after running analyses; can be saved or copied into Microsoft Word for reporting.</li>
+</ul>
+
+<h4>10.3.4 Data entry and coding</h4>
+<ul>
+<li><strong>Assigning value labels:</strong> in Variable View, click the cell in the <strong>Values</strong> column for a categorical variable (e.g., <code>gender</code>) to open the <strong>Value Labels</strong> dialogue box → enter <code>1</code> in Value and <code>Male</code> in Label → click <strong>Add</strong>; repeat for <code>2 = Female</code> (and similarly for SES categories). In Data View, toggle between numeric codes and text labels with the <strong>Value Labels</strong> toolbar button. Adjust <strong>Width</strong> and set <strong>Decimals</strong> to <code>0</code> if no decimal places are needed.</li>
+<li><strong>Recoding variables:</strong> under <code>Transform</code>, use <strong>Recode into Different Variables</strong> (creates a new column in Data View and row in Variable View, e.g. grouping continuous EI scores into categories 20–29, 30–39, 40–49, etc., with value labels such as “very low EI”, “low”) or <strong>Recode into Same Variables</strong> (overwrites the existing variable).</li>
+</ul>
+<p class="ct-note">Source anomalies: section 10.1 prints “C HaldaiHul” (for C. Hadlai Hull), “edit and analyse and data” and “statical analysis”; section 10.2.6 states that Excel’s T.TEST Type parameter uses 1 for equal variance and 2 for unequal variance (in Excel, 1 = paired, 2 = two-sample equal variance, 3 = two-sample unequal variance); section 10.3 is titled “Statistical Package for Social Sciences (SPSS)” in the Structure list but “DATA ENTRY AND CODING IN STATISTICAL PACKAGE FOR SOCIAL SCIENCES (SPSS)” in the body; section 10.3.2 refers to “table 10. 26” instead of Table 10.2 and prints “Weibul plot” and “rShow all variables”; section 10.3.3 runs “Align measure” together; section 10.3.4 describes SES codes as 1 = high, 2 = medium, 3 = low (Units 11 and 12 use 1 = low, 2 = medium, 3 = high); 10.5 References prints “A Guide o data Analysis”, “Palgrave Macmillian” and “Statiststics”; and 10.8 Activity prints “competed their graduation”.</p>
+</section>
+
+<section class="ct-section" id="ignou-summary" aria-labelledby="ignou-summary-h"><h2 id="ignou-summary-h">IGNOU unit summary</h2>
+<p>In the present unit we discussed about statistical analysis using Microsoft Excel. We explained computation of sum (Total), computation of mean and computation of standard deviation with help of figures. We also discussed about how to create graphs or charts. Computation of correlation (Pearson product moment correlation) and computation of independent t test were also discussed with the help of figures. We then explained about SPSS and focused on how SPSS file is created. We further explained the menu bar of SPSS and discussed the data view, variable view and output view in SPSS. Lastly we discussed about data entry and coding.</p>
+<p>In the next unit we will discuss about the computation of descriptive statistics using SPSS.</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 4, Unit 10, section 10.4 “Let Us Sum Up”. This unit has no Key Words section.</p></section>
+
+<section class="ct-section" id="ignou-questions" aria-labelledby="ignou-questions-h"><h2 id="ignou-questions-h">IGNOU questions</h2>
+<h3>Check Your Progress</h3>
+<p class="ct-note">The unit prints 2 Check Your Progress boxes, in this order. Answers are from section 10.6 of the unit.</p>
+<div class="ct-checks">
+<div class="ct-check"><p class="ct-check-label">Check Your Progress I</p><ol>
+<li>What are the menus in Microsoft Excel?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>The menus in Microsoft Excel are ‘File’, ‘Home’, ‘Insert’ Page Layout’, ‘Formulas’, ‘Data’, ‘Review’ ,’View’ and Help’.</li>
+</ol></details></div>
+<div class="ct-check"><p class="ct-check-label">Check Your Progress II</p><ol>
+<li>How can the SPSS file be created?</li>
+</ol>
+<details><summary>Answers</summary><ol>
+<li>There are two ways in which SPSS file can be created: 1) Entering the data directly in SPSS 2) Entering the data in Microsoft Excel and then importing it in SPSS.</li>
+</ol></details></div>
+</div>
+<h3>Unit end questions</h3>
+<ol>
+<li>Explain the procedure for computing mean and standard deviation in excel.</li>
+<li>Discuss the procedure in computation of t test.</li>
+<li>Explain various labels mentioned in the columns of the variable view of SPSS.</li>
+<li>Briefly explain the three views in SPSS.</li>
+<li>Describe the procedure for data entry and coding in SPSS.</li>
+</ol>
+<p class="ct-note">Section 10.8 also includes an Activity: “Collect data from 30 graduate individuals by asking them age at which competed their graduation. The data be suitably arranged in a Microsoft Excel sheet and compute total, mean, median, mode and standard deviation.”</p>
+<p class="ct-note">Source: IGNOU BPCC-108 Block 4, Unit 10, sections 10.6, 10.7 and 10.8.</p></section>
+
+<section class="ct-section" id="past-papers" aria-labelledby="past-papers-h"><h2 id="past-papers-h">Past papers</h2><p class="ct-go"><a href="../bpcc-108-pyq.html">BPCC-108 previous year question papers</a></p></section>
+
+<section class="ct-section" id="source" aria-labelledby="source-h"><h2 id="source-h">Source</h2>
+<p>IGNOU BPCC-108 Statistical Methods for Psychological Research-II, Block 4 (Statistical Package for Social Sciences), Unit 10 (“Introduction to Statistical Package for Social Sciences (SPSS)”).</p>
+<p class="ct-go"><a href="https://egyankosh.ac.in/handle/123456789/79678" target="_blank" rel="noopener">Open the unit on eGyanKosh<span class="visually-hidden"> (opens in a new tab)</span><span class="ct-ext" aria-hidden="true"> ↗</span></a></p>
+<p class="ct-note">The Summary and study notes above are original study notes based on this unit, not official text. Objectives, the IGNOU summary and key words, and the self-assessment questions are quoted from the unit.</p></section>
+
+<nav class="ct-pager" aria-label="Units"><a rel="prev" href="block-3-unit-9.html">← Unit 9: Kruskal-Wallis Analysis of Variance</a> <a rel="next" href="block-4-unit-11.html">Unit 11: Computation of Descriptive Statistics using SPSS →</a></nav>
+</main>
+</body></html>
