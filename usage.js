@@ -11,6 +11,16 @@
   const INTERNAL_KEY = 'igknow-internal';
   const SAME_SITE_HOSTS = new Set(['igknow.com', 'www.igknow.com']);
   const BOT_UA_RE = /HeadlessChrome|Headless|PhantomJS|Playwright|Puppeteer|Lighthouse|bot|crawl|spider/i;
+  // Named crawlers and fetchers seen in the edge logs or documented by their operators. Each token is a
+  // product name that no browser UA contains (Yandex only with a crawler suffix: the Yandex app and
+  // browser are real visitors). Several are also caught by "bot"/"spider" above; listed so the intent
+  // survives if that generic rule is ever narrowed.
+  const CRAWLER_UA_RE = /\b(?:GoogleOther|Google-InspectionTool|Storebot-Google|meta-webindexer|meta-externalagent|facebookexternalhit|bingpreview|DuckDuckBot|Yandex(?:[A-Za-z]*Bot|Images|Metrika|Favicons|Video|Media)|Baiduspider|Bytespider|Applebot|GPTBot|ClaudeBot|CCBot|PerplexityBot)\b/i;
+  // Names added after the production events_name_check constraint (see
+  // supabase/migrations/20261220090000_events_save_feedback_names.sql). They are posted in their own
+  // request so that, until the migration is applied, a rejected insert never takes established events
+  // in the same batch down with it.
+  const NEWER_NAMES = new Set(['save_click', 'save_success', 'feedback_open', 'feedback_submit']);
   const ALLOWED = new Set([
     'page_view',
     'progress_save',
@@ -24,6 +34,10 @@
     'sign_in_prompt_shown',
     'sign_in_prompt_clicked',
     'post_exam_link_click',
+    'save_click',
+    'save_success',
+    'feedback_open',
+    'feedback_submit',
   ]);
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const PROP_KEY_RE = /^[a-z0-9_]{1,32}$/i;
@@ -170,10 +184,28 @@
     try { return localStorage.getItem(INTERNAL_KEY) === '1'; } catch { return false; }
   }
 
+  // Local builds (QA runs open dist/ on localhost or 127.0.0.1, or from file:) and every *.vercel.app
+  // host (preview deploys and the noindex mirrors) ship this file and post to production: flag them
+  // as internal for this page only, without touching the persisted ?internal=1 flag.
+  function detectInternalHost() {
+    try {
+      if (location.protocol === 'file:') return true;
+      const host = String(location.hostname || '').toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+      if (!host) return true;
+      if (host === 'localhost' || host.endsWith('.localhost')) return true;
+      if (/^127(?:\.\d{1,3}){3}$/.test(host) || host === '0.0.0.0' || host === '::1') return true;
+      return host.endsWith('.vercel.app');
+    } catch {
+      return false;
+    }
+  }
+  const IS_INTERNAL_HOST = detectInternalHost();
+
   function detectBot() {
     try {
       if (navigator.webdriver === true) return true;
-      return BOT_UA_RE.test(String(navigator.userAgent || ''));
+      const ua = String(navigator.userAgent || '');
+      return BOT_UA_RE.test(ua) || CRAWLER_UA_RE.test(ua);
     } catch {
       return false;
     }
@@ -196,7 +228,7 @@
       const host = takeReferrerHost();
       if (host) out.referrer_host = host;
     }
-    if (isInternal()) out.internal = true;
+    if (IS_INTERNAL_HOST || isInternal()) out.internal = true;
     if (IS_BOT) out.bot = true;
     return out;
   }
@@ -258,16 +290,20 @@
         ...row,
         user_id: auth ? (row.user_id && row.user_id === auth.userId ? row.user_id : auth.userId) : null,
       }));
-      try {
-        fetch(`${cfg.url}/rest/v1/events`, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify(payload),
-          keepalive: true,
-          mode: 'cors',
-          credentials: 'omit',
-        }).catch(() => {});
-      } catch {}
+      const groups = [payload.filter(row => !NEWER_NAMES.has(row.name)), payload.filter(row => NEWER_NAMES.has(row.name))];
+      for (const rows of groups) {
+        if (!rows.length) continue;
+        try {
+          fetch(`${cfg.url}/rest/v1/events`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(rows),
+            keepalive: true,
+            mode: 'cors',
+            credentials: 'omit',
+          }).catch(() => {});
+        } catch {}
+      }
     } while (drain && queue.length);
     if (queue.length) schedule();
   }

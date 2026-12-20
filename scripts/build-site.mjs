@@ -19,7 +19,7 @@ const assets = [
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
-  'supabase-client.js', 'usage.js', 'share.js', 'feedback.js', 'account-sync.js', 'app-auth.js', 'study-progress.js',
+  'supabase-client.js', 'usage.js', 'share.js', 'feedback.js', 'account-sync.js', 'app-auth.js', 'study-progress.js', 'unit-progress.js',
   'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
   'coursework/COURSEWORK_AUDIT.md', 'coursework/io-source-review.json', 'coursework/handbook-sources.json', 'coursework/positive-sources.json', 'coursework/statistics-corpus.json',
   'coursework/statistics-question-map.json',
@@ -176,6 +176,41 @@ function ensureReaderPlaceholder(html, file) {
   return html.replace(/<main\b[^>]*>/i, m => m + READER_PH);
 }
 
+// 4. Unit-notes pages (…/block-N-unit-M.html with the course template) get the "Mark unit done"
+//    control right after the unit header, filled in by unit-progress.js. The markup ships at its
+//    final size, and a tiny inline script right after it applies the saved state (done, and whether
+//    a Google session is saved on this device) before first paint, so nothing moves when the
+//    deferred script takes over. Course keys match the progress store (study-progress.js and
+//    account-sync.js): m001…m006, mpce031…, bpcc101…; item keys are unit-block-N-unit-M.
+function unitProgressTarget(file, html) {
+  const unit = file.match(/(?:^|\/)block-(\d+)-unit-(\d+)\.html$/);
+  if (!unit || !/<body\b[^>]*\bclass\s*=\s*"[^"]*\bcourse-template\b/i.test(html)) return null;
+  const [top, sub] = file.split('/');
+  let course = null;
+  let m;
+  if ((m = top.match(/^MPC (\d{3})\b/))) course = `m${m[1]}`;
+  else if ((m = top.match(/^MPCE (\d{3})\b/))) course = `mpce${m[1]}`;
+  else if ((m = String(sub || '').match(/^([a-z]{3,5})-(\d{3})$/i))) course = `${m[1]}${m[2]}`.toLowerCase();
+  return course ? { course, item: `unit-block-${unit[1]}-unit-${unit[2]}` } : null;
+}
+const UNIT_PROGRESS_INIT = '<script data-unit-progress-init>(function(s){try{var d=JSON.parse(localStorage.getItem("mapc-progress-local-v2")||"{}"),r=(d[s.dataset.course]||{})[s.dataset.item],b=s.querySelector(".unit-progress-toggle");if(r&&r.status==="done"){s.dataset.done="1";b.setAttribute("aria-pressed","true");b.querySelector(".unit-progress-label").textContent="Done \\u2014 marked as done"}for(var i=0;i<localStorage.length;i++)if(/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i)||"")){s.dataset.session="1";break}}catch(e){}})(document.currentScript.previousElementSibling)</script>';
+function ensureUnitProgress(html, file, prefix) {
+  if (html.includes('data-unit-progress')) return html;
+  const target = unitProgressTarget(file, html);
+  if (!target) return html;
+  const head = html.match(/<header\b[^>]*\bclass\s*=\s*"[^"]*\bct-head\b[^"]*"[^>]*>[\s\S]*?<\/header>/i);
+  if (!head) throw new Error(`${file}: unit-notes page without <header class="ct-head"> for the unit progress control`);
+  const block = `<section class="unit-progress" data-unit-progress data-course="${target.course}" data-item="${target.item}" aria-label="Your progress on this unit">`
+    + '<div class="unit-progress-row"><button type="button" class="unit-progress-toggle" aria-pressed="false"><span class="unit-progress-check" aria-hidden="true">✓</span><span class="unit-progress-label">Mark unit done</span></button>'
+    + '<p class="unit-progress-status" role="status" aria-live="polite">Saved on this device</p></div>'
+    + '<div class="unit-progress-signin"><p>Sign in with Google to keep your progress on all your devices</p><button type="button" class="unit-progress-google">Sign in with Google</button></div>'
+    + `</section>${UNIT_PROGRESS_INIT}`;
+  const at = head.index + head[0].length;
+  html = html.slice(0, at) + block + html.slice(at);
+  if (!html.includes('unit-progress.js')) html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script defer src="${prefix}unit-progress.js"></script></body>`);
+  return html;
+}
+
 // Build date in India (YYYY-MM-DD): the TEE strip's cut-off and last-resort sitemap fallback.
 const BUILD_DATE = buildDateIndia();
 
@@ -239,6 +274,7 @@ for (const file of files) {
     // After the SEO and search extraction, so header text never reaches descriptions or the index.
     html = ensureEarlyHead(html);
     html = ensureStaticHeader(html, file);
+    html = ensureUnitProgress(html, file, prefix);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));

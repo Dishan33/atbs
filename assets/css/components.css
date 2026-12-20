@@ -466,3 +466,31 @@ body .igk-share-status{color:var(--primary)!important;font-size:14px!important;f
 body .igk-share-status:empty{display:none}
 @media(prefers-reduced-motion:reduce){.igk-share,.igk-share *{animation:none!important;transition:none!important}}
 @media print{.igk-share,.igk-share-wrap,.tee-strip,.post-exam-block{display:none!important}}
+/* "Mark unit done" on unit-notes pages (markup: scripts/build-site.mjs ensureUnitProgress; behaviour: unit-progress.js).
+   Ships at its final size; the inline pre-paint script sets [data-done] / [data-session] before first paint. No animation.
+   The global rules above are (0,1,1) !important (`body:where(:not(.landing-page)) :is(button,.btn)`, the background-color
+   rules, `... *{background-color:transparent!important}`), so, like `body :is(a,button).btn-primary` (0,1,2), these use
+   element+class selectors (`body section.unit-progress`, `body button.unit-progress-*`, (0,1,2) and up) with !important. */
+body section.unit-progress{background:var(--surface)!important;background-color:var(--surface)!important;border:1px solid var(--line);border-radius:var(--r-md,14px);color:var(--text);display:grid;gap:var(--space-3,.75rem);margin:0 0 var(--space-6,1.5rem);padding:var(--space-3,.75rem) var(--space-4,1rem)}
+body .unit-progress-row,body .unit-progress-signin{align-items:center;display:flex;flex-wrap:wrap;gap:var(--space-2,.5rem) var(--space-3,.75rem)}
+body .unit-progress p{font-size:var(--fs-sm,.875rem);line-height:var(--lh-sm,1.5);margin:0}
+body .unit-progress-status{color:var(--text-2);flex:1 1 12rem;min-width:0}
+body .unit-progress :is(button.unit-progress-toggle,button.unit-progress-google){align-items:center;border-radius:var(--r-sm,10px)!important;cursor:pointer;display:inline-flex;font:600 var(--fs-sm,.875rem)/1.2 var(--font)!important;gap:.4em;justify-content:center;margin:0;min-height:var(--tap,44px);min-width:var(--tap,44px);padding:0 var(--space-4,1rem)!important;transition:none}
+body .unit-progress :is(button.unit-progress-toggle,button.unit-progress-google) *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+body .unit-progress :is(button.unit-progress-toggle,button.unit-progress-google):focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px!important}
+/* Primary: filled, same tokens as .btn-primary (light #0F5A52 / white text; dark #5BC7B3 / #0B1514 text). */
+body button.unit-progress-toggle{background:var(--primary)!important;background-color:var(--primary)!important;border:2px solid var(--primary)!important;color:var(--on-primary)!important;-webkit-text-fill-color:var(--on-primary)!important}
+body button.unit-progress-toggle:hover{background:var(--primary-hover)!important;background-color:var(--primary-hover)!important;border-color:var(--primary-hover)!important;color:var(--on-primary)!important;-webkit-text-fill-color:var(--on-primary)!important}
+body .unit-progress-check{display:none}
+/* Done: success-soft fill, success border + text, check mark shown; hover keeps the done look. */
+body .unit-progress[data-done] button.unit-progress-toggle,body .unit-progress[data-done] button.unit-progress-toggle:hover{background:var(--success-soft)!important;background-color:var(--success-soft)!important;border-color:var(--success)!important;color:var(--success)!important;-webkit-text-fill-color:var(--success)!important}
+body .unit-progress[data-done] .unit-progress-check{display:inline}
+body .unit-progress-signin{border-top:1px solid var(--line);padding-top:var(--space-3,.75rem)}
+body .unit-progress-signin p{color:var(--text-2);flex:1 1 14rem;min-width:0}
+/* Secondary: outlined on surface, primary-coloured text, never filled with primary. */
+body button.unit-progress-google{background:var(--surface)!important;background-color:var(--surface)!important;border:1px solid var(--line-strong)!important;color:var(--primary)!important;-webkit-text-fill-color:var(--primary)!important}
+body button.unit-progress-google:hover{background:var(--primary-soft)!important;background-color:var(--primary-soft)!important;border-color:var(--primary)!important;color:var(--primary)!important;-webkit-text-fill-color:var(--primary)!important}
+body .unit-progress[data-session] .unit-progress-signin{display:none}
+@media(max-width:400px){body .unit-progress :is(button.unit-progress-toggle,button.unit-progress-google){flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){body .unit-progress,body .unit-progress *{animation:none!important;transition:none!important}}
+@media print{body .unit-progress{display:none!important}}

@@ -367,6 +367,7 @@
     const st = readJSON(FEEDBACK_KEY);
     writeJSON(FEEDBACK_KEY, { ...st, lastShown: Date.now() });
     track('feedback_shown', { trigger });
+    track('feedback_open', { trigger, explicit });
 
     const card = el('aside', 'igk-prompt igk-feedback-card');
     card.setAttribute('role', 'region');
@@ -509,6 +510,7 @@
           const props = { helpful: sent.helpful ? 'yes' : 'no' };
           if (sent.missing.length) props.missing = sent.missing.join(',');
           track('feedback_submitted', props);
+          track('feedback_submit', props);
           renderThanks();
         } catch {
           sendBtn.disabled = false;
