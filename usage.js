@@ -10,7 +10,10 @@
   const OPTOUT_KEY = 'igknow-usage-optout';
   const INTERNAL_KEY = 'igknow-internal';
   const SAME_SITE_HOSTS = new Set(['igknow.com', 'www.igknow.com']);
-  const BOT_UA_RE = /HeadlessChrome|Headless|PhantomJS|Playwright|Puppeteer|Lighthouse|bot|crawl|spider/i;
+  // "bot" anywhere except after "cu": the Android phone brand CUBOT ("Android 11; CUBOT KINGKONG 5")
+  // is a real visitor. Written as (?:^u?|[^u]|[^c]u)bot rather than the lookbehind (?<!cu)bot, which
+  // is a syntax error in Safari before 16.4 and would stop this whole script from loading there.
+  const BOT_UA_RE = /HeadlessChrome|Headless|PhantomJS|Playwright|Puppeteer|Lighthouse|(?:^u?|[^u]|[^c]u)bot|crawl|spider/i;
   // Named crawlers and fetchers seen in the edge logs or documented by their operators. Each token is a
   // product name that no browser UA contains (Yandex only with a crawler suffix: the Yandex app and
   // browser are real visitors). Several are also caught by "bot"/"spider" above; listed so the intent

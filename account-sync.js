@@ -39,8 +39,10 @@
   //    A local item with no timestamp (written by an old version) counts as older than the account
   //    only when it is still the default; otherwise it is kept and stamped now, so a status the
   //    student set on this device is never silently replaced.
-  //  - "Done" is never lost: if either side is done and the winner is merely "not started", the
-  //    item stays done. A newer deliberate status (in progress, need to revise, ignoring) still wins.
+  //  - A stale "not started" never wipes "done": if one side is done and the winner is "not started"
+  //    with no stored timestamp (old version) or one that is not strictly newer (a tie), the item
+  //    stays done. A timestamped, strictly newer "not started" is a deliberate un-mark (Mark unit
+  //    done, the revision status select) and wins, as does any newer status (in progress, revise…).
   // Returns { merged, push: [{ course, item_key, status, note, updated_at }], changed }.
   function mergeProgress(local, remoteRows, now = new Date().toISOString()) {
     const merged = {};
@@ -62,7 +64,12 @@
       else localWins = rt === null || lt > rt;
       const winner = localWins ? { status: cleanStatus(l.status), note: l.note || '', updated_at: lt === null ? now : l.updated_at } : { ...r };
       const loser = localWins ? r : l;
-      if (cleanStatus(loser.status) === 'done' && winner.status === 'not-started') { winner.status = 'done'; winner.updated_at = now; }
+      // A "not started" winner beats a "done" only as a deliberate un-mark: its own timestamp (as
+      // stored, not one filled in here) is strictly newer than the done side's.
+      const winnerAt = localWins ? lt : time(row.updated_at);
+      const loserAt = localWins ? time(row.updated_at) : lt;
+      const deliberate = winnerAt !== null && (loserAt === null || winnerAt > loserAt);
+      if (cleanStatus(loser.status) === 'done' && winner.status === 'not-started' && !deliberate) { winner.status = 'done'; winner.updated_at = now; }
       const sameAsLocal = winner.status === cleanStatus(l.status) && winner.note === (l.note || '') && winner.updated_at === l.updated_at;
       if (!sameAsLocal) { merged[row.course][row.item_key] = winner; changed = true; }
       if (winner.status !== r.status || winner.note !== r.note) push.push({ course: row.course, item_key: row.item_key, status: winner.status, note: winner.note, updated_at: winner.updated_at });
