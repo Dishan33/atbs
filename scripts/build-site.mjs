@@ -211,6 +211,23 @@ function ensureUnitProgress(html, file, prefix) {
   return html;
 }
 
+// 5. Unit-notes pages (unitProgressTarget) and coursework pages (coursework.html, coursework/**.html)
+//    get a passive "Send feedback" control in the static site footer. It never opens anything by
+//    itself: feedback.js opens the feedback card (explicit) only when it is clicked, and records the
+//    trigger name from data-feedback-trigger. common-chrome.js reuses this footer element, so the
+//    control survives; embedded views drop the footer and with it the control.
+const FEEDBACK_LINK = '<p class="site-feedback"><button type="button" class="site-feedback-link" data-feedback-trigger="footer_link">Send feedback</button></p>';
+const feedbackLinkTarget = (file, html) => file === 'coursework.html' || /^coursework\/.+\.html$/.test(file) || !!unitProgressTarget(file, html);
+function ensureFeedbackLink(html, file) {
+  if (html.includes('data-feedback-trigger="footer_link"') || !feedbackLinkTarget(file, html)) return html;
+  const footer = html.match(/<footer\b[^>]*\bdata-site-footer\b[^>]*>[\s\S]*?<\/footer>/i);
+  if (!footer) throw new Error(`${file}: no <footer data-site-footer> for the "Send feedback" link`);
+  // Right after the disclaimer line, above the programme and legal links.
+  const inner = footer[0].replace(/<\/p>/i, m => m + FEEDBACK_LINK);
+  const withLink = inner === footer[0] ? footer[0].replace(/<\/footer>$/i, `${FEEDBACK_LINK}</footer>`) : inner;
+  return html.slice(0, footer.index) + withLink + html.slice(footer.index + footer[0].length);
+}
+
 // Build date in India (YYYY-MM-DD): the TEE strip's cut-off and last-resort sitemap fallback.
 const BUILD_DATE = buildDateIndia();
 
@@ -275,6 +292,7 @@ for (const file of files) {
     html = ensureEarlyHead(html);
     html = ensureStaticHeader(html, file);
     html = ensureUnitProgress(html, file, prefix);
+    html = ensureFeedbackLink(html, file);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));

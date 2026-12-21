@@ -386,6 +386,13 @@ body .site-footer :is(.site-programmes,.site-legal){display:flex;flex-wrap:wrap;
 body .site-footer :is(.site-programmes,.site-legal) a{align-items:center;color:var(--text-2)!important;display:inline-flex;font-size:var(--fs-sm)!important;min-height:var(--tap);padding:0!important;text-decoration:underline!important;text-underline-offset:3px}
 body .site-footer :is(.site-programmes,.site-legal) a:hover{color:var(--text)!important}
 body .site-footer .site-footer-brand{align-items:center;color:var(--text)!important;display:inline-flex;min-height:var(--tap)}
+/* "Send feedback" (unit-notes and coursework pages; scripts/build-site.mjs ensureFeedbackLink): a button
+   that looks like the other footer links and opens the feedback card (feedback.js) only on click. */
+body .site-footer .site-feedback{margin-top:var(--s2)}
+body .site-footer button.site-feedback-link{align-items:center;appearance:none;background:transparent!important;background-color:transparent!important;border:0!important;border-radius:var(--r-xs,6px)!important;box-shadow:none!important;color:var(--text-2)!important;cursor:pointer;display:inline-flex;font:inherit;font-size:var(--fs-sm)!important;font-weight:600;line-height:1.3;margin:0;max-width:100%;min-height:var(--tap);min-width:var(--tap);padding:0 2px!important;text-align:left;text-decoration:underline!important;text-underline-offset:3px;transition:none;white-space:normal}
+body .site-footer button.site-feedback-link:hover{color:var(--text)!important}
+body .site-footer button.site-feedback-link:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px!important}
+@media print{body .site-footer .site-feedback{display:none!important}}
 @media(min-width:720px){body .site-footer{padding-inline:max(32px,calc((100% - 1120px)/2 + 32px))}}
 @media(prefers-reduced-motion:reduce){body .logo .logo-dot,body .site-header .site-account.is-loading .site-account-placeholder{animation:none!important}}
 /* Tap targets: every control and stand-alone link is at least 44x44 CSS px (links inside a sentence excepted). */
