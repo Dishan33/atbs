@@ -164,8 +164,23 @@ export function hubIntroNote(programme) {
   const codes = withPyq.map(c => c.code);
   const range = codes.length > 2 ? `${codes[0]} to ${codes.at(-1)}` : listCodes(codes);
   const noDesks = programme.courses.every(c => c.structureOnly);
+  const notes = notesSummary(programme);
+  const notesSentence = notes ? ` Unit notes for the ${notes.count} ${notes.kind} (${escapeHtml(notes.range)}) are linked from each course page.`
+    : noDesks ? ` Notes and revision tools for ${escapeHtml(programme.code)} courses are not available yet.` : '';
   return `<strong>Past-paper analysis for ${withPyq.length} ${kind}</strong> (${escapeHtml(range)}), counted unit by unit from ${papers} official IGNOU term-end papers, ${escapeHtml(first.label)} to ${escapeHtml(last.label)}. `
-    + `Course outlines and study planners for all ${programme.courses.length} courses.${noDesks ? ` Notes and revision tools for ${escapeHtml(programme.code)} courses are not available yet.` : ''}`;
+    + `Course outlines and study planners for all ${programme.courses.length} courses.${notesSentence}`;
+}
+
+// Courses whose every unit has a notes page (same test the course pages use to link units to notes).
+function notesSummary(programme) {
+  const withNotes = programme.courses.filter(c => isStructureCourse(c) && unitNotesComplete(programme, c));
+  if (!withNotes.length) return null;
+  const codes = withNotes.map(c => c.code);
+  return {
+    count: withNotes.length,
+    kind: withNotes.every(c => c.type === 'core') ? (withNotes.length === 1 ? 'core course' : 'core courses') : (withNotes.length === 1 ? 'course' : 'courses'),
+    range: codes.length > 2 ? `${codes[0]} to ${codes.at(-1)}` : listCodes(codes),
+  };
 }
 
 const listCodes = codes => codes.length < 3 ? codes.join(' and ') : `${codes.slice(0, -1).join(', ')} and ${codes.at(-1)}`;
@@ -174,7 +189,12 @@ export function hubFooter(programme) {
   if (!programme.status) return [];
   const list = items => `<ul>${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
   const withPyq = programme.courses.filter(c => c.pyq);
-  const now = [...programme.status.now, ...(withPyq.length ? [`Past-paper analysis for ${listCodes(withPyq.map(c => c.code))}, counted from official IGNOU term-end papers.`] : [])];
+  const notes = notesSummary(programme);
+  const now = [
+    ...programme.status.now,
+    ...(notes ? [`Unit notes for the ${notes.count} ${notes.kind} (${notes.range}), linked from each course page.`] : []),
+    ...(withPyq.length ? [`Past-paper analysis for ${listCodes(withPyq.map(c => c.code))}, counted from official IGNOU term-end papers.`] : []),
+  ];
   return [
     '    <section class="programme-status" aria-labelledby="programme-status-h">',
     '    <h2 class="label" id="programme-status-h">What is here now, and what is coming</h2>',
