@@ -52,6 +52,13 @@ html:has(body.landing-page){scroll-padding-top:72px}
 .landing-page main .link{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:var(--w-strong);font-family:var(--font);font-size:var(--fs-sm);color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .landing-page main .link:hover{text-decoration-thickness:2px}
 .hero-art{min-width:0;overflow:hidden;border:var(--bw) solid var(--line);border-radius:var(--r-lg);background:var(--surface-tile)}
+/* Hero art: one element painted as a theme-keyed background, so only the active theme's image downloads and the
+   toggle swaps it at once. Same order as the dither rules above: [data-theme] wins, then the system preference. */
+.hero-dither{display:block;width:100%;aspect-ratio:1200/840;background-size:100% 100%;background-repeat:no-repeat;image-rendering:crisp-edges;image-rendering:pixelated;background-image:url("../landing/dither/hero-light.png")}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hero-dither{background-image:url("../landing/dither/hero-dark.png")}
+}
+:root[data-theme="dark"] .hero-dither{background-image:url("../landing/dither/hero-dark.png")}
 
 /* Sections */
 .section{padding:var(--s8) 0}
@@ -60,6 +67,12 @@ html:has(body.landing-page){scroll-padding-top:72px}
 .landing-page .section-head h2{margin-bottom:var(--s2)}
 .landing-page .section-sub{max-width:40em;font-size:1.0625rem;line-height:1.5;color:var(--text-2)}
 .landing-page .section-sub .link{margin-left:var(--s1)}
+/* Sample links under "Pick your course": a quiet serif line, links tall enough to tap without looking heavy. */
+.landing-page .samples{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s2);row-gap:0;max-width:40em;margin:calc(var(--s2) - var(--s5)) 0 var(--s3);font-family:var(--font-serif);font-size:var(--fs-sm);line-height:1.5;color:var(--text-2)}
+.landing-page .samples a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--primary);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.landing-page .samples a:hover{text-decoration-thickness:2px}
+/* Keep the separator dot with the link after it, so a wrapped line starts with "·" rather than ending with it. */
+.landing-page .samples-item{display:inline-flex;align-items:center;column-gap:var(--s2);white-space:nowrap}
 .landing-page .note{font-size:var(--fs-sm);line-height:1.5;color:var(--text-2)}
 
 /* Exam-date strip and post-exam block (markup and base styles: discovery.mjs, components.css), aligned to .wrap */

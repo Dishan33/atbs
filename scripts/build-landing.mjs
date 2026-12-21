@@ -109,6 +109,8 @@ const PILLS = [['mapc', 'MAPC', 'MA Psychology'], ['bapch', 'BAPCH', 'BA Psychol
 // Brand v2 dither art (assets/landing/dither/*.png, Bayer grain, drawn pixelated). Each piece is a light/dark
 // <img> pair; landing.css shows the one matching the theme (data-theme first, then prefers-color-scheme), so the
 // header theme toggle swaps it at once. Decorative, so alt="". Lazy pairs only fetch the visible image.
+// The hero is not lazy, so it is a single <span class="hero-dither"> painted as a theme-keyed CSS background
+// (landing.css): only the active theme's image downloads.
 const DITHER = 'assets/landing/dither';
 const dither = (name, width, height, extra) => ['light', 'dark'].map(t => `<img class="dither dither-${t}" src="${DITHER}/${name}-${t}.png" width="${width}" height="${height}" ${extra} alt="">`).join('');
 
@@ -189,7 +191,7 @@ ${pills}
           <a class="link" href="#courses">Browse all courses</a>
         </div>
       </div>
-      <figure class="hero-art" aria-hidden="true">${dither('hero', 1200, 840, 'fetchpriority="high" decoding="async"')}</figure>
+      <figure class="hero-art" aria-hidden="true"><span class="hero-dither"></span></figure>
     </div>
   </section>
   <div id="igknow-study-kit-mount" hidden></div>
@@ -204,6 +206,7 @@ ${pills}
         <h2 id="courses-title">Pick your course</h2>
         <p class="section-sub">MA Psychology core courses, each with flashcards, revision sheets and unit pages. <a class="link" href="/mapc/">All MAPC courses</a></p>
       </div>
+      <p class="samples">See a sample: <a href="/MPC%20003%20-%20Personality/Flashcards%20%26%20Notes/MPC003_Flashcards.html">MPC-003 flashcards</a> <span class="samples-item"><span aria-hidden="true">·</span> <a href="/MPC%20004%20-%20Social%20Psychology/Cheat%20Sheets/MPC004_Block1_Revision.html">MPC-004 Block 1 revision sheet</a></span></p>
       <ul class="course-tiles">
 ${tiles}
       </ul>
@@ -267,7 +270,7 @@ ${faq}
   </section>
 </main>
 
-<footer class="site-footer" data-site-footer>${logoLink('site-footer-brand')}<nav class="site-programmes" aria-label="Footer"><a href="#courses">Courses</a><a href="#past-papers">Past papers</a><a href="/mapc/">MA Psychology</a><a href="/ba-psychology/">BA Psychology</a><a href="/ma-english/">MA English</a></nav><p>Independent study aid. Not affiliated with IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav></footer>
+<footer class="site-footer" data-site-footer>${logoLink('site-footer-brand')}<nav class="site-programmes" aria-label="Footer"><a href="#courses">Courses</a><a href="#past-papers">Past papers</a><a href="/mapc/">MA Psychology</a><a href="/ba-psychology/">BA Psychology</a><a href="/ma-english/">MA English</a></nav><p>Independent study aid. Not affiliated with or endorsed by IGNOU.</p><nav class="site-legal" aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refunds.html">Refunds</a></nav></footer>
 <script defer src="supabase-client.js"></script>
 <script defer src="account-sync.js"></script>
 <script defer src="app-auth.js"></script>
