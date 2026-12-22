@@ -501,3 +501,18 @@ body .unit-progress[data-session] .unit-progress-signin{display:none}
 @media(max-width:400px){body .unit-progress :is(button.unit-progress-toggle,button.unit-progress-google){flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){body .unit-progress,body .unit-progress *{animation:none!important;transition:none!important}}
 @media print{body .unit-progress{display:none!important}}
+/* "Continue where you left off" / "Track your progress" entry (assets/js/resume-entry.js) on /, coursework.html, assignments.html. Quiet, static, no motion. */
+.igk-resume[hidden]{display:none!important}
+.igk-resume{box-sizing:border-box;max-width:var(--measure-wide,800px);margin:var(--s5) 0;font-family:var(--font);color:var(--text);overflow-wrap:anywhere}
+.igk-resume--landing{max-width:1120px;margin:0 auto var(--s4);padding:0 var(--gutter,20px)}
+.igk-resume .igk-resume-hint{margin:0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-2);max-width:72ch}
+.igk-resume .igk-resume-hint a,.igk-resume .igk-resume-link{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.igk-resume .igk-resume-card{max-width:var(--measure-wide,800px);border:var(--bw,1px) solid var(--line);border-radius:var(--r-sm,10px);background:var(--surface);padding:var(--s4) var(--s5)}
+.igk-resume .igk-resume-title{margin:0;font-size:var(--fs-xs);line-height:var(--lh-xs);font-weight:var(--w-strong);letter-spacing:.04em;text-transform:uppercase;color:var(--text-2)}
+.igk-resume .igk-resume-page{margin:var(--s1) 0 0;font-size:var(--fs-body);line-height:1.4;font-weight:var(--w-strong);color:var(--text)}
+.igk-resume .igk-resume-meta{margin:var(--s1) 0 0;font-size:var(--fs-sm);line-height:var(--lh-sm);color:var(--text-2)}
+.igk-resume .igk-resume-link{display:inline-flex;align-items:center;min-height:var(--tap,44px);margin-top:var(--s1);font-size:var(--fs-body);font-weight:var(--w-strong)}
+.igk-resume .igk-resume-link:hover{color:var(--primary-hover)}
+.igk-resume a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.igk-resume,.igk-resume *{animation:none!important;transition:none!important}}
+@media print{.igk-resume{display:none!important}}

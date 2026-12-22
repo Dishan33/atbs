@@ -36,6 +36,9 @@
   <div id="igknow-study-kit-mount" hidden></div>
   <!-- Returning students: reserve the kit panel's last measured height before first paint (onboarding.js renderMount stores it) so it does not push the page down. Reserves nothing when the panel is hidden. -->
   <script>(function(m){try{var k=JSON.parse(localStorage.getItem("igknow-kit-h")||"null"),d=JSON.parse(localStorage.getItem("igknow-onboarding-v1")||"null");if(m&&k&&d&&d.v===1&&(d.status==="completed"||d.status==="in_progress")&&k.w===innerWidth&&k.h>0){m.style.minHeight=k.h+"px";m.hidden=false}}catch(e){}})(document.getElementById("igknow-study-kit-mount"))</script>
+  <!-- Track / resume progress (assets/js/resume-entry.js). Ships hidden with the one-line new-visitor sentence; the inline script shows it before first paint unless the study-kit card is expected (that card already offers "Continue where you left off"), and the deferred script swaps in "Continue where you left off" for returning visitors. -->
+  <section class="igk-resume igk-resume--landing" data-resume-entry aria-label="Track your progress" hidden><p class="igk-resume-hint">Track your progress: open any <a href="/coursework.html">unit’s notes</a> and tap “Mark unit done”. It stays on this device, no account needed.</p></section>
+  <script>(function(m){try{var d=JSON.parse(localStorage.getItem("igknow-onboarding-v1")||"null");if(d&&d.v===1&&(d.status==="completed"||d.status==="in_progress"))return}catch(e){}if(m)m.hidden=false})(document.currentScript.previousElementSibling)</script>
 
   <!-- upcoming-tee:all -->
 
@@ -163,5 +166,6 @@
 <script defer src="course-registry.js"></script>
 <script defer src="common-chrome.js"></script>
 <script defer src="assets/js/onboarding.js"></script>
+<script defer src="assets/js/resume-entry.js"></script>
 </body>
 </html>
