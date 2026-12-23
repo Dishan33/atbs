@@ -11,6 +11,7 @@ import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
+import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList } from './crawlable.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -255,6 +256,10 @@ function rewriteBlobLinks(text, from) {
   });
 }
 
+// Plain-HTML content readable without JavaScript (scripts/crawlable.mjs): the coursework map's course
+// and unit links, from the same catalogue coursework.js renders.
+const courseworkCatalogue = parseCatalogue(await readFile(path.join(root, 'coursework-data.js'), 'utf8'));
+
 const files = [...new Set(assets)].filter(file => !blobByPath.has(file)).sort();
 const included = new Set(files);
 const contents = new Map();
@@ -266,6 +271,8 @@ for (const file of files) {
   let bytes = await readFile(path.join(root, file));
   if (file.endsWith('.html')) {
     let html = bytes.toString();
+    // Read from the source page, before the build edits its scripts and <title>.
+    const flashcardList = FLASHCARD_LIST_PAGES.has(file) ? renderFlashcardList(html, file) : null;
     const depth = file.split('/').length - 1;
     // 404.html is served for missing URLs at any depth, so its assets must be root-relative.
     const prefix = file === '404.html' ? '/' : '../'.repeat(depth);
@@ -293,6 +300,9 @@ for (const file of files) {
     html = ensureStaticHeader(html, file);
     html = ensureUnitProgress(html, file, prefix);
     html = ensureFeedbackLink(html, file);
+    // Also after the SEO and search extraction: descriptions and the search index stay as they were.
+    if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);
+    if (flashcardList) html = injectFlashcardList(html, flashcardList, file);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));

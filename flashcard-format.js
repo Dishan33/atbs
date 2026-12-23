@@ -22,6 +22,11 @@
   const update=()=>{const match=count.textContent.match(/Card\s+(\d+)\s+of\s+(\d+)/);if(match){progress.max=Number(match[2]);progress.value=Number(match[1]);}const active=buttons.findIndex(button=>button.classList.contains('active'));if(active>=0)select.value=String(active);card.setAttribute('aria-pressed',String(card.classList.contains('flip')));};
   new MutationObserver(update).observe(count,{childList:true,subtree:true,characterData:true});
   new MutationObserver(update).observe(card,{attributes:true,attributeFilter:['class']});
-  const help=document.createElement('p');help.className='reference-keyboard';help.textContent='← Previous · → Next · Space Flip · S Shuffle';card.parentElement.append(help);
+  const help=document.createElement('p');help.className='reference-keyboard';help.textContent='← Previous · → Next · Space Flip · S Shuffle';
+  // The build adds every card as a static list at the end of <main> (scripts/crawlable.mjs): keep this help
+  // with the deck, and let Space/Enter/arrows inside the list act on the list, not on the deck shortcuts.
+  const list=document.querySelector('[data-flashcard-list]');
+  if(list&&list.parentElement===card.parentElement)list.before(help);else card.parentElement.append(help);
+  list?.addEventListener('keydown',event=>event.stopPropagation());
   update();
 })();
