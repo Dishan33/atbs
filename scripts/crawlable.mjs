@@ -122,3 +122,75 @@ export function injectFlashcardList(html, list, file) {
   html = html.slice(0, end) + list.section + html.slice(end);
   return html.replace(/<\/head>/i, `${list.style}</head>`);
 }
+
+// 3. BAPCH hub (ba-psychology/index.html): the hub links to the 18 course pages, and each BPCC course page
+//    lists its unit-notes pages. The build adds, just before <!-- registry:end --> inside <main>, every
+//    BPCC core course with its course-page link and all its unit-notes links, grouped by block, so the
+//    units are one link from the hub. Block headings and unit titles/hrefs are read from each course
+//    page's own "Blocks and units" list (exactly as the course page shows them); course code, title and
+//    semester come from data/programmes/bapch-structure.json, which is also used to check that no unit
+//    is missing. BPCE electives have outlines only, so they are not listed.
+//    The list is for readers and crawlers without JavaScript: the early head script marks <html> with
+//    BAPCH_HUB_JS_CLASS before first paint on this page only, and the injected style hides the list
+//    under that class (display:none, so it is also out of the accessibility tree), so with JS the hub
+//    looks as before.
+export const BAPCH_HUB_FILE = 'ba-psychology/index.html';
+export const BAPCH_HUB_JS_CLASS = 'igk-js';
+const REGISTRY_END = '<!-- registry:end -->';
+
+// { code, title, semester, href, blocks: [{ heading, units: [{ href, no, title }] }] } per BPCC course.
+// readPage(file) returns the source HTML of a repo file; exists(file) tells whether a repo file exists.
+export function bapchUnitIndex(structure, readPage, exists) {
+  const cores = structure.courses.filter(c => c.type === 'core');
+  if (cores.length !== 14) throw new Error(`bapch-structure.json: expected 14 core courses, found ${cores.length}`);
+  return cores.map(c => {
+    const slug = c.code.toLowerCase();
+    const href = `${slug}.html`;
+    const page = readPage(`ba-psychology/${href}`);
+    const blocks = [...page.matchAll(/<section class="ct-block"[^>]*><h3 id="block-(\d+)-h">([^<]+)<\/h3>[\s\S]*?<ol class="ct-units">([\s\S]*?)<\/ol>/g)].map(m => ({
+      block: Number(m[1]),
+      heading: m[2].trim(),
+      units: [...m[3].matchAll(/<li><a href="([^"]+)"><span class="ct-unit-no">(Unit \d+)<\/span> ([^<]+)<\/a><\/li>/g)].map(u => ({ href: u[1], no: u[2], title: u[3].trim() })),
+    }));
+    const expected = c.blocks.flatMap(b => b.units.map(u => `${slug}/block-${b.block}-unit-${u.unit}.html`));
+    const found = blocks.flatMap(b => b.units.map(u => u.href));
+    if (expected.join() !== found.join()) throw new Error(`ba-psychology/${href}: unit links differ from bapch-structure.json (${found.length} on the page, ${expected.length} in the data)`);
+    for (const link of found) if (!exists(`ba-psychology/${link}`)) throw new Error(`BAPCH hub unit index: ba-psychology/${link} does not exist`);
+    return { code: c.code, title: c.title, semester: c.semester, href, blocks };
+  });
+}
+
+export function renderBapchUnitIndex(index) {
+  const courses = index.map(c => {
+    const id = `bapch-units-${c.code.toLowerCase()}`;
+    const blocks = c.blocks.map(b => `<h4>${b.heading}</h4><ol class="bapch-units-list" role="list">${b.units.map(u => `<li><a href="${u.href}"><span class="bapch-unit-no">${u.no}</span> ${u.title}</a></li>`).join('')}</ol>`).join('');
+    return `<li class="bapch-units-course"><section aria-labelledby="${id}"><small>Semester ${c.semester} · ${esc(c.code)}</small><h3 id="${id}"><a href="${c.href}">${esc(c.title)}</a></h3>${blocks}</section></li>`;
+  }).join('');
+  // Heading: "Unit notes", the hub's own wording ("Unit notes for the 14 core courses …").
+  return `<section class="bapch-units" data-bapch-units aria-labelledby="bapch-units-h"><h2 class="label" id="bapch-units-h">Unit notes</h2><ol class="bapch-units-courses" role="list">${courses}</ol></section>`;
+}
+
+// Theme-aware through the design tokens (assets/css/tokens.css); no transitions or animation.
+const BAPCH_UNITS_STYLE = '<style data-bapch-units-style>'
+  + `.${BAPCH_HUB_JS_CLASS} .bapch-units{display:none}`
+  + '.bapch-units{margin:var(--section-gap,3rem) 0 0;min-width:0}'
+  + '.bapch-units-courses,.bapch-units-list{list-style:none;margin:0;padding:0}'
+  + '.bapch-units-course{border-top:1px solid var(--line);padding:var(--space-4,1rem) 0}'
+  + '.bapch-units-course small{color:var(--text-3);display:block;font-size:var(--text-sm,.875rem)}'
+  + '.bapch-units h3{font-size:var(--text-md,1.05rem);line-height:1.35;margin:var(--space-1,.25rem) 0 var(--space-2,.5rem);overflow-wrap:anywhere}'
+  + '.bapch-units h4{color:var(--text-2);font-size:var(--text-sm,.875rem);font-weight:600;line-height:1.4;margin:var(--space-3,.75rem) 0 var(--space-1,.25rem);overflow-wrap:anywhere}'
+  + '.bapch-units a{color:var(--primary);overflow-wrap:anywhere}'
+  + '.bapch-units h3 a{align-items:center;display:inline-flex;min-height:var(--tap,44px);max-width:100%}'
+  + '.bapch-units-list a{box-sizing:border-box;display:block;line-height:1.4;min-height:var(--tap,44px);padding:.6rem 0}'
+  + '.bapch-unit-no{color:var(--text-3);font-size:var(--text-sm,.875rem);font-weight:600;white-space:nowrap}'
+  + '.bapch-units a:focus-visible{border-radius:var(--radius-sm,4px);outline:2px solid var(--focus,var(--primary));outline-offset:2px}'
+  + '</style>';
+
+// Idempotent: does nothing when the list is already there.
+export function injectBapchUnitIndex(html, index) {
+  if (html.includes('data-bapch-units')) return html;
+  const at = html.indexOf(REGISTRY_END);
+  if (at < 0 || at > html.indexOf('</main>')) throw new Error(`${BAPCH_HUB_FILE}: no ${REGISTRY_END} inside <main> for the unit-notes list`);
+  html = html.slice(0, at) + renderBapchUnitIndex(index) + html.slice(at);
+  return html.replace(/<\/head>/i, `${BAPCH_UNITS_STYLE}</head>`);
+}

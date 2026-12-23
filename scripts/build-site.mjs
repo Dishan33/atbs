@@ -1,5 +1,6 @@
 // Dependency-free static release builder. Content regeneration is a separate task.
 import { readdir, readFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -11,7 +12,7 @@ import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
-import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList } from './crawlable.mjs';
+import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, BAPCH_HUB_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex } from './crawlable.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -142,11 +143,15 @@ function ensureSkipLink(html) {
 // Layout stability (Doherty): what common-chrome.js and study-progress.js add after `defer` is
 // already in the HTML at its final size, so first paint is the final layout.
 // 1. A tiny inline script before the stylesheets applies the saved theme (ignou-theme) and marks
-//    dashboard-embedded views (?embedded=1, no header) before anything paints.
-const EARLY_HEAD = '<script data-igk-early>(function(d){try{var t=localStorage.getItem("ignou-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(/[?&]embedded=1(?:&|$)/.test(location.search))d.classList.add("igk-embedded")})(document.documentElement)</script>';
-function ensureEarlyHead(html) {
+//    dashboard-embedded views (?embedded=1, no header) before anything paints. On the BAPCH hub only it
+//    also marks <html> as JS-enabled, which hides the hub's no-JS unit-notes list (scripts/crawlable.mjs).
+const earlyHead = (extra = '') => `<script data-igk-early>(function(d){try{var t=localStorage.getItem("ignou-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(/[?&]embedded=1(?:&|$)/.test(location.search))d.classList.add("igk-embedded")${extra}})(document.documentElement)</script>`;
+const EARLY_HEAD = earlyHead();
+const EARLY_HEAD_BAPCH_HUB = earlyHead(`;d.classList.add("${BAPCH_HUB_JS_CLASS}")`);
+function ensureEarlyHead(html, file) {
   if (html.includes('data-igk-early')) return html;
-  return html.replace(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>|<\/head>/i, m => EARLY_HEAD + m);
+  const early = file === BAPCH_HUB_FILE ? EARLY_HEAD_BAPCH_HUB : EARLY_HEAD;
+  return html.replace(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>|<\/head>/i, m => early + m);
 }
 // 2. The static header (scripts/build-landing.mjs siteHeaderHtml, the landing page ships its own) right
 //    after the skip link, where common-chrome.js puts the live one; and on pages with a revision panel
@@ -259,6 +264,9 @@ function rewriteBlobLinks(text, from) {
 // Plain-HTML content readable without JavaScript (scripts/crawlable.mjs): the coursework map's course
 // and unit links, from the same catalogue coursework.js renders.
 const courseworkCatalogue = parseCatalogue(await readFile(path.join(root, 'coursework-data.js'), 'utf8'));
+// The BAPCH hub's unit-notes list, from the BPCC course pages' own unit lists.
+const bapchStructure = JSON.parse(await readFile(path.join(root, 'data/programmes/bapch-structure.json'), 'utf8'));
+const bapchUnits = bapchUnitIndex(bapchStructure, file => readFileSync(path.join(root, file), 'utf8'), file => existsSync(path.join(root, file)));
 
 const files = [...new Set(assets)].filter(file => !blobByPath.has(file)).sort();
 const included = new Set(files);
@@ -296,13 +304,14 @@ for (const file of files) {
     html = ensureAnalytics(html);
     if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));
     // After the SEO and search extraction, so header text never reaches descriptions or the index.
-    html = ensureEarlyHead(html);
+    html = ensureEarlyHead(html, file);
     html = ensureStaticHeader(html, file);
     html = ensureUnitProgress(html, file, prefix);
     html = ensureFeedbackLink(html, file);
     // Also after the SEO and search extraction: descriptions and the search index stay as they were.
     if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);
     if (flashcardList) html = injectFlashcardList(html, flashcardList, file);
+    if (file === BAPCH_HUB_FILE) html = injectBapchUnitIndex(html, bapchUnits);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));
