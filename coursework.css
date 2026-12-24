@@ -33,5 +33,5 @@ body{font-family:var(--font);background:var(--bg);color:var(--text)}h1,h2,.stats
 .cw-index-units a{display:block;padding:11px 0;line-height:1.4;color:var(--paper);text-decoration:none;overflow-wrap:anywhere}
 .cw-index-units a:hover{color:var(--blue);text-decoration:underline}
 .cw-index-unit-no{color:var(--gold);font:.75rem ui-monospace,monospace}
-/* Dashboard study panels (?embedded=1, class set by the build's early head script, so JS is running) show only what coursework.js renders. */
-.igk-embedded .cw-index{display:none}
+/* With JS running (igk-js / igk-embedded set before first paint by the early head script), hide the static index so it never flashes before coursework.js renders. */
+.igk-js .cw-index,.igk-embedded .cw-index{display:none}

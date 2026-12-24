@@ -55,8 +55,11 @@ export const FLASHCARD_LIST_PAGES = new Set([
   'MPC 005 - Research Methods/Flashcards & Notes/MPC005_Flashcards.html',
 ]);
 
+export const CRAWLABLE_JS_CLASS = 'igk-js';
+
 // The deck's data, exactly as the page builds it: the inline script that declares `const cards=[…]`, up to
-// its first DOM statement (`let topic=…`), plus the `const sourceAnchors={…};` declaration when present.
+// its first DOM statement (`let topic=…`), plus the `frameworkFor` / `rangeGroups` block (MPC-005 "Exam answer
+// build" prompts) and the `const sourceAnchors={…};` declaration when present.
 // MPC-005 also pushes supplementalCards (with their indexes) and supplementalAnswers in that range.
 export function flashcardData(html, file) {
   const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\bsrc\s*=/i.test(m[1])).map(m => m[2]);
@@ -64,19 +67,34 @@ export function flashcardData(html, file) {
   if (!deck) throw new Error(`${file}: no inline "const cards=[…]" for the static flashcard list`);
   const end = deck.search(/^let topic\s*=/m);
   if (end < 0) throw new Error(`${file}: the card data is not followed by "let topic=…"; update scripts/crawlable.mjs`);
+  const buildScript = inline.find(text => /\bconst frameworkFor\s*=/.test(text));
+  let buildCode = '';
+  if (buildScript) {
+    const buildEnd = buildScript.search(/^const baseDraw\s*=/m);
+    if (buildEnd < 0) throw new Error(`${file}: frameworkFor is not followed by "const baseDraw=…"; update scripts/crawlable.mjs`);
+    buildCode = buildScript.slice(0, buildEnd);
+  }
   const anchors = inline.map(text => text.match(/^const sourceAnchors\s*=\s*\{[\s\S]*?^\};/m)?.[0]).find(Boolean) || '';
-  const code = `${deck.slice(0, end)}\n${anchors}\n({ cards, detailedAnswers: typeof detailedAnswers === 'undefined' ? [] : detailedAnswers, sourceAnchors: typeof sourceAnchors === 'undefined' ? {} : sourceAnchors });`;
+  const code = `${deck.slice(0, end)}\n${buildCode}\n${anchors}\n(() => {\n`
+    + `  const answerBuilds = [];\n`
+    + `  if (typeof frameworkFor === 'function' && typeof priorityByCard !== 'undefined') {\n`
+    + `    for (const c of cards) { const p = priorityByCard[c[3]]; if (p) answerBuilds[c[3]] = frameworkFor(c[0], p.marks); }\n`
+    + `  }\n`
+    + `  return { cards, detailedAnswers: typeof detailedAnswers === 'undefined' ? [] : detailedAnswers, answerBuilds, sourceAnchors: typeof sourceAnchors === 'undefined' ? {} : sourceAnchors };\n`
+    + `})();`;
   const data = vm.runInNewContext(code, {}, { filename: file, timeout: 2000 });
   const cards = Array.from(data.cards, c => Array.from(c));
   if (!cards.length || cards.some(c => typeof c[0] !== 'string' || typeof c[1] !== 'string' || typeof c[2] !== 'string')) throw new Error(`${file}: unexpected card data`);
-  return { cards, detailedAnswers: Array.from(data.detailedAnswers), sourceAnchors: { ...data.sourceAnchors } };
+  return { cards, detailedAnswers: Array.from(data.detailedAnswers), answerBuilds: Array.from(data.answerBuilds), sourceAnchors: { ...data.sourceAnchors } };
 }
 
 // The answer the deck shows: the detailed answer (page HTML, set with innerHTML there) when the card has one,
-// else the card's own answer text; then the card's source anchor (page HTML) when present.
+// else the card's own answer text; then the card's "Exam answer build" prompt (MPC-005) and source anchor when present.
 function answerHtml(card, data) {
   const detailed = Number.isInteger(card[3]) ? data.detailedAnswers[card[3]] : undefined;
   let out = typeof detailed === 'string' ? detailed : `<p>${esc(card[2])}</p>`;
+  const build = Number.isInteger(card[3]) ? data.answerBuilds[card[3]] : undefined;
+  if (typeof build === 'string') out += build;
   const note = data.sourceAnchors[card[1]];
   if (typeof note === 'string') out += `<p class="fc-list-source">${note}</p>`;
   return out;
@@ -99,8 +117,10 @@ export function renderFlashcardList(html, file) {
 }
 
 // Theme-aware through the design tokens (assets/css/tokens.css); the topic colour follows each deck's
-// own accent (--sun on MPC-004, --mint on MPC-005).
+// own accent (--sun on MPC-004, --mint on MPC-005). Hidden before first paint when JS is enabled until
+// flashcard-format.js finishes formatting the deck and updates the heading (no flash; visible with JS off).
 const FLASHCARD_LIST_STYLE = '<style data-flashcard-list-style>'
+  + `.${CRAWLABLE_JS_CLASS} .fc-list:not([data-fc-ready]){display:none}`
   + '.fc-list{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1.5rem}'
   + '.fc-list h2{font:600 clamp(1.35rem,3vw,1.6rem)/1.3 var(--font);margin:0 0 .25rem}'
   + '.fc-list h3{color:var(--sun,var(--mint,var(--primary)));font:600 1rem/1.4 var(--font);margin:1.75rem 0 .6rem}'
@@ -111,6 +131,9 @@ const FLASHCARD_LIST_STYLE = '<style data-flashcard-list-style>'
   + '.fc-list-answer{border-top:1px solid var(--line);color:var(--text);font-size:1rem;line-height:1.7;overflow-wrap:anywhere;padding:.75rem 1rem 1rem}'
   + '.fc-list-answer p{margin:0 0 .75rem}.fc-list-answer ul{margin:0 0 1rem;padding-left:1.25rem}.fc-list-answer li{margin:0 0 .4rem}'
   + '.fc-list-answer em{color:var(--primary);font-style:normal}'
+  + '.fc-list-answer .answer-build{background:var(--surface-2);border-left:2px solid var(--primary);border-radius:0 var(--radius-sm,4px) var(--radius-sm,4px) 0;margin:1rem 0 0;padding:.65rem .85rem}'
+  + '.fc-list-answer .answer-build div{color:var(--primary);font:700 .75rem var(--font);letter-spacing:.08em;text-transform:uppercase}'
+  + '.fc-list-answer .answer-build p{color:var(--text-2);font-size:.9rem;line-height:1.55;margin:.3rem 0 0}'
   + '.fc-list-source{border-top:1px solid var(--line);color:var(--text-2);font-size:.85rem;font-style:italic;margin-top:1rem!important;padding-top:.6rem}'
   + '</style>';
 
@@ -135,7 +158,7 @@ export function injectFlashcardList(html, list, file) {
 //    under that class (display:none, so it is also out of the accessibility tree), so with JS the hub
 //    looks as before.
 export const BAPCH_HUB_FILE = 'ba-psychology/index.html';
-export const BAPCH_HUB_JS_CLASS = 'igk-js';
+export const BAPCH_HUB_JS_CLASS = CRAWLABLE_JS_CLASS;
 const REGISTRY_END = '<!-- registry:end -->';
 
 // { code, title, semester, href, blocks: [{ heading, units: [{ href, no, title }] }] } per BPCC course.
