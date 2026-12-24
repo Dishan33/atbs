@@ -123,13 +123,15 @@ export function injectFlashcardList(html, list, file) {
   return html.replace(/<\/head>/i, `${list.style}</head>`);
 }
 
-// 3. BAPCH hub (ba-psychology/index.html): the hub links to the 18 course pages, and each BPCC course page
-//    lists its unit-notes pages. The build adds, just before <!-- registry:end --> inside <main>, every
-//    BPCC core course with its course-page link and all its unit-notes links, grouped by block, so the
-//    units are one link from the hub. Block headings and unit titles/hrefs are read from each course
-//    page's own "Blocks and units" list (exactly as the course page shows them); course code, title and
-//    semester come from data/programmes/bapch-structure.json, which is also used to check that no unit
-//    is missing. BPCE electives have outlines only, so they are not listed.
+// 3. BAPCH hub (ba-psychology/index.html): the hub links to the 18 course pages, and each course page with
+//    unit notes lists its unit-notes pages. The build adds, just before <!-- registry:end --> inside <main>,
+//    every BPCC core course, plus every BPCE elective whose unit-notes pages exist (at least one
+//    ba-psychology/<code>/block-*-unit-*.html on disk, e.g. BPCE-143), with its course-page link and all
+//    its unit-notes links, grouped by block, so the units are one link from the hub. Block headings and
+//    unit titles/hrefs are read from each course page's own "Blocks and units" list (exactly as the
+//    course page shows them); course code, title and semester come from
+//    data/programmes/bapch-structure.json, which is also used to check that no unit is missing, for
+//    electives as strictly as for core courses. BPCE electives with outlines only are not listed.
 //    The list is for readers and crawlers without JavaScript: the early head script marks <html> with
 //    BAPCH_HUB_JS_CLASS before first paint on this page only, and the injected style hides the list
 //    under that class (display:none, so it is also out of the accessibility tree), so with JS the hub
@@ -138,12 +140,15 @@ export const BAPCH_HUB_FILE = 'ba-psychology/index.html';
 export const BAPCH_HUB_JS_CLASS = 'igk-js';
 const REGISTRY_END = '<!-- registry:end -->';
 
-// { code, title, semester, href, blocks: [{ heading, units: [{ href, no, title }] }] } per BPCC course.
+// { code, title, semester, href, blocks: [{ heading, units: [{ href, no, title }] }] } per BPCC course and
+// per BPCE elective with unit notes on disk.
 // readPage(file) returns the source HTML of a repo file; exists(file) tells whether a repo file exists.
 export function bapchUnitIndex(structure, readPage, exists) {
   const cores = structure.courses.filter(c => c.type === 'core');
   if (cores.length !== 14) throw new Error(`bapch-structure.json: expected 14 core courses, found ${cores.length}`);
-  return cores.map(c => {
+  const unitFiles = c => (c.blocks || []).flatMap(b => (b.units || []).map(u => `ba-psychology/${c.code.toLowerCase()}/block-${b.block}-unit-${u.unit}.html`));
+  const electives = structure.courses.filter(c => c.type !== 'core' && unitFiles(c).some(f => exists(f)));
+  return [...cores, ...electives].map(c => {
     const slug = c.code.toLowerCase();
     const href = `${slug}.html`;
     const page = readPage(`ba-psychology/${href}`);

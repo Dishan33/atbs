@@ -314,7 +314,7 @@ for (const file of files) {
     if (flashcardList) html = injectFlashcardList(html, flashcardList, file);
     if (file === BAPCH_HUB_FILE) html = injectBapchUnitIndex(html, bapchUnits);
     // "Continue where you left off" for returning students, created by an inline script only (no-JS HTML unchanged).
-    if (file === BAPCH_HUB_FILE) html = injectBapchContinue(html, bapchStructure.courses.filter(c => c.type === 'core'), file);
+    if (file === BAPCH_HUB_FILE) html = injectBapchContinue(html, bapchStructure.courses.filter(c => bapchUnits.some(u => u.code === c.code)), file);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));

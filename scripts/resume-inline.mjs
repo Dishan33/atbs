@@ -18,21 +18,21 @@ const EL_FN = 'function el(t,c,x){var n=document.createElement(t);if(c)n.classNa
 // (course-registry.js, deferred), so they start at /mapc/ and resume-entry.js refines the link once it runs.
 export const landingResumeTopScript = () => '<script>(function(m){' + LAST_PAGE_FN + DONE_UNITS_FN + EL_FN
   + String.raw`try{var last=lp(),done=du(/^[a-z]{1,5}\d{3}$/);if(!m||!(last||done.count))return;var h="/coursework.html",lab="Continue studying",k=done.course;`
-  + String.raw`if(last)h=last.href;else if(/^bpcc1(?:0[1-9]|1[0-4])$/.test(k)){var c=k.slice(0,4)+"-"+k.slice(4);h="/ba-psychology/"+c+".html";lab="Continue with "+c.toUpperCase()}else if(/^m(?:pce)?\d{3}$/.test(k)){h="/mapc/";lab="Open your MAPC courses"}else if(/^bp[a-z]{1,3}\d{3}$/.test(k)){h="/ba-psychology/";lab="Open your BAPCH courses"}`
+  + String.raw`if(last)h=last.href;else if(/^(?:bpcc1(?:0[1-9]|1[0-4])|bpce143)$/.test(k)){var c=k.slice(0,4)+"-"+k.slice(4);h="/ba-psychology/"+c+".html";lab="Continue with "+c.toUpperCase()}else if(/^m(?:pce)?\d{3}$/.test(k)){h="/mapc/";lab="Open your MAPC courses"}else if(/^bp[a-z]{1,3}\d{3}$/.test(k)){h="/ba-psychology/";lab="Open your BAPCH courses"}`
   + 'var card=el("div","igk-resume-card");card.appendChild(el("p","igk-resume-title","Continue where you left off"));'
   + 'card.appendChild(last?el("p","igk-resume-page",last.title):el("p","igk-resume-meta","You have marked "+done.count+" unit"+(done.count===1?"":"s")+" done on this device."));'
   + 'var a=el("a","igk-resume-link",lab),s=el("span",null," →");a.href=h;s.setAttribute("aria-hidden","true");a.appendChild(s);card.appendChild(a);m.appendChild(card);m.hidden=false}catch(e){}'
   + '})(document.currentScript.previousElementSibling)</script>';
 
 // BAPCH hub. The /mapc/ card (common-chrome.js), inserted right after the p.intro this script sits in: the saved last study page, or
-// with none, the BAPCH course (BPCC-101 to BPCC-114, the courses with unit notes) of the most recent unit marked done,
+// with none, the BAPCH course (BPCC-101 to BPCC-114 and BPCE-143, the courses with unit notes) of the most recent unit marked done,
 // linked to its course page as coursePage() does. `courses`: [{ code: 'BPCC-101', title }] from bapch-structure.json.
 const BAPCH_MARK = 'data-bapch-continue';
 const bapchContinueScript = courses => {
   const titles = JSON.stringify(Object.fromEntries(courses.map(c => [c.code.toLowerCase().replace('-', ''), `${c.code} · ${c.title}`]))).replaceAll('<', '\\u003c');
   return `<script ${BAPCH_MARK}>(function(s){` + LAST_PAGE_FN + DONE_UNITS_FN + EL_FN
     + `try{var T=${titles},last=lp(),h,x;`
-    + String.raw`if(last){h=last.href;x=last.title}else{var k=du(/^bpcc1(?:0[1-9]|1[0-4])$/).course;if(k){h="/ba-psychology/"+k.slice(0,4)+"-"+k.slice(4)+".html";x=T[k]||(k.slice(0,4)+"-"+k.slice(4)).toUpperCase()}}`
+    + String.raw`if(last){h=last.href;x=last.title}else{var k=du(/^(?:bpcc1(?:0[1-9]|1[0-4])|bpce143)$/).course;if(k){h="/ba-psychology/"+k.slice(0,4)+"-"+k.slice(4)+".html";x=T[k]||(k.slice(0,4)+"-"+k.slice(4)).toUpperCase()}}`
     + 'var p=s&&s.parentNode;if(!h||!p)return;var c=el("section","continue-card"),d=el("div"),a=el("a",null,"Continue studying");c.id="continue-reading";c.setAttribute("aria-label","Continue where you left off");'
     + 'd.appendChild(el("strong",null,"Continue where you left off"));d.appendChild(el("p",null,x));a.href=h;c.appendChild(d);c.appendChild(a);p.parentNode.insertBefore(c,p.nextSibling)}catch(e){}'
     + 'if(s)s.remove()})(document.currentScript)</script>';
