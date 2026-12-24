@@ -1,11 +1,13 @@
 // In-product feedback prompt, contextual Google sign-in prompt, and post-exam block hooks.
-// Runs on top-level pages only (skips framed embeds). Never shows anything on page load.
+// Runs on top-level pages only (skips framed embeds). Never opens a card on page load; the only thing
+// visible on load is the static inline sign-in entry on the landing page and hubs (setupSignInEntries).
 // Posts feedback directly to Supabase PostgREST without loading supabase-js; fails gracefully.
 (() => {
   try { if (window.self !== window.top) return; } catch { return; }
 
   const FEEDBACK_KEY = 'igknow-feedback-v1';
   const SIGNIN_KEY = 'igknow-signin-prompt-v1';
+  const SIGNIN_SESSION_KEY = 'igknow-signin-prompt-session'; // sessionStorage: the card already showed in this tab session
   const DEVICE_KEY = 'igknow-device-id';
   const OPTOUT_KEY = 'igknow-usage-optout';
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -30,6 +32,7 @@
   let flashcardRatings = 0;
   let submittedThisSession = false;
   let signinShownThisSession = false;
+  let signinTrigger = null;
   let activePrompt = null; // 'feedback' | 'signin' | null
   let activeNode = null;
   let prevFocus = null;
@@ -173,9 +176,14 @@
     setTimeout(() => { liveRegion.textContent = text; }, 40);
   }
 
+  function shownThisTabSession() {
+    try { return sessionStorage.getItem(SIGNIN_SESSION_KEY) === '1'; } catch { return false; }
+  }
+
   function canShowSignIn() {
-    if (activePrompt !== null || signinShownThisSession) return false;
+    if (activePrompt !== null || signinShownThisSession || shownThisTabSession()) return false;
     if (isSignedIn() || isAuthResolving()) return false;
+    if (typeof window.MapcAuth?.signIn !== 'function') return false;
     const st = readJSON(SIGNIN_KEY);
     if (st.signedInAt) return false;
     if (st.dismissedAt && Date.now() - Number(st.dismissedAt) < SIGNIN_DISMISS_MS) return false;
@@ -216,9 +224,13 @@
     }
   }
 
-  function dismissSignIn() {
+  // method: 'close' (× button) | 'not_now' | 'escape'. The 7-day dismissal stays in localStorage; the
+  // once-per-tab-session flag was already set when the card opened.
+  function dismissSignIn(method) {
     const st = readJSON(SIGNIN_KEY);
     writeJSON(SIGNIN_KEY, { ...st, dismissedAt: Date.now() });
+    track('sign_in_prompt_dismissed', { trigger: signinTrigger || 'unknown', method });
+    signinTrigger = null;
     closePrompt({ restoreFocus: true });
   }
 
@@ -245,11 +257,32 @@
   }
 
   // ---------- Contextual sign-in prompt ----------
-  function openSignInPrompt(trigger) {
+  // How many pixels of `target` the card covers vertically (0 when they do not overlap).
+  function coveredBy(card, target) {
+    const a = card.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    return Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  }
+
+  // The card sits at the bottom of the viewport. If it would cover the control that was just used (and
+  // its "Saved on this device" status line), move it to the top when that covers less.
+  function placeClearOf(card, anchor) {
+    if (!(anchor instanceof Element) || !anchor.isConnected) return;
+    const target = anchor.querySelector('.unit-progress-row') || anchor;
+    const atBottom = coveredBy(card, target);
+    if (!atBottom) return;
+    card.classList.add('igk-prompt--top');
+    if (coveredBy(card, target) >= atBottom) card.classList.remove('igk-prompt--top');
+  }
+
+  function openSignInPrompt(trigger, { returnFocus = null, anchor = null } = {}) {
     if (!document.body || !canShowSignIn()) return;
-    prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    prevFocus = returnFocus instanceof HTMLElement && returnFocus.isConnected ? returnFocus
+      : document.activeElement instanceof HTMLElement ? document.activeElement : null;
     activePrompt = 'signin';
     signinShownThisSession = true;
+    signinTrigger = trigger;
+    try { sessionStorage.setItem(SIGNIN_SESSION_KEY, '1'); } catch {}
 
     const card = el('aside', 'igk-prompt igk-signin-card');
     card.setAttribute('role', 'region');
@@ -263,11 +296,11 @@
     const closeBtn = el('button', 'igk-prompt-close', '×');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Dismiss sign-in prompt');
-    closeBtn.addEventListener('click', dismissSignIn);
+    closeBtn.addEventListener('click', () => dismissSignIn('close'));
 
     head.append(heading, closeBtn);
 
-    const body = el('p', 'igk-prompt-body', 'Sign in with Google to keep it on all your devices.');
+    const body = el('p', 'igk-prompt-body', 'Sign in with Google to keep your progress on every device.');
 
     const actions = el('div', 'igk-prompt-actions');
     const signInBtn = el('button', 'igk-prompt-btn igk-prompt-primary', 'Sign in with Google');
@@ -284,7 +317,7 @@
       if (typeof window.MapcAuth?.signIn === 'function') {
         signInBtn.disabled = true;
         status.textContent = 'Opening Google sign-in…';
-        const ok = await window.MapcAuth.signIn();
+        const ok = await window.MapcAuth.signIn({ source: 'prompt' });
         if (!ok && activeNode === card) {
           signInBtn.disabled = false;
           status.textContent = 'Sign-in is unavailable right now. Your progress stays saved on this device.';
@@ -294,16 +327,69 @@
       }
     });
 
-    notNowBtn.addEventListener('click', dismissSignIn);
+    notNowBtn.addEventListener('click', () => dismissSignIn('not_now'));
 
     actions.append(signInBtn, notNowBtn);
     card.append(head, body, actions, status);
     document.body.append(card);
     activeNode = card;
+    placeClearOf(card, anchor);
 
     track('sign_in_prompt_shown', { trigger });
     focusHeading(heading);
   }
+
+  // ---------- Inline "Sign in with Google" entry (homepage hero, programme hubs) ----------
+  // Markup ships hidden from the build (scripts/build-site.mjs ensureSignInEntry); a tiny inline script
+  // right after it shows it before first paint unless a Google session is saved on this device (or the
+  // page is the return from Google). This keeps it in step afterwards: hidden while signed in or when
+  // sign-in is unavailable, shown once auth has resolved signed out.
+  const ENTRY_UNAVAILABLE = 'Sign-in is unavailable right now. Everything still works without an account.';
+  function setupSignInEntries() {
+    const entries = [...document.querySelectorAll('[data-signin-entry]')];
+    if (!entries.length) return;
+    const available = () => typeof window.MapcAuth?.signIn === 'function' && !!window.MapcSupabase?.url;
+    const paint = () => {
+      const a = window.MapcAuth;
+      for (const entry of entries) {
+        if (!available() || a?.getUser?.()) entry.hidden = true;
+        else if (a?.isReady?.()) entry.hidden = false;
+      }
+    };
+    for (const entry of entries) {
+      // Pages whose main content is rendered by script (coursework.html) name the spot to move to.
+      const after = entry.getAttribute('data-signin-entry-after');
+      if (after) { try { document.querySelector(after)?.after(entry); } catch {} }
+      const btn = entry.querySelector('.igk-signin-entry-btn');
+      const status = entry.querySelector('.igk-signin-entry-status');
+      if (!btn) continue;
+      btn.addEventListener('click', async () => {
+        if (!available()) { if (status) status.textContent = ENTRY_UNAVAILABLE; return; }
+        btn.disabled = true;
+        if (status) status.textContent = 'Opening Google sign-in…';
+        const ok = await window.MapcAuth.signIn({ source: 'entry' });
+        if (!ok) {
+          btn.disabled = false;
+          if (status) status.textContent = ENTRY_UNAVAILABLE;
+        }
+      });
+    }
+    // Back from Google with the browser's back button (page restored from the back/forward cache).
+    addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      for (const entry of entries) {
+        const btn = entry.querySelector('.igk-signin-entry-btn');
+        const status = entry.querySelector('.igk-signin-entry-status');
+        if (btn) btn.disabled = false;
+        if (status) status.textContent = '';
+      }
+      paint();
+    });
+    paint();
+    try { window.MapcAuth?.onChange?.(paint); } catch {}
+    try { window.MapcAuth?.whenReady?.(paint); } catch {}
+  }
+  setupSignInEntries();
 
   // ---------- In-product feedback prompt ----------
   async function submitFeedback({ helpful, missing, missingOther, comment }) {
@@ -577,7 +663,8 @@
     }
 
     let signInTrig = null;
-    if (type === 'bookmark') signInTrig = 'bookmark';
+    if (type === 'progress_save' && tool === 'unit') signInTrig = 'unit_save';
+    else if (type === 'bookmark') signInTrig = 'bookmark';
     else if (type === 'progress_save' && tool === 'checklist') signInTrig = 'checklist';
     else if (type === 'progress_save' && (tool === 'flashcards' || tool === 'pyq' || tool === 'pyq_answers')) signInTrig = 'progress';
 
@@ -590,7 +677,7 @@
 
     // Precedence: if both are due, the sign-in prompt wins and feedback waits for a later value moment.
     if (signInTrig && canShowSignIn()) {
-      openSignInPrompt(signInTrig);
+      openSignInPrompt(signInTrig, { returnFocus: detail.returnFocus, anchor: detail.anchor });
       return;
     }
     if (fbTrig && canShowFeedback({ explicit: false })) {
@@ -623,7 +710,7 @@
     if (event.key !== 'Escape' || event.defaultPrevented || !activePrompt) return;
     if (document.querySelector('dialog[open]')) return;
     event.preventDefault();
-    if (activePrompt === 'signin') dismissSignIn();
+    if (activePrompt === 'signin') dismissSignIn('escape');
     else if (activePrompt === 'feedback') dismissFeedback();
   });
 

@@ -19,11 +19,16 @@
   // browser are real visitors). Several are also caught by "bot"/"spider" above; listed so the intent
   // survives if that generic rule is ever narrowed.
   const CRAWLER_UA_RE = /\b(?:GoogleOther|Google-InspectionTool|Storebot-Google|meta-webindexer|meta-externalagent|facebookexternalhit|bingpreview|DuckDuckBot|Yandex(?:[A-Za-z]*Bot|Images|Metrika|Favicons|Video|Media)|Baiduspider|Bytespider|Applebot|GPTBot|ClaudeBot|CCBot|PerplexityBot)\b/i;
-  // Names added after the production events_name_check constraint (see
-  // supabase/migrations/20261220090000_events_save_feedback_names.sql). They are posted in their own
-  // request so that, until the migration is applied, a rejected insert never takes established events
-  // in the same batch down with it.
-  const NEWER_NAMES = new Set(['save_click', 'save_success', 'feedback_open', 'feedback_submit']);
+  // Names added to the events_name_check constraint by later migrations, one group per migration:
+  //   supabase/migrations/20261220090000_events_save_feedback_names.sql
+  //   supabase/migrations/20261224090000_events_signin_prompt_dismissed.sql
+  // Each group is posted in its own request so that, until its migration is applied, a rejected insert
+  // never takes established events (or another group's events) in the same batch down with it.
+  const NEWER_NAME_GROUPS = [
+    ['save_click', 'save_success', 'feedback_open', 'feedback_submit'],
+    ['sign_in_prompt_dismissed'],
+  ];
+  const NEWER_NAMES = new Set(NEWER_NAME_GROUPS.flat());
   const ALLOWED = new Set([
     'page_view',
     'progress_save',
@@ -41,6 +46,7 @@
     'save_success',
     'feedback_open',
     'feedback_submit',
+    'sign_in_prompt_dismissed',
   ]);
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const PROP_KEY_RE = /^[a-z0-9_]{1,32}$/i;
@@ -293,7 +299,7 @@
         ...row,
         user_id: auth ? (row.user_id && row.user_id === auth.userId ? row.user_id : auth.userId) : null,
       }));
-      const groups = [payload.filter(row => !NEWER_NAMES.has(row.name)), payload.filter(row => NEWER_NAMES.has(row.name))];
+      const groups = [payload.filter(row => !NEWER_NAMES.has(row.name)), ...NEWER_NAME_GROUPS.map(names => payload.filter(row => names.includes(row.name)))];
       for (const rows of groups) {
         if (!rows.length) continue;
         try {

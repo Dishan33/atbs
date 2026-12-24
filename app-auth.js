@@ -1,7 +1,8 @@
 // Optional Google sign-in. Study content never waits on this file: signed-out visitors keep full
-// access and progress stays on this device. There are no pop-ups: the only entry point is the
-// header button (mountHeader, called by common-chrome.js) and the "Sign in to sync" link on
-// revision panels (study-progress.js), both of which call signIn().
+// access and progress stays on this device. There are no pop-ups or gates: entry points are the
+// header button (mountHeader, called by common-chrome.js), the "Sign in to sync" link on revision
+// panels (study-progress.js), the unit progress block (unit-progress.js), and the light inline entry
+// and dismissible after-save card (feedback.js). All of them call signIn({ source }).
 (() => {
   const AUTH_TIMEOUT_MS = 6000;
   const PROFILE_KEY = 'mapc-profile-synced-v1'; // fingerprint of the last profile upsert, to avoid one per page view
@@ -58,19 +59,24 @@
   const RETURN_KEY = 'mapc-auth-return';
   const SIGNIN_PENDING_KEY = 'igknow-signin-pending';
   const SIGNIN_TRACKED_KEY = 'igknow-signin-tracked';
+  const SIGNIN_SOURCE_KEY = 'igknow-signin-source';
+  // Where a sign-in started (header, unit_block, prompt, entry, revision_panel, …), for the funnel events.
+  const sourceOf = opts => (opts && typeof opts.source === 'string' && /^[a-z_]{1,24}$/.test(opts.source) ? opts.source : 'other');
   let trackedSignIn = false;
   let signingIn = false;
-  async function signIn() {
+  async function signIn(opts) {
     if (signingIn) return false;
     signingIn = true;
     setTimeout(() => { signingIn = false; }, 4000);
     trackedSignIn = false;
+    const source = sourceOf(opts);
     try {
       sessionStorage.setItem(RETURN_KEY, JSON.stringify({ path: location.pathname, search: location.search, hash: location.hash }));
       sessionStorage.setItem(SIGNIN_PENDING_KEY, '1');
+      sessionStorage.setItem(SIGNIN_SOURCE_KEY, source);
       sessionStorage.removeItem(SIGNIN_TRACKED_KEY);
     } catch {}
-    if (window.igkTrack) window.igkTrack('sign_in_start', { method: 'google' });
+    if (window.igkTrack) window.igkTrack('sign_in_start', { method: 'google', source });
     paintHeaders({ busy: 'Opening Google…' });
     const client = await ensureClient();
     if (!client) {
@@ -127,15 +133,18 @@
         sync()?.setUser?.(id);
         if (event === 'SIGNED_IN') {
           announce(`Signed in as ${displayName() || userEmail()}. Syncing your progress.`);
-          let pending = false, already = false;
+          let pending = false, already = false, source = null;
           try {
             pending = sessionStorage.getItem(SIGNIN_PENDING_KEY) === '1';
             already = sessionStorage.getItem(SIGNIN_TRACKED_KEY) === id;
+            source = sessionStorage.getItem(SIGNIN_SOURCE_KEY);
           } catch {}
           if (!trackedSignIn && !already && (RETURNING || pending)) {
             trackedSignIn = true;
-            try { sessionStorage.removeItem(SIGNIN_PENDING_KEY); sessionStorage.setItem(SIGNIN_TRACKED_KEY, id); } catch {}
-            if (window.igkTrack) window.igkTrack('sign_in_complete', { method: 'google' });
+            try { sessionStorage.removeItem(SIGNIN_PENDING_KEY); sessionStorage.removeItem(SIGNIN_SOURCE_KEY); sessionStorage.setItem(SIGNIN_TRACKED_KEY, id); } catch {}
+            const props = { method: 'google' };
+            if (source && /^[a-z_]{1,24}$/.test(source)) props.source = source;
+            if (window.igkTrack) window.igkTrack('sign_in_complete', props);
           }
         }
       } else {
@@ -328,7 +337,7 @@
       },
     };
     button.addEventListener('click', () => {
-      if (!currentUser) { signIn(); return; }
+      if (!currentUser) { signIn({ source: 'header' }); return; }
       if (isOpen()) close(); else open(0);
     });
     button.addEventListener('keydown', event => {

@@ -84,7 +84,19 @@
     track('save_success', props);
     const mine = ++seq;
     const sync = syncer();
-    if (!signedIn || !sync?.schedule) { setStatus(steadyText()); return; }
+    if (!signedIn) {
+      setStatus(steadyText());
+      // Saved on this device only: let feedback.js offer its dismissible sign-in card (it decides whether
+      // it may show: once per session, not after a recent dismissal, never while signed in). Not while a
+      // session saved on this device is still resolving, and never for "undone".
+      const a = auth();
+      const resolving = root.dataset.session === '1' && !(a?.isReady?.());
+      if (done && !resolving) {
+        try { dispatchEvent(new CustomEvent('igk:action', { detail: { type: 'progress_save', tool: 'unit', programme, course, returnFocus: toggle, anchor: root } })); } catch {}
+      }
+      return;
+    }
+    if (!sync?.schedule) { setStatus(steadyText()); return; }
     setStatus('Syncing…');
     // 'account' once the batch with this change lands; 'failed' leaves it pending (account-sync.js
     // retries), and the sync status then says offline / not synced yet.
@@ -95,7 +107,7 @@
     }, () => { if (mine === seq) setStatus(steadyText()); });
   });
 
-  google?.addEventListener('click', () => { auth()?.signIn?.(); });
+  google?.addEventListener('click', () => { auth()?.signIn?.({ source: 'unit_block' }); });
 
   const start = () => {
     paint();
