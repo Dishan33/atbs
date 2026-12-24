@@ -232,13 +232,14 @@ const renderMount=()=>{
   paintMount(m);keepH(m);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>keepH(m));
 };
+const topResumeShown=()=>{const t=document.querySelector('[data-resume-top]');return Boolean(t&&!t.hidden);};
 const paintMount=m=>{
   const saved=read();
   if(!saved||(saved.status!=='completed'&&saved.status!=='in_progress')){m.hidden=true;m.innerHTML='';return;}
   if(saved.status==='in_progress'){m.innerHTML=`<div class="ob-c ob-sm"><p class="ob-nm">Finish setting up your study kit · 1 step left</p>${B('ob-sb','resume','Resume')}</div>`;m.hidden=false;return;}
   const pid=norm(saved.programme),p=pid?PROGS[pid]:null,s=p?stageOf(pid,saved.stage):null;
   if(!p||!s){m.hidden=true;m.innerHTML='';return;}
-  const cs=resolve(pid,s[0]),ex=examInfo(saved.exam,saved.examYear),last=lastPage();
+  const cs=resolve(pid,s[0]),ex=examInfo(saved.exam,saved.examYear),last=topResumeShown()?null:lastPage();
   const meta=[p[0],s[1]].concat(ex?[`${ex.label} term-end · ${ex.text}`]:[]).join(' · ');
   const cont=last?`<a class="ob-cn" href="${esc(last.url)}"><span class="ob-m">Continue where you left off</span><span class="ob-nm ob-ct">${esc(last.title)}</span></a>`:'';
   const rows=cs.map((c,i)=>`<li${i>=6?' hidden data-ex':''}>${rowHtml(c,1)}</li>`).join('');

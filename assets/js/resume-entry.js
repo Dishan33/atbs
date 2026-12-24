@@ -119,7 +119,10 @@
     else if (last || done.count) fillReturning(mount, last, done);
     // On /, the study-kit card already offers "Continue where you left off": stay hidden while it shows.
     const kit = document.getElementById(KIT);
-    const sync = () => { mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim()); };
+    const sync = () => {
+      mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim());
+      if (atTop && kit) kit.querySelectorAll('.ob-cn').forEach(n => n.remove());
+    };
     sync();
     if (kit && 'MutationObserver' in window) new MutationObserver(sync).observe(kit, { attributes: true, attributeFilter: ['hidden'], childList: true });
   };
