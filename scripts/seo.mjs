@@ -17,6 +17,12 @@ export const DISCLAIMER = 'Independent study aid. Not affiliated with IGNOU.';
 export const FOOTER_DISCLAIMER = 'Independent study aid. Not affiliated with or endorsed by IGNOU.';
 // Social card (brand/og/og-image.jpg, 1200×630).
 export const OG_IMAGE = '/assets/og-image.jpg';
+const OG_IMAGE_ALT = 'igknow: Revise MAPC faster. 413 flashcards, 41 revision sheets and past-paper analysis for IGNOU MA Psychology, beside a flashcard. igknow.com, free study aid, not affiliated with IGNOU.';
+// Programme-neutral card (brand/og/og-image-brand.html, rendered by brand/og/render-og-brand.mjs) for the
+// home page and the hubs, which are not MAPC-only; other pages keep OG_IMAGE.
+export const OG_IMAGE_BRAND = '/assets/og-image-brand.jpg';
+const OG_IMAGE_BRAND_ALT = 'igknow: free IGNOU study aid for MA Psychology, BA Psychology and MA English. igknow.com, free, not affiliated with IGNOU.';
+const OG_BRAND_FILES = ['index.html', MAPC_HOME, 'ba-psychology/index.html', 'ma-english/index.html', 'coursework.html', 'assignments.html'];
 // Footer on every page (common-chrome.js keeps a matching fallback). Root-relative links work at any depth.
 export const LEGAL_LINKS = [['/privacy.html', 'Privacy'], ['/terms.html', 'Terms'], ['/refunds.html', 'Refunds']];
 // Programme links in the footer (common-chrome.js keeps the same list in its fallback footer).
@@ -398,7 +404,9 @@ const REMOVE = [
 
 export function applySeo(html, meta) {
   for (const pattern of REMOVE) html = html.replace(pattern, '');
-  const image = `${ORIGIN}${OG_IMAGE}`;
+  const brand = OG_BRAND_FILES.some(file => urlFor(file) === meta.canonical);
+  const image = `${ORIGIN}${brand ? OG_IMAGE_BRAND : OG_IMAGE}`;
+  const imageAlt = esc(brand ? OG_IMAGE_BRAND_ALT : OG_IMAGE_ALT);
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
@@ -412,10 +420,12 @@ export function applySeo(html, meta) {
     `<meta property="og:url" content="${meta.canonical}">`,
     `<meta property="og:image" content="${image}">`,
     `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`,
+    `<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${imageAlt}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(meta.title)}">`,
     `<meta name="twitter:description" content="${esc(meta.description)}">`,
     `<meta name="twitter:image" content="${image}">`,
+    `<meta name="twitter:image:alt" content="${imageAlt}">`,
     ...meta.jsonld.map(data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n');
   // Right after the charset/viewport metas so the title stays near the top of <head>.

@@ -32,6 +32,27 @@ body .igk-prompt {
   }
 }
 
+/* Moved to the top when the bottom position would cover the control just used (feedback.js placeClearOf). */
+body .igk-prompt.igk-prompt--top {
+  bottom: auto;
+  top: 12px;
+}
+
+@media (min-width: 640px) {
+  body .igk-prompt.igk-prompt--top {
+    top: 20px;
+  }
+}
+
+body .igk-signin-card {
+  animation: igk-prompt-in 180ms var(--ease, ease) both;
+}
+
+@keyframes igk-prompt-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 body .igk-prompt-head {
   align-items: flex-start;
   display: flex;
@@ -273,16 +294,102 @@ body .igk-prompt :is(button, input, textarea):focus-visible {
   outline-offset: 2px !important;
 }
 
+/* Light inline "Sign in with Google" entry on the landing hero and programme hubs (feedback.js
+   setupSignInEntries; markup from scripts/build-site.mjs ensureSignInEntry). Not a banner: one
+   outlined button and a short line of text, in the page flow. */
+body .igk-signin-entry {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 16px 0 4px;
+  max-width: 100%;
+}
+
+body .igk-signin-entry[hidden] {
+  display: none !important;
+}
+
+body .igk-signin-entry .igk-signin-entry-btn {
+  align-items: center;
+  background: var(--surface, #FFFFFF) !important;
+  background-color: var(--surface, #FFFFFF) !important;
+  border: 1px solid var(--line-strong, #CDBFA6) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--text, #10201E) !important;
+  -webkit-text-fill-color: var(--text, #10201E) !important;
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: 600 15px/1.2 var(--font, system-ui, sans-serif) !important;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px 0 12px !important;
+  text-transform: none !important;
+  transition: border-color var(--t-fast, 140ms) var(--ease, ease), background-color var(--t-fast, 140ms) var(--ease, ease);
+  white-space: nowrap;
+  width: auto !important;
+}
+
+body .igk-signin-entry .igk-signin-entry-btn svg {
+  flex: none;
+  height: 18px;
+  width: 18px;
+}
+
+body .igk-signin-entry .igk-signin-entry-btn:hover {
+  background-color: var(--surface-2, #F3EDE1) !important;
+  border-color: var(--primary, #0F5A52) !important;
+}
+
+body .igk-signin-entry .igk-signin-entry-btn:focus-visible {
+  outline: 3px solid var(--focus, #0F5A52) !important;
+  outline-offset: 2px !important;
+}
+
+body .igk-signin-entry .igk-signin-entry-btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+body .igk-signin-entry .igk-signin-entry-note {
+  color: var(--text-2, #47524F) !important;
+  flex: 1 1 14rem;
+  font: 400 14px/1.4 var(--font, system-ui, sans-serif) !important;
+  margin: 0 !important;
+  max-width: 34rem;
+  min-width: 0;
+}
+
+body .igk-signin-entry .igk-signin-entry-status {
+  color: var(--text-2, #47524F) !important;
+  flex-basis: 100%;
+  font: 500 14px/1.4 var(--font, system-ui, sans-serif) !important;
+  margin: 0 !important;
+}
+
+body .igk-signin-entry .igk-signin-entry-status:empty {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body .igk-prompt,
-  body .igk-prompt * {
+  body .igk-prompt *,
+  body .igk-signin-entry,
+  body .igk-signin-entry * {
     animation: none !important;
     transition: none !important;
   }
 }
 
 @media print {
-  body .igk-prompt {
+  body .igk-prompt,
+  body .igk-signin-entry {
     display: none !important;
   }
 }

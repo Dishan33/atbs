@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Programme-neutral social card (1200×630) for the home page and the programme hubs.
+     Rendered to assets/og-image-brand.jpg by brand/og/render-og-brand.mjs, which swaps the
+     wordmark comment below for assets/igknow-wordmark-inline.svg. Facts only: no counts here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("../../assets/fonts/bricolage-grotesque-var-latin.woff2") format("woff2"); font-weight: 200 800; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #FAF6EE; color: #10201E; font-family: "Bricolage Grotesque", system-ui, sans-serif; position: relative; }
+  .copy { left: 72px; position: absolute; top: 64px; width: 720px; }
+  .logo { color: #10201E; display: block; height: 66px; width: auto; }
+  h1 { font-size: 92px; font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; margin-top: 62px; }
+  .mark { background: linear-gradient(transparent 62%, #F8D597 62%, #F8D597 92%, transparent 92%); padding: 0 6px; margin: 0 -6px; }
+  .programmes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
+  .programmes span { border: 2px solid #0F5A52; border-radius: 999px; color: #0F5A52; font-size: 27px; font-weight: 600; padding: 7px 20px 9px; }
+  .foot { align-items: center; bottom: 52px; color: #47524F; display: flex; font-size: 27px; gap: 16px; left: 72px; position: absolute; }
+  .foot strong { color: #0F5A52; font-weight: 700; }
+  .dot { background: #F2A93B; border-radius: 3px; display: inline-block; height: 14px; transform: rotate(-14deg); width: 14px; }
+  .bar { background: #0F5A52; bottom: 0; height: 16px; left: 0; position: absolute; right: 0; }
+  /* Decorative: the wordmark's marigold dot, enlarged, over a teal tile and a cream card. */
+  .art { height: 420px; position: absolute; right: 70px; top: 96px; width: 330px; }
+  .art .tile { border-radius: 44px; position: absolute; }
+  .art .teal { background: #0F5A52; height: 250px; right: 0; top: 120px; transform: rotate(8deg); width: 250px; }
+  .art .card { background: #FFFFFF; border: 2px solid #E5DCCB; height: 250px; left: 0; top: 70px; transform: rotate(-6deg); width: 250px; box-shadow: 0 24px 40px -24px rgb(16 32 30 / .35); }
+  .art .gold { background: #F2A93B; height: 150px; left: 60px; top: 0; transform: rotate(-14deg); width: 150px; }
+  .art .lines { left: 38px; position: absolute; top: 200px; transform: rotate(-6deg); width: 180px; }
+  .art .lines i { background: #E5DCCB; border-radius: 6px; display: block; height: 14px; margin-bottom: 18px; }
+  .art .lines i:nth-child(2) { width: 78%; }
+  .art .lines i:nth-child(3) { width: 56%; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <!-- wordmark -->
+    <h1>Free IGNOU<br><span class="mark">study aid</span></h1>
+    <div class="programmes"><span>MA Psychology</span><span>BA Psychology</span><span>MA English</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <span class="tile teal"></span>
+    <span class="tile card"></span>
+    <span class="lines"><i></i><i></i><i></i></span>
+    <span class="tile gold"></span>
+  </div>
+  <p class="foot"><strong>igknow.com</strong><span class="dot"></span>Free<span class="dot"></span>Not affiliated with IGNOU</p>
+  <div class="bar"></div>
+</body>
+</html>

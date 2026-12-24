@@ -220,6 +220,41 @@ function ensureUnitProgress(html, file, prefix) {
   return html;
 }
 
+// 4b. A light inline "Sign in with Google" entry near the top of the landing page (under the hero CTA
+//    row) and the programme hubs (after their intro). Not a banner or pop-up: one button plus a short,
+//    honest line. It ships hidden; the inline script right after it shows it before first paint unless
+//    a Google session is saved on this device or the page is the return from Google, so signed-in
+//    visitors never see it flash. feedback.js (setupSignInEntries) wires the button to
+//    MapcAuth.signIn({ source: 'entry' }) and hides it when signed in or when sign-in is unavailable.
+//    coursework.html renders its <main> from script, so the entry goes before <main> and names the spot
+//    feedback.js moves it to (data-signin-entry-after).
+const G_MARK = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const SIGNIN_ENTRY_INIT = '<script data-signin-entry-init>(function(s){try{if(window.self!==window.top||/[?&]code=/.test(location.search))return;for(var i=0;i<localStorage.length;i++)if(/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i)||""))return;s.hidden=false}catch(e){}})(document.currentScript.previousElementSibling)</script>';
+const signInEntry = (after = '') => `<div class="igk-signin-entry" data-signin-entry${after ? ` data-signin-entry-after="${after}"` : ''} hidden>`
+  + `<button type="button" class="igk-signin-entry-btn" aria-describedby="igk-signin-entry-note">${G_MARK}<span>Sign in with Google</span></button>`
+  + '<p class="igk-signin-entry-note" id="igk-signin-entry-note">to sync your progress across devices. Everything stays free without an account.</p>'
+  + '<p class="igk-signin-entry-status" role="status" aria-live="polite"></p>'
+  + `</div>${SIGNIN_ENTRY_INIT}`;
+// file -> [pattern, where]: the entry goes right after (or, for 'before', right before) the first match.
+const SIGNIN_ENTRY_TARGETS = {
+  'index.html': [/<div class="cta">[\s\S]*?<\/div>/, 'after'],
+  'mapc/index.html': [/<p class="hero-links">[\s\S]*?<\/p>/, 'after'],
+  // Long intro on this hub: right under the <h1> so it sits in the first phone screen.
+  'ba-psychology/index.html': [/<h1>BA \(Honours\) Psychology<\/h1>/, 'after'],
+  'ma-english/index.html': [/<p class="hero-links">[\s\S]*?<\/p>/, 'after'],
+  'assignments.html': [/<h1>[\s\S]*?<\/h1>(?:<p class="intro">[\s\S]*?<\/p>)+/, 'after'],
+  'coursework.html': [/<main\b/, 'before', '#content > .intro + .intro'],
+};
+function ensureSignInEntry(html, file) {
+  const target = SIGNIN_ENTRY_TARGETS[file];
+  if (!target || html.includes('data-signin-entry')) return html;
+  const [pattern, where, after] = target;
+  const m = html.match(pattern);
+  if (!m) throw new Error(`${file}: no spot for the "Sign in with Google" entry (${pattern})`);
+  const at = where === 'before' ? m.index : m.index + m[0].length;
+  return html.slice(0, at) + signInEntry(after) + html.slice(at);
+}
+
 // 5. Unit-notes pages (unitProgressTarget) and coursework pages (coursework.html, coursework/**.html)
 //    get a passive "Send feedback" control in the static site footer. It never opens anything by
 //    itself: feedback.js opens the feedback card (explicit) only when it is clicked, and records the
@@ -324,6 +359,7 @@ for (const file of files) {
     html = ensureEarlyHead(html, file);
     html = ensureStaticHeader(html, file);
     html = ensureUnitProgress(html, file, prefix);
+    html = ensureSignInEntry(html, file);
     html = ensureFeedbackLink(html, file);
     // Also after the SEO and search extraction: descriptions and the search index stay as they were.
     if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);

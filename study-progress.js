@@ -216,7 +216,7 @@
     const noun = config.noun || (String(config.keys[0] || '').startsWith('pyq-unit-') ? 'units' : targets[0]?.closest?.('.answer') ? 'answers' : 'topics');
     profile.setAttribute('aria-label', 'Your revision');
     profile.innerHTML = `<p class="study-line"><span data-study-source></span> · <span id="study-summary"></span></p><button class="study-sync" type="button" hidden>Sign in to sync</button><div class="study-progress" aria-hidden="true"><i></i></div>`;
-    profile.querySelector('.study-sync').onclick = () => { auth()?.signIn?.(); };
+    profile.querySelector('.study-sync').onclick = () => { auth()?.signIn?.({ source: 'revision_panel' }); };
     // The build reserves a slot of the panel's height under the header (scripts/build-site.mjs), so
     // mounting it moves nothing. Without one, it goes under the header as before.
     const slot = document.querySelector('[data-study-slot]');

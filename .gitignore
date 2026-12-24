@@ -6,6 +6,8 @@ Thumbs.db
 node_modules/
 .playwright-mcp/
 .package-lock.json
+# Temp page written (and removed) by brand/og/render-og-brand.mjs
+brand/og/.og-image-brand.render.html
 .vercel/
 
 # Python
