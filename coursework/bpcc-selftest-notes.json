@@ -1,0 +1,1014 @@
+{
+  "BPCC-101": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Define psychology, trace its historical development as an independent discipline, and explain the nature and characteristics of behaviour and why psychology is regarded as a science.",
+      "basis": "Objectives 'Define psychology' and 'historical background'; headings 1.2 Definition of Psychology (early and current definitions, nature and characteristics of behaviour), 1.3 Historical Development of Psychology, 1.4 Psychology: As a Science; 1.5 Let Us Sum Up. Objectives on perspectives, methods, subfields and Indian research not used: the unit has no section on them."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Discuss the relationship of psychology with other sciences, describe the early divisions and the various subfields of psychology, and outline traditional and modern psychology in India.",
+      "basis": "Objectives (relationship with other sciences, early division, subfields, Indian context); headings 2.2 Psychology: Its Relation to Other Fields/Sciences, 2.3 Nature and Scope of Psychology (early divisions, subfields), 2.4 Psychology in India: Traditional and Modern; 2.5 Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Explain the process of perception and the role of sensation and attention in it, outline the Gestalt laws of organisation and the types of perceptual constancy, and discuss the factors affecting perception.",
+      "basis": "Objectives (process of perception, factors affecting perception, sensation, perceptual constancies, Gestalt principles); headings 3.2-3.7 (sensation, role of attention, laws of organisation, size/shape/colour constancy, factors affecting perception); 3.8 Let Us Sum Up. Illusion objective not used: no section on it in this unit (covered in Unit 4)."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Explain the role of monocular and binocular cues in depth and distance perception, describe movement and size perception, and discuss errors in perception with reference to the main types of illusion.",
+      "basis": "Objectives (depth and distance perception, monocular and binocular cues, movement and size perception, perceptual illusion, types of illusions); headings 4.2-4.6; 4.7 Let Us Sum Up (Muller-Lyer, Ponzo, Ebbinghaus, Ames room and moon illusions)."
+    },
+    {
+      "unit": 5,
+      "file": "block-3-unit-5.html",
+      "question": "Explain the concept, types and processes of thinking, describe the stages of creative thinking, barriers to problem solving and cognitive errors in decision making, and discuss the development of language and its relationship with thought.",
+      "basis": "Objectives (types and processes of thinking, creative ideas, problem solving and barriers, decision making and cognitive errors, language, language development, language-thought debate); headings 5.2-5.7; 5.8 Let Us Sum Up."
+    },
+    {
+      "unit": 6,
+      "file": "block-4-unit-6.html",
+      "question": "Explain the nature and types of learning, discuss classical conditioning, operant conditioning, observational learning and cognitive learning, and outline learning strategies and the effects of the digital world on learning.",
+      "basis": "Objectives (nature and scope, types of learning, theories of learning, learning strategies, effects of media on learning); headings 6.2 Nature and Scope of Learning, 6.3 Theories of Learning, 6.4 Strategies in Learning, 6.5 Learning in a Digital World; 6.6 Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-4-unit-7.html",
+      "question": "Explain the nature and types of memory, evaluate the models of memory and the theories of forgetting, and describe strategies for enhancing memory along with autobiographical, false and flashbulb memory.",
+      "basis": "Objectives (concept and nature of memory, types, models, forgetting and its theories, strategies for enhancing memory, autobiographical, false and flashbulb memory); headings 7.2-7.7; 7.8 Let Us Sum Up."
+    },
+    {
+      "unit": 8,
+      "file": "block-5-unit-8.html",
+      "question": "Explain the concept and types of motivation, differentiate between motivation, needs, drives and incentives, and discuss the major theories of motivation.",
+      "basis": "Objectives (concept of motivation; motivation, needs, drives and incentives; types; function; theories); headings 8.2 Concept and Nature of Motivation, 8.3 Types of Motivations, 8.4 Theories of Motivations; 8.5 Let Us Sum Up."
+    },
+    {
+      "unit": 9,
+      "file": "block-5-unit-9.html",
+      "question": "Explain the concept and types of emotion, identify the components of the emotional process, and compare the James-Lange, Cannon-Bard, Schachter-Singer, opponent process and cognitive appraisal theories of emotion.",
+      "basis": "Objectives (concept of emotion, types, six basic components, theories of emotions); headings 9.2 Nature and Definition, 9.3 Types, 9.4 Components of Emotional Process, 9.8 Theories of Emotions (9.8.1-9.8.5); 9.10 Let Us Sum Up."
+    }
+  ],
+  "BPCC-102": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Explain the nature and scope of biopsychology and its divisions, discuss the research methods used in biopsychology including neuropsychological assessment, and describe the ethical considerations for research in biopsychology.",
+      "basis": "All objectives (nature and scope, divisions, research methods, neuropsychological assessment, ethics); headings 1.2 Nature and Scope of Biopsychology, 1.3 Divisions in Biopsychology, 1.4 Methods to Study Biopsychology (ablation, histological, psychophysiological recording, electrical and chemical stimulation, stereotaxic lesion, neuroimaging, neuropsychological assessment), 1.5 Research Ethics in Biopsychology; 1.6 Summary (IGNOU's 'Let Us Sum Up' for this course)."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Describe the structure, functions and types of neurons, explain the process of neural conduction and synaptic transmission and the functions of neurotransmitters, and discuss neuroplasticity with reference to neural degeneration, regeneration, reorganization and recovery.",
+      "basis": "All objectives (structure and function of neuron, classification and types, neural conduction, synaptic transmission, neurotransmitters, neuroplasticity); headings 2.2 Neuron: Structure and Function, 2.3 Neural Conduction, 2.4 Synaptic Transmission (structure of a synapse, steps, neurotransmitters), 2.5 Neuroplasticity: Neural Degeneration, Neural Regeneration, Neural Reorganization and Recovery; 2.6 Summary."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Describe the structure and functions of the spinal cord and the brain, explain the functions of the lobes of the cerebral cortex and the brain processes related to consciousness, and discuss the main disorders resulting from damage to the central nervous system.",
+      "basis": "All objectives (constitution of CNS, spinal cord, brain, brain and consciousness, lobes, impact of damage to CNS); headings 3.2 Central Nervous System, 3.3 Spinal Cord, 3.4 Brain (forebrain, midbrain, hindbrain), 3.5 Lobes of the Cerebral Cortex, 3.6 Brain Processes Related to Consciousness, 3.7 Disorders of the Central Nervous System; 3.8 Summary."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Describe the functions of the cranial and spinal nerves, explain the peripheral nervous system and differentiate between its somatic and autonomic divisions, and compare the functions of the sympathetic and parasympathetic nervous systems.",
+      "basis": "All objectives (cranial and spinal nerves, PNS, somatic vs autonomic, sympathetic vs parasympathetic); headings 4.2 Cranial Nerves, 4.3 Spinal Nerves, 4.4 The Peripheral Nervous System (somatic, autonomic; functions of the sympathetic and parasympathetic divisions); 4.5 Summary."
+    },
+    {
+      "unit": 5,
+      "file": "block-3-unit-5.html",
+      "question": "Explain the concept of brain lateralisation and the differences between the left and right hemispheres, discuss the role of the corpus callosum and the importance of split-brain studies, and describe the methods used to study hemispheric lateralisation.",
+      "basis": "All objectives (lateralisation, left vs right hemisphere, corpus callosum, split-brain studies, methods); headings 5.2 The Left and Right Hemispheres, 5.3 Difference between Left and Right Hemispheres, 5.4 Cutting the Corpus Callosum: The Split Brain, 5.5 Methods to Study Brain Lateralisation (sodium amytal test, dichotic listening test, functional brain imaging); 5.6 Summary."
+    },
+    {
+      "unit": 6,
+      "file": "block-4-unit-6.html",
+      "question": "Explain the characteristics, types and functions of hormones and how their secretion is regulated, and identify the location and functions of the major endocrine glands, discussing the impact of hormones on behaviour.",
+      "basis": "All objectives (characteristics, classification, principles of action, regulation of secretion, working of hormones, location and function of major endocrine glands, impact on behaviour); headings 6.2 Understanding Hormones, 6.3 Functions of the Hormones, 6.4 Endocrine Glands (pituitary, adrenal, thyroid, parathyroid, pineal, pancreas, gonads); 6.5 Summary. Regulation and behavioural effects are treated within 6.2 and 6.4 (e.g. hypothalamic regulation and negative feedback), not as separate sections."
+    }
+  ],
+  "BPCC-103": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Explain the concept of individual differences, define personality and describe its aspects, discuss the psychodynamic, behavioural and cognitive, humanistic, trait and biological theories of personality, and explain the Indian perspective on self and personality.",
+      "basis": "All objectives (individual differences, definition and aspects of personality, theories, Indian perspective); headings 1.3 Individual Differences, 1.4 Defining Personality (aspects of personality), 1.5 Theories of Personality (psychodynamic, behavioural and cognitive, humanistic, trait, biological trait theory, Indian perspective on self and personality); 1.6 Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain the concept of psychological assessment, including the properties of a good test and the ethics of assessment, describe the uses of personality assessment, and discuss the various methods of personality assessment with their advantages and limitations.",
+      "basis": "All objectives (psychological assessment, personality assessment, importance and uses, methods); headings 2.3 Concept of Psychological Assessment (properties of a good test, ethics), 2.4 Personality Assessment: Its Uses, 2.5 Methods of Personality Assessment (observation, interviews, inventories, rating scales, behavioural data, situational tests, projective techniques); 2.6 Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Define intelligence and explain the concept of IQ and its measurement, discuss the influence of nature and nurture on intelligence and the psychometric and cognitive approaches to it, and explain the concept, models and contributing factors of emotional intelligence.",
+      "basis": "All objectives (meaning of intelligence, IQ and testing, genetic and environmental influences, psychometric and cognitive approaches, emotional intelligence, factors contributing to development); headings 3.3 Defining Intelligence, 3.4 Measuring Intelligence, 3.5 Influence of Nature and Nurture on Intelligence, 3.6 Approaches to Intelligence, 3.7 Individual Differences in Intelligence, 3.8 Concept of Emotional Intelligence (models, factors); 3.9 Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Discuss the major theories of intelligence, including Spearman's two factor theory, Thurstone's primary mental abilities, Guilford's structure of intellect, Cattell's fluid and crystallized intelligence, Gardner's multiple intelligences, Sternberg's triarchic theory and the PASS model, and explain the cross-cultural conception of intelligence.",
+      "basis": "All objectives (one per theory, plus cross-cultural conception); headings 4.3-4.10 (Spearman, Thurstone, Guilford, Cattell, Gardner, Sternberg, PASS, cross-cultural conception); 4.11 Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Trace the history of intelligence testing and explain the essential properties of a good test, distinguish between individual and group tests and between verbal and nonverbal tests of intelligence, and discuss the relevance of culture fair tests and the issues in intelligence testing.",
+      "basis": "All objectives (history of testing, essential properties of a test, individual vs group tests, verbal vs nonverbal, culture fair tests); headings 5.3 History of Assessment of Intelligence (includes 'Properties of a good test': standardization, reliability, validity), 5.4 Individual Tests, 5.5 Group Tests, 5.6 Verbal and Nonverbal Tests, 5.7 Culture-Fair Tests, 5.8 Issues in Intelligence Testing; 5.9 Let Us Sum Up."
+    },
+    {
+      "unit": 6,
+      "file": "block-2-unit-6.html",
+      "question": "Define aptitude and describe its characteristic features, differentiate aptitude from intelligence, achievement and interest, and discuss the uses, examples, advantages and limitations of aptitude tests.",
+      "basis": "All objectives (definition, features, aptitude vs intelligence/achievement/interest, widely used tests, uses, advantages and limitations); headings 6.3 Definition and Nature of Aptitude, 6.4 Aptitude and Related Concepts, 6.5 Measurement of Aptitude (uses, examples of aptitude tests), 6.6 Advantages and Limitations of Aptitude Tests; 6.7 Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Explain the meaning, nature and scope of Indian psychology and its historical sources and development, describe the fundamental differences between Indian and Western psychology, and discuss the importance of yoga, meditation and other indigenous systems.",
+      "basis": "All objectives (historical background, meaning and scope, contemporary relevance, differences, yoga and meditation); headings 7.3 Indian Psychology - Meaning, Nature and Scope, 7.4 Historical Sources and Development, 7.5 Differences between Indian and Western Psychology (worldview, human nature, goals of life, consciousness), 7.6 Importance of Yoga, Meditation and other Indigenous Systems (contemporary developments); 7.7 Let Us Sum Up."
+    },
+    {
+      "unit": 8,
+      "file": "block-3-unit-8.html",
+      "question": "Distinguish between self, identity and self-concept in Western and Indian psychology, explain the main spiritual and psychological self-related terms in Indian psychology, and discuss how the development of self and identity is viewed in Indian traditions, family and culture.",
+      "basis": "All objectives (self vs identity vs self-concept, Indian vs Western self-concepts, self-related Indian terms, development of self and identity in Indian society, breadth of Indian concepts); headings 8.3 Self, Identity and Self-concept in Western Psychology, 8.4 Self, Identity and Self-concept in Indian Psychology (spiritual and psychological terms), 8.5 Development of Self and Identity as per Indian Traditions, 8.6 The Concept of Self in Relation to Indian Family and Culture; 8.7 Let Us Sum Up."
+    },
+    {
+      "unit": 9,
+      "file": "block-4-unit-9.html",
+      "question": "Define motivation and describe its types, discuss the major theories of motivation, and explain how individual potential can be enhanced through intrinsic and extrinsic motivation, along with the concepts of self-regulation and self enhancement.",
+      "basis": "All objectives (definition, types, theories, enhancing potential through intrinsic and extrinsic motivation, self-regulation and self enhancement); headings 9.3-9.8; 9.9 Let Us Sum Up."
+    },
+    {
+      "unit": 10,
+      "file": "block-4-unit-10.html",
+      "question": "Define creativity and describe its aspects and stages, discuss the approaches to creativity and its relationship with intelligence and personality, and explain how creativity is assessed and the ways in which it can be enhanced.",
+      "basis": "All objectives (definition, aspects, approaches, relation to intelligence and personality, measurement, enhancement); headings 10.3 Nature and Aspects of Creativity (stages), 10.4 Approaches to Creativity, 10.5 Correlates of Creativity, 10.6 Assessment of Creativity, 10.7 Ways to Enhance Creativity; 10.8 Let Us Sum Up."
+    }
+  ],
+  "BPCC-104": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Explain the meaning of statistics and its role in research, describe its limitations and misinterpretations, discuss the four scales of measurement, and distinguish between descriptive and inferential statistics.",
+      "basis": "All objectives (meaning, role in research, limitations and misinterpretations, scales of measurement, descriptive and inferential statistics); headings 1.2-1.6; 1.7 Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Discuss the classification and tabulation of statistical data, describe the steps in constructing frequency and cumulative frequency distributions, explain the meaning of percentile and percentile rank, and describe the methods of graphical representation of data.",
+      "basis": "All objectives (classification and tabulation, frequency distribution, cumulative frequency distribution, percentile and percentile ranks, graphical representation); headings 2.2-2.6 (bar graph, histogram, frequency polygon, ogive, pie chart); 2.7 Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Explain the concept of central tendency, discuss the properties, advantages and limitations of the mean, median and mode, and describe how each is computed for ungrouped and grouped data.",
+      "basis": "All objectives (concept, measures, properties/advantages/limitations, computation for ungrouped and grouped data); headings 3.2-3.5; 3.6 Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Explain the concept of variability in data, describe the properties, merits, limitations and uses of the range, quartile deviation, average deviation and standard deviation, and explain variance and the coefficient of variation.",
+      "basis": "All objectives (concept of variability; range, QD, AD, SD; variance and coefficient of variance); headings 4.2 Concept of Variability in Data, 4.3 Different Measures of Variability; 4.4 Let Us Sum Up. The unit's heading says 'Coefficient of Variance' while the Sum Up says 'coefficient of variation'; the prompt uses the Sum Up's term."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Describe the steps for computing the range, and the quartile deviation, average deviation and standard deviation for ungrouped and grouped data, including the short method for the standard deviation.",
+      "basis": "All objectives (compute range, QD, AD and SD for ungrouped and grouped data, SD by short method); headings 5.2.1-5.2.4; 5.3 Let Us Sum Up. Worded as describing the steps because a text prompt carries no data set; no numbers invented."
+    },
+    {
+      "unit": 6,
+      "file": "block-3-unit-6.html",
+      "question": "Explain the concept of correlation in terms of its direction and magnitude, discuss its properties, uses and limitations, and describe the other methods of correlation such as partial, part, multiple, biserial, point biserial and tetrachoric correlation and the phi coefficient.",
+      "basis": "All objectives (concept, direction and magnitude; properties, uses and limitations; other methods); headings 6.2-6.4 (scatter diagram in 6.2.2); 6.5 Let Us Sum Up (lists the other methods named)."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Explain the assumptions and uses of Pearson's product moment correlation and Spearman's rank order correlation, and describe the steps for computing the coefficient of correlation by each method.",
+      "basis": "Single objective (compute coefficient of correlation with Pearson's product moment and Spearman's rank order correlation); headings 7.2 and 7.3 (assumptions, uses, computation of each); 7.4 Let Us Sum Up. Source file has no 'Structure' label but the unit title and contents match."
+    },
+    {
+      "unit": 8,
+      "file": "block-4-unit-8.html",
+      "question": "Describe the concept of probability, discuss the nature, properties and importance of the normal probability distribution, explain the concept, properties, uses and computation of z-scores, and explain divergence from normality in terms of skewness and kurtosis.",
+      "basis": "All objectives (probability, normal distribution curve, z-scores, divergence from normality); headings 8.2-8.5; 8.6 Let Us Sum Up."
+    }
+  ],
+  "BPCC-105": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Define psychological research and discuss its goals, characteristics and steps, describe the ethical issues in psychological research, and explain the deductive and inductive methods.",
+      "basis": "Objectives 1-3 (definition, goals and principles; ethical issues; deductive and inductive methods); headings 1.2 Definition, Goals, Principles of Psychological Research (goals, characteristics, steps in research process), 1.3 Ethical Issues in Psychological Research, 1.4 Deductive and Inductive Methods; 1.5 Let Us Sum Up. Objectives on statement of problem and hypotheses, descriptive research and hypothesis testing, and constructs, variables and operational definitions not used: the unit has no section on them (they are covered in Units 2 and 3)."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Discuss how a research problem is identified and formulated, define hypothesis and explain its formulation, sources and types, describe descriptive research, and explain one-tailed and two-tailed tests and the errors in hypothesis testing.",
+      "basis": "Objectives (identifying and formulating a problem, hypothesis and its characteristics, formulation, types, descriptive research, one/two-tailed tests, errors in hypothesis testing); headings 2.2 Problem, 2.3 Formulation of Hypotheses (sources), 2.4 Types of Hypotheses, 2.5 Descriptive Research, 2.6 Hypothesis Testing; 2.7 Let Us Sum Up. Objective 'possible difficulties in formulating hypothesis' not used: the unit has no section on it."
+    },
+    {
+      "unit": 3,
+      "file": "block-1-unit-3.html",
+      "question": "Explain the meaning of constructs and variables and distinguish between them, describe the various types of variables and the operational definition of variables, and differentiate between hypothetical constructs and intervening variables.",
+      "basis": "All objectives (constructs and variables, types of variables, identifying variables, variable vs construct, hypothetical concept vs intervening variable); headings 3.3 Variables (operational definition, types), 3.4 Constructs (types); 3.5 Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Explain the concept and types of research design and the characteristics of quantitative research, differentiate between experimental and non-experimental research and between field experiments and field studies, and describe quasi experimental and ex post facto research.",
+      "basis": "All objectives (research design, quantitative research, experimental vs non-experimental, field experiment vs field studies, quasi experimental and ex post facto); headings 4.2 Research Design, 4.3 Introduction to Quantitative Research, 4.4 Experimental and Non-Experimental Research (pre, true and quasi experimental designs), 4.5 Laboratory Experiment and Field Experiment (field studies compared in Table 4.1), 4.6 Ex Post Facto Research Design; 4.7 Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Define qualitative research and differentiate it from quantitative research, explain the types and characteristics of qualitative research and its relevance in psychology, and discuss the concept, uses and limitations of the mixed approach research method.",
+      "basis": "All objectives (definition, qualitative vs quantitative, types, relevance in psychology, mix approach); headings 5.2 Meaning of Qualitative Research, 5.4 Types of Qualitative Research (case study, ethnography, historical method, grounded theory), 5.5 Characteristics, 5.7 Qualitative and Quantitative Research: A Comparison, 5.8 Relevance of Qualitative Research in Psychology, 5.10 Mix Approach Research Method; 5.11 Let Us Sum Up. The unit calls it 'mix approach'; the prompt says 'mixed approach'."
+    },
+    {
+      "unit": 6,
+      "file": "block-3-unit-6.html",
+      "question": "Explain the concepts of population and sample and differentiate between them, discuss how sample size is determined, explain sampling error and sampling bias and the ways to reduce them, and describe the role of experimental and control groups and placebos in experiments.",
+      "basis": "All objectives (population and sampling, population vs sample, sample size, sampling errors, kinds of experiments); headings 6.2 Population in Context of Sampling, 6.3 Sample (sample size), 6.4 Sampling Error, 6.5 Sampling Criteria (sampling bias), 6.6 Experiments and Control Group (control groups and placebos); 6.7 Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Explain the meaning, characteristics and uses of sampling techniques, identify the qualities of an ideal sample, and discuss the probability and non-probability methods of sampling with their advantages and disadvantages.",
+      "basis": "All objectives (meaning and characteristics, qualities of an ideal sample, uses, methods of sampling); headings 7.2 Sampling and Sampling Techniques, 7.3 Qualities of an Ideal Sample, 7.4 Methods/Techniques of Sampling (probability and non-probability, advantages and disadvantages); 7.5 Let Us Sum Up."
+    },
+    {
+      "unit": 8,
+      "file": "block-4-unit-8.html",
+      "question": "Explain the relevance of data collection in psychological research, and describe the quantitative and qualitative methods of data collection.",
+      "basis": "Objectives (relevance of data collection; quantitative methods); headings 8.2 Methods of Data Collection (8.2.1 quantitative: survey, sociometry, attitude scales, mechanical observation; 8.2.2 qualitative: projective techniques, observation, case study, ethnography, grounded theory, discourse analysis, diary and narrative methods, interview); 8.3 Let Us Sum Up. IGNOU prints 'quantitative' in both the second and third objectives; the prompt follows the unit's contents and Sum Up, which cover quantitative and qualitative methods."
+    },
+    {
+      "unit": 9,
+      "file": "block-4-unit-9.html",
+      "question": "Define reliability, validity, norms and standardized tests, describe the different types of validity, reliability and norms, and explain the steps in constructing a standardized psychological test.",
+      "basis": "All objectives (definitions, process of test construction, types of reliability and validity, steps of constructing a standardized test); headings 9.2 Psychological Test or Measure, 9.3 Validity, 9.4 Reliability, 9.5 Norms, 9.6 Test Construction; 9.7 Let Us Sum Up."
+    },
+    {
+      "unit": 10,
+      "file": "block-4-unit-10.html",
+      "question": "Explain the concept and purpose of a research proposal and the steps in preparing one, and describe the format and significance of a psychological research report and the precautions to be taken while writing it.",
+      "basis": "All objectives (concept of proposal and report, meaning and purpose of proposal, steps of writing a research report); headings 10.3 Preparing a Research Proposal, 10.4 Research Report: Introduction, Definition and Report Format, 10.5 Significance of Report Writing, 10.6 Preparation for Writing Research Reports; 10.7 Let Us Sum Up."
+    }
+  ],
+  "BPCC-106": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Explain the philosophical basis of diversity in modern psychological thought, discuss the role of social and cultural forces in the development of psychological knowledge, and distinguish between Western and non-Western psychological thought with reference to the Indian and Chinese traditions.",
+      "basis": "All four objectives (philosophical basis of diversity; social and cultural forces in the development of knowledge; relativity of Western thought; Western vs non-Western thought); headings 1.1 Philosophical Context, 1.2 Historical Perspectives, 1.3 Non-Western Traditions in Psychology (1.3.1 India: Hinduism, Buddhism, Jainism; 1.3.2 China); 1.5 Summary."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Trace the development of psychology as a scientific discipline and the role of experimental physiology in it, and describe the contributions of Hermann von Helmholtz, Gustav Theodor Fechner, Wilhelm Wundt and William James to early modern psychology.",
+      "basis": "All three objectives (development of psychology as a scientific discipline; role of experimental physiology; contributions of Helmholtz, Fechner, Wundt and James); headings 2.1 Helmholtz, 2.2 Fechner (psychophysics, JND, psychophysical methods), 2.3 Wilhelm Wundt, 2.4 William James; 2.5 Summary."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Elucidate the principle of associationism and the philosophy of British empiricism, discuss the contributions of the British empiricists, and explain how the learning theorists used associationism to account for the association of stimulus and response.",
+      "basis": "All five objectives (principle of associationism; British empiricism; contributions of the British empiricists; learning theorists and associationism; association of stimulus and response); headings 3.1 British Empiricism, 3.2 Contributions of British Empiricists (Hobbes to Bain), 3.3 Empiricism in Contemporary Psychology, 3.4 Associationism and Learning Theorists (Ebbinghaus, Pavlov, Thorndike), 3.5 Contemporary Role of Associationism; 3.6 Summary."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Explain the subject matter and method of Titchener's structuralism, including the content of conscious experience, introspection and the elements of consciousness, and evaluate structuralism in terms of its criticisms and contributions to psychology.",
+      "basis": "All three objectives (subject matter of structuralism; contributions of Titchener; contributions of structuralism); headings 4.1 Antecedents of Structuralism, 4.2 The Subject Matter of Titchener's Structuralism (content of conscious experience, introspection, mechanistic approach, elements of consciousness), 4.3 Criticisms, 4.4 Contributions of Structuralism; 4.5 Summary."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Describe the antecedents and founding of the functionalist movement in psychology, explain its subject matter, and discuss the contributions of John Dewey, James Rowland Angell, Harvey Carr and Robert Sessions Woodworth along with the criticisms and contributions of functionalism.",
+      "basis": "All four objectives (functionalist movement; subject matter of functionalism; Dewey, Angell, Carr and Woodworth; major contributions of functionalism); headings 5.1 Antecedents of Functionalism, 5.2 The Founding of Functionalism, 5.3 The Chicago School (Dewey, Angell, Carr), 5.4 The Columbia School (Woodworth), 5.5 Criticisms, 5.6 Contributions; 5.7 Summary."
+    },
+    {
+      "unit": 6,
+      "file": "block-3-unit-6.html",
+      "question": "Discuss the influences on psychoanalysis and trace its development, describe Freud's methods of treatment such as free association and dream analysis, explain Freud's system of personality, and evaluate the criticisms and overall impact of psychoanalysis.",
+      "basis": "All five objectives (influences; development; Freud's methods of treatment; Freud's system of personality; overall impact); headings 6.1 Influences on Psychoanalysis, 6.2 Development of Psychoanalysis, 6.3 Psychoanalysis as a Method of Treatment (free association, dream analysis), 6.4 Freud's Method of Research, 6.5 Psychoanalysis as a System of Personality (instincts, conscious and unconscious, anxiety, defense mechanisms, psychosexual stages), 6.6 Criticisms, 6.7 Overall Impact; 6.8 Summary."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Summarise the contributions of the Neo-Freudians to personality theory, explaining Jung's analytical psychology and Adler's individual psychology, distinguishing Horney's and Fromm's theories, and examining Erikson's psychosocial theory of development and Sullivan's interpersonal theory.",
+      "basis": "All five objectives (Neo-Freudian contributions; Jung; Adler; Horney and Fromm; Erikson and Sullivan); headings 7.1 Carl Gustav Jung, 7.2 Alfred Adler, 7.3 Karen Horney, 7.4 Erik Erikson, 7.5 Harry Stack Sullivan, 7.6 Erich Fromm, 7.7 Conclusion; 7.8 Summary."
+    },
+    {
+      "unit": 8,
+      "file": "block-4-unit-8.html",
+      "question": "Trace the origins of behaviourism, discuss John B. Watson's contributions including his views on instincts, emotions, thought processes and learning, and describe the criticisms and overall impact of Watsonian behaviourism.",
+      "basis": "All three objectives (origins of behaviourism; contributions of Watson; overall impact of Watsonian behaviourism); headings 8.1 Origins of Behaviourism, 8.2 John B. Watson (types of behaviour, instincts, emotions, thought processes, learning, mind-body problem), 8.3 Criticisms of Watsonian Behaviourism, 8.4 Overall Impact of Watson; 8.5 Summary."
+    },
+    {
+      "unit": 9,
+      "file": "block-4-unit-9.html",
+      "question": "Explain the evolution of behaviourism and the role of logical positivism and operationism in the emergence of neo-behaviourism, and describe the contributions of Guthrie, Hull, Tolman and Skinner.",
+      "basis": "All four objectives (evolution and extension of behaviourism; logical positivism and operationism; their role in neo-behaviourism; Guthrie, Hull, Tolman and Skinner); headings 9.1 Logical Positivism, 9.2 Operationism, 9.3 Contributions of Neo-behaviourists, 9.4 Behaviourism in Today's Time; 9.5 Summary."
+    },
+    {
+      "unit": 10,
+      "file": "block-4-unit-10.html",
+      "question": "Explain the antecedent forces that led to the emergence of Gestalt psychology, identify its basic principles in perception, thinking, learning and memory, and describe Kurt Lewin's field theory.",
+      "basis": "All three objectives (context and forces behind Gestalt psychology; principles of the Gestalt system; Lewin's field theory); headings 10.1 Antecedent Forces, 10.2 Basic Principles of Gestalt Psychology (perceptual organization, thinking, learning, memory, developmental concepts, isomorphism), 10.3 Kurt Lewin and Field Theory; 10.6 Summary."
+    },
+    {
+      "unit": 11,
+      "file": "block-4-unit-11.html",
+      "question": "Explain the third-force movement in psychology and its antecedents, compare the humanistic and existential perspectives, and summarise the contributions of Abraham Maslow, Carl Rogers, Viktor Frankl and Rollo May.",
+      "basis": "All four objectives (third-force movement; common features of its expressions; humanistic and existential perspectives; Maslow, Rogers, Frankl and May); headings 11.1 Antecedents of the Third-Force Movement, 11.2 Humanistic Psychology (Maslow, Rogers), 11.3 Existential Psychology (Frankl, May), 11.4 Humanistic and Existential Psychology: Similarities and Differences; 11.5 Summary."
+    },
+    {
+      "unit": 12,
+      "file": "block-5-unit-12.html",
+      "question": "Discuss the current trends in psychology, explaining the emergence of cognitive psychology and social constructionism, differentiating between cultural, cross-cultural and indigenous psychology, and describing the feminist movement in psychology and the relevance of positive psychology.",
+      "basis": "All six objectives (current trends; cognitive psychology; social constructionism; cultural, cross-cultural and indigenous psychology; feminism; positive psychology); headings 12.1 Cognitivism, 12.2 Social Constructionism, 12.3 Cultural, Cross-cultural, and Indigenous Psychology, 12.4 Feminism, 12.5 Positive Psychology; 12.6 Summary."
+    },
+    {
+      "unit": 13,
+      "file": "block-5-unit-13.html",
+      "question": "Describe the major issues and debates in psychology, explaining the nature-nurture debate, differentiating between free will and determinism, discussing the mind-body problem, and describing the relationship between the individual and society.",
+      "basis": "All five objectives (issues and debates; nature-nurture; free will and determinism; mind and body; individual and society); headings 13.1 Nature and Nurture, 13.2 Free Will and Determinism, 13.3 Mind-Body Problem (materialism, idealism, dualism, double aspectism), 13.4 The Relationship of Individual and Society; 13.5 Summary."
+    }
+  ],
+  "BPCC-107": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Define social psychology, explain its nature and scope, and trace its historical development from its early years to the twenty-first century, with reference to the development of social psychology in India.",
+      "basis": "All four objectives (define social psychology; nature and scope; historical background; development in India); headings 1.2 Definition, Nature and Scope of Social Psychology, 1.3 Historical Development of Social Psychology (early years, formational years, expansion, 21st century, social psychology in India); 1.4 Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain the relationship of social psychology with other disciplines and the levels of analysis of social behaviour, describe the learning and cognitive theoretical approaches, and discuss the research methods used in social psychology and the ethical issues they raise.",
+      "basis": "All five objectives (levels of analysis; relationship with other disciplines; theoretical approaches; research methods; ethical issues); headings 2.2 Social Psychology and Other Disciplines, 2.3 Levels of Analysis of Social Behaviour, 2.4 Theoretical Approaches to Social Psychology (learning theories, cognitive theories), 2.5 Research Methods in Social Psychology (observational, experimental, ethical issues); 2.6 Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Describe the concept of self, self-esteem and self-efficacy, analyse the processes of impression formation and impression management, and explain the theories and tactics of self-presentation.",
+      "basis": "All four objectives (self and self-esteem; self-efficacy; impression formation; theories and tactics of self-presentation); headings 3.2 Self Concept (formation, self esteem, self efficacy), 3.3 Cognitive and Motivational Basis of Social and Person Perception (impression formation and management, theories of self presentation, self presentation tactics, individual differences); 3.4 Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Define culture and distinguish between enculturation and acculturation, explain the agents of enculturation and the difference between individualist and collectivist societies, and discuss how culture influences multicultural identities, in-group identification and bias, group membership, attribution, aggression, person perception, attraction and relationships.",
+      "basis": "All seven objectives (culture; enculturation vs acculturation; agents of enculturation; individualist vs collectivist societies; in-group identification, multicultural identities and intergroup bias; group membership across cultures; cultural influence on aggression, attribution, attraction, person perception and relationships); headings 4.2 Culture: Meaning and Definition, 4.3 Enculturation and Acculturation, 4.4 Self Across Cultures, 4.5 Social Behaviour Across Cultures; 4.6 Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-3-unit-5.html",
+      "question": "Explain the meaning of social cognition, describe the types and impact of schemas, explain the concept and relevance of heuristics, and discuss the sources of errors in social cognition.",
+      "basis": "All four objectives (social cognition; schema meaning, types and impact; heuristics; sources of errors); headings 5.2 Schema (types, impact), 5.3 Modes of Social Thought Processing, 5.4 Heuristics: The Mental Shortcuts (availability, representativeness, anchoring and adjustment), 5.5 Sources of Errors in Social Cognition; 5.6 Let Us Sum Up."
+    },
+    {
+      "unit": 6,
+      "file": "block-3-unit-6.html",
+      "question": "Explain the concept of person perception and the process of impression formation, discuss the main theories of attribution, and describe the errors and biases people commit in attribution.",
+      "basis": "All four objectives (person perception and impression formation; theories of attribution; process of impression formation; errors in person perception); headings 6.2 Person Perception (impression formation, trait centrality, first impression), 6.3 Theories of Attribution (Heider, correspondent inference, covariation, success and failure), 6.4 Errors and Biases in Attribution; 6.5 Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Explain the meaning of attitude, describe the structure, types and functions of attitudes, discuss how attitudes are formed, and explain the process of attitude change with reference to balance theory, cognitive dissonance theory and persuasion.",
+      "basis": "All four objectives (meaning of attitude; components, types and functions; attitude formation; attitude change); headings 7.2 Meaning and Definition of Attitudes, 7.3 Structure, 7.4 Types, 7.5 Functions, 7.6 Attitude Formation, 7.7 Attitude Change (balance theory, cognitive dissonance, persuasion); 7.12 Let Us Sum Up. Sections 7.8-7.11 (attitude-behaviour link, stereotype/prejudice/discrimination, social distance, measurement) are in the unit but not in its objectives, so the prompt follows the objectives."
+    },
+    {
+      "unit": 8,
+      "file": "block-4-unit-8.html",
+      "question": "Explain conformity, compliance and obedience as processes of social influence, describing the reasons for and factors affecting conformity and ways of resisting it, the principles and strategies for gaining compliance, and the concept and relevance of obedience.",
+      "basis": "All four objectives (compliance, conformity and obedience; reasons, factors and resisting conformity; compliance strategies; obedience); headings 8.2 Conformity, 8.3 Compliance, 8.4 Obedience (Milgram's experiment, destructive obedience); 8.5 Let Us Sum Up."
+    },
+    {
+      "unit": 9,
+      "file": "block-4-unit-9.html",
+      "question": "Define aggression and describe the main theoretical approaches to it, explain the personal, social, situational and environmental factors that affect aggression, and discuss strategies to reduce aggression along with the nature, motives and steps to reduce bullying behaviour.",
+      "basis": "All five objectives (define aggression; theoretical approaches; factors; reducing aggression; bullying); headings 9.2 Aggression: Meaning and Forms, 9.3 Theoretical Approaches to Aggression, 9.4 Causes of Aggression, 9.5 Reducing Aggression, 9.6 Bullying Behaviour; 9.7 Let Us Sum Up."
+    },
+    {
+      "unit": 10,
+      "file": "block-4-unit-10.html",
+      "question": "Explain the concept of interpersonal attraction and the internal, external and interpersonal factors affecting it, define pro-social behaviour and its types, and discuss the motives behind pro-social behaviour and the factors that affect it.",
+      "basis": "All five objectives (interpersonal attraction; its factors; pro-social behaviour and types; motivational factors; factors affecting pro-social behaviour); headings 10.2 Interpersonal Attraction, 10.3-10.5 internal, external and interpersonal factors, 10.6 Pro-social Behaviour: Definition, 10.7 Motivation behind Pro-social Behaviour, 10.8 The Bystander Effect, 10.9 Factors Affecting Pro-social Behaviour; 10.10 Let Us Sum Up."
+    },
+    {
+      "unit": 11,
+      "file": "block-5-unit-11.html",
+      "question": "Define a group and its types, describe the components of a group and the stages of group formation, explain group processes and group decision making, and discuss cooperation, competition and conflict in groups.",
+      "basis": "All six objectives (groups and types; stages of group formation; elements of a group; group processes; group decision making; cooperation, competition and conflict); headings 11.3 Groups: Definition and Concept, 11.4 Types of Groups, 11.5 Components of Group, 11.6 Stages of Group Formation, 11.7 Group Effectiveness, 11.8 Group Processes, 11.9 Group Decision Making, 11.10 Cooperation and Competition, 11.11 Conflict in a Group; 11.13 Let Us Sum Up."
+    },
+    {
+      "unit": 12,
+      "file": "block-5-unit-12.html",
+      "question": "Describe the concept and characteristics of a leader, explain the styles of leadership, summarise social categorization, and explain the role of a leader in conflict resolution.",
+      "basis": "All four objectives (characteristics of a leader; types of leadership; social categorization; leader's role in conflict resolution); headings 12.2 Concept and Role of Leader, 12.3 Characteristics of Leader, 12.4 Styles of Leadership, 12.5 Social Categorization, 12.6 Role of a Leader in Conflict Resolution; 12.7 Let Us Sum Up."
+    }
+  ],
+  "BPCC-108": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Discuss the concept and meaning of inferential statistics, describe estimation and hypothesis testing as inferential procedures, and explain the procedure for testing a hypothesis with reference to types of hypotheses, level of significance, one-tailed and two-tailed tests, errors in hypothesis testing and the power of a test.",
+      "basis": "All three objectives (concept and meaning of inferential statistics; inferential procedures; procedure for testing hypothesis); headings 1.2 Concept and Meaning of Inferential Statistics, 1.3 Inferential Procedures (estimation; hypothesis testing: types of hypothesis, level of significance, one- and two-tailed tests, errors, power of a test), 1.4 Procedure for Testing Hypothesis; 1.5 Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain the concept of parametric and non-parametric statistics, describe their assumptions, discuss their applications and uses, and differentiate between parametric and non-parametric tests.",
+      "basis": "All four objectives (concept; assumptions; application and uses; differences); headings 2.2 Concept of Parametric and Non-parametric Statistics, 2.3 Assumptions, 2.4 Application and Uses, 2.5 Difference between Parametric and Non-parametric Statistics; 2.6 Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Discuss the need and importance of testing the significance of the difference between two means, explain null hypothesis, standard error, degrees of freedom, level of significance, one-tailed and two-tailed tests and Type I and Type II errors, and describe how the t-test is computed for independent groups, correlated groups, groups matched by pairs and groups matched for mean and standard deviation.",
+      "basis": "All three objectives (need and importance; fundamental concepts; computing t for independent, correlated and matched groups); headings 3.2 Need and Importance, 3.3 Fundamental Concepts (null hypothesis, standard error, df, level of significance, two- and one-tailed tests, errors in testing), 3.4 Independent Groups t-test, 3.5 Significance of the Difference Between Two Correlated Means (single group, difference method, equivalent groups, matching by pairs, matched for mean and SD); 3.6 Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Discuss the concept of variance and of analysis of variance (ANOVA) with its assumptions, describe the computation of one-way ANOVA, explain factorial designs, and describe the computation of two-way ANOVA.",
+      "basis": "All four objectives (variance; one-way ANOVA; factorial designs; two-way ANOVA); headings 4.2 Concept of Variance, 4.3 Concept of Analysis of Variance, 4.4 Computation of One Way ANOVA, 4.5 Factorial Design, 4.6 Computation of Two Way ANOVA; 4.7 Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-3-unit-5.html",
+      "question": "Explain what chi-square is and the assumptions for applying the chi-square test, describe the chi-square distribution and its properties, discuss the applications of chi-square as a test of goodness of fit, independence and homogeneity, and state the precautions to be observed in using the test.",
+      "basis": "All six objectives (what is chi-square; assumptions for its application; chi-square distribution; properties; applications; precautions); headings 5.2 What is Chi-square? (assumptions, distribution), 5.3 Properties of Chi-square Distribution, 5.4 Applications of Chi-square Test (goodness of fit, independence, homogeneity), 5.5 Precautions about Using the Chi-square Test; 5.6 Let us Sum up."
+    },
+    {
+      "unit": 6,
+      "file": "block-3-unit-6.html",
+      "question": "Explain chi-square as a test of goodness of fit and describe how it is computed for the hypotheses of equal probability and normal probability, explain the computation of chi-square as a test of independence in contingency tables including the 2 × 2 table, and describe how Yates' correction is applied when table entries are small.",
+      "basis": "All five objectives (goodness of fit; equal probability hypothesis; normal probability hypothesis; test of independence in contingency tables; small table entries); headings 6.2 Computation of Chi-square Test (goodness of fit, equal probability, independence, 2 × 2 contingency table), 6.3 Chi-square Test when Table Entries are Small (Yates Correction); 6.4 Let Us Sum Up. The normal probability hypothesis has no separate heading but is worked under 6.2.1 and named in the Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Discuss the Mann Whitney U test, its assumptions and its use as a non-parametric alternative to the independent t-test, and describe the steps for computing it for small, moderately large and large samples.",
+      "basis": "Both objectives (discuss the Mann Whitney U test; compute it for small, moderately large and large samples); headings 7.2 Mann Whitney U Test, 7.3-7.5 Computation from Small, Moderately Large and Large Sample; 7.6 Let us Sum up."
+    },
+    {
+      "unit": 8,
+      "file": "block-3-unit-8.html",
+      "question": "Discuss the median test and its assumptions, and describe the steps for computing the one-sample median test, the median test for two independent samples and the median test for more than two independent samples.",
+      "basis": "Both objectives (median test and its assumptions; computing the one-sample, two-sample and more-than-two-sample median tests); headings 8.2 Median Test, 8.3 One Sample Median Test, 8.4 Two Independent Samples, 8.5 More than Two Independent Samples; 8.6 Let us Sum up."
+    },
+    {
+      "unit": 9,
+      "file": "block-3-unit-9.html",
+      "question": "Explain the Kruskal-Wallis analysis of variance and the conditions under which it can be applied, describe the steps for computing it, including the considerations for large samples, and compare it with the parametric one-way ANOVA.",
+      "basis": "All four objectives (explain KW ANOVA; conditions for its use; computation; comparison with one-way ANOVA); headings 9.2 Kruskal-Wallis ANOVA Test, 9.3 Computation of Kruskal-Wallis ANOVA, 9.4 Considerations for Large Sample, 9.5 Comparison of ANOVA and Kruskal-Wallis ANOVA Test; 9.6 Let Us Sum Up."
+    },
+    {
+      "unit": 10,
+      "file": "block-4-unit-10.html",
+      "question": "Explain how statistical analysis such as sum, mean, standard deviation, graphs, Pearson correlation and the independent t-test can be carried out in Microsoft Excel, and describe the Statistical Package for Social Sciences (SPSS), including creating a file, its menu bar, data, variable and output views, and data entry and coding.",
+      "basis": "Both objectives (statistical analysis using Microsoft Excel; describe SPSS); headings 10.2 Statistical Analysis using Microsoft Excel (sum, mean, SD, graphs, Pearson correlation, independent t test), 10.3 Statistical Package for Social Sciences (creating a file, menu bar, data/variable/output view, data entry and coding); 10.4 Let Us Sum Up."
+    },
+    {
+      "unit": 11,
+      "file": "block-4-unit-11.html",
+      "question": "Describe the procedure for computing frequencies, descriptive statistics and crosstabs using SPSS, and discuss how graphs are produced in SPSS.",
+      "basis": "All four objectives (frequency; descriptive statistics; crosstabs; graphs in SPSS); headings 11.2 Computation of Frequency using SPSS, 11.3 Descriptive Statistics, 11.4 Crosstabs, 11.5 Graphs in SPSS; 11.6 Let us Sum up."
+    },
+    {
+      "unit": 12,
+      "file": "block-4-unit-12.html",
+      "question": "Describe the procedure for computing correlation, the independent t-test and one-way ANOVA, and the non-parametric chi-square, Mann Whitney U test and Kruskal-Wallis ANOVA, using SPSS.",
+      "basis": "The single objective (computation of correlation, t test, one-way ANOVA, chi-square, Mann Whitney U test and Kruskal-Wallis ANOVA using SPSS); headings 12.2-12.7 (correlation, independent t test, one-way ANOVA, chi square, Mann-Whitney U, Kruskal-Wallis ANOVA using SPSS); 12.8 Let us Sum up."
+    }
+  ],
+  "BPCC-109": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Define human development and differentiate between growth and development, explain the lifespan perspective and the characteristics, domains and stages of lifespan development, discuss the main issues in developmental psychology, and describe the research methods used to study development and the obstacles researchers face.",
+      "basis": "All seven objectives (concept of human development; growth vs development; lifespan perspectives; issues; stages and domains; characteristics of lifespan development; research methods and obstacles); headings 1.1 Concept of Development and Growth, 1.2 Understanding Lifespan Development, 1.3 Lifespan Perspectives, 1.4 Characteristics of Lifespan Development, 1.6 Domains, 1.7 Stages, 1.9 Issues in Developmental Psychology, 1.10 Research Methods, 1.11 Obstacles in Studying Developmental Psychology; 1.13 Summary."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain Freud's psychoanalytic perspective and Erikson's psychosocial perspective on lifespan development, summarise Havighurst's developmental task theory, and compare and critically analyse these perspectives on human development.",
+      "basis": "Objectives on the psychoanalytic perspective, the psychosocial perspective, developmental task theory, and comparing and critically analysing the perspectives; headings 2.1.1 Psychoanalytic Perspective - Freud's Legacy, 2.1.2 Neo Freudian - Erikson's Psychosocial Theory, 2.1.3 Havighurst's Developmental Task Theory; 2.2 Summary. The objectives 'gain holistic understanding of the field' and 'critically review the theoretical perspectives in the evidence-based framework' are general aims with no section of their own; the critical comparison is kept in the prompt."
+    },
+    {
+      "unit": 3,
+      "file": "block-1-unit-3.html",
+      "question": "Explain Piaget's theory of cognitive development and its four stages, and critically evaluate it with reference to evidence from India; explain Vygotsky's sociocultural approach, including the zone of proximal development, scaffolding and guided participation, its applications and a critical evaluation; and explain the information processing approach to cognitive development.",
+      "basis": "All nine objectives (cognitive perspective; Piaget's conceptualisation; four stages; critical evaluation of Piaget with Indian evidence; Vygotsky's sociocultural perspective; ZPD, scaffolding, guided participation; applications of Vygotsky; critical evaluation of Vygotsky; information processing approach); headings 3.1 Piaget's Theory on Cognitive Development (schemas, stages, post-formal reasoning, contribution, critical lens), 3.2 Vygotsky's Theory (major concepts, application, critical lens), 3.3 Information Processing Approach to Cognitive Development; 3.4 Summary."
+    },
+    {
+      "unit": 4,
+      "file": "block-1-unit-4.html",
+      "question": "Explain the humanistic perspective as the third force in psychology, differentiate between the ethological and evolutionary perspectives, describe Bronfenbrenner's bioecological model and the life course theory of development, and critically evaluate the strengths and limitations of these approaches to human development.",
+      "basis": "All six objectives (humanistic perspective as third force; ethological vs evolutionary perspective; contextually embedded systems approach; life course theory; strengths and fallacies; critical analysis); headings 4.1 Humanistic Perspective (Maslow, Rogers, critical lens), 4.2 Ethological and Evolutionary Perspective (Lorenz, imprinting, critical lens), 4.3 Bioecological Model (Bronfenbrenner, critical lens), 4.4 Life Course Theory (basic concepts, critical lens); 4.5 Summary."
+    },
+    {
+      "unit": 5,
+      "file": "block-1-unit-5.html",
+      "question": "Explain the concept of lifespan development and its domains, and describe the physical, cognitive and socio-emotional changes across the stages of the prenatal period, birth and infancy, childhood, adolescence and adulthood as the individual moves from one stage to the next.",
+      "basis": "All four objectives (concept of lifespan development; domains; stages; processes in moving from one stage to another); headings 5.2 Lifespan Development (5.2.1 Domains of Human Development), 5.3 Stages in Lifespan Development (prenatal period, birth and infancy, childhood, adolescence, adulthood); 5.4 Summary."
+    },
+    {
+      "unit": 6,
+      "file": "block-2-unit-6.html",
+      "question": "Explain the dynamic systems view of motor development, describe how reflexes and gross and fine motor skills develop in infancy, and outline the course of sensory and perceptual development, including the role of nature and nurture.",
+      "basis": "All three objectives (dynamic systems view; development of motor skills in infants; sensory and perceptual development); headings 6.1 Body Growth and Changes, 6.2 Motor Development (reflexes, gross and fine motor skills; Thelen's dynamic systems theory discussed under 6.2), 6.3 Sensory and Perceptual Development, 6.4 Intermodal Perception, 6.5 Nature, Nurture and Perceptual Development; 6.6 Summary."
+    },
+    {
+      "unit": 7,
+      "file": "block-2-unit-7.html",
+      "question": "Explain Piaget's four stages of cognitive development, describe the core knowledge perspective, identify the basic processes in Vygotsky's sociocultural theory and compare it with Piaget's theory, and explain the information processing approach with reference to developmental changes in attention, memory and metacognition.",
+      "basis": "All five objectives (Piaget's four stages; Vygotsky's basic processes; core knowledge theory; information processing approach; changes in attention, memory and metacognition); headings 7.1 Piaget's Theory, 7.2 Assessing Piaget's Theory, 7.3 The Core Knowledge Perspective, 7.4 Vygotsky's Theory (ZPD, scaffolding, private speech), 7.5 Comparison between Vygotsky's and Piaget's Theories, 7.6 Information Processing (attention, memory, metacognition); 7.7 Summary."
+    },
+    {
+      "unit": 8,
+      "file": "block-2-unit-8.html",
+      "question": "Describe the basic aspects of language and the main theories of language development, explain the stages of language development from infancy to adolescence, and outline how reading and writing skills develop.",
+      "basis": "All three objectives (stages of language development; theories of language development; development of reading and writing); headings 8.1 Basic Aspects of Language, 8.2 Language and Brain, 8.3 Theories of Language Development (nativism, behavioral and social cognition, interactionism, cognitive processing), 8.4 Stages of Language Development, 8.5 Literacy: Reading and Writing; 8.7 Summary."
+    },
+    {
+      "unit": 9,
+      "file": "block-2-unit-9.html",
+      "question": "Explain the nature of moral development and its cultural embeddedness, compare Piaget's two-stage theory of morality with Kohlberg's theory of moral reasoning, analyse Gilligan's morality of care as a feminist critique, and discuss the role of family, school, peers, play and media in social development.",
+      "basis": "All six objectives (nature and cultural embeddedness of moral development; Piaget's two-tier theory; Kohlberg's theory; comparison; Gilligan's morality of care; family, peers, play, school and media); headings 9.1 Moral Development, 9.2 Jean Piaget's Theory of Morality, 9.3 Lawrence Kohlberg's Theory of Moral Reasoning, 9.4 Gilligan's Theory of Morality of Care, 9.5 Social Development through the Family, School, Peers, Play, and Media; 9.6 Summary."
+    },
+    {
+      "unit": 10,
+      "file": "block-2-unit-10.html",
+      "question": "Explain the nature of emotional development across the lifespan and the dimensions of socio-emotional development, summarise Bowlby's and Ainsworth's work on attachment, identify cultural differences in emotions and attachment, and discuss temperament as a component of emotional development.",
+      "basis": "All five objectives (emotional development across the lifespan; dimensions of socio-emotional development; Bowlby and Ainsworth on attachment; cultural differences in emotions; temperament); headings 10.1 Dimensions of Socio-emotional Development (incl. cross-cultural evidence), 10.2 Relationships (Bowlby's attachment theory, Ainsworth's Strange Situation, attachment across cultures), 10.3 Temperament; 10.4 Summary."
+    },
+    {
+      "unit": 11,
+      "file": "block-2-unit-11.html",
+      "question": "Differentiate between sex and gender and between identity, self-concept and self-esteem, explain the gender similarities hypothesis, and discuss the conceptualisations of identity given by Freud, Erikson, James Marcia and Allport.",
+      "basis": "All seven objectives (sex vs gender; identity, self-concept and self-esteem; gender similarities hypothesis; Freud on identity; Erikson's notion of identity; Marcia's identity status; Allport on self and personality); headings 11.1 Identity, Self-concept, Self-esteem, 11.2 Sex and Gender, 11.3 Gender Identity, 11.4 Do Gender Differences Exist, 11.5 Freud's Conceptualization of Identity, 11.6 Erikson's Conceptualization of Identity, 11.7 Marcia's Identity Status Model, 11.8 Allport's Conceptualization of Identity; 11.9 Summary."
+    },
+    {
+      "unit": 12,
+      "file": "block-3-unit-12.html",
+      "question": "Discuss the impact of social structures on development, explaining how caste, class, gender, ethnicity, poverty, inequality and deprivation affect development in the Indian context, and analyse the role of cultural factors in the process of development.",
+      "basis": "All three objectives (impact of social structures; caste, class, gender, ethnicity, poverty, inequality and deprivation in India; cultural factors); headings 12.1 Social Structure and Development in the Indian Context (caste, class, gender, ethnicity, poverty, inequality and deprivation), 12.2 Culture and Development; 12.3 Summary."
+    },
+    {
+      "unit": 13,
+      "file": "block-3-unit-13.html",
+      "question": "Explain the social pressures children face at school, including friendships, peer influence and academic pressure, describe the nature of bullying and victimisation, explain school refusal and its possible causes, and discuss ways of managing bullying, peer pressure, academic pressure and school violence.",
+      "basis": "Objectives on social pressures at school, peer influence, bullying and victimisation, school refusal, and managing social pressures; headings 13.1 Social Pressures (friendships, peers, academic pressure), 13.2 Victimization and Bullying, 13.3 School Refusal, 13.4 Intervention (managing bullying, peer pressure, academic pressure, school violence); 13.5 Summary. The 'adopt a healthy lifestyle' part of the last objective is not used: the unit mentions healthy lifestyle only in passing and has no section on it."
+    },
+    {
+      "unit": 14,
+      "file": "block-3-unit-14.html",
+      "question": "Explain the development of prosocial tendencies in childhood and the biological, psychological and socialisation factors that affect it, and discuss the development of aggression and antisocial behaviour in childhood along with the factors that influence the development of aggression.",
+      "basis": "All four objectives (development of prosocial tendencies; factors affecting prosocial behaviour; development of aggression and antisocial behaviour; factors affecting aggression); headings 14.1 Prosocial Behavior, 14.2 Development of Prosocial Behaviour, 14.3 Factors Affecting the Development of Prosocial Behavior, 14.4 Antisocial Behavior, 14.5 Aggression, 14.6 Development of Aggression, 14.7 Gender Differences, 14.8 Factors Affecting Development of Childhood Aggression; 14.12 Summary."
+    },
+    {
+      "unit": 15,
+      "file": "block-4-unit-15.html",
+      "question": "Explain developmental psychopathology, and describe the symptoms and causes of attention deficit/hyperactivity disorder, the disruptive, impulse-control and conduct disorders, anxiety and depression in children, and the levels and causes of intellectual disability.",
+      "basis": "All six objectives (developmental psychopathology; disruptive, impulse control and conduct disorders; ADHD; depression and related disorders; anxiety and related disorders; intellectual disability); developmental psychopathology is explained in 15.0 Introduction; headings 15.1 ADHD, 15.2 Disruptive, Impulse Control, and Conduct Disorder, 15.3 Anxiety and Depression in Children, 15.4 Intellectual Disability; 15.5 Summary."
+    },
+    {
+      "unit": 16,
+      "file": "block-4-unit-16.html",
+      "question": "Describe the clinical picture, causal factors and treatment of Autism Spectrum Disorder, explain the risk factors and resilience in Autism Spectrum Disorder, and elaborate on specific learning disorder and its causal factors.",
+      "basis": "Objectives on ASD symptoms and causes, ASD risk and resilience, and specific learning disorder; headings 16.1 Autism Spectrum Disorder (clinical picture, causal factors, treatment), 16.2 Inclusion of Asperger Syndrome in ASD, 16.3 Risk and Resilience in ASD, 16.4 Specific Learning Disorder (causal factors); 16.5 Summary. The part of the last objective on how SLD differs from other neurodevelopmental disorders is not used: section 16.4 only states that SLD is a neurodevelopmental disorder and does not compare it with others."
+    }
+  ],
+  "BPCC-110": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Discuss the definition, nature and scope of applied social psychology, differentiate it from social psychology, and explain applied social psychology as a science, its relationship with social policy and the levels of analysis.",
+      "basis": "All five objectives (definition, nature and scope; difference from social psychology; as a science; social policy; levels of analysis); headings 1.2 Definition, Nature and Scope of Applied Social Psychology, 1.3 Difference between Social Psychology and Applied Social Psychology, 1.4 Applied Social Psychology as a Science, 1.5 Applied Social Psychology and Social Policy, 1.6 Levels of Analysis; 1.7 Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Discuss the concept of research in applied social psychology with its goals and characteristics, explain research concepts and components, describe quantitative research and action research, and discuss ethics in psychological research.",
+      "basis": "Objectives (research in applied social psychology, research concepts and components, action research, ethics); headings 2.2 Concept of Research in Applied Social Psychology (2.2.1 goals, 2.2.2 characteristics), 2.3 Research Concepts and Components, 2.4 Quantitative Research in Applied Social Psychology, 2.5 Action Research, 2.6 Ethics in Psychological Research; Let Us Sum Up. The objective 'describe qualitative research in applied social psychology' was replaced by quantitative research: section 2.4 and the Sum Up cover quantitative research, and qualitative research is taught in Unit 3."
+    },
+    {
+      "unit": 3,
+      "file": "block-1-unit-3.html",
+      "question": "Explain the nature of qualitative research, discuss the methods of data collection in qualitative research such as in-depth and narrative interviews, focus groups, participant observation, ethnography, grounded theory and case study, and describe grounded theory coding, thematic analysis and qualitative content analysis.",
+      "basis": "All three objectives (qualitative research, methods of data collection, data analysis); headings 3.2 Qualitative Research: An Introduction, 3.3 Methods of Data Collection in Qualitative Research (3.3.1-3.3.7), 3.4 Data Analysis in Qualitative Research (3.4.1 grounded theory coding, 3.4.2 thematic analysis, 3.4.3 qualitative content analysis); 3.5 Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Discuss the definition and nature of social problems, describe the approaches to social problems, and explain social issues and problems such as gender discrimination, delinquency, poverty, unemployment, violence and criminal behaviour, and child and elder abuse.",
+      "basis": "All three objectives (definition and nature of social problems, approaches, social issues and problems); headings 4.2 Definition and Nature of Social Problems, 4.3 Approaches to Social Problems, 4.4 Social Issues and Problems (4.4.1-4.4.7); Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Explain what interventions are, with their types and intervention mapping, discuss the design and implementation of interventions and the issues that arise, explain impact analysis, and describe evaluation and its types.",
+      "basis": "All four objectives (intervention, design and implementation, impact analysis, evaluation); headings 5.2 Intervention (5.2.1 types, 5.2.2 intervention mapping), 5.3 Design and Implementation of Intervention, 5.4 Impact Analysis, 5.5 Evaluation (5.5.1 types); 5.6 Let Us Sum Up."
+    },
+    {
+      "unit": 6,
+      "file": "block-3-unit-6.html",
+      "question": "Examine the applications of social psychology to the environment, including the effects of the physical environment on behaviour, the effects of human behaviour on the environment, social dilemmas and social design, and discuss its applications to diversity with reference to cultural diversity and intergroup relations.",
+      "basis": "Both objectives (applications to environment, applications to diversity); headings 6.2 Social Psychology and Environment (6.2.1-6.2.4), 6.3 Social Psychology and Diversity (6.3.1 cultural diversity, 6.3.2 intergroup relations); 6.4 Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Describe the concept and types of community and the application of social psychology to community, and explain how social psychology can be applied to the legal system with reference to crime and law.",
+      "basis": "All three objectives (concept of community, application to community, application to legal system); headings 7.2 Concept of Community, 7.3 Application of Social Psychology to Community, 7.4 Application of Social Psychology to the Legal Systems (7.4.1 crime, 7.4.2 law); 7.5 Let Us Sum Up."
+    },
+    {
+      "unit": 8,
+      "file": "block-3-unit-8.html",
+      "question": "Explain social perception and political behaviour with reference to attribution, schemas and heuristics, discuss voting behaviour in terms of social influence and interpersonal attraction, and explain the influence of media on political behaviour.",
+      "basis": "All three objectives (social perception and political behaviour, voting behaviour, media influence); headings 8.3 Social Perception and Political Behaviour (8.3.1 attribution, 8.3.2 schemas and heuristics), 8.4 Voting Behaviour (8.4.1 social influence, 8.4.2 interpersonal attraction), 8.5 Media Influence on Political Behaviour; 8.6 Let Us Sum Up. (The unit has no section 8.2.)"
+    },
+    {
+      "unit": 9,
+      "file": "block-3-unit-9.html",
+      "question": "Elucidate the concept of consumer behaviour, explain the economic, psychodynamic, behaviourist, cognitive and humanistic models of consumer behaviour, describe the factors influencing consumer behaviour, and discuss the application of social psychology to consumer behaviour.",
+      "basis": "All four objectives (concept, models, factors, application of social psychology); headings 9.2 Concept of Consumer Behaviour, 9.3 Consumer Behaviour Models, 9.4 Factors Influencing Consumer Behaviour, 9.5 Application of Social Psychology to Consumer Behaviour; 9.6 Let Us Sum Up (names the five models)."
+    },
+    {
+      "unit": 10,
+      "file": "block-3-unit-10.html",
+      "question": "Explain social perception in work settings and the application of social learning theory at work, elucidate work motivation and job satisfaction, and describe group dynamics and conflict in work settings.",
+      "basis": "All five objectives (social perception, social learning theory, work motivation and job satisfaction, group dynamics, conflict); headings 10.3 Social Perception in Work Settings, 10.4 Social Learning Theory and its Application to Work Setting, 10.5 Work Motivation and Job Satisfaction, 10.6 Group Dynamics at Work Place, 10.7 Conflict in Work Settings; Let Us Sum Up."
+    },
+    {
+      "unit": 11,
+      "file": "block-4-unit-11.html",
+      "question": "Discuss the intrapersonal processes (attitude and academic achievement, academic self-concept and performance, self-handicapping) and the interpersonal processes (teacher-student relationship, peer interaction, cognitive errors) that operate in the educational setting and classroom.",
+      "basis": "The single objective (intrapersonal and interpersonal processes in the educational setup); headings 11.2 Intrapersonal Processes (11.2.1-11.2.3), 11.3 Interpersonal Processes (11.3.1-11.3.3); 11.4 Let Us Sum Up."
+    },
+    {
+      "unit": 12,
+      "file": "block-4-unit-12.html",
+      "question": "Explain teams in sports with reference to team cohesion, team confidence and team building, describe leadership with its theories and styles in sports teams, and discuss effective team communication.",
+      "basis": "All three objectives (teams in sports, leadership, effective communication); headings 12.2 Teams in Sports (12.2.1-12.2.3), 12.3 Leadership, 12.4 Effective Team Communication; 12.5 Let Us Sum Up (theories and styles of leadership)."
+    },
+    {
+      "unit": 13,
+      "file": "block-4-unit-13.html",
+      "question": "Discuss the meaning, types and usage of social media, explain the relationship between human attributes and social media, and discuss the application of social psychology to social media with reference to cyberspace and self, cyberbullying, and social media and mental health.",
+      "basis": "All three objectives (meaning, types and usage; human attributes; application of social psychology); headings 13.2 Social Media: Meaning, Types and Usage, 13.3 Human Attributes and Social Media, 13.4 Application of Social Psychology to Social Media (cyberspace and self, cyberbullying, social media and mental health); Let Us Sum Up."
+    },
+    {
+      "unit": 14,
+      "file": "block-4-unit-14.html",
+      "question": "Discuss the role of social influences, social norms and social support in health-related behaviours, examine how social structure, social relationships and stigma influence mental health and wellbeing, and explain how social psychology can be applied to plan interventions that promote healthy behaviours.",
+      "basis": "All three objectives (social frameworks in health behaviours, social relationships and mental health, interventions to promote healthy behaviours); headings 14.2 Social Psychology and Health (14.2.1 social influences, 14.2.2 social norms and social support), 14.3 Social Psychology and Mental Health and Wellbeing (14.3.1 social structure, 14.3.2 social stigma), 14.4 Application of Social Psychology to Promoting Health and Healthy Behaviours; 14.5 Let Us Sum Up."
+    }
+  ],
+  "BPCC-111": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Explain the concepts of abnormality and normality, give an account of the historical and contemporary perspectives on psychological disorders, and describe the benefits and challenges of classification along with the DSM and ICD classification systems.",
+      "basis": "All four objectives (abnormality and normality; historical and contemporary perspectives; benefits and challenges of classification; DSM and ICD); headings 1.3 Concept of Abnormality and Normality, 1.4 Historical Perspective, 1.5 Contemporary Perspectives, 1.6 Classification of Psychological Disorders (1.6.1 benefits, 1.6.2 challenges, 1.6.3 DSM and ICD), 1.7 Evolution of DSM: DSM-I to DSM-5, 1.8 DSM-5, 1.9 ICD; 1.10 Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Discuss the causes and risk factors of psychopathology, and explain the biological, psychodynamic, behavioural and cognitive-behavioural approaches to understanding abnormal behaviour.",
+      "basis": "All four objectives (causes and risk factors; biological; psychodynamic; behavioural and cognitive-behavioural); headings 2.3 Causes and Risk Factors of Psychopathology, 2.4 Theoretical Perspectives in Psychopathology, 2.5 The Biological Approach, 2.6 The Psychodynamic Approaches, 2.7 The Behavioral Approaches, 2.8 The Cognitive-Behavioural Approach; Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-1-unit-3.html",
+      "question": "Describe the humanistic and existential approaches to psychopathology, discuss the familial and cultural factors such as early deprivation and trauma, inadequate parenting, marital discord, low socio-economic status and discrimination, and explain the biopsychosocial approach to abnormal behaviour.",
+      "basis": "All four objectives (humanistic; existential; familial and cultural factors; biopsychosocial); headings 3.3 The Humanistic Approach, 3.4 The Existential Approach, 3.5 The Familial and Cultural Approaches (3.5.1-3.5.5), 3.6 The Biopsychosocial Approach; Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-1-unit-4.html",
+      "question": "Define clinical assessment in psychopathology and its key elements, describe the biological, psychological and socio-cultural types of clinical assessment, and discuss the ethical issues in assessing psychological disorders.",
+      "basis": "All three objectives (definition, types, ethical issues); headings 4.2 Clinical Assessment: Definition and Elements, 4.3 Types of Clinical Assessment, 4.4 Ethical Issues in Assessment; 4.5 Let Us Sum Up (names the biological, psychological and socio-cultural types)."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Explain the clinical picture, causal factors and treatment of childhood depression and suicide in children, and describe the clinical picture, progression, causes and treatment of oppositional defiant disorder and conduct disorder, distinguishing between the two.",
+      "basis": "The single objective (clinical picture, prevalence, comorbidity, progression, etiology and treatment of childhood depression, suicide, ODD and CD); headings 5.3 Childhood Depression (5.3.1-5.3.3), 5.4 Suicide in Children (5.4.1-5.4.3), 5.5 Oppositional Defiant Disorder and Conduct Disorder (5.5.1-5.5.4); 5.6 Let Us Sum Up (the difference between ODD and CD)."
+    },
+    {
+      "unit": 6,
+      "file": "block-2-unit-6.html",
+      "question": "Explain the clinical picture, causal factors and treatment of Autism Spectrum Disorder, and elucidate the clinical picture, causal factors and treatment of Attention-Deficit/Hyperactivity Disorder.",
+      "basis": "Both objectives (ASD; ADHD); headings 6.3 Autism Spectrum Disorder (6.3.1 clinical picture, 6.3.2 causal factors and treatment), 6.4 Attention-Deficit/Hyperactivity Disorder (6.4.1-6.4.3); 6.5 Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-2-unit-7.html",
+      "question": "Define intellectual disability and explain its clinical picture, causal factors and management, and discuss the clinical presentation, causal factors and treatment of Specific Learning Disorder.",
+      "basis": "Both objectives (intellectual disability; specific learning disorder); headings 7.2 Intellectual Disability: Definition (7.2.1-7.2.3), 7.3 Specific Learning Disorder (7.3.1-7.3.2); 7.4 Let Us Sum Up."
+    },
+    {
+      "unit": 8,
+      "file": "block-3-unit-8.html",
+      "question": "Explain the clinical features, causal factors and treatment of phobia, social anxiety disorder, panic disorder and generalized anxiety disorder.",
+      "basis": "The single objective (clinical picture, causal factors and treatment of phobia, social anxiety disorder, panic disorder and GAD); headings 8.3 Phobia, 8.4 Social Anxiety Disorder, 8.5 Panic Disorder, 8.6 Generalized Anxiety Disorder (each: clinical features, causes and treatment); Let Us Sum Up."
+    },
+    {
+      "unit": 9,
+      "file": "block-3-unit-9.html",
+      "question": "Describe obsessive-compulsive and related disorders, explain the psychopathology and phenomenology of obsessive compulsive disorder and body dysmorphic disorder, and discuss their bio-psycho-social causal factors and treatment.",
+      "basis": "All four objectives (OCD and related disorders; psychopathology and phenomenology of OCD and BDD; bio-psycho-social causes; treatment); headings 9.3 Obsessive Compulsive Disorder (9.3.1 etiology, 9.3.2 treatment), 9.4 Body Dysmorphic Disorder (9.4.1 etiology and treatment); Let Us Sum Up. The objective's 'with the help of case studies' is not put into the prompt, which asks only for explanation."
+    },
+    {
+      "unit": 10,
+      "file": "block-3-unit-10.html",
+      "question": "Describe the classification and symptoms of dissociative disorders and of somatic symptom and related disorders, explain their psychopathology, and discuss their bio-psycho-social aetiological factors and treatment.",
+      "basis": "All four objectives (classification and symptoms; psychopathology and phenomenology; bio-psycho-social aetiology; treatment); headings 10.3 Dissociative Disorders (10.3.1-10.3.3), 10.4 Somatic Symptom and Related Disorders (10.4.1-10.4.5); Let Us Sum Up."
+    },
+    {
+      "unit": 11,
+      "file": "block-3-unit-11.html",
+      "question": "Describe feeding disorders and the nature and major types of eating disorders, explain the clinical pictures of anorexia nervosa, bulimia nervosa and binge eating disorder and how they differ, and discuss the causes and treatment of eating disorders.",
+      "basis": "All eight objectives, combined (feeding disorders; nature and types of eating disorders; anorexia nervosa; binge-purge cycle and clinical picture of bulimia and how it differs from anorexia; binge eating disorder; causes; treatment); headings 11.3 Feeding Disorders, 11.4 Anorexia Nervosa, 11.5 Bulimia Nervosa, 11.6 Binge Eating Disorder, 11.7 Causes of Eating Disorders, 11.8 Treatment of Eating Disorders; Let Us Sum Up."
+    },
+    {
+      "unit": 12,
+      "file": "block-3-unit-12.html",
+      "question": "Explain the concept of stress and the meaning and origin of trauma, describe how stress and trauma are related to psychopathology with reference to adjustment disorders, acute stress disorder and post-traumatic stress disorder, and discuss the management of stress and trauma related disorders.",
+      "basis": "Objectives (understanding stress and trauma; relation to health and psychopathology; PTSD and other DSM-5 stress and trauma disorders; management); headings 12.3 Concept of Stress, 12.4 Trauma: Meaning and Origin, 12.5 Stress, Trauma and Psychological Disorders (12.5.1 adjustment disorders, 12.5.2 acute stress disorder, 12.5.3 PTSD), 12.6 Management of Stress and Trauma Related Disorders; 12.7 Let Us Sum Up. The objectives on physiological mechanisms of stress and the stages of trauma are covered only within 12.3 and 12.4 (general adaptation syndrome; stages in which trauma originates) and are not named separately, to keep the prompt to the unit's main sections."
+    }
+  ],
+  "BPCC-112": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Define organizational behaviour as a systematic study at the individual, group and organizational levels, trace its historical antecedents in scientific management and the human relations movement (Hawthorne studies), and explain the major characteristics of the field of organizational behaviour today.",
+      "basis": "All three objectives (define OB; historical antecedents; major characteristics); headings 1.2 The Field of Organizational Behaviour, 1.3 Definition of Organizational Behaviour (1.3.1-1.3.3), 1.4 Historical Antecedents (1.4.1 scientific management, 1.4.2 human relations movement: Hawthorne studies), 1.5 Characteristics of the Field of OB Today (1.5.1-1.5.5); Let Us Sum Up. Source text is OCR; the objectives, headings and summary were taken from the page's quoted IGNOU text, which matches the OCR structure."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain what an organization is and how organizational psychology relates to organizational behaviour, describe the goals of organizational behaviour, identify the three phases in the development of OB in India, and critically examine the importance of organizational behaviour and its contemporary issues and challenges.",
+      "basis": "All three objectives (goals of OB; three phases in India; importance of OB); headings 2.2 What is an Organization?, 2.3 Organizational Psychology and Organizational Behaviour, 2.4 Goals of Organizational Behaviour, 2.5 Organizational Behaviour in the Indian Context (2.5.1 replication, 2.5.2 disenchantment, 2.5.3 integration), 2.6 Importance of Organizational Behaviour, 2.7 Contemporary Issues and Challenges; Let Us Sum Up. Source text is OCR; the page's quoted objectives and summary were relied on."
+    },
+    {
+      "unit": 3,
+      "file": "block-2-unit-3.html",
+      "question": "Explain the meaning, nature, antecedents and outcomes of job satisfaction, identify the concept and components of organizational commitment and its link with job satisfaction, and describe the meaning and types of organizational citizenship behaviour.",
+      "basis": "All three objectives (meaning and antecedents of job satisfaction; meaning and types of OCB; concept and components of organizational commitment); headings 3.2 Definition, Characteristics and Nature of Job Satisfaction, 3.3 Antecedents of Job Satisfaction, 3.4 Outcomes of Job Satisfaction, 3.5 Organizational Commitment (3.5.1-3.5.3), 3.6 Organizational Citizenship Behaviour (3.6.1 types); 3.7 Let Us Sum Up. Source text is OCR; the page's quoted objectives and summary were relied on."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Explain the meaning of work values and their relevance for an effective organization, discuss cultural differences in values with reference to the models of Hofstede and Trompenaar, and identify the salient features of Indian social and cultural values.",
+      "basis": "Objectives (meaning and definition of work values; models of work values; salient Indian social values); headings 4.2 Definition and Meaning of Work Values, 4.3 Relevance of Work Values for an Effective Organization, 4.4 Cultural Differences in Values (Models by Hofstede and Trompenaar), 4.5 Salient Indian Social Values and Culture; 4.6 Let Us Sum Up. The objective 'describe the different types of work values' has no section of its own: the values listed under 4.3 (team work spirit, resilience, work ethics and others) are presented as relevant values, so the prompt asks about relevance instead. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Explain the meaning of work and the nature and process of work motivation, classify the main types of motives at work, analyse the content, process and reinforcement theories of motivation and their implications for organizations, and identify the Indian perspectives on motivation.",
+      "basis": "All four objectives (meaning of work and work motivation; types of motives; motivational theories and implications; Indian perspectives); headings 5.2 Meaning of Work, 5.3 Nature of Work Motivation, 5.4 Classification of Motives at Work (primary/secondary, extrinsic/intrinsic), 5.5 Theories of Motivation (5.5.1 content, 5.5.2 process, 5.5.3 reinforcement, with managerial implications), 5.6 Indian Perspectives of Motivation; 5.7 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 6,
+      "file": "block-2-unit-6.html",
+      "question": "Explain the concept and definition of stress, discuss the sources of stress and its effects on health, performance and interpersonal relationships, and describe stress management techniques such as relaxation, meditation, yoga, time management, cognitive restructuring and mindfulness.",
+      "basis": "All three objectives (concept and definition; sources and effects; stress management techniques); headings 6.2 Definition and Concept of Stress, 6.3 Causes/Sources of Stress, 6.4 Consequences of Stress (6.4.1-6.4.3), 6.5 Stress Management Techniques (6.5.1-6.5.6); 6.6 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 7,
+      "file": "block-3-unit-7.html",
+      "question": "Explain the meaning, relevance and functions of communication, describe the elements and process of communication, elaborate on the types and networks of communication including the grapevine, and explain the barriers to communication.",
+      "basis": "All four objectives (meaning, process and relevance; elements; types and networks; barriers); headings 7.2 Meaning and Relevance of Communication, 7.3 Elements of Communication Process, 7.4 Process of Communication, 7.5 Types and Network of Communication (grapevine), 7.6 Barriers to Communication; 7.7 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 8,
+      "file": "block-3-unit-8.html",
+      "question": "Define power and differentiate it from influence, explain the bases of power, dependency and power tactics, discuss power and sexual harassment, explain organizational politics and the factors influencing political behaviour, describe impression management techniques, and examine ethics in relation to power and politics.",
+      "basis": "All eight objectives, combined; headings 8.2 Meaning and Definition of Power, 8.3 Power and Influence, 8.4 Bases of Power, 8.5 Dependency, 8.6 Power Tactics, 8.7 Power and Sexual Harassment, 8.8 Organizational Politics (8.8.1 factors), 8.9 Impression Management (8.9.1 techniques), 8.10 Ethics, Power and Politics (8.10.1 levels of ethics); 8.11 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 9,
+      "file": "block-3-unit-9.html",
+      "question": "Explain the concept and relevance of leaders and leadership, describe the behavioural, contingency, transactional and transformational theories of leadership, discuss the challenges to leadership, and explain the Indian perspective on leadership.",
+      "basis": "All five objectives (leaders; leadership; theories; challenges; Indian perspective); headings 9.2 Concept of Leader and Leadership, 9.3 Theories of Leadership (9.3.1-9.3.4), 9.4 Challenges to Leadership, 9.5 Indian Perspective on Leadership; 9.6 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 10,
+      "file": "block-3-unit-10.html",
+      "question": "Discuss the concept, definition and importance of organizational culture, explain its components and Schein's levels of culture, elucidate how organizational culture develops and is learned, and discuss how organizational culture is assessed.",
+      "basis": "All four objectives (concept and definition; components; learning and development; scales measuring OC); headings 10.2 Why Organizational Culture Is Important, 10.3 What is Organizational Culture?, 10.4 Components, 10.5 How Organizational Culture Develops, 10.6 Schein's Model: Levels of Culture, 10.7 Ways of Learning Organizational Culture, 10.8 Assessing Organizational Culture; 10.9 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 11,
+      "file": "block-4-unit-11.html",
+      "question": "Discuss the concept of organizational change and the forces that drive it, distinguish between planned and unplanned change, explain resistance to change and how change can be managed, and describe Lewin's three-stage model of change.",
+      "basis": "All six objectives (concept; sources; types; resistance; managing change; Lewin's model); headings 11.1 Organizational Change, 11.2 Forces of Change, 11.3 Planned vs. Unplanned Change, 11.4 Resistance to Change, 11.5 Managing Change, 11.6 Lewin's Model; 11.7 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 12,
+      "file": "block-4-unit-12.html",
+      "question": "Define organizational development and explain its relevance, trace the historical background of OD, describe the models of OD such as Lewin's three-step model, the action research model, appreciative inquiry and the general model of planned change, and explain the various OD interventions.",
+      "basis": "All four objectives (definition and relevance; historical development; models; interventions); headings 12.2 Definition and Relevance of Organizational Development, 12.3 Historical Background of OD (12.3.1-12.3.5), 12.4 Models of OD (12.4.1-12.4.4), 12.5 OD Interventions; 12.6 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    },
+    {
+      "unit": 13,
+      "file": "block-4-unit-13.html",
+      "question": "Define positive organizational behaviour and its relation to positive psychology, explain the relevance of self-efficacy, hope, optimism and resilience at the workplace, including ways of enhancing resilience, and elucidate the relevance of emotional intelligence at the workplace.",
+      "basis": "All six objectives (definition; components; self-efficacy; hope and optimism; enhancing resilience; emotional intelligence); headings 13.2 Meaning and Definition of Positive Organizational Behaviour, 13.3 Positive Psychology and Positive Organizational Behaviour (13.3.1-13.3.4), 13.4 Emotional Intelligence in Workplace; 13.5 Let Us Sum Up. Source text is OCR; the page's quoted text was relied on."
+    }
+  ],
+  "BPCC-113": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Describe the clinical picture of schizophrenia and its positive, negative and disorganised symptoms, discuss its types and other psychotic disorders, explain its biological and psychosocial and cultural causal factors and the diathesis-stress model, and explain the treatment of schizophrenia.",
+      "basis": "All seven objectives (clinical picture; positive, negative and disorganised symptoms; types; other psychotic disorders; biological etiology; psychosocial and cultural factors; treatment); headings 1.2 What is Schizophrenia?, 1.3 Overview on the Symptoms (1.3.1-1.3.3), 1.4 Types of Schizophrenia, 1.5 Biological Causal Factors (1.5.1-1.5.6), 1.6 Psychosocial and Cultural Causal Factors, 1.7 Diathesis-Stress Model, 1.8 Treatment; Let Us Sum Up. Other psychotic disorders are covered in Box 1.4 of the unit."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain the nature of mood disorders and differentiate between unipolar and bipolar mood disorders, discuss their types and their biological, psychosocial and sociocultural causal factors, describe the treatment approaches for mood disorders, and explain suicide.",
+      "basis": "All six objectives (nature; unipolar vs bipolar; types; causal factors; treatment; suicide); headings 2.2 Mood Disorders: An Introduction, 2.3 Unipolar Mood Disorders, 2.4 Causal Factors of Unipolar Mood Disorders, 2.5 Bipolar Mood Disorders, 2.6 Causal Factors of Bipolar Mood Disorders, 2.7 Sociocultural Causal Factors, 2.8 Treatment of Mood Disorders, 2.9 Suicide; Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-1-unit-3.html",
+      "question": "Explain the characteristics and classification of personality disorders, describe the Cluster A, Cluster B and Cluster C personality disorders, and discuss the sociocultural causes of personality disorders.",
+      "basis": "Both objectives (characteristics and classification; Cluster A, B and C disorders); headings 3.2 Defining Personality Disorders, 3.3 Cluster A (3.3.1-3.3.3), 3.4 Cluster B (3.4.1-3.4.4), 3.5 Cluster C (3.5.1-3.5.3), 3.6 Sociocultural Causes of Personality Disorders; Let Us Sum Up. Sociocultural causes added from heading 3.6."
+    },
+    {
+      "unit": 4,
+      "file": "block-1-unit-4.html",
+      "question": "Differentiate between substance use, abuse and dependence, explain the harmful physical and psychological effects of alcohol and drug use, describe the causal factors of substance use disorders, and elucidate their treatment and prevention.",
+      "basis": "All four objectives (use, abuse and dependence; effects of alcohol and drugs; etiology; treatment and prevention); headings 4.2 Substance-Related Disorders: An Introduction (4.2.1 important terms), 4.3 Substance Use Disorders, 4.4 Alcohol Use and Dependence Disorder, 4.5 Drug Use and Dependence Disorder, 4.6 Causal Factors, 4.7 Treatment of Substance Use Disorder (includes relapse prevention and prevention programmes); Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-1-unit-5.html",
+      "question": "Discuss the boundaries between normal sexuality and psychopathology, explain the sexual response cycle, describe the sexual dysfunctions in men and women along with paraphilias and their treatment approaches, and explain gender dysphoria.",
+      "basis": "All four objectives (normality vs psychopathology in sexuality; sexual response cycle; sexual dysfunctions and paraphilias; treatment approaches); headings 5.2 What is Normal Sexuality?, 5.3 Sexual Response Cycle, 5.4 Sexual Disorders (5.4.1-5.4.7, each with treatment; paraphilias in Box 5.9), 5.5 Gender Dysphoria (5.5.1 in childhood, 5.5.2 transsexualism); Let Us Sum Up. Gender dysphoria added from heading 5.5 and the unit title."
+    },
+    {
+      "unit": 6,
+      "file": "block-2-unit-6.html",
+      "question": "Explain the historical perspective on the treatment of mental disorders, discuss psychotherapy, how it differs from counselling and guidance, and its approaches and phases, discuss the ethical issues in psychotherapy, and describe pharmacotherapy and electroconvulsive therapy.",
+      "basis": "All five objectives (historical perspective; psychotherapy, its difference from counselling and guidance and approaches; ethical issues; pharmacotherapy; ECT); headings 6.2 Historical Perspective, 6.3 Psychotherapy (6.3.1-6.3.3), 6.4 Ethical Issues in Psychotherapy, 6.5 Pharmacotherapy, 6.6 Electroconvulsive Therapy; Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-2-unit-7.html",
+      "question": "Elucidate the theoretical principles of psychoanalysis, including basic drives, the structural and topographical models, psychosexual stages and ego defence mechanisms, explain psychoanalysis as an approach to treating psychological disorders, and explain the tenets, components and distinctive features of psychodynamic psychotherapy.",
+      "basis": "Objectives (theoretical principles of psychoanalysis; psychodynamic therapy); headings 7.2 Psychoanalysis (7.2.1-7.2.4), 7.3 Psychoanalysis as an Approach to Treatment of Psychological Disorders, 7.4 Psychodynamic Psychotherapy (7.4.1-7.4.3); Let Us Sum Up. The objective 'describe the different theoretical orientations under the broad umbrella of psychoanalysis' was left out: the unit only mentions that many orientations or schools exist and does not describe them."
+    },
+    {
+      "unit": 8,
+      "file": "block-2-unit-8.html",
+      "question": "Describe short term psychotherapies, their features, the reasons for their development and their indications and contra-indications, explain the stages of short term psychotherapy, compare short term with long term psychotherapy, and outline the categories of short term psychotherapies.",
+      "basis": "All three objectives (describe short term psychotherapies; stages; comparison with long term therapies); headings 8.2 Short Term Psychotherapies: An Introduction (8.2.1-8.2.3), 8.3 Stages of Short Term Psychotherapy, 8.4 Short Term versus Long Term Psychotherapy, 8.5 Categories of Short-Term Psychotherapies; Let Us Sum Up."
+    },
+    {
+      "unit": 9,
+      "file": "block-2-unit-9.html",
+      "question": "Explain the principles, procedure and techniques of behaviour modification, discuss Aaron Beck's cognitive therapy, describe the principles, goals and techniques of cognitive behaviour therapy, and explain rational emotive behaviour therapy with reference to the ABC model and irrational beliefs.",
+      "basis": "All four objectives (behaviour modification; Beck's cognitive therapy; CBT; REBT); headings 9.2 Behaviour Modification (9.2.1-9.2.6), 9.3 Cognitive Therapy (9.3.1-9.3.5), 9.4 Cognitive Behaviour Therapy (9.4.1-9.4.3), 9.5 Rational Emotive Behaviour Therapy (9.5.1 ABC model, 9.5.2 irrational beliefs, 9.5.3-9.5.6); Let Us Sum Up."
+    },
+    {
+      "unit": 10,
+      "file": "block-2-unit-10.html",
+      "question": "Describe humanistic and existential therapies, and explain the goals, therapeutic process, therapeutic relationship and techniques of person centered therapy and the key concepts, goals and exercises of gestalt therapy.",
+      "basis": "All three objectives (humanistic and existential therapy; person centered therapy; gestalt therapy); headings 10.2 Humanistic Therapies, 10.3 Person Centered Therapy (10.3.1-10.3.4), 10.4 Gestalt Therapy (10.4.1-10.4.5), 10.5 Existential Therapy; Let Us Sum Up."
+    },
+    {
+      "unit": 11,
+      "file": "block-2-unit-11.html",
+      "question": "Discuss how play therapy works and its applications, and describe indigenous therapies such as yoga, meditation and mindfulness, along with their effectiveness and applications.",
+      "basis": "Both objectives (play therapy; indigenous therapies: yoga, meditation, mindfulness); headings 11.2 Play Therapy (11.2.1-11.2.2), 11.3 Indigenous Therapies (11.3.1 yoga, 11.3.2 meditation, 11.3.3 mindfulness, 11.3.4 effectiveness, 11.3.5 application); Let Us Sum Up."
+    },
+    {
+      "unit": 12,
+      "file": "block-2-unit-12.html",
+      "question": "Explain group therapy with its considerations and stages, and describe family therapy, its approaches and applications.",
+      "basis": "Both objectives (group therapy; family therapy); headings 12.2 Group Therapy (12.2.1 considerations, 12.2.2 stages), 12.3 Family Therapy (12.3.1 approaches, 12.3.2 application); Let Us Sum Up."
+    }
+  ],
+  "BPCC-114": [
+    {
+      "unit": 1,
+      "file": "block-1-unit-1.html",
+      "question": "Explain the meaning of professional counselling and its goals and objectives, trace its historical perspective, describe the personal characteristics of effective counsellors and the types of counselling, and discuss the training and professional aspects of counselling with reference to the Indian context.",
+      "basis": "All six objectives (meaning; goals and objectives; historical perspective; personal characteristics; types; training requirements in the Indian context); headings 1.3 Defining Counselling, 1.4 Historical Perspective, 1.5 Goals and Objectives, 1.6 Personal Characteristics of Effective Counselors, 1.7 Types of Counselling, 1.8 Training and Professional Aspects, 1.9 Counselling in India; Let Us Sum Up."
+    },
+    {
+      "unit": 2,
+      "file": "block-1-unit-2.html",
+      "question": "Explain the significance of the counselling process and its basic stages, discuss the factors influencing the counselling process, and explain the ethical issues and guidelines in counselling.",
+      "basis": "All five objectives (significance; basic understanding; stages; influencing factors; ethical issues); headings 2.3 Counselling Process, 2.4 Factors Influencing the Counselling Process, 2.5 Ethical Guidelines in Counselling; Let Us Sum Up."
+    },
+    {
+      "unit": 3,
+      "file": "block-1-unit-3.html",
+      "question": "Define assessment in counselling and give a historical overview of assessment practices, differentiate between assessment and testing, describe the conditions for competent use of assessment and testing under the ACA code of ethics and other guidelines, and discuss the methods and areas of assessment and the issues in assessment.",
+      "basis": "All six objectives (define assessment; historical overview; assessment vs testing; ACA and other conditions; methods and areas; controversial issues); headings 3.3 Defining Assessment in Counselling, 3.4 Historical Overview, 3.5 Differences between Assessment and Testing, 3.6 Necessary Conditions for Competency, 3.7 Methods of Assessment, 3.8 Areas of Assessment, 3.9 Issues in Assessment; Let Us Sum Up."
+    },
+    {
+      "unit": 4,
+      "file": "block-2-unit-4.html",
+      "question": "Explain the psychoanalytical approach to counselling and the goals and techniques of psychoanalysis, describe the role of the therapist in psychoanalytically oriented psychotherapy, and explain insight therapy and its goals along with an evaluation of insight therapies, including psychoanalytical approaches.",
+      "basis": "All five objectives (psychoanalytic approach; goals and techniques; role of therapist in psychoanalytically oriented psychotherapy; insight therapy and goals; evaluation); headings 4.3 Psychoanalysis (incl. evaluation), 4.4 Psychoanalytically Oriented Psychotherapy (incl. evaluation), 4.5 Insight Therapy (incl. evaluation); Let Us Sum Up."
+    },
+    {
+      "unit": 5,
+      "file": "block-2-unit-5.html",
+      "question": "Explain the view of human nature held by existential and humanistic theories, describe the counselling process and techniques used in existential therapy and person-centred therapy, and discuss the contributions and limitations of these approaches.",
+      "basis": "All three objectives (view of human nature; process and techniques; contributions and limitations); headings 5.3 Existential Therapy, 5.4 Person-Centred Therapy; Let Us Sum Up."
+    },
+    {
+      "unit": 6,
+      "file": "block-2-unit-6.html",
+      "question": "Explain behaviour therapy, behaviour modification, cognitive therapy and rational emotive behaviour therapy in terms of their assumptions, theoretical frameworks, client-counsellor relationship and techniques, outline the contemporary therapies, and analyse their applications, advantages and limitations.",
+      "basis": "All three objectives (understanding of cognitive and behavioural approaches; behaviour therapy, cognitive therapy and REBT in terms of assumptions, framework, relationship and techniques; applications, advantages and limitations); headings 6.3 Behaviour Therapy, 6.4 Behaviour Modification, 6.5 Cognitive Therapy, 6.6 Rational Emotive Behaviour Therapy, 6.7 Contemporary Therapies; Let Us Sum Up."
+    },
+    {
+      "unit": 7,
+      "file": "block-2-unit-7.html",
+      "question": "Explain choice theory and reality therapy, feminist theory, and constructivist and social constructionist theories with solution-focused therapy, narrative therapy and relational cultural theory, describe family systems theory with family, couple and interpersonal psychotherapy, and outline group therapy and multimodal therapy.",
+      "basis": "All four objectives (constructivism and social constructionism; solution-focused, narrative and relational cultural therapy; family systems theory with family, couple and interpersonal psychotherapy; group and multimodal therapy); headings 7.3 Choice Theory (7.3.1 reality therapy), 7.4 Feminist Theory, 7.5 Constructivist and Social Constructionist Theories (7.5.1-7.5.3), 7.6 Family Systems Theory (7.6.1-7.6.3), 7.7 Group Therapy, 7.8 Multimodal Therapy; Let Us Sum Up. Choice theory and feminist theory added from headings 7.3 and 7.4."
+    },
+    {
+      "unit": 8,
+      "file": "block-3-unit-8.html",
+      "question": "Explain the importance of rapport building in counselling and the basic counselling skills, describe the techniques of case history and interview, and discuss counselling skills and processes in special settings such as psychoeducation, conflict resolution, crisis intervention, and grief and bereavement counselling.",
+      "basis": "All four objectives (rapport; basic skills; case history and interview; skills in special settings); headings 8.3 Rapport Building, 8.4 Person-Centred Counselling Technique, 8.5 Basic Counselling Skills, 8.6 Case History and Interview, 8.7 Psychoeducation, 8.8 Conflict Resolution, 8.9 Crisis Intervention, 8.10 Grief and Bereavement Counselling; Let Us Sum Up."
+    },
+    {
+      "unit": 9,
+      "file": "block-3-unit-9.html",
+      "question": "Explain the origin, meaning, approaches and benefits of music therapy, define art therapy and describe its origin, therapeutic uses and techniques, and discuss the approaches, therapeutic factors, materials and techniques of play therapy.",
+      "basis": "All seven objectives (music therapy origin and meaning; approaches and benefits; art therapy definition and origin; uses and techniques; play therapy approaches; therapeutic factors; materials and techniques); headings 9.3 Music Therapy, 9.4 Art Therapy, 9.5 Play Therapy; Let Us Sum Up."
+    },
+    {
+      "unit": 10,
+      "file": "block-3-unit-10.html",
+      "question": "Explain the meaning, approaches and basic concepts of dance/movement therapy, including the BASCICS model, define drama therapy and describe its key concepts, stages and techniques and the role of the drama therapist, and discuss the therapeutic effects of dance/movement therapy and drama therapy.",
+      "basis": "All five objectives (meaning and concept of DMT; approaches; drama therapy definition and key concepts; stages and techniques; therapeutic effects); headings 10.2-10.6 (DMT: introduction, approaches, basic concepts, BASCICS model, therapeutic effects), 10.7-10.11 (drama therapy: introduction, role of the drama therapist, stages, key concepts, techniques); Let Us Sum Up."
+    },
+    {
+      "unit": 11,
+      "file": "block-4-unit-11.html",
+      "question": "Describe the developmental changes of adolescence and the behavioural, emotional and developmental disorders in children and adolescents, explain the counselling techniques used with children and adolescents, explain the concept of substance use, and describe the counselling and approaches used to treat substance use disorders.",
+      "basis": "All four objectives (disorders in children and adolescents; child and adolescent counselling techniques; concept of substance use; counselling techniques in substance use); headings 11.3 Developmental Changes during Adolescence, 11.4 Behavioural and Emotional Disorders, 11.5 Developmental Disorders, 11.6 Substance Use, 11.7 Counselling Children and Adolescents, 11.8 Counselling in Substance Use Disorders, 11.9 Commonly Used Approaches to Treat SUDs; Let Us Sum Up."
+    },
+    {
+      "unit": 12,
+      "file": "block-4-unit-12.html",
+      "question": "Explain the importance, scope and role of school counselling, explain the nature of career counselling and the theories of career development, and discuss school counselling and career counselling in India.",
+      "basis": "All six objectives (importance of school counselling; role of counsellor; scope; nature of career counselling; theories of career development; Indian context); headings 12.3 School Counselling, 12.4 Scope of School Counselling, 12.5 School Counselling in India, 12.6 Career Counselling, 12.7 Theories of Career Development, 12.8 Career Counselling in India; Let Us Sum Up."
+    },
+    {
+      "unit": 13,
+      "file": "block-4-unit-13.html",
+      "question": "Explain the meaning of couple, marital relationship and family and the changing types of families, discuss the need, nature, scope and goals of couple and family counselling and its key concepts, and describe the developmental models of family life and the techniques and theoretical approaches used in couple and family counselling.",
+      "basis": "All seven objectives (meaning of couple, marital relationship and family; changing types of families; nature, scope and goals; key concepts; developmental models; techniques; theoretical approaches); headings 13.3 Need for Couple and Family Counselling, 13.4 Nature, Scope and Goals, 13.5 Key Concepts, 13.6 Developmental Models of Family Life, 13.7 Techniques, 13.8 Theoretical Approaches and Therapy; Let Us Sum Up."
+    },
+    {
+      "unit": 14,
+      "file": "block-4-unit-14.html",
+      "question": "Define workplace counselling with reference to the nature and culture of organizations, trace its history, describe its models and purposes, explain the challenges counsellors face in workplace counselling, and discuss its future scope and workplace counselling in India.",
+      "basis": "Objectives (define workplace counselling; history; models; need and purposes; challenges; Indian context); headings 14.2 Introduction (what is workplace counselling, nature and culture of organizations, defining workplace counselling), 14.3 History, 14.4 Models, 14.5 Purpose, 14.6 Challenges to Counsellors, 14.7 Future Scope, 14.8 Workplace Counselling in India; Let Us Sum Up. The objective 'know the meaning of work, workplace and organization' is folded into 'nature and culture of organizations' (14.2.2); the unit has no separate section defining work and workplace."
+    },
+    {
+      "unit": 15,
+      "file": "block-4-unit-15.html",
+      "question": "Describe the special populations of geriatric, HIV/AIDS, terminally ill and traumatized clients, explain the impact of ageing, HIV/AIDS, terminal illness and trauma on psychological well-being and the common psychological problems involved, and discuss the goals and techniques of counselling for each of these populations.",
+      "basis": "All four objectives (describe special populations; impact on well-being; common psychological problems; types of counselling); headings 15.3-15.6 geriatric counselling, 15.7-15.11 HIV/AIDS counselling, 15.12-15.16 counselling in terminal illness, 15.17-15.19 counselling for psychological trauma (each with problems or reactions, goals and techniques); Let Us Sum Up."
+    },
+    {
+      "unit": 16,
+      "file": "block-5-unit-16.html",
+      "question": "Discuss the indigenous Indian approaches to counselling drawn from ancient Indian texts, critically examine these approaches and the implications of the Indian cultural context for counselling, and explain the importance of social and cultural context in counselling practice.",
+      "basis": "All four objectives (indigenous ideas; approaches in ancient Indian texts; critical understanding; social and cultural context); headings 16.3 Counselling in the Indian Context: Indigenous Approaches, 16.4 Implications of Indian Cultural Context for Counselling, 16.5 The Way Forward; Let Us Sum Up."
+    },
+    {
+      "unit": 17,
+      "file": "block-5-unit-17.html",
+      "question": "Explain how technology is integrated into counselling and the types of technology-based counselling practices, describe online counselling with its advantages and disadvantages, and discuss the key ethical issues in online counselling.",
+      "basis": "All four objectives (integrating technology; types of technology-based practices; advantages and disadvantages of online counselling; ethical issues); headings 17.3 Understanding Counselling and Technology, 17.4 Online Counselling, 17.5 Advantages, 17.6 Disadvantages, 17.7 Ethical Considerations; Let Us Sum Up."
+    }
+  ]
+}
