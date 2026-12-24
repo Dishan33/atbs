@@ -12,7 +12,7 @@ import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
-import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, BAPCH_HUB_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex } from './crawlable.mjs';
+import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, CRAWLABLE_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex } from './crawlable.mjs';
 import { injectBapchContinue } from './resume-inline.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -144,14 +144,16 @@ function ensureSkipLink(html) {
 // Layout stability (Doherty): what common-chrome.js and study-progress.js add after `defer` is
 // already in the HTML at its final size, so first paint is the final layout.
 // 1. A tiny inline script before the stylesheets applies the saved theme (ignou-theme) and marks
-//    dashboard-embedded views (?embedded=1, no header) before anything paints. On the BAPCH hub only it
-//    also marks <html> as JS-enabled, which hides the hub's no-JS unit-notes list (scripts/crawlable.mjs).
+//    dashboard-embedded views (?embedded=1, no header) before anything paints. On pages with build-time
+//    crawlable HTML lists (BAPCH hub, coursework.html, MPC-004/MPC-005 flashcards) it also marks <html>
+//    as JS-enabled so static lists do not flash before deferred scripts take over (scripts/crawlable.mjs).
 const earlyHead = (extra = '') => `<script data-igk-early>(function(d){try{var t=localStorage.getItem("ignou-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(/[?&]embedded=1(?:&|$)/.test(location.search))d.classList.add("igk-embedded")${extra}})(document.documentElement)</script>`;
 const EARLY_HEAD = earlyHead();
-const EARLY_HEAD_BAPCH_HUB = earlyHead(`;d.classList.add("${BAPCH_HUB_JS_CLASS}")`);
+const EARLY_HEAD_JS = earlyHead(`;d.classList.add("${CRAWLABLE_JS_CLASS}")`);
+const needsEarlyJsClass = file => file === BAPCH_HUB_FILE || file === 'coursework.html' || FLASHCARD_LIST_PAGES.has(file);
 function ensureEarlyHead(html, file) {
   if (html.includes('data-igk-early')) return html;
-  const early = file === BAPCH_HUB_FILE ? EARLY_HEAD_BAPCH_HUB : EARLY_HEAD;
+  const early = needsEarlyJsClass(file) ? EARLY_HEAD_JS : EARLY_HEAD;
   return html.replace(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>|<\/head>/i, m => early + m);
 }
 // 2. The static header (scripts/build-landing.mjs siteHeaderHtml, the landing page ships its own) right

@@ -10,9 +10,8 @@
  * it (MAPC course links need window.IGNOU_COURSES) and keeps the lower [data-resume-entry] hidden. */
 (() => {
   'use strict';
-  const LAST = 'ignou-last-page', PROGRESS = 'mapc-progress-local-v2', KIT = 'igknow-study-kit-mount';
-  const UNIT = /^unit-block-\d+-unit-\d+$/;
-  const BAPCH_NOTES = /^bpcc1(?:0[1-9]|1[0-4])$/; // BAPCH courses with unit notes (ba-psychology/bpcc-101 … bpcc-114)
+  const LAST = 'ignou-last-page', KIT = 'igknow-study-kit-mount';
+  const BAPCH_NOTES = /^(?:bpcc1(?:0[1-9]|1[0-4])|bpce143)$/; // BAPCH courses with unit notes (ba-psychology/bpcc-101 … bpcc-114, bpce-143)
 
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
 
@@ -36,23 +35,26 @@
     } catch { return null; }
   };
 
-  // Units marked done: total count and the course of the most recent one.
-  const doneUnits = () => {
+  // Units marked done whose course key matches `re`: total count and the course of the most recent one.
+  // Single source of truth: scripts/resume-inline.mjs extracts this function at build time (keep self-contained, no comments inside).
+  // @shared:doneUnits:start
+  function doneUnits(re = /^[a-z]{1,5}\d{3}$/) {
     let data;
-    try { data = JSON.parse(read(PROGRESS) || '{}'); } catch { return { count: 0, course: null }; }
+    try { data = JSON.parse(localStorage.getItem('mapc-progress-local-v2') || '{}'); } catch (e) { return { count: 0, course: null }; }
     let count = 0, course = null, latest = -1;
     if (!data || typeof data !== 'object') return { count, course };
     for (const [key, items] of Object.entries(data)) {
-      if (!/^[a-z]{1,5}\d{3}$/.test(key) || !items || typeof items !== 'object') continue;
+      if (!re.test(key) || !items || typeof items !== 'object') continue;
       for (const [item, row] of Object.entries(items)) {
-        if (!UNIT.test(item) || !row || row.status !== 'done') continue;
+        if (!/^unit-block-\d+-unit-\d+$/.test(item) || !row || row.status !== 'done') continue;
         count++;
         const at = Date.parse(row.updated_at || '') || 0;
         if (at > latest) { latest = at; course = key; }
       }
     }
     return { count, course };
-  };
+  }
+  // @shared:doneUnits:end
 
   // Course key → { href, label }. MAPC via window.IGNOU_COURSES; BAPCH by pattern; otherwise the programme hub.
   const coursePage = key => {
@@ -119,7 +121,10 @@
     else if (last || done.count) fillReturning(mount, last, done);
     // On /, the study-kit card already offers "Continue where you left off": stay hidden while it shows.
     const kit = document.getElementById(KIT);
-    const sync = () => { mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim()); };
+    const sync = () => {
+      mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim());
+      if (atTop && kit) kit.querySelectorAll('.ob-cn').forEach(n => n.remove());
+    };
     sync();
     if (kit && 'MutationObserver' in window) new MutationObserver(sync).observe(kit, { attributes: true, attributeFilter: ['hidden'], childList: true });
   };

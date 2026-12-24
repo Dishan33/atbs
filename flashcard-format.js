@@ -24,9 +24,15 @@
   new MutationObserver(update).observe(card,{attributes:true,attributeFilter:['class']});
   const help=document.createElement('p');help.className='reference-keyboard';help.textContent='← Previous · → Next · Space Flip · S Shuffle';
   // The build adds every card as a static list at the end of <main> (scripts/crawlable.mjs): keep this help
-  // with the deck, and let Space/Enter/arrows inside the list act on the list, not on the deck shortcuts.
+  // with the deck, avoid repeating the deck title already shown in <h1>, reveal the list once ready, and
+  // let Space/Enter/arrows inside the list act on the list, not on the deck shortcuts.
   const list=document.querySelector('[data-flashcard-list]');
   if(list&&list.parentElement===card.parentElement)list.before(help);else card.parentElement.append(help);
-  list?.addEventListener('keydown',event=>event.stopPropagation());
+  if(list){
+    const listHeading=list.querySelector('#fc-list-title');
+    if(listHeading){const n=list.querySelectorAll('details').length;listHeading.textContent=n?`All ${n} cards`:'All cards';}
+    list.setAttribute('data-fc-ready','');
+    list.addEventListener('keydown',event=>event.stopPropagation());
+  }
   update();
 })();

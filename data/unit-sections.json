@@ -6154,6 +6154,13 @@
   },
   "2": {
    "1": {
+    "summary": {
+     "paragraphs": [
+      "In this unit we started with definition and meaning of correlation and followed it up with how the correlation could be depicted in graphical form and scatter diagram. We then learnt about linear and non-linear and curvilinear relationship amongst variables. We also learnt that the direction of relationship could be either in the positive or in the negative direction. It can also be no correlation in that it can be a zero correlation. Then we learnt the methods of measurement of correlation and learnt how to use the formula for calculating the Pearson’s r, that Pearson’s Product Moment Coefficient of Correlation. We then discussed about the building blocks of correlation which included variance and co variance. We also learnt how to test the level of significance of a particular coefficient of correlation calculated by us. Then we learnt about the interpretation of the correlation coefficient and also its ramifications. Then we looked into the unreliability of a correlation and the causes for the same such as the inclusion of outliers etc."
+     ],
+     "source": "MPC 006 - Statistics in Psychology/Blocks (PDFs)/Block2_Statistics_in_Psychology.pdf",
+     "page": 21
+    },
     "questions": {
      "items": [
       {
@@ -12184,13 +12191,6 @@
    "unit": 4,
    "section": "keywords",
    "reason": "No \"Key Words\" / \"Glossary\" section found in the unit text"
-  },
-  {
-   "course": "MPC-006",
-   "block": 2,
-   "unit": 1,
-   "section": "summary",
-   "reason": "\"Let Us Sum Up\" / \"Summary\" section found but dropped by the verification gate (could not verify against PDF text; the PDF text around it contains a data table, which splits the passage: “In this unit we started with definition and meaning of correlation and followed it up with how the c”)"
   },
   {
    "course": "MPC-006",
