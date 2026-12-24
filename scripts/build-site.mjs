@@ -13,6 +13,7 @@ import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scr
 import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
 import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, BAPCH_HUB_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex } from './crawlable.mjs';
+import { injectBapchContinue } from './resume-inline.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -312,6 +313,8 @@ for (const file of files) {
     if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);
     if (flashcardList) html = injectFlashcardList(html, flashcardList, file);
     if (file === BAPCH_HUB_FILE) html = injectBapchUnitIndex(html, bapchUnits);
+    // "Continue where you left off" for returning students, created by an inline script only (no-JS HTML unchanged).
+    if (file === BAPCH_HUB_FILE) html = injectBapchContinue(html, bapchStructure.courses.filter(c => c.type === 'core'), file);
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));

@@ -514,5 +514,11 @@ body .unit-progress[data-session] .unit-progress-signin{display:none}
 .igk-resume .igk-resume-link{display:inline-flex;align-items:center;min-height:var(--tap,44px);margin-top:var(--s1);font-size:var(--fs-body);font-weight:var(--w-strong)}
 .igk-resume .igk-resume-link:hover{color:var(--primary-hover)}
 .igk-resume a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+/* Landing page, returning visitors: compact entry at the top of the hero (scripts/resume-inline.mjs). The saved page title is
+   capped at two lines so the whole card stays inside the first screen on phones; the full title stays in the DOM. */
+.igk-resume--top{margin:0 0 var(--s4)}
+.igk-resume--top .igk-resume-card{padding:var(--s3) var(--s4)}
+.igk-resume--top .igk-resume-page{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.igk-resume--top .igk-resume-link{margin-top:0}
 @media(prefers-reduced-motion:reduce){.igk-resume,.igk-resume *{animation:none!important;transition:none!important}}
 @media print{.igk-resume{display:none!important}}

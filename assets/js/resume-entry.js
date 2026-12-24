@@ -4,7 +4,10 @@
  * Mount: [data-resume-entry] (index.html via scripts/build-landing.mjs, assignments.html). It ships hidden with the
  * new-visitor sentence inside, and an inline script unhides it before first paint, so new visitors see no shift.
  * coursework.html renders <main> from coursework.js, so here the entry is created after its intro (catalogue view only).
- * On / the entry stays hidden while the study-kit card (#igknow-study-kit-mount) is showing. */
+ * On / the entry stays hidden while the study-kit card (#igknow-study-kit-mount) is showing.
+ * On / returning visitors get the entry at the top of the hero instead ([data-resume-top], filled before first paint
+ * by the inline script from scripts/resume-inline.mjs, which mirrors lastPage() and doneUnits()): this script refills
+ * it (MAPC course links need window.IGNOU_COURSES) and keeps the lower [data-resume-entry] hidden. */
 (() => {
   'use strict';
   const LAST = 'ignou-last-page', PROGRESS = 'mapc-progress-local-v2', KIT = 'igknow-study-kit-mount';
@@ -66,12 +69,13 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const units = n => `${n} unit${n === 1 ? '' : 's'}`;
 
-  const fillReturning = (mount, last, done) => {
+  // compact (the top entry on /): with a saved page, no units-done line, so the card stays short.
+  const fillReturning = (mount, last, done, compact = false) => {
     const target = last ? { href: last.href, label: 'Continue studying' } : coursePage(done.course);
     const card = el('div', 'igk-resume-card');
     card.append(el('p', 'igk-resume-title', 'Continue where you left off'));
     if (last) card.append(el('p', 'igk-resume-page', last.title));
-    if (done.count) card.append(el('p', 'igk-resume-meta', `You have marked ${units(done.count)} done on this device.`));
+    if (done.count && !(compact && last)) card.append(el('p', 'igk-resume-meta', `You have marked ${units(done.count)} done on this device.`));
     const link = el('a', 'igk-resume-link', target.label);
     link.href = target.href;
     const arrow = el('span', null, ' →'); arrow.setAttribute('aria-hidden', 'true');
@@ -108,10 +112,14 @@
     const mount = document.querySelector('[data-resume-entry]') || early;
     if (!mount) return;
     const last = lastPage(), done = doneUnits();
-    if (last || done.count) fillReturning(mount, last, done);
+    // On /, returning visitors see the entry at the top of the hero; the lower one then stays hidden.
+    const top = document.querySelector('[data-resume-top]');
+    const atTop = !!(top && (last || done.count));
+    if (atTop) { fillReturning(top, last, done, true); top.hidden = false; }
+    else if (last || done.count) fillReturning(mount, last, done);
     // On /, the study-kit card already offers "Continue where you left off": stay hidden while it shows.
     const kit = document.getElementById(KIT);
-    const sync = () => { mount.hidden = !!(kit && !kit.hidden && kit.innerHTML.trim()); };
+    const sync = () => { mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim()); };
     sync();
     if (kit && 'MutationObserver' in window) new MutationObserver(sync).observe(kit, { attributes: true, attributeFilter: ['hidden'], childList: true });
   };

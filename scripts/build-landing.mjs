@@ -12,6 +12,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistrySync, pyqCourses, renderPyqLinks, teePlaceholder } from './discovery.mjs';
+import { landingResumeTopScript } from './resume-inline.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const LANDING_PATH = 'index.html';
@@ -179,6 +180,9 @@ ${siteHeaderHtml()}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-in">
       <div class="hero-copy">
+        <!-- Returning students (a saved last study page or units marked done on this device): "Continue where you left off" in the first screen. Ships empty and hidden; the inline script fills and shows it before first paint (scripts/resume-inline.mjs), resume-entry.js keeps it in step. New visitors and no-JS visitors never see it. -->
+        <section class="igk-resume igk-resume--top igk-resume--back" data-resume-top aria-label="Continue studying" hidden></section>
+        ${landingResumeTopScript()}
         <p class="kicker"><span class="tick" aria-hidden="true"></span>Free · No sign-up</p>
         <h1 id="hero-title"><span class="h1-line">Revise for your</span> <span class="h1-line">IGNOU exam,</span> <em class="h1-line hero-accent">calmly.</em></h1>
         <p class="lede">Free flashcards, revision sheets and <span class="nowrap">past-paper</span> analysis for IGNOU psychology.</p>
@@ -197,9 +201,9 @@ ${pills}
   <div id="igknow-study-kit-mount" hidden></div>
   <!-- Returning students: reserve the kit panel's last measured height before first paint (onboarding.js renderMount stores it) so it does not push the page down. Reserves nothing when the panel is hidden. -->
   <script>(function(m){try{var k=JSON.parse(localStorage.getItem("igknow-kit-h")||"null"),d=JSON.parse(localStorage.getItem("igknow-onboarding-v1")||"null");if(m&&k&&d&&d.v===1&&(d.status==="completed"||d.status==="in_progress")&&k.w===innerWidth&&k.h>0){m.style.minHeight=k.h+"px";m.hidden=false}}catch(e){}})(document.getElementById("igknow-study-kit-mount"))</script>
-  <!-- Track / resume progress (assets/js/resume-entry.js). Ships hidden with the one-line new-visitor sentence; the inline script shows it before first paint unless the study-kit card is expected (that card already offers "Continue where you left off"), and the deferred script swaps in "Continue where you left off" for returning visitors. -->
+  <!-- Track / resume progress (assets/js/resume-entry.js). Ships hidden with the one-line new-visitor sentence; the inline script shows it before first paint unless the top entry in the hero is showing or the study-kit card is expected (that card already offers "Continue where you left off"), and the deferred script swaps in "Continue where you left off" for returning visitors if the top entry is missing. -->
   <section class="igk-resume igk-resume--landing" data-resume-entry aria-label="Track your progress" hidden><p class="igk-resume-hint">Track your progress: open any <a href="/coursework.html">unit’s notes</a> and tap “Mark unit done”. It stays on this device, no account needed.</p></section>
-  <script>(function(m){try{var d=JSON.parse(localStorage.getItem("igknow-onboarding-v1")||"null");if(d&&d.v===1&&(d.status==="completed"||d.status==="in_progress"))return}catch(e){}if(m)m.hidden=false})(document.currentScript.previousElementSibling)</script>
+  <script>(function(m){var t=document.querySelector("[data-resume-top]");if(t&&!t.hidden)return;try{var d=JSON.parse(localStorage.getItem("igknow-onboarding-v1")||"null");if(d&&d.v===1&&(d.status==="completed"||d.status==="in_progress"))return}catch(e){}if(m)m.hidden=false})(document.currentScript.previousElementSibling)</script>
 
   ${teePlaceholder('all')}
 
