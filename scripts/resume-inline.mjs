@@ -4,12 +4,43 @@
 //   injectBapchContinue(html, …)  /ba-psychology/ (scripts/build-site.mjs): adds the /mapc/ .continue-card after p.intro.
 // Read only: localStorage 'ignou-last-page' (common-chrome.js) and 'mapc-progress-local-v2' (unit-progress.js).
 // Text from storage is only ever set with textContent; links are same-origin http(s) paths only.
-// lp() and du() mirror lastPage() and doneUnits() in assets/js/resume-entry.js: keep them in step.
+// doneUnits() is extracted at build time from assets/js/resume-entry.js (single source of truth).
+// lp() mirrors lastPage() in assets/js/resume-entry.js: keep them in step.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const RESUME_ENTRY_PATH = path.join(root, 'assets/js/resume-entry.js');
 
 const LAST_PAGE_FN = String.raw`function lp(){try{var r=(localStorage.getItem("ignou-last-page")||"").trim();if(!r)return null;var url=r,t="";if(r[0]==="{"){var o=JSON.parse(r);if(!o||typeof o!=="object")return null;url=o.url||o.path||o.href||"";t=o.title||o.name||o.label||""}if(typeof url!=="string"||!(url=url.trim())||/^(javascript|data|vbscript):/i.test(url))return null;if(!/^https?:\/\//i.test(url)&&url[0]!=="/")url="/"+url;var u=new URL(url,location.href);if(!/^https?:$/.test(u.protocol)||u.origin!==location.origin)return null;return{href:u.pathname+u.search+u.hash,title:typeof t==="string"&&t.trim()?t.trim().slice(0,160):"Your last study page"}}catch(e){return null}}`;
 
-// Units marked done whose course key matches `re`: total count and the course of the most recent one.
-const DONE_UNITS_FN = String.raw`function du(re){var c=0,k=null,l=-1,d,h=Object.prototype.hasOwnProperty;try{d=JSON.parse(localStorage.getItem("mapc-progress-local-v2")||"{}")}catch(e){return{count:0,course:null}}if(!d||typeof d!=="object")return{count:0,course:null};for(var key in d){var it=d[key];if(!h.call(d,key)||!re.test(key)||!it||typeof it!=="object")continue;for(var i in it){var w=it[i];if(!h.call(it,i)||!/^unit-block-\d+-unit-\d+$/.test(i)||!w||w.status!=="done")continue;c++;var a=Date.parse(w.updated_at||"")||0;if(a>l){l=a;k=key}}}return{count:c,course:k}}`;
+// Extract doneUnits() from assets/js/resume-entry.js and verify it is self-contained in a clean vm context.
+function loadDoneUnitsFn() {
+  const src = readFileSync(RESUME_ENTRY_PATH, 'utf8');
+  const m = src.match(/\/\/ @shared:doneUnits:start\s*\n([\s\S]*?)\n\s*\/\/ @shared:doneUnits:end/);
+  if (!m) throw new Error('assets/js/resume-entry.js: missing @shared:doneUnits markers');
+  const raw = m[1].trim();
+  if (/\/\/|\/\*/.test(raw)) throw new Error('assets/js/resume-entry.js: comments are not allowed inside @shared:doneUnits');
+  const compact = raw.replace(/\s*\n\s*/g, ' ').trim();
+  if (!/^function doneUnits\(/.test(compact) || /<\/script/i.test(compact)) {
+    throw new Error('scripts/resume-inline.mjs: unexpected @shared:doneUnits source');
+  }
+  const store = new Map([['mapc-progress-local-v2', JSON.stringify({
+    m001: { 'unit-block-1-unit-1': { status: 'done', updated_at: '2026-12-01T00:00:00Z' }, 'unit-block-1-unit-2': { status: 'in-progress', updated_at: '2026-12-03T00:00:00Z' } },
+    bpcc101: { 'unit-block-1-unit-1': { status: 'done', updated_at: '2026-12-02T00:00:00Z' } },
+  })]]);
+  const fn = vm.runInNewContext(`(${compact})`, { localStorage: { getItem: k => store.get(k) ?? null } }, { filename: 'doneUnits', timeout: 1000 });
+  const all = fn();
+  const bapch = fn(/^bpcc1(?:0[1-9]|1[0-4])$/);
+  if (all.count !== 2 || all.course !== 'bpcc101' || bapch.count !== 1 || bapch.course !== 'bpcc101') {
+    throw new Error(`assets/js/resume-entry.js: doneUnits() self-test failed (${JSON.stringify({ all, bapch })})`);
+  }
+  return compact;
+}
+
+const DONE_UNITS_FN = loadDoneUnitsFn();
 
 const EL_FN = 'function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}';
 
@@ -17,7 +48,7 @@ const EL_FN = 'function el(t,c,x){var n=document.createElement(t);if(c)n.classNa
 // page, the units-done line) and the link. Course links follow coursePage(); MAPC courses need window.IGNOU_COURSES
 // (course-registry.js, deferred), so they start at /mapc/ and resume-entry.js refines the link once it runs.
 export const landingResumeTopScript = () => '<script>(function(m){' + LAST_PAGE_FN + DONE_UNITS_FN + EL_FN
-  + String.raw`try{var last=lp(),done=du(/^[a-z]{1,5}\d{3}$/);if(!m||!(last||done.count))return;var h="/coursework.html",lab="Continue studying",k=done.course;`
+  + String.raw`try{var last=lp(),done=doneUnits();if(!m||!(last||done.count))return;var h="/coursework.html",lab="Continue studying",k=done.course;`
   + String.raw`if(last)h=last.href;else if(/^bpcc1(?:0[1-9]|1[0-4])$/.test(k)){var c=k.slice(0,4)+"-"+k.slice(4);h="/ba-psychology/"+c+".html";lab="Continue with "+c.toUpperCase()}else if(/^m(?:pce)?\d{3}$/.test(k)){h="/mapc/";lab="Open your MAPC courses"}else if(/^bp[a-z]{1,3}\d{3}$/.test(k)){h="/ba-psychology/";lab="Open your BAPCH courses"}`
   + 'var card=el("div","igk-resume-card");card.appendChild(el("p","igk-resume-title","Continue where you left off"));'
   + 'card.appendChild(last?el("p","igk-resume-page",last.title):el("p","igk-resume-meta","You have marked "+done.count+" unit"+(done.count===1?"":"s")+" done on this device."));'
@@ -32,7 +63,7 @@ const bapchContinueScript = courses => {
   const titles = JSON.stringify(Object.fromEntries(courses.map(c => [c.code.toLowerCase().replace('-', ''), `${c.code} · ${c.title}`]))).replaceAll('<', '\\u003c');
   return `<script ${BAPCH_MARK}>(function(s){` + LAST_PAGE_FN + DONE_UNITS_FN + EL_FN
     + `try{var T=${titles},last=lp(),h,x;`
-    + String.raw`if(last){h=last.href;x=last.title}else{var k=du(/^bpcc1(?:0[1-9]|1[0-4])$/).course;if(k){h="/ba-psychology/"+k.slice(0,4)+"-"+k.slice(4)+".html";x=T[k]||(k.slice(0,4)+"-"+k.slice(4)).toUpperCase()}}`
+    + String.raw`if(last){h=last.href;x=last.title}else{var k=doneUnits(/^bpcc1(?:0[1-9]|1[0-4])$/).course;if(k){h="/ba-psychology/"+k.slice(0,4)+"-"+k.slice(4)+".html";x=T[k]||(k.slice(0,4)+"-"+k.slice(4)).toUpperCase()}}`
     + 'var p=s&&s.parentNode;if(!h||!p)return;var c=el("section","continue-card"),d=el("div"),a=el("a",null,"Continue studying");c.id="continue-reading";c.setAttribute("aria-label","Continue where you left off");'
     + 'd.appendChild(el("strong",null,"Continue where you left off"));d.appendChild(el("p",null,x));a.href=h;c.appendChild(d);c.appendChild(a);p.parentNode.insertBefore(c,p.nextSibling)}catch(e){}'
     + 'if(s)s.remove()})(document.currentScript)</script>';
