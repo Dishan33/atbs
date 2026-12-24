@@ -47,6 +47,16 @@ const isStructureCourse = course => !!course.structureOnly;
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 export const unitPageFile = (programme, course, block, unit) => `${programme.folder}/${course.code.toLowerCase()}/block-${block}-unit-${unit}.html`;
 const hasUnitPage = (programme, course, block, unit) => existsSync(path.join(REPO_ROOT, unitPageFile(programme, course, block, unit)));
+// Handbook study notes for a course with no blocks (BPCE-144: IGNOU's Handbook on Dissertation) live at
+// <folder>/<code>/handbook.html. Returns { href, title } (title from the page's <h1>) or null.
+export const handbookPageFile = (programme, code) => `${programme.folder}/${code.toLowerCase()}/handbook.html`;
+function handbookInfo(programme, code) {
+  const file = handbookPageFile(programme, code);
+  if (!existsSync(path.join(REPO_ROOT, file))) return null;
+  const h1 = readFileSync(path.join(REPO_ROOT, file), 'utf8').match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]*>/g, '').trim();
+  if (!h1) throw new Error(`${file}: no <h1> for the handbook title`);
+  return { href: file, title: h1 };
+}
 const unitNotesComplete = (programme, course) => {
   const units = course.blockList.flatMap(b => (b.units || []).map(u => [b.block, u.unit]));
   return units.length > 0 && units.every(([b, u]) => hasUnitPage(programme, course, b, u));
@@ -86,7 +96,9 @@ export function expandStructure(programme, root) {
     let description;
     // Hub card line: keep it to one line on a 360 px phone (about 37 characters); see the
     // body.programme-hub .course p rule in assets/css/components.css.
-    if (!blocks.length) description = `${source.credits} credits · no blocks on eGyanKosh`;
+    const handbook = blocks.length ? null : handbookInfo(programme, code);
+    if (handbook) description = `${source.credits} credits · ${handbook.title}`;
+    else if (!blocks.length) description = `${source.credits} credits · no blocks on eGyanKosh`;
     else if (programme.slug === 'meg') description = `${source.credits} credits · ${blocks.length} blocks${source.egyankoshUrl ? '' : ' · not on eGyanKosh'}`;
     else description = `${source.credits} credits · ${blocks.length} blocks · ${units} units`;
     const pyq = pyqInfo(programme, code, papers);
@@ -108,6 +120,7 @@ export function expandStructure(programme, root) {
       ...(source.note ? { note: source.note } : {}),
       compulsory,
       blockList: blocks,
+      ...(handbook ? { handbook } : {}),
       pyq,
       home: { description, cta: 'Open course page' },
     };
@@ -165,21 +178,32 @@ export function hubIntroNote(programme) {
   const range = codes.length > 2 ? `${codes[0]} to ${codes.at(-1)}` : listCodes(codes);
   const noDesks = programme.courses.every(c => c.structureOnly);
   const notes = notesSummary(programme);
-  const notesSentence = notes ? ` Unit notes for the ${notes.count} ${notes.kind} (${escapeHtml(notes.range)}) are linked from each course page.`
+  const notesSentence = notes ? ` ${escapeHtml(notes.lead)}${notes.covering ? `, covering all ${programme.courses.length} courses,` : ''} are linked from each course page.`
     : noDesks ? ` Notes and revision tools for ${escapeHtml(programme.code)} courses are not available yet.` : '';
   return `<strong>Past-paper analysis for ${withPyq.length} ${kind}</strong> (${escapeHtml(range)}), counted unit by unit from ${papers} official IGNOU term-end papers, ${escapeHtml(first.label)} to ${escapeHtml(last.label)}. `
     + `Course outlines and study planners for all ${programme.courses.length} courses.${notesSentence}`;
 }
 
-// Courses whose every unit has a notes page (same test the course pages use to link units to notes).
+// Courses whose every unit has a notes page (same test the course pages use to link units to notes), and
+// courses with no blocks whose handbook has a notes page. Ranges are per course type ("BPCC-101 to BPCC-114
+// and BPCE-141 to BPCE-143"). `lead` is "Unit notes for … (…) and <handbook> study notes for <code>".
 function notesSummary(programme) {
-  const withNotes = programme.courses.filter(c => isStructureCourse(c) && unitNotesComplete(programme, c));
-  if (!withNotes.length) return null;
-  const codes = withNotes.map(c => c.code);
+  const structured = programme.courses.filter(c => isStructureCourse(c) && c.blockList.length);
+  const withNotes = structured.filter(c => unitNotesComplete(programme, c));
+  const handbooks = programme.courses.filter(c => isStructureCourse(c) && c.handbook);
+  if (!withNotes.length && !handbooks.length) return null;
+  const range = codes => codes.length > 2 ? `${codes[0]} to ${codes.at(-1)}` : listCodes(codes);
+  const types = [...new Set(withNotes.map(c => c.type))];
+  const ranges = listCodes(types.map(t => range(withNotes.filter(c => c.type === t).map(c => c.code))));
+  const n = withNotes.length;
+  const kind = withNotes.every(c => c.type === 'core') ? (n === 1 ? 'core course' : 'core courses') : (n === 1 ? 'course' : 'courses');
+  const units = !n ? '' : n === structured.length && n > 1 ? `all ${n} block-based courses` : `the ${n} ${kind}`;
+  const hb = listCodes(handbooks.map(c => `${c.handbook.title} study notes for ${c.code}`));
   return {
-    count: withNotes.length,
-    kind: withNotes.every(c => c.type === 'core') ? (withNotes.length === 1 ? 'core course' : 'core courses') : (withNotes.length === 1 ? 'course' : 'courses'),
-    range: codes.length > 2 ? `${codes[0]} to ${codes.at(-1)}` : listCodes(codes),
+    units: units && `Unit notes for ${units} (${ranges})`,
+    handbooks: hb,
+    lead: [units && `Unit notes for ${units} (${ranges})`, hb].filter(Boolean).join(' and '),
+    covering: n + handbooks.length === programme.courses.length,
   };
 }
 
@@ -192,7 +216,8 @@ export function hubFooter(programme) {
   const notes = notesSummary(programme);
   const now = [
     ...programme.status.now,
-    ...(notes ? [`Unit notes for the ${notes.count} ${notes.kind} (${notes.range}), linked from each course page.`] : []),
+    ...(notes?.units ? [`${notes.units}, linked from each course page.`] : []),
+    ...(notes?.handbooks ? [`${notes.handbooks}${notes.covering ? `, so all ${programme.courses.length} ${programme.code} courses have notes` : ', linked from its course page'}.`] : []),
     ...(withPyq.length ? [`Past-paper analysis for ${listCodes(withPyq.map(c => c.code))}, counted from official IGNOU term-end papers.`] : []),
   ];
   return [
@@ -323,7 +348,9 @@ export function renderCoursePage(programme, course) {
   let body = '';
   // Overview
   let overview;
-  if (!course.blockList.length) {
+  if (!course.blockList.length && course.handbook) {
+    overview = `<p>${escapeHtml(course.code)} ${escapeHtml(course.title)} has no blocks or units on eGyanKosh. IGNOU publishes the official ${escapeHtml(course.handbook.title)} for this course on eGyanKosh, IGNOU's official repository of study material. Study notes for the handbook are available on this site: objectives, synopsis and dissertation format, submission, evaluation, ethics, FAQs and appendices, with a link to the handbook on eGyanKosh.</p>`;
+  } else if (!course.blockList.length) {
     overview = `<p>${escapeHtml(course.code)} ${escapeHtml(course.title)} has no blocks or units on eGyanKosh. ${course.note ? escapeHtml(course.note) + ' ' : ''}Open the eGyanKosh page below for what IGNOU has published for this course.</p>`;
   } else if (programme.slug === 'meg') {
     overview = `<p>This page lists the blocks of ${escapeHtml(course.code)} as published in the MAEG Programme Guide${course.egyankoshUrl ? ', with a link to the official study material on eGyanKosh' : ''}.</p>`;
@@ -336,7 +363,11 @@ export function renderCoursePage(programme, course) {
   if (programme.slug === 'meg') overview += `<p>${course.compulsory ? `${escapeHtml(course.code)} is the compulsory course in Year 1.` : `In Year ${course.year} you choose ${course.year === 1 ? 'any four courses from the Year 1 list, alongside the compulsory MEG-05' : 'any five courses from the Year 2 list'}.`} <span class="ct-note">Source: ${sourceLinks(programme, ['programmeGuidePdf'])}</span></p>`;
   body += section('overview', 'Overview', overview);
   // Blocks
+  const handbookHref = course.handbook ? escapeHtml(relativeHref(file, course.handbook.href)) : '';
+  const handbookLink = course.handbook ? `<a href="${handbookHref}">${escapeHtml(course.handbook.title)} — study notes</a>` : '';
   body += section('blocks', 'Blocks and units', course.blockList.length ? renderBlocks(programme, course)
+    // Keeps the "No blocks or units are published" notice (scripts/check-programmes.mjs) and links the handbook notes.
+    : course.handbook ? `<p>No blocks or units are published for ${escapeHtml(course.code)} on eGyanKosh. IGNOU publishes the official ${escapeHtml(course.handbook.title)} instead.</p><ul class="ct-links"><li>${handbookLink}</li>${course.egyankoshUrl ? `<li><a href="${escapeHtml(course.egyankoshUrl)}" target="_blank" rel="noopener">${escapeHtml(course.handbook.title)} on eGyanKosh${NEW_TAB}</a> <span class="ct-note">official IGNOU handbook</span></li>` : ''}</ul>`
     : `<p class="ct-empty">No blocks or units are published for ${escapeHtml(course.code)} on eGyanKosh${course.note ? ` (${escapeHtml(course.note.replace(/\.+$/, ''))})` : ''}.</p>`);
   // Planner
   let planner = `<p>IGNOU counts one credit as ${programme.hoursPerCredit} hours of study, so this ${course.credits}-credit course means about <strong>${hours} hours</strong> of study in total. <span class="ct-note">Source: ${sourceLinks(programme, programme.hoursSources)}${programme.hoursSourceNote ? `, ${escapeHtml(programme.hoursSourceNote)}` : ''}</span></p>`;
@@ -354,6 +385,9 @@ export function renderCoursePage(programme, course) {
     const units = course.blockList.reduce((n, b) => n + (b.units?.length || 0), 0);
     const missing = course.pyq ? 'Flashcards, revision sheets and assignment guides' : 'Flashcards, revision sheets, past-paper analysis and assignment guides';
     body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>Unit notes for all ${units} units of ${escapeHtml(course.code)} are now available: open any unit above. ${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Read the official material linked on this page alongside the notes, and check assignments and exam notices on ignou.ac.in.</p></div>`);
+  } else if (course.handbook) {
+    const missing = course.pyq ? 'Flashcards, revision sheets and assignment guides' : 'Flashcards, revision sheets, past-paper analysis and assignment guides';
+    body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>Study notes for the ${escapeHtml(course.handbook.title)} are now available: open ${handbookLink}. ${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Read the official handbook linked on this page alongside the notes, and check assignments and exam notices on ignou.ac.in.</p></div>`);
   } else {
     const missing = course.pyq ? 'Study notes, flashcards, revision sheets and assignment guides' : 'Study notes, flashcards, revision sheets, past-paper analysis and assignment guides';
     body += section('coming-soon', 'Coming soon', `<div class="ct-empty"><p>${missing} for ${escapeHtml(course.code)} are not available on this site yet. We add them only when they can be built from official sources.</p><p>Until then, read the official material linked on this page and check assignments and exam notices on ignou.ac.in.</p></div>`);

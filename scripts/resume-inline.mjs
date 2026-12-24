@@ -42,16 +42,16 @@ function loadDoneUnitsFn() {
   return compact;
 }
 
-// BAPCH courses with unit notes (BPCC-101 to BPCC-114 and BPCE-143): the inline scripts use this regex as coursePage() does,
+// BAPCH courses with unit notes (BPCC-101 to BPCC-114 and BPCE-141 to BPCE-143): the inline scripts use this regex as coursePage() does,
 // so resume-entry.js's BAPCH_NOTES must be the same literal.
-const BAPCH_NOTES_SRC = String.raw`/^(?:bpcc1(?:0[1-9]|1[0-4])|bpce143)$/`;
-const BAPCH_NOTES_RE = /^(?:bpcc1(?:0[1-9]|1[0-4])|bpce143)$/;
+const BAPCH_NOTES_SRC = String.raw`/^(?:bpcc1(?:0[1-9]|1[0-4])|bpce14[1-3])$/`;
+const BAPCH_NOTES_RE = /^(?:bpcc1(?:0[1-9]|1[0-4])|bpce14[1-3])$/;
 {
   if (String(BAPCH_NOTES_RE) !== BAPCH_NOTES_SRC) throw new Error('scripts/resume-inline.mjs: BAPCH_NOTES_SRC and BAPCH_NOTES_RE differ');
   if (!readFileSync(RESUME_ENTRY_PATH, 'utf8').includes(`const BAPCH_NOTES = ${BAPCH_NOTES_SRC};`)) {
     throw new Error(`assets/js/resume-entry.js: BAPCH_NOTES must be ${BAPCH_NOTES_SRC} (same as the inline Continue scripts)`);
   }
-  const ok = ['bpcc101', 'bpcc109', 'bpcc110', 'bpcc114', 'bpce143'], no = ['bpcc100', 'bpcc115', 'bpce144', 'bpcg171', 'm001', 'xbpcc101'];
+  const ok = ['bpcc101', 'bpcc109', 'bpcc110', 'bpcc114', 'bpce141', 'bpce142', 'bpce143'], no = ['bpcc100', 'bpcc115', 'bpce140', 'bpce144', 'bpcg171', 'm001', 'xbpcc101'];
   if (!ok.every(k => BAPCH_NOTES_RE.test(k)) || no.some(k => BAPCH_NOTES_RE.test(k))) throw new Error('scripts/resume-inline.mjs: BAPCH_NOTES_RE self-test failed');
 }
 
@@ -71,7 +71,7 @@ export const landingResumeTopScript = () => '<script>(function(m){' + LAST_PAGE_
   + '})(document.currentScript.previousElementSibling)</script>';
 
 // BAPCH hub. The /mapc/ card (common-chrome.js), inserted right after the p.intro this script sits in: the saved last study page, or
-// with none, the BAPCH course (BPCC-101 to BPCC-114 and BPCE-143, the courses with unit notes) of the most recent unit marked done,
+// with none, the BAPCH course (BPCC-101 to BPCC-114 and BPCE-141 to BPCE-143, the courses with unit notes) of the most recent unit marked done,
 // linked to its course page as coursePage() does. `courses`: [{ code: 'BPCC-101', title }] from bapch-structure.json.
 const BAPCH_MARK = 'data-bapch-continue';
 const bapchContinueScript = courses => {

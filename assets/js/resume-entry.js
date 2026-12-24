@@ -11,7 +11,7 @@
 (() => {
   'use strict';
   const LAST = 'ignou-last-page', KIT = 'igknow-study-kit-mount';
-  const BAPCH_NOTES = /^(?:bpcc1(?:0[1-9]|1[0-4])|bpce143)$/; // BAPCH courses with unit notes (ba-psychology/bpcc-101 … bpcc-114, bpce-143)
+  const BAPCH_NOTES = /^(?:bpcc1(?:0[1-9]|1[0-4])|bpce14[1-3])$/; // BAPCH courses with unit notes (ba-psychology/bpcc-101 … bpcc-114, bpce-141 … bpce-143)
 
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
 

@@ -149,12 +149,13 @@ export function injectFlashcardList(html, list, file) {
 // 3. BAPCH hub (ba-psychology/index.html): the hub links to the 18 course pages, and each course page with
 //    unit notes lists its unit-notes pages. The build adds, just before <!-- registry:end --> inside <main>,
 //    every BPCC core course, plus every BPCE elective whose unit-notes pages exist (at least one
-//    ba-psychology/<code>/block-*-unit-*.html on disk, e.g. BPCE-143), with its course-page link and all
+//    ba-psychology/<code>/block-*-unit-*.html on disk: BPCE-141 to BPCE-143), with its course-page link and all
 //    its unit-notes links, grouped by block, so the units are one link from the hub. Block headings and
 //    unit titles/hrefs are read from each course page's own "Blocks and units" list (exactly as the
 //    course page shows them); course code, title and semester come from
 //    data/programmes/bapch-structure.json, which is also used to check that no unit is missing, for
-//    electives as strictly as for core courses. BPCE electives with outlines only are not listed.
+//    electives as strictly as for core courses. BPCE electives with outlines only are not listed, nor is
+//    BPCE-144 (no blocks; its Handbook on Dissertation notes are linked from ba-psychology/bpce-144.html).
 //    The list is for readers and crawlers without JavaScript: the early head script marks <html> with
 //    BAPCH_HUB_JS_CLASS before first paint on this page only, and the injected style hides the list
 //    under that class (display:none, so it is also out of the accessibility tree), so with JS the hub
@@ -194,7 +195,7 @@ export function renderBapchUnitIndex(index) {
     const blocks = c.blocks.map(b => `<h4>${b.heading}</h4><ol class="bapch-units-list" role="list">${b.units.map(u => `<li><a href="${u.href}"><span class="bapch-unit-no">${u.no}</span> ${u.title}</a></li>`).join('')}</ol>`).join('');
     return `<li class="bapch-units-course"><section aria-labelledby="${id}"><small>Semester ${c.semester} · ${esc(c.code)}</small><h3 id="${id}"><a href="${c.href}">${esc(c.title)}</a></h3>${blocks}</section></li>`;
   }).join('');
-  // Heading: "Unit notes", the hub's own wording ("Unit notes for the 14 core courses …").
+  // Heading: "Unit notes", the hub's own wording ("Unit notes for all 17 block-based courses …").
   return `<section class="bapch-units" data-bapch-units aria-labelledby="bapch-units-h"><h2 class="label" id="bapch-units-h">Unit notes</h2><ol class="bapch-units-courses" role="list">${courses}</ol></section>`;
 }
 
