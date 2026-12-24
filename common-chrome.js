@@ -133,6 +133,10 @@
 
   // Embedded panels are recorded by their parent dashboard instead.
   if (course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: course[1], href: location.href, title: pageTitle(document.title), time: Date.now() })); } catch {} }
+  // BAPCH course pages (/ba-psychology/bpcc-101.html, bpcc-101-pyq.html) and unit notes under
+  // /ba-psychology/bpcc-101/ are recorded too (not the hub). Separate from `course`, which is MAPC-only.
+  const bapchCourse = pagePath.match(/\/ba-psychology\/(bp(?:cc|ce)-1\d\d)(?:\/|\.html$|-pyq\.html$)/i);
+  if (bapchCourse && !course && !embedded) { try { store.setItem('ignou-last-page', JSON.stringify({ key: bapchCourse[1].toLowerCase().replace('-', ''), href: location.href, title: pageTitle(document.title), time: Date.now() })); } catch {} }
   // "Continue where you left off" tracks MAPC courses, so it belongs on the MAPC course list
   // (/mapc/, body.home-page) only: not on the BAPCH/MEG hubs (body.programme-hub) and not on
   // the landing page at / (body.landing-page), which has no course cards.
