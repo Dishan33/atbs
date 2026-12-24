@@ -139,7 +139,21 @@ export const TITLES = {
     const head = `IGNOU ${course.code} Block ${block} Unit ${unit}: `;
     const room = UNIT_TITLE_MAX - SUFFIX.length - head.length - ' Notes'.length;
     const t = unitTitle.length <= room ? unitTitle : (naturalBreak(unitTitle, room) || wordCut(unitTitle, room));
-    return pickTitle([`${head}${t} Notes`], UNIT_TITLE_MAX);
+    const title = pickTitle([`${head}${t} Notes`], UNIT_TITLE_MAX);
+    if (!title.includes('…')) return title;
+    // Rather than cut the unit title, shorten the suffix (" | igknow", then " Notes") when that keeps the whole
+    // unit title within the limit; never push a title that was within TITLE_MAX over it.
+    const max = title.length <= TITLE_MAX ? TITLE_MAX : UNIT_TITLE_MAX;
+    return [`${head}${unitTitle} Notes${SUFFIX}`, `${head}${unitTitle} Notes`, `${head}${unitTitle}`].find(c => c.length <= max) ?? title;
+  },
+  // Course page of a structure-only programme (BAPCH, MEG). The generator's title (scripts/programme-pages.mjs
+  // programmePageMeta: "IGNOU CODE Title: course outline | igknow") is kept unless it had to cut the course title
+  // with an ellipsis; then the first form that keeps the whole course title within TITLE_MAX is used.
+  courseOutline: (course, generated) => {
+    if (!generated.includes('…')) return generated;
+    const name = course.title;
+    return [`IGNOU ${course.code}: ${name} course outline${SUFFIX}`, `IGNOU ${course.code}: ${name} course outline`, `IGNOU ${course.code}: ${name} outline`,
+      `IGNOU ${course.code}: ${name}`, `IGNOU ${course.code} ${name}`].find(c => c.length <= TITLE_MAX) ?? generated;
   },
   // "<tool>" pages of a course (flashcards, mind map, block library ...): "IGNOU CODE <tool>: <course>".
   tool: (course, tool, programmeCode) => pickTitle([
@@ -186,7 +200,9 @@ function describeProgrammePyqPage(file, html, { programme, course }) {
 }
 
 function describeProgrammePage(file, { programme, course }) {
-  const { title, description } = programmePageMeta(programme, course);
+  const generated = programmePageMeta(programme, course);
+  const title = course ? TITLES.courseOutline(course, generated.title) : generated.title;
+  const { description } = generated;
   const canonical = urlFor(file);
   const hub = { name: programme.shortName, item: urlFor(programme.homePage) };
   const items = [{ name: 'Home', item: `${ORIGIN}/` }, hub];

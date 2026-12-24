@@ -35,3 +35,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text)}h1,h2,.stats
 .cw-index-unit-no{color:var(--gold);font:.75rem ui-monospace,monospace}
 /* With JS running (igk-js / igk-embedded set before first paint by the early head script), hide the static index so it never flashes before coursework.js renders. */
 .igk-js .cw-index,.igk-embedded .cw-index{display:none}
+/* Plain-HTML list of assignment planning guides on assignments.html (scripts/crawlable.mjs, added at build time): for readers without JavaScript; with JS the booklet cards link to the same guides, so it is hidden (igk-js, set before first paint). */
+.ag-index{margin-top:20px}.ag-index h3{margin:0 0 6px}
+.ag-index-list{list-style:none;margin:0;padding:0}.ag-index-list li{border-top:1px solid var(--line)}
+.ag-index-list a{display:flex;align-items:center;min-height:44px;padding:8px 0;line-height:1.4;overflow-wrap:anywhere}
+.igk-js .ag-index{display:none}

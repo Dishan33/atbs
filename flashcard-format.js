@@ -1,7 +1,21 @@
 /* Bring the older filter-chip decks into the MPC-003 flashcard layout. */
 (() => {
+  // The build adds every card as a static list at the end of the deck's main content (scripts/crawlable.mjs),
+  // hidden for JS readers until this runs: avoid repeating the deck title already shown in <h1>, reveal the
+  // list, and let Space/Enter/arrows inside the list act on the list, not on the deck shortcuts.
+  const readyList=list=>{
+    const listHeading=list.querySelector('#fc-list-title');
+    if(listHeading){const n=list.querySelectorAll('details').length;listHeading.textContent=n?`All ${n} cards`:'All cards';}
+    list.setAttribute('data-fc-ready','');
+    list.addEventListener('keydown',event=>event.stopPropagation());
+  };
   const filters=document.getElementById('filters');
-  if(!filters)return;
+  if(!filters){
+    // Decks with their own layout (MPC-001, MPC-002, MPC-003, MPC-006): only the static list needs revealing.
+    const list=document.querySelector('[data-flashcard-list]');
+    if(list)readyList(list);
+    return;
+  }
   const code=document.title.match(/MPC[- ]?\d{3}/)?.[0]||'Course';
   document.body.classList.add('reference-flashcards');
   const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('course-panel.css',document.currentScript.src).href;document.head.append(style);
@@ -23,16 +37,9 @@
   new MutationObserver(update).observe(count,{childList:true,subtree:true,characterData:true});
   new MutationObserver(update).observe(card,{attributes:true,attributeFilter:['class']});
   const help=document.createElement('p');help.className='reference-keyboard';help.textContent='← Previous · → Next · Space Flip · S Shuffle';
-  // The build adds every card as a static list at the end of <main> (scripts/crawlable.mjs): keep this help
-  // with the deck, avoid repeating the deck title already shown in <h1>, reveal the list once ready, and
-  // let Space/Enter/arrows inside the list act on the list, not on the deck shortcuts.
+  // Keep this help with the deck, above the static list.
   const list=document.querySelector('[data-flashcard-list]');
   if(list&&list.parentElement===card.parentElement)list.before(help);else card.parentElement.append(help);
-  if(list){
-    const listHeading=list.querySelector('#fc-list-title');
-    if(listHeading){const n=list.querySelectorAll('details').length;listHeading.textContent=n?`All ${n} cards`:'All cards';}
-    list.setAttribute('data-fc-ready','');
-    list.addEventListener('keydown',event=>event.stopPropagation());
-  }
+  if(list)readyList(list);
   update();
 })();

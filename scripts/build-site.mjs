@@ -12,7 +12,7 @@ import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
-import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, CRAWLABLE_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex } from './crawlable.mjs';
+import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, CRAWLABLE_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex, ASSIGNMENTS_FILE, injectAssignmentGuideIndex, isMegCoursePage, injectMegCourseNav } from './crawlable.mjs';
 import { injectBapchContinue } from './resume-inline.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -145,12 +145,12 @@ function ensureSkipLink(html) {
 // already in the HTML at its final size, so first paint is the final layout.
 // 1. A tiny inline script before the stylesheets applies the saved theme (ignou-theme) and marks
 //    dashboard-embedded views (?embedded=1, no header) before anything paints. On pages with build-time
-//    crawlable HTML lists (BAPCH hub, coursework.html, MPC-004/MPC-005 flashcards) it also marks <html>
+//    crawlable HTML lists (BAPCH hub, coursework.html, flashcard decks) it also marks <html>
 //    as JS-enabled so static lists do not flash before deferred scripts take over (scripts/crawlable.mjs).
 const earlyHead = (extra = '') => `<script data-igk-early>(function(d){try{var t=localStorage.getItem("ignou-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}if(/[?&]embedded=1(?:&|$)/.test(location.search))d.classList.add("igk-embedded")${extra}})(document.documentElement)</script>`;
 const EARLY_HEAD = earlyHead();
 const EARLY_HEAD_JS = earlyHead(`;d.classList.add("${CRAWLABLE_JS_CLASS}")`);
-const needsEarlyJsClass = file => file === BAPCH_HUB_FILE || file === 'coursework.html' || FLASHCARD_LIST_PAGES.has(file);
+const needsEarlyJsClass = file => file === BAPCH_HUB_FILE || file === 'coursework.html' || file === ASSIGNMENTS_FILE || FLASHCARD_LIST_PAGES.has(file);
 function ensureEarlyHead(html, file) {
   if (html.includes('data-igk-early')) return html;
   const early = needsEarlyJsClass(file) ? EARLY_HEAD_JS : EARLY_HEAD;
@@ -275,6 +275,20 @@ const files = [...new Set(assets)].filter(file => !blobByPath.has(file)).sort();
 const included = new Set(files);
 const contents = new Map();
 const courses = courseIndex(registry);
+// assignments.html's plain list of every assignment planning guide (scripts/crawlable.mjs), in assignments-data.js
+// order; link text = the guide's served <title> (set by describe() below) without the " | igknow" suffix.
+const assignmentGuides = (() => {
+  const data = JSON.parse(readFileSync(path.join(root, 'assignments-data.js'), 'utf8').split('window.ASSIGNMENTS = ')[1].trim().replace(/;$/, ''));
+  const hrefs = [...new Set(data.items.map(item => item.guide).filter(Boolean))];
+  const onDisk = files.filter(file => /^coursework\/assignment-guides\/[^/]+\.html$/.test(file));
+  const missing = onDisk.filter(file => !hrefs.includes(file));
+  if (missing.length) throw new Error(`${ASSIGNMENTS_FILE}: assignment guides not in assignments-data.js: ${missing.join(', ')}`);
+  return hrefs.map(href => {
+    if (!included.has(href)) throw new Error(`${ASSIGNMENTS_FILE}: assignment guide ${href} is not in the release`);
+    const title = describe(href, readFileSync(path.join(root, href), 'utf8'), courses).title.replace(/ \| igknow$/, '');
+    return { href, title };
+  });
+})();
 const seen = new Map();
 const indexable = [];
 const searchIndex = [];
@@ -313,6 +327,8 @@ for (const file of files) {
     html = ensureFeedbackLink(html, file);
     // Also after the SEO and search extraction: descriptions and the search index stay as they were.
     if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);
+    if (file === ASSIGNMENTS_FILE) html = injectAssignmentGuideIndex(html, assignmentGuides);
+    if (isMegCoursePage(file, courses.pages)) html = injectMegCourseNav(html, file, courses.pages);
     if (flashcardList) html = injectFlashcardList(html, flashcardList, file);
     if (file === BAPCH_HUB_FILE) html = injectBapchUnitIndex(html, bapchUnits);
     // "Continue where you left off" for returning students, created by an inline script only (no-JS HTML unchanged).

@@ -78,6 +78,68 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "ignou-seven\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://igknow.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "atbs-dun\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://igknow.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mapc",
+      "destination": "/mapc/",
+      "permanent": true
+    },
+    {
+      "source": "/ba-psychology",
+      "destination": "/ba-psychology/",
+      "permanent": true
+    },
+    {
+      "source": "/ma-english",
+      "destination": "/ma-english/",
+      "permanent": true
+    },
+    {
+      "source": "/mapc/index.html",
+      "destination": "/mapc/",
+      "permanent": true
+    },
+    {
+      "source": "/ba-psychology/index.html",
+      "destination": "/ba-psychology/",
+      "permanent": true
+    },
+    {
+      "source": "/ma-english/index.html",
+      "destination": "/ma-english/",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.+\\.html)/",
+      "destination": "/:path",
+      "permanent": true
+    },
+    {
       "source": "/bapch",
       "destination": "/ba-psychology/",
       "permanent": true

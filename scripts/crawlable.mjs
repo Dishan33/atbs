@@ -10,8 +10,11 @@
 //    course, linked to its study desk (dashboard), and every unit, linked to its unit-notes page.
 // 2. Flashcard decks in FLASHCARD_LIST_PAGES: the cards are drawn one at a time by inline scripts. The build
 //    evaluates only the deck's data declarations (node:vm, empty context, no DOM) and adds every card,
-//    grouped by topic, as a <details> list at the end of <main>. flashcard-format.js keeps the deck's
-//    keyboard help above the list and keeps the list's keys away from the deck shortcuts.
+//    grouped by topic, as a <details> list at the end of <main> (MPC-004, MPC-005, MPC-006) or of the older
+//    decks' <div class="main"> (MPC-001, MPC-002, MPC-003). Object decks (OBJECT_FLASHCARD_PAGES) group by
+//    their own theme labels and show each card's question and answer. flashcard-format.js reveals the list
+//    for JS readers, keeps the deck's keyboard help above it and keeps the list's keys away from the deck
+//    shortcuts; the build adds it to decks that do not load it.
 import vm from 'node:vm';
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,9 +53,43 @@ export function injectCourseworkIndex(html, catalogue) {
   return html.replace(COURSEWORK_INDEX_RE, () => `<!-- coursework-index -->${renderCourseworkIndex(catalogue)}<!-- /coursework-index -->`);
 }
 
+// Decks whose cards are objects {theme, title, front, back, …} (MPC-006 builds them from sourceCards + cardMeta),
+// with the theme names in getThemeLabel(). The legacy copies are canonical to the course-folder decks.
+export const OBJECT_FLASHCARD_PAGES = new Set([
+  'MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Flashcards.html',
+  'MPC 002 - Life Span Psychology/Flashcards & Notes/MPC002_Flashcards.html',
+  'MPC 003 - Personality/Flashcards & Notes/MPC003_Flashcards.html',
+  'MPC 006 - Statistics in Psychology/Flashcards & Notes/MPC006_Flashcards.html',
+  'MPC 001/Flashcards & Notes/MPC001_Flashcards.html',
+  'Second Exam/Flashcards & Notes/Lifespan_Flashcards.html',
+]);
+
+// 1b. assignments.html: assignments.js fills #assignment-results with one card per booklet, each linking to its
+//     planning guide. The build fills the marked region (<!-- assignment-guides-index --> … <!-- /assignment-guides-index -->)
+//     with a plain list of links to every guide (coursework/assignment-guides/*.html), in assignments-data.js order;
+//     the link text is each guide page's own <title> without the " | igknow" suffix. coursework.css hides the list
+//     when JS runs (igk-js, set before first paint), where the booklet cards already link to the same guides.
+export const ASSIGNMENTS_FILE = 'assignments.html';
+export const ASSIGNMENT_GUIDES_RE = /<!-- assignment-guides-index -->[\s\S]*?<!-- \/assignment-guides-index -->/;
+
+// guides: [{ href, title }].
+export function renderAssignmentGuideIndex(guides) {
+  if (!guides.length) throw new Error(`${ASSIGNMENTS_FILE}: no assignment guides to list`);
+  // Heading from the guides' own titles ("… assignment planning guide").
+  return '<section class="ag-index" aria-labelledby="ag-index-title"><h3 id="ag-index-title">Assignment planning guides</h3>'
+    + `<ul class="ag-index-list" role="list">${guides.map(g => `<li><a href="${esc(g.href)}">${esc(g.title)}</a></li>`).join('')}</ul></section>`;
+}
+
+// Idempotent: the markers stay, so the output can be processed again.
+export function injectAssignmentGuideIndex(html, guides) {
+  if (!ASSIGNMENT_GUIDES_RE.test(html)) throw new Error(`${ASSIGNMENTS_FILE}: missing the <!-- assignment-guides-index --> … <!-- /assignment-guides-index --> markers inside <main>`);
+  return html.replace(ASSIGNMENT_GUIDES_RE, () => `<!-- assignment-guides-index -->${renderAssignmentGuideIndex(guides)}<!-- /assignment-guides-index -->`);
+}
+
 export const FLASHCARD_LIST_PAGES = new Set([
   'MPC 004 - Social Psychology/Flashcards & Notes/MPC004_Flashcards.html',
   'MPC 005 - Research Methods/Flashcards & Notes/MPC005_Flashcards.html',
+  ...OBJECT_FLASHCARD_PAGES,
 ]);
 
 export const CRAWLABLE_JS_CLASS = 'igk-js';
@@ -100,8 +137,72 @@ function answerHtml(card, data) {
   return out;
 }
 
+// The `{…}` literal starting at text[start] (string- and comment-aware brace matching), or null.
+function braceLiteral(text, start) {
+  if (text[start] !== '{') return null;
+  let depth = 0;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '"' || ch === "'" || ch === '`') {
+      for (i++; i < text.length && text[i] !== ch; i++) if (text[i] === '\\') i++;
+    } else if (ch === '/' && text[i + 1] === '/') {
+      i = text.indexOf('\n', i); if (i < 0) return null;
+    } else if (ch === '/' && text[i + 1] === '*') {
+      i = text.indexOf('*/', i + 2) + 1; if (i <= 0) return null;
+    } else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) return text.slice(start, i + 1);
+  }
+  return null;
+}
+
+// Object decks (OBJECT_FLASHCARD_PAGES): the inline script that declares `const cards=[…]` (or MPC-006's
+// `const sourceCards=[…]`, `const cardMeta=[…]` and `const cards=sourceCards.map(…)`), evaluated up to its
+// first app statement (`let currentIndex…`), plus the theme-label object literal inside getThemeLabel().
+// Anything unexpected throws, so the build fails rather than shipping a partial list.
+export function objectFlashcardData(html, file) {
+  const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/\bsrc\s*=/i.test(m[1])).map(m => m[2]);
+  const decks = inline.filter(text => /\bconst (?:cards|sourceCards)\s*=\s*\[/.test(text));
+  if (decks.length !== 1) throw new Error(`${file}: expected one inline script with "const cards=[…]" for the static flashcard list, found ${decks.length}`);
+  const deck = decks[0];
+  const end = deck.search(/^let currentIndex\b/m);
+  if (end < 0) throw new Error(`${file}: the card data is not followed by "let currentIndex…"; update scripts/crawlable.mjs`);
+  const labelFn = deck.match(/function getThemeLabel\s*\(\s*\w+\s*\)\s*\{\s*const\s+\w+\s*=\s*(?=\{)/);
+  if (!labelFn) throw new Error(`${file}: no theme label object in getThemeLabel(); update scripts/crawlable.mjs`);
+  const labelsCode = braceLiteral(deck, labelFn.index + labelFn[0].length);
+  if (!labelsCode) throw new Error(`${file}: unreadable theme label object in getThemeLabel()`);
+  const code = `${deck.slice(0, end)}\n;({ cards: Array.from(cards, c => ({ ...c })), labels: (${labelsCode}) });`;
+  const data = vm.runInNewContext(code, {}, { filename: file, timeout: 2000 });
+  const cards = Array.from(data.cards, c => ({ theme: c.theme, title: c.title, front: c.front, back: c.back }));
+  if (!cards.length || cards.some(c => ['theme', 'title', 'front', 'back'].some(k => typeof c[k] !== 'string' || !c[k].trim()))) throw new Error(`${file}: unexpected card data (every card needs theme, title, front and back text)`);
+  const labels = { ...data.labels };
+  if (Object.values(labels).some(v => typeof v !== 'string')) throw new Error(`${file}: unexpected theme label data`);
+  return { cards, labels };
+}
+
+// Card titles and questions are plain text in the decks but are put into the card with innerHTML: keep any
+// markup they carry, and escape bare &, < and > otherwise, so the list shows the same text the card does.
+const plainOrHtml = s => /<\/?[a-z][^>]*>/i.test(s) ? s : s.replace(/&(?!(?:[a-z]+|#\d+|#x[\da-f]+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function renderObjectFlashcardList(html, file) {
+  const { cards, labels } = objectFlashcardData(html, file);
+  const title = html.match(/<title>([^<]*)<\/title>/i)?.[1].trim();
+  if (!title) throw new Error(`${file}: no <title> for the flashcard list heading`);
+  const label = theme => (Object.hasOwn(labels, theme) ? labels[theme] : theme);
+  const themes = [...new Set(cards.map(c => c.theme))];
+  const groups = themes.map((theme, n) => {
+    const id = `fc-list-topic-${n + 1}`;
+    // The question and the answer as the deck's card shows them (<p>front</p>, then the answer HTML), styled by
+    // the deck's own .card-body rules.
+    const items = cards.filter(c => c.theme === theme).map(c => `<li><details><summary>${plainOrHtml(c.title)}</summary><div class="fc-list-answer"><div class="card-body fc-list-question"><p>${plainOrHtml(c.front)}</p></div><div class="card-body">${c.back}</div></div></details></li>`).join('');
+    return `<section class="fc-list-group" aria-labelledby="${id}"><h3 id="${id}">${esc(label(theme))}</h3><ol class="fc-list-cards" role="list">${items}</ol></section>`;
+  }).join('');
+  const section = `<section class="fc-list" data-flashcard-list aria-labelledby="fc-list-title"><h2 id="fc-list-title">${title}</h2>${groups}</section>`;
+  return { section, style: FLASHCARD_LIST_STYLE + OBJECT_FLASHCARD_LIST_STYLE, script: 'flashcard-format.js' };
+}
+
 // Returns { section, style } for injectFlashcardList, built from the source page (before the build edits it).
 export function renderFlashcardList(html, file) {
+  if (OBJECT_FLASHCARD_PAGES.has(file)) return renderObjectFlashcardList(html, file);
   const data = flashcardData(html, file);
   // The heading is the page's own <title> (e.g. "MPC-004 Flashcards").
   const title = html.match(/<title>([^<]*)<\/title>/i)?.[1].trim();
@@ -137,13 +238,81 @@ const FLASHCARD_LIST_STYLE = '<style data-flashcard-list-style>'
   + '.fc-list-source{border-top:1px solid var(--line);color:var(--text-2);font-size:.85rem;font-style:italic;margin-top:1rem!important;padding-top:.6rem}'
   + '</style>';
 
-// Idempotent: does nothing when the list is already there.
+// Object decks: the question above the answer, set off like the card's front face; the deck's .card-body
+// rules style both. No transitions or animation.
+const OBJECT_FLASHCARD_LIST_STYLE = '<style data-flashcard-list-object-style>'
+  + '.fc-list-answer .card-body{font-size:1rem}'
+  + '.fc-list-answer .fc-list-question{border-bottom:1px solid var(--line);color:var(--text-2);margin:0 0 .75rem}'
+  + '.fc-list-answer .fc-list-question p{margin:0 0 .75rem}'
+  + '.fc-list-answer ol{margin:0 0 1rem;padding-left:1.25rem}'
+  + '</style>';
+
+// End of the deck's main content: </main>, or the close of the older decks' <div class="main"> wrapper.
+function mainContentEnd(html) {
+  const end = html.indexOf('</main>');
+  if (end >= 0) return end;
+  const open = html.match(/<div\b[^>]*\bclass\s*=\s*"main"[^>]*>/i);
+  if (!open) return -1;
+  const tags = /<div\b[^>]*>|<\/div\s*>/gi;
+  tags.lastIndex = open.index + open[0].length;
+  let depth = 1;
+  for (let m; (m = tags.exec(html));) {
+    if (m[0][1] === '/') { if (--depth === 0) return m.index; } else depth++;
+  }
+  return -1;
+}
+
+// Idempotent: does nothing when the list is already there. When the list needs flashcard-format.js (to be
+// revealed for JS readers) and the page does not load it, it is added as a deferred script.
 export function injectFlashcardList(html, list, file) {
   if (html.includes('data-flashcard-list')) return html;
-  const end = html.indexOf('</main>');
-  if (end < 0) throw new Error(`${file}: no </main> for the static flashcard list`);
+  const end = mainContentEnd(html);
+  if (end < 0) throw new Error(`${file}: no </main> (or <div class="main"> wrapper) for the static flashcard list`);
   html = html.slice(0, end) + list.section + html.slice(end);
+  if (list.script && !html.includes(list.script)) {
+    const prefix = '../'.repeat(file.split('/').length - 1);
+    html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script defer src="${prefix}${list.script}"></script></body>`);
+  }
   return html.replace(/<\/head>/i, `${list.style}</head>`);
+}
+
+// 2b. MA English course pages (ma-english/meg-NN.html, generated by scripts/programme-pages.mjs) link only to
+//     the hub. The build adds, at the end of <main>, a list of every MEG course page with the registry's code
+//     and title, in registry order; the current course is marked with aria-current="page".
+//     pages: courseIndex(registry).pages (file -> { programme, course }).
+export const isMegCoursePage = (file, pages) => {
+  const page = pages?.get(file);
+  return !!(page?.course && page.programme.slug === 'meg' && !page.pyq);
+};
+
+export function renderMegCourseNav(file, pages) {
+  const { programme, course: current } = pages.get(file);
+  const dir = file.slice(0, file.lastIndexOf('/') + 1);
+  const items = programme.courses.filter(c => c.structureOnly && c.href).map(c => {
+    if (!c.href.startsWith(dir)) throw new Error(`${file}: MEG course page ${c.href} is not in ${dir}`);
+    const here = c.code === current.code;
+    return `<li><a href="${esc(encodeURI(c.href.slice(dir.length)))}"${here ? ' aria-current="page"' : ''}><span class="ct-unit-no">${esc(c.code)}</span> ${esc(c.title)}</a></li>`;
+  });
+  if (items.length < 2) throw new Error(`${file}: fewer than two MEG course pages for the course list`);
+  return `<nav class="ct-section ct-course-nav" data-course-nav aria-labelledby="course-nav-h"><h2 id="course-nav-h">Other ${esc(programme.shortName)} courses</h2><ol class="ct-units ct-course-list" role="list">${items.join('')}</ol></nav>`;
+}
+
+// Theme-aware through the design tokens; 44px tap targets; no transitions or animation.
+const MEG_COURSE_NAV_STYLE = '<style data-course-nav-style>'
+  + '.ct-course-list li{padding:0}'
+  + '.ct-course-list a{box-sizing:border-box;display:flex;align-items:baseline;gap:.5em;min-height:var(--tap,44px);padding:.6rem 0;line-height:1.4;overflow-wrap:anywhere}'
+  + '.ct-course-list .ct-unit-no{flex:none}'
+  + '.ct-course-list a[aria-current="page"]{color:var(--text);font-weight:600;text-decoration:none}'
+  + '.ct-course-list a:focus-visible{border-radius:var(--radius-sm,4px);outline:2px solid var(--focus,var(--primary));outline-offset:2px}'
+  + '</style>';
+
+// Idempotent: does nothing when the list is already there.
+export function injectMegCourseNav(html, file, pages) {
+  if (html.includes('data-course-nav')) return html;
+  const end = html.lastIndexOf('</main>');
+  if (end < 0) throw new Error(`${file}: no </main> for the MEG course list`);
+  html = html.slice(0, end) + renderMegCourseNav(file, pages) + html.slice(end);
+  return html.replace(/<\/head>/i, `${MEG_COURSE_NAV_STYLE}</head>`);
 }
 
 // 3. BAPCH hub (ba-psychology/index.html): the hub links to the 18 course pages, and each course page with
