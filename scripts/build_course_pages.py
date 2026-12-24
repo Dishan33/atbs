@@ -354,10 +354,25 @@ def render_course(ctx, programme):
         if hit:
             routes[x['mode']] = prefix + hit
     unit_ids = {u['id']: unit_href(u) for u in cat['units']}
+    # Before any ?view= redirect, persist first-touch attribution (mirroring usage.js) and carry every
+    # non-routing query parameter (ref, utm_*, internal, session, tag, etc.) onto the destination URL.
     script = ('<script>(()=>{const p=new URLSearchParams(location.search),v=p.get("view");if(!v)return;'
               f'const r={json.dumps(routes)},u={json.dumps(unit_ids)},h=location.hash.slice(1);'
-              'if(v==="units"&&u[h]){location.replace(u[h]);return}const t=r[v];if(!t)return;'
-              'if(t[0]==="#"){location.hash=t;return}location.replace(t+(h&&!u[h]?"#"+h:""))})();</script>')
+              'const save=()=>{try{'
+              'const dnt=[navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack].some(x=>["1","yes"].includes(String(x??"").toLowerCase()));'
+              'if(dnt||navigator.globalPrivacyControl===true||localStorage.getItem("igknow-usage-optout")==="1")return;'
+              'const i=p.get("internal");if(i==="1")localStorage.setItem("igknow-internal","1");else if(i==="0")localStorage.removeItem("igknow-internal");'
+              'if(sessionStorage.getItem("igknow-utm-v1")!==null)return;'
+              'const tag=k=>{const x=(p.get(k)||"").trim();return x?x.slice(0,60):null};'
+              'let rh=null;try{const host=document.referrer?new URL(document.referrer).hostname.toLowerCase().slice(0,60):"";'
+              'if(host&&host!==String(location.hostname||"").toLowerCase()&&host!=="igknow.com"&&host!=="www.igknow.com")rh=host}catch{}'
+              'sessionStorage.setItem("igknow-utm-v1",JSON.stringify({ref:tag("ref"),utm_source:tag("utm_source"),utm_medium:tag("utm_medium"),utm_campaign:tag("utm_campaign"),referrer_host:rh,referrer_sent:false}));'
+              '}catch{}};'
+              'const go=(dest,kh)=>{save();const d=new URL(dest,location.href),fixed=new Set(["view",...d.searchParams.keys()]);'
+              'p.forEach((val,k)=>{if(!fixed.has(k))d.searchParams.append(k,val)});'
+              'if(kh)d.hash="#"+kh;location.replace(d.href)};'
+              'if(v==="units"&&u[h]){go(u[h],"");return}const t=r[v];if(!t)return;'
+              'if(t[0]==="#"){location.hash=t;return}go(t,h&&!u[h]?h:"")})();</script>')
     desc = f'{code} {title}: blocks and units, assignment, past papers and study tools.'
     return page(prefix, f'{code} · {title} · {SITE}', desc, head + body + script,
                 [(programme['code'], home), (code, None)], main_class='ct-main ct-wide')

@@ -32,8 +32,8 @@
     const dashboard = new URL(course.dashboard, location.href);
     const route = {desk:'units', sheets:'cheatsheets', analysis:'analysis', answers:'answers'}[view] || view;
     dashboard.searchParams.set('view', route);
-    if (params.has('session')) dashboard.searchParams.set('session',params.get('session'));
-    ['ref','utm_source','utm_medium','utm_campaign','internal'].forEach(k => { if (params.has(k)) dashboard.searchParams.set(k, params.get(k)); });
+    const fixed = new Set(['course', 'view', ...dashboard.searchParams.keys()]);
+    params.forEach((val, k) => { if (!fixed.has(k)) dashboard.searchParams.append(k, val); });
     dashboard.hash=location.hash;
     persistLandingAttribution(params);
     location.replace(dashboard.href);

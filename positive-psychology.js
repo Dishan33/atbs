@@ -22,6 +22,7 @@
     }
   } catch {}
   const target = new URL('MPCE%20046%20-%20Applied%20Positive%20Psychology/MPCE046_Dashboard.html', location.href);
-  ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'internal'].forEach(k => { if (params.has(k)) target.searchParams.set(k, params.get(k)); });
+  params.forEach((val, k) => target.searchParams.append(k, val));
+  target.hash = location.hash;
   location.replace(target.href);
 })();
