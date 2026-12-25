@@ -272,6 +272,54 @@ function ensureFeedbackLink(html, file) {
   return html.slice(0, footer.index) + withLink + html.slice(footer.index + footer[0].length);
 }
 
+// 6. Revision sheets (<course folder>/Cheat Sheets/…Block{N}….html) link to the unit-notes pages of
+//    their block, where "Mark unit done" lives, right after the heading and share row. The block number
+//    comes from the sheet's filename and the units from the unit files on disk (MPCE-046 numbers its
+//    units continuously across blocks: block-2-unit-6.html …), so only existing pages are linked.
+//    Link text is the unit page's own <title> ("MPC-002 · Unit 1: … · igknow" → "Unit 1: …").
+//    Without unit pages the block links to the course page instead. Hidden in print (components.css).
+const REVISION_SHEET = /^[^/]+\/Cheat Sheets\/[^/]+\.html$/;
+const escAttr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rootHref = file => `/${file.split('/').map(encodeURIComponent).join('/')}`;
+function revisionUnitLinks(file) {
+  const block = path.posix.basename(file).match(/Block(\d+)/i)?.[1];
+  const course = courses.byFolder.get(file.split('/')[0]);
+  if (!block || !course) throw new Error(`${file}: revision sheet without a block number or a registered course`);
+  const unitPrefix = `${course.folder}/units/block-${block}-unit-`;
+  const units = files
+    .filter(f => f.startsWith(unitPrefix) && /^\d+\.html$/.test(f.slice(unitPrefix.length)))
+    .map(f => ({ file: f, n: parseInt(f.slice(unitPrefix.length), 10) }))
+    .sort((a, b) => a.n - b.n)
+    .map(({ file: unit }) => {
+      const title = readFileSync(path.join(root, unit), 'utf8').match(/<title>[^<]*?·\s*(Unit \d+:[^<]*?)\s*·\s*igknow\s*<\/title>/)?.[1];
+      if (!title) throw new Error(`${unit}: unit-notes page without a "… · Unit N: title · igknow" <title> for the revision-sheet links`);
+      return { href: rootHref(unit), label: title };
+    });
+  const dashboard = course.dashboard && included.has(course.dashboard) ? course.dashboard : null;
+  const coursePage = dashboard || [course.folder, ...(course.legacyFolders || [])].map(f => `${f}/index.html`).find(f => included.has(f));
+  if (!units.length && !coursePage) throw new Error(`${file}: no unit-notes pages or course page to link from the revision sheet`);
+  return { code: course.code, block, units, coursePage: coursePage ? rootHref(coursePage) : null };
+}
+function ensureRevisionUnitLinks(html, file) {
+  if (!REVISION_SHEET.test(file) || html.includes('data-rev-units')) return html;
+  const { code, block, units, coursePage } = revisionUnitLinks(file);
+  const items = units.length
+    ? units.map(u => `<li><a href="${escAttr(u.href)}">${u.label}</a></li>`).join('')
+    : `<li><a href="${escAttr(coursePage)}">${escAttr(code)} course page</a></li>`;
+  const nav = `<nav class="igk-rev-units" data-rev-units aria-labelledby="igk-rev-units-h">`
+    + `<h2 class="igk-rev-units-h" id="igk-rev-units-h">${units.length ? 'Unit notes for this block' : `${escAttr(code)} course page`}</h2>`
+    + (units.length ? `<p class="igk-rev-units-note">Full notes for each unit of ${escAttr(code)} Block ${block}. Mark a unit done when you finish it.</p>` : '')
+    + `<ul class="igk-rev-units-list">${items}</ul>`
+    + (units.length && coursePage ? `<p class="igk-rev-units-course"><a href="${escAttr(coursePage)}">All of ${escAttr(code)}: course dashboard</a></p>` : '')
+    + '</nav>';
+  // After the <h1> and the share row that injectShare puts right after it.
+  const h1End = html.indexOf('</h1>');
+  if (h1End < 0) throw new Error(`${file}: revision sheet without an <h1> for the unit-notes links`);
+  let at = h1End + 5;
+  if (html.startsWith('<div class="igk-share', at)) at = html.indexOf('</div>', at) + 6;
+  return html.slice(0, at) + nav + html.slice(at);
+}
+
 // Build date in India (YYYY-MM-DD): the TEE strip's cut-off and last-resort sitemap fallback.
 const BUILD_DATE = buildDateIndia();
 
@@ -373,6 +421,7 @@ for (const file of files) {
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));
     html = injectShare(html, meta);
+    html = ensureRevisionUnitLinks(html, file);
     if (html.includes('class="igk-share') && !html.includes('share.js')) {
       html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script defer src="${prefix}share.js"></script></body>`);
     }

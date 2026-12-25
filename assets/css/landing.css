@@ -43,7 +43,9 @@ html:has(body.landing-page){scroll-padding-top:72px}
 .landing-page .pick-label{margin-top:var(--s5);font-size:var(--fs-sm);font-weight:var(--w-strong);color:var(--text-2)}
 .programme-pills{display:grid;gap:var(--s2);max-width:27rem;margin-top:var(--s2)}
 .landing-page .programme-pill{display:flex;align-items:center;gap:var(--s3);width:100%;min-width:var(--tap);min-height:48px;margin:0;padding:var(--s2) var(--s4);border:var(--bw) solid var(--line-strong);border-radius:var(--r-sm);background:var(--surface-tile);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color var(--t-fast) var(--ease),background-color var(--t-fast) var(--ease)}
-.landing-page .programme-pill:hover{border-color:var(--primary);background:var(--primary-soft)}
+.landing-page .programme-pill:hover{border-color:var(--primary);background:var(--primary-soft);color:var(--text)}
+.landing-page a.programme-pill{position:relative;text-decoration:none}
+.programme-pill-go{margin-left:auto;font-size:var(--fs-body);line-height:1;color:var(--primary)}
 .programme-pill-code{min-width:4.25rem;font-size:var(--fs-body);font-weight:var(--w-display);line-height:1.2;letter-spacing:.01em;white-space:nowrap}
 .programme-pill-name{font-size:var(--fs-sm);line-height:1.25;color:var(--text-2);white-space:nowrap}
 .landing-page .cta{margin-top:var(--s4);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5)}
@@ -158,6 +160,7 @@ body.landing-page .site-footer p{font-family:var(--font-serif);font-size:1rem!im
   .programme-pills{grid-template-columns:repeat(3,minmax(0,1fr))}
   .landing-page .programme-pill{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:60px;padding:var(--s2) var(--s3)}
   .programme-pill-code{min-width:0}
+  .programme-pill-go{position:absolute;top:var(--s2);right:var(--s3)}
   .course-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .catalogue{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7)}
   .pyq-panel{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:var(--s7);padding:var(--s8)}

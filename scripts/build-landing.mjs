@@ -104,8 +104,9 @@ export function siteHeaderHtml({ coursesHref = '#courses', programme = false, cu
     + '<div class="site-account site-header-ph" aria-hidden="true"><span class="site-account-placeholder"></span></div></header>';
 }
 
-// Hero programme pills (assets/js/onboarding.js opens the study-kit sheet at step 2 with the programme picked).
-const PILLS = [['mapc', 'MAPC', 'MA Psychology'], ['bapch', 'BAPCH', 'BA Psychology'], ['meg', 'MEG', 'MA English']];
+// Hero programme pills: plain links straight into each programme hub (work without JavaScript). The study-kit
+// sheet (assets/js/onboarding.js) stays one tap away on "Build my study kit", which asks for the programme first.
+const PILLS = [['/mapc/', 'MAPC', 'MA Psychology'], ['/ba-psychology/', 'BAPCH', 'BA Psychology'], ['/ma-english/', 'MEG', 'MA English']];
 
 // Brand v2 dither art (assets/landing/dither/*.png, Bayer grain, drawn pixelated). Each piece is a light/dark
 // <img> pair; landing.css shows the one matching the theme (data-theme first, then prefers-color-scheme), so the
@@ -158,7 +159,7 @@ export function renderLanding(s = loadStats()) {
   const faq = landingFaq().map(({ question, answer }) => `        <details><summary>${esc(question)}</summary><p>${answer}</p></details>`).join('\n');
   const meta = landingMeta(s);
   const logoLink = cls => `<a class="${cls}" href="/" aria-label="igknow home">${LOGO}</a>`;
-  const pills = PILLS.map(([key, code, name]) => `          <button type="button" class="programme-pill" data-onboarding-programme="${key}"><span class="programme-pill-code">${code}</span><span class="programme-pill-name">${name}</span></button>`).join('\n');
+  const pills = PILLS.map(([hubHref, code, name]) => `          <a class="programme-pill" href="${hubHref}"><span class="programme-pill-code">${code}</span><span class="programme-pill-name">${name}</span><span class="programme-pill-go" aria-hidden="true">→</span></a>`).join('\n');
 
   // No font preload: it competed with the hero art (brand.md §7 lever 1). Text paints in the metric-adjusted
   // fallbacks (tokens.css) and swaps to Bricolage Grotesque / Newsreader.
@@ -186,7 +187,7 @@ ${siteHeaderHtml()}
         <p class="kicker"><span class="tick" aria-hidden="true"></span>Free · No sign-up</p>
         <h1 id="hero-title"><span class="h1-line">Revise for your</span> <span class="h1-line">IGNOU exam,</span> <em class="h1-line hero-accent">calmly.</em></h1>
         <p class="lede">Free flashcards, revision sheets and <span class="nowrap">past-paper</span> analysis for IGNOU psychology.</p>
-        <p class="pick-label" id="pick-label">Choose your programme</p>
+        <p class="pick-label" id="pick-label">Start with your programme</p>
         <div class="programme-pills" role="group" aria-labelledby="pick-label">
 ${pills}
         </div>

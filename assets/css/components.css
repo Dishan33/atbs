@@ -522,3 +522,18 @@ body .unit-progress[data-session] .unit-progress-signin{display:none}
 .igk-resume--top .igk-resume-link{margin-top:0}
 @media(prefers-reduced-motion:reduce){.igk-resume,.igk-resume *{animation:none!important;transition:none!important}}
 @media print{.igk-resume{display:none!important}}
+/* Revision sheets: "Unit notes for this block" links (markup: scripts/build-site.mjs ensureRevisionUnitLinks), right after the
+   heading and share row. Element+class selectors with !important to beat the legacy-page normalisation above and the sheets'
+   own tiny print typography (h2/ul/li/* rules). Static, no motion; hidden in print so the one-page sheets stay one page. */
+body nav.igk-rev-units{background:var(--surface)!important;background-color:var(--surface)!important;border:1px solid var(--line-strong);border-left:4px solid var(--primary);border-radius:var(--r-sm,10px);box-sizing:border-box;color:var(--text)!important;font-family:var(--font);margin:var(--space-3,.75rem) 0 var(--space-4,1rem);max-width:var(--measure-wide,800px);padding:var(--space-3,.75rem) var(--space-4,1rem);text-align:left}
+body nav.igk-rev-units h2.igk-rev-units-h{background:none!important;background-color:transparent!important;border:0!important;border-radius:0;color:var(--text)!important;font:700 1.0625rem/1.3 var(--font)!important;letter-spacing:0;margin:0!important;padding:0!important;text-align:left;text-transform:none}
+body nav.igk-rev-units p{color:var(--text-2)!important;font-size:.875rem!important;line-height:1.5!important;margin:var(--space-1,.25rem) 0 0!important}
+body nav.igk-rev-units ul.igk-rev-units-list{display:grid;gap:0 var(--space-4,1rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));list-style:none;margin:var(--space-2,.5rem) 0 0!important;padding:0!important}
+body nav.igk-rev-units li{margin:0!important;padding:0!important}
+body nav.igk-rev-units a{align-items:center;border-radius:var(--r-xs,6px);color:var(--primary)!important;display:flex;font-size:1rem!important;font-weight:600;line-height:1.35!important;min-height:var(--tap,44px);padding:var(--space-1,.25rem) 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:none}
+body nav.igk-rev-units a:hover{color:var(--primary-hover)!important;text-decoration-thickness:2px}
+body nav.igk-rev-units a:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px!important}
+body nav.igk-rev-units p.igk-rev-units-course{border-top:1px solid var(--line);margin-top:var(--space-2,.5rem)!important;padding-top:var(--space-1,.25rem)}
+body nav.igk-rev-units p.igk-rev-units-course a{font-size:.9375rem!important}
+@media(prefers-reduced-motion:reduce){body nav.igk-rev-units,body nav.igk-rev-units *{animation:none!important;transition:none!important}}
+@media print{body nav.igk-rev-units{display:none!important}}
