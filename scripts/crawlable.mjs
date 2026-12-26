@@ -33,6 +33,9 @@ export function renderCourseworkIndex(catalogue) {
   const courses = catalogue.courses.map(c => {
     const id = `cw-index-${c.code.toLowerCase()}`;
     const links = [`<a href="${esc(c.dashboard)}">Open study desk →</a>`];
+    // Same first step as the catalogue tiles in coursework.js: Block 1, Unit 1 notes, when the course lists it.
+    const first = c.units.find(u => u.block === 1 && u.unit === 1);
+    if (first) links.unshift(`<a href="${esc(unitHref(c, first))}" aria-label="Start with Unit 1 of ${esc(c.code)}">Start with Unit 1 →</a>`);
     if (c.existingFlashcards) links.push(`<a href="${esc(c.existingFlashcards)}">Open ${esc(c.code)} flashcards →</a>`);
     const blocks = c.blocks.map(b => {
       const units = c.units.filter(u => u.block === b.number);
