@@ -94,7 +94,7 @@ export function landingMeta(s = loadStats()) {
 // The account slot holds a neutral placeholder (no "Sign in" text) matching app-auth.js's loading state.
 const SEARCH_ICON = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
 export function siteHeaderHtml({ coursesHref = '#courses', programme = false, current = '' } = {}) {
-  const links = programme ? [] : [['/coursework.html', 'Coursework', 'nav-md'], ['/assignments.html', 'Assignments', 'nav-md'], ['/practical-work.html', 'Practical work', 'nav-lg']];
+  const links = [...(programme ? [] : [['/coursework.html', 'Coursework', 'nav-md'], ['/assignments.html', 'Assignments', 'nav-md'], ['/practical-work.html', 'Practical work', 'nav-lg']]), ['/my-progress.html', 'My progress', 'nav-lg']];
   const nav = links.map(([url, label, cls]) => `<a class="${cls}" href="${url}"${url === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<header class="site-header" data-site-header><a class="site-brand" href="/" aria-label="igknow home">${LOGO}</a>`
     + `<nav class="site-nav" aria-label="Main navigation"><a class="site-courses-link" href="${esc(coursesHref)}">Courses</a>${nav}</nav>`
@@ -195,6 +195,8 @@ ${pills}
           <button type="button" class="btn-primary" data-onboarding-trigger>Build my study kit <span class="btn-arrow" aria-hidden="true">→</span></button>
           <a class="link" href="#courses">Browse all courses</a>
         </div>
+        <!-- My progress (/my-progress.html): one small, honest text entry. The Google sign-in entry (scripts/build-site.mjs) goes between the CTA row and this line. Hidden by CSS (landing.css) while the returning-visitor card at the top of the hero shows, since that card links to My progress itself. -->
+        <p class="igk-mp-entry"><a href="/my-progress.html">My progress <span aria-hidden="true">→</span></a> <span class="igk-mp-entry-note">See your units done, bookmarks and where you left off. Sign in to keep them on every device.</span></p>
       </div>
       <figure class="hero-art" aria-hidden="true"><span class="hero-dither"></span></figure>
     </div>

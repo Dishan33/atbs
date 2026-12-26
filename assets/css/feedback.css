@@ -289,6 +289,28 @@ body .igk-prompt .igk-prompt-status.is-success {
   font-weight: 600;
 }
 
+body .igk-prompt .igk-prompt-more {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  margin: 2px 0 0 !important;
+}
+
+body .igk-prompt .igk-prompt-more a {
+  align-items: center;
+  color: var(--primary, #0F5A52) !important;
+  display: inline-flex;
+  font-weight: 600;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body .igk-prompt .igk-prompt-more a:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid var(--focus, #0F5A52) !important;
+  outline-offset: 2px !important;
+}
+
 body .igk-prompt :is(button, input, textarea):focus-visible {
   outline: 3px solid var(--focus, #0F5A52) !important;
   outline-offset: 2px !important;

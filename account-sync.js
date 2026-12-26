@@ -11,11 +11,14 @@
 //   mapc-progress-local-v2   -> public.progress   (one row per course + item: status, note, updated_at)
 //   ignou-bookmarks          -> public.user_state (key 'ignou-bookmarks', value = the saved array)
 //   ignou-block-checklist-v1 -> public.user_state (key 'ignou-block-checklist-v1', value = the object)
-// Everything else stays on this device only (theme, text size, last course/page, onboarding, layout
+//   ignou-last-page          -> public.user_state (key 'ignou-last-page', value = { key, href, title, time }),
+//                               so "Continue where you left off" follows you: the newer `time` wins (mergeLastPage)
+// Everything else stays on this device only (theme, text size, last course, onboarding, layout
 // caches). Local key names and formats are unchanged.
 (() => {
   const PROGRESS_KEY = 'mapc-progress-local-v2'; // { [course]: { [item_key]: { status, note, updated_at } } }
-  const STATE_KEYS = ['ignou-bookmarks', 'ignou-block-checklist-v1'];
+  const LAST_PAGE_KEY = 'ignou-last-page'; // common-chrome.js: { key, href, title, time (ms) }
+  const STATE_KEYS = ['ignou-bookmarks', 'ignou-block-checklist-v1', LAST_PAGE_KEY];
   const META_KEY = 'mapc-sync-meta-v1'; // { user, progress: { 'course|item': pushedAt }, state: { key: { at, hash, pushed } } }
   // Old single-page profile ({ items: { 'm004-3': { status, note } } }), folded into the merge once.
   const LEGACY_KEY = 'mapc-study-profile-v1';
@@ -116,6 +119,36 @@
     return { value: remote.value, writeLocal: true, push: undefined };
   }
 
+  // "Where you left off" (one record, not a collection): never a union. The record whose own `time`
+  // (ms since epoch, set by common-chrome.js on each visit) is newer wins, on the first merge and every
+  // later one, so the page visited most recently on any device is the one offered. A malformed side
+  // (not an object, no usable time) loses to a well-formed one; equal times keep the account copy.
+  // Same { value, writeLocal, push } contract as mergeState. Never throws.
+  function lastPageTime(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    const t = Number(value.time);
+    return Number.isFinite(t) && t > 0 ? t : null;
+  }
+  function mergeLastPage(local, remote) {
+    try {
+      const lv = local && local.value !== undefined && local.value !== null ? local.value : undefined;
+      const rv = remote && remote.value !== undefined && remote.value !== null ? remote.value : undefined;
+      const lt = lastPageTime(lv), rt = lastPageTime(rv);
+      if (rv === undefined || rt === null) {
+        // Nothing usable in the account: push a well-formed local record, keep this device as it is.
+        return { value: lv, writeLocal: false, push: lt !== null && JSON.stringify(lv) !== JSON.stringify(rv) ? lv : undefined };
+      }
+      if (lt === null || rt >= lt) {
+        const same = lv !== undefined && JSON.stringify(lv) === JSON.stringify(rv);
+        return { value: rv, writeLocal: !same, push: undefined };
+      }
+      return { value: lv, writeLocal: false, push: lv };
+    } catch {
+      return { value: local?.value, writeLocal: false, push: undefined };
+    }
+  }
+  const mergeKey = (key, local, remote) => (key === LAST_PAGE_KEY ? mergeLastPage(local, remote) : mergeState(local, remote));
+
   // Legacy v1 profile -> v2 local items (course m00x, item pyq-<n>), only where v2 has nothing yet.
   function foldLegacy(local, legacy) {
     const items = legacy?.items || {};
@@ -133,7 +166,7 @@
     return added;
   }
 
-  const api = { mergeProgress, mergeState, unionValue, foldLegacy };
+  const api = { mergeProgress, mergeState, mergeLastPage, unionValue, foldLegacy };
   if (typeof window === 'undefined' || !window.document) { if (typeof module !== 'undefined') module.exports = api; return; }
 
   // ---------- Storage ----------
@@ -208,12 +241,13 @@
       if (changed || legacyAdded) writeRaw(PROGRESS_KEY, JSON.stringify(merged));
       const statePush = [];
       let stateChanged = false;
+      const stateKeysWritten = [];
       const remoteState = Object.fromEntries((stateRows || []).map(row => [row.key, row]));
       STATE_KEYS.forEach(key => {
-        const result = mergeState(localState(meta, key), remoteState[key]);
+        const result = mergeKey(key, localState(meta, key), remoteState[key]);
         if (result.writeLocal) {
           const raw = JSON.stringify(result.value);
-          if (writeRaw(key, raw)) { meta.state[key] = { ...meta.state[key], hash: hash(raw), at: remoteState[key]?.updated_at || new Date().toISOString() }; stateChanged = true; }
+          if (writeRaw(key, raw)) { meta.state[key] = { ...meta.state[key], hash: hash(raw), at: remoteState[key]?.updated_at || new Date().toISOString() }; stateChanged = true; stateKeysWritten.push(key); }
         }
         if (result.push !== undefined) statePush.push({ user_id: id, key, value: result.push, updated_at: meta.state[key]?.at || new Date().toISOString() });
       });
@@ -229,7 +263,7 @@
       writeMeta(after);
       if (!readRaw(LEGACY_FLAG)) writeRaw(LEGACY_FLAG, '1');
       setStatus('synced', { at: new Date().toISOString() });
-      if (changed || legacyAdded || stateChanged) dispatchEvent(new CustomEvent('mapc-sync', { detail: { changed: true } }));
+      if (changed || legacyAdded || stateChanged) dispatchEvent(new CustomEvent('mapc-sync', { detail: { changed: true, keys: [...(changed || legacyAdded ? [PROGRESS_KEY] : []), ...stateKeysWritten] } }));
       // Anything changed while the merge ran goes out in the next batch.
       schedule();
       return true;
@@ -334,7 +368,8 @@
   addEventListener('online', () => { if (userId) syncNow(); });
   addEventListener('offline', () => { if (userId) setStatus('offline'); });
   // Best effort when the tab is hidden or closed: send what is pending now rather than in 1.5 s.
-  const flushSoon = () => { if (userId && (timer || pending(readMeta()).rows.length)) flush(); };
+  // ignou-last-page is written on page load (common-chrome.js), not on a click, so pending state counts too.
+  const flushSoon = () => { if (!userId) return; const meta = readMeta(); const p = pending(meta); writeMeta(meta); if (timer || p.rows.length || p.state.length) flush(); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSoon(); });
   addEventListener('pagehide', flushSoon);
   // Bookmarks, block checklists and the flashcard bar's fallback write localStorage directly on

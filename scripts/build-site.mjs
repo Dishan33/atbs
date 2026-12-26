@@ -18,7 +18,7 @@ import { injectBapchContinue } from './resume-inline.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 const assets = [
-  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'mapc/index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html',
+  'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'mapc/index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html', 'my-progress.html',
   'common-chrome.js',
   'course-registry.js',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
@@ -203,6 +203,8 @@ function unitProgressTarget(file, html) {
   return course ? { course, item: `unit-block-${unit[1]}-unit-${unit[2]}` } : null;
 }
 const UNIT_PROGRESS_INIT = '<script data-unit-progress-init>(function(s){try{var d=JSON.parse(localStorage.getItem("mapc-progress-local-v2")||"{}"),r=(d[s.dataset.course]||{})[s.dataset.item],b=s.querySelector(".unit-progress-toggle");if(r&&r.status==="done"){s.dataset.done="1";b.setAttribute("aria-pressed","true");b.querySelector(".unit-progress-label").textContent="Done \\u2014 marked as done"}for(var i=0;i<localStorage.length;i++)if(/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i)||"")){s.dataset.session="1";break}}catch(e){}})(document.currentScript.previousElementSibling)</script>';
+// A small text link to /my-progress.html (every unit marked done, bookmarks and the last page, in one place).
+const UNIT_MY_PROGRESS = '<p class="igk-mp-entry"><a href="/my-progress.html">My progress <span aria-hidden="true">→</span></a> See your units done, bookmarks and where you left off.</p>';
 function ensureUnitProgress(html, file, prefix) {
   if (html.includes('data-unit-progress')) return html;
   const target = unitProgressTarget(file, html);
@@ -213,6 +215,7 @@ function ensureUnitProgress(html, file, prefix) {
     + '<div class="unit-progress-row"><button type="button" class="unit-progress-toggle" aria-pressed="false"><span class="unit-progress-check" aria-hidden="true">✓</span><span class="unit-progress-label">Mark unit done</span></button>'
     + '<p class="unit-progress-status" role="status" aria-live="polite">Saved on this device</p></div>'
     + '<div class="unit-progress-signin"><p>Sign in with Google to keep your progress on all your devices</p><button type="button" class="unit-progress-google">Sign in with Google</button></div>'
+    + UNIT_MY_PROGRESS
     + `</section>${UNIT_PROGRESS_INIT}`;
   const at = head.index + head[0].length;
   html = html.slice(0, at) + block + html.slice(at);
@@ -320,6 +323,38 @@ function ensureRevisionUnitLinks(html, file) {
   return html.slice(0, at) + nav + html.slice(at);
 }
 
+// 7. /my-progress.html lists the units marked done as links to their notes. Only unit-notes pages that are in
+//    this release and carry "Mark unit done" (unitProgressTarget: same course and item keys as the progress
+//    store) are linked, so every link exists. Shape: { [course]: { b: '/<encoded folder>/', u: { 'B-U': 'Unit U: title' } } }.
+//    The title is the page's own <title> ("MPC-001 · Unit 1: Cognitive psychology · igknow" → "Unit 1: Cognitive psychology").
+const MY_PROGRESS_FILE = 'my-progress.html';
+const decodeEntities = s => s.replace(/&(amp|lt|gt|quot|#39|#x27);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'" }[e]));
+function myProgressUnits() {
+  const out = {};
+  for (const file of files) {
+    const m = file.match(/^(.*\/)block-(\d+)-unit-(\d+)\.html$/);
+    if (!m) continue;
+    const html = readFileSync(path.join(root, file), 'utf8');
+    const target = unitProgressTarget(file, html);
+    if (!target || target.item !== `unit-block-${m[2]}-unit-${m[3]}`) continue;
+    const base = rootHref(m[1].slice(0, -1)) + '/';
+    const entry = (out[target.course] ||= { b: base, u: {} });
+    if (entry.b !== base) throw new Error(`${file}: unit notes for ${target.course} in two folders (${entry.b}, ${base})`);
+    const title = html.match(/<title>[^<]*?·\s*(Unit \d+:[^<]*?)\s*·\s*igknow\s*<\/title>/)?.[1];
+    entry.u[`${m[2]}-${m[3]}`] = title ? decodeEntities(title.trim()).slice(0, 160) : '';
+  }
+  return out;
+}
+function ensureMyProgressUnits(html, file) {
+  if (file !== MY_PROGRESS_FILE) return html;
+  const placeholder = '<script type="application/json" id="mp-units-data">{}</script>';
+  if (!html.includes(placeholder)) return html;
+  const data = myProgressUnits();
+  if (!Object.keys(data).length) throw new Error(`${file}: no unit-notes pages found for the units list`);
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return html.replace(placeholder, `<script type="application/json" id="mp-units-data">${json}</script>`);
+}
+
 // Build date in India (YYYY-MM-DD): the TEE strip's cut-off and last-resort sitemap fallback.
 const BUILD_DATE = buildDateIndia();
 
@@ -409,6 +444,7 @@ for (const file of files) {
     html = ensureUnitProgress(html, file, prefix);
     html = ensureSignInEntry(html, file);
     html = ensureFeedbackLink(html, file);
+    html = ensureMyProgressUnits(html, file);
     // Also after the SEO and search extraction: descriptions and the search index stay as they were.
     if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);
     if (file === ASSIGNMENTS_FILE) html = injectAssignmentGuideIndex(html, assignmentGuides);

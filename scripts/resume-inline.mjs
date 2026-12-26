@@ -60,14 +60,14 @@ const DONE_UNITS_FN = loadDoneUnitsFn();
 const EL_FN = 'function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}';
 
 // Landing page. Same card as fillReturning() in resume-entry.js, compact: the saved page title (or, with no saved
-// page, the units-done line) and the link. Course links follow coursePage(); MAPC courses need window.IGNOU_COURSES
+// page, the units-done line), the link and a small "My progress" link (/my-progress.html). Course links follow coursePage(); MAPC courses need window.IGNOU_COURSES
 // (course-registry.js, deferred), so they start at /mapc/ and resume-entry.js refines the link once it runs.
 export const landingResumeTopScript = () => '<script>(function(m){' + LAST_PAGE_FN + DONE_UNITS_FN + EL_FN
   + String.raw`try{var last=lp(),done=doneUnits();if(!m||!(last||done.count))return;var h="/coursework.html",lab="Continue studying",k=done.course;`
   + String.raw`if(last)h=last.href;else if(${BAPCH_NOTES_SRC}.test(k)){var c=k.slice(0,4)+"-"+k.slice(4);h="/ba-psychology/"+c+".html";lab="Continue with "+c.toUpperCase()}else if(/^m(?:pce)?\d{3}$/.test(k)){h="/mapc/";lab="Open your MAPC courses"}else if(/^bp[a-z]{1,3}\d{3}$/.test(k)){h="/ba-psychology/";lab="Open your BAPCH courses"}`
   + 'var card=el("div","igk-resume-card");card.appendChild(el("p","igk-resume-title","Continue where you left off"));'
   + 'card.appendChild(last?el("p","igk-resume-page",last.title):el("p","igk-resume-meta","You have marked "+done.count+" unit"+(done.count===1?"":"s")+" done on this device."));'
-  + 'var a=el("a","igk-resume-link",lab),s=el("span",null," →");a.href=h;s.setAttribute("aria-hidden","true");a.appendChild(s);card.appendChild(a);m.appendChild(card);m.hidden=false}catch(e){}'
+  + 'var a=el("a","igk-resume-link",lab),s=el("span",null," →"),row=el("p","igk-resume-links"),mp=el("a","igk-resume-mine","My progress");a.href=h;mp.href="/my-progress.html";s.setAttribute("aria-hidden","true");a.appendChild(s);row.appendChild(a);row.appendChild(mp);card.appendChild(row);m.appendChild(card);m.hidden=false}catch(e){}'
   + '})(document.currentScript.previousElementSibling)</script>';
 
 // BAPCH hub. The /mapc/ card (common-chrome.js), inserted right after the p.intro this script sits in: the saved last study page, or

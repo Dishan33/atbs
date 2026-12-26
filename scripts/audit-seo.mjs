@@ -36,7 +36,7 @@ dupT.slice(0,8).forEach(([k,v])=>console.log('DUP TITLE',k,v)); dupD.slice(0,8).
 // 3. Every PYQ page (MAPC *_PYQ_Analysis.html, structure-only <code>-pyq.html) has >= 1 inbound link from a hub (/, /mapc/, /ba-psychology/).
 // 4. vercel.json sends X-Robots-Tag: noindex for *.vercel.app hosts (preview/mirror deployments).
 const TITLE_MAX = 65, UNIT_TITLE_MAX = 80;
-const NO_IGNOU = new Set(['404.html', 'privacy.html', 'terms.html', 'refunds.html']);
+const NO_IGNOU = new Set(['404.html', 'privacy.html', 'terms.html', 'refunds.html', 'my-progress.html']);
 const HUBS = ['index.html', 'mapc/index.html', 'ba-psychology/index.html'];
 const isPyq = p => /_PYQ_Analysis\.html$|-pyq\.html$/.test(p);
 const isUnit = p => /\/units\/block-\d+-unit-\d+\.html$/.test(p);

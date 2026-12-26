@@ -20,7 +20,8 @@
   // The nav shows Coursework/Assignments from 720px and Practical work from 1080px (.nav-md/.nav-lg);
   // below those widths the Menu panel holds the same links (.menu-sm/.menu-md), plus the theme toggle.
   // The optional Google sign-in / account menu (.site-account, app-auth.js) stays in the bar at every width.
-  const navLinks = [['/coursework.html', 'Coursework', 'sm'], ['/assignments.html', 'Assignments', 'sm'], ['/practical-work.html', 'Practical work', 'md']];
+  // My progress (/my-progress.html): units done, bookmarks and where you left off, from this device (and the account when signed in).
+  const navLinks = [['/coursework.html', 'Coursework', 'sm'], ['/assignments.html', 'Assignments', 'sm'], ['/practical-work.html', 'Practical work', 'md'], ['/my-progress.html', 'My progress', 'md']];
   header.innerHTML = `<a class="site-brand" href="/" aria-label="igknow home">${LOGO}</a><nav class="site-nav" aria-label="Main navigation">${navLinks.map(([href, label, size]) => `<a class="nav-${size === 'sm' ? 'md' : 'lg'}" href="${href}">${label}</a>`).join('')}</nav><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button><div class="site-menu" id="site-menu">${navLinks.map(([href, label, size]) => `<a class="menu-${size}" href="${href}">${label}</a>`).join('')}<button class="theme-toggle" type="button" aria-label="Switch colour theme">Dark theme</button></div><div class="site-account"></div>`;
   header.querySelectorAll('.site-nav a,.site-menu a').forEach(link => { if (pagePath === link.getAttribute('href')) link.setAttribute('aria-current', 'page'); });
   const landing = document.body.classList.contains('landing-page');

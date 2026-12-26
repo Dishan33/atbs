@@ -330,7 +330,16 @@
     notNowBtn.addEventListener('click', () => dismissSignIn('not_now'));
 
     actions.append(signInBtn, notNowBtn);
-    card.append(head, body, actions, status);
+    card.append(head, body, actions);
+    // After "Mark unit done": a quiet link to the page that gathers it all (/my-progress.html). Not a button.
+    if (trigger === 'unit_save') {
+      const more = el('p', 'igk-prompt-more');
+      const link = el('a', null, 'See my progress');
+      link.href = '/my-progress.html';
+      more.append(link);
+      card.append(more);
+    }
+    card.append(status);
     document.body.append(card);
     activeNode = card;
     placeClearOf(card, anchor);

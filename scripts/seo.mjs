@@ -44,6 +44,8 @@ const OVERRIDES = {
   'positive-psychology.html': ['IGNOU MPCE-046: older link to the study desk', 'Older address for the IGNOU MPCE-046 Applied Positive Psychology study desk on igknow; it forwards to the course page.'],
   'privacy.html': ['Privacy policy', 'What igknow, the independent IGNOU study aid, collects, why, how long it is kept, and how to access, correct or erase your data under India\'s DPDP Act.'],
   'terms.html': ['Terms of use', 'Terms of use for igknow, an independent IGNOU study aid not affiliated with IGNOU. No solved assignments; check official sources.'],
+  // Personal page (read from this browser): noindex and out of the sitemap, see describe().
+  'my-progress.html': ['My progress', 'Your igknow study progress in one place: units marked done, bookmarked pages and where you left off. Free, no account needed.'],
   'refunds.html': ['Refunds policy', 'Refunds policy for igknow, the independent IGNOU study aid. The site is free and sells no paid products at present, so there is nothing to refund.'],
   'coursework/templates/assignment-plan.html': ['IGNOU MAPC assignment answer plan (printable)', 'Printable assignment answer plan template for IGNOU MAPC learners: outline each question before writing the full answer.'],
   'coursework/templates/internship-log.html': ['IGNOU MAPC internship activity log (printable)', 'Printable internship activity log template for IGNOU MAPC learners to record dates, activities and reflections.'],
@@ -287,7 +289,7 @@ export function describe(file, html, courses) {
   if (programmeUnit) return describeProgrammeUnitPage(file, html, courses, programmeUnit);
   const programmeHandbook = file.match(PROGRAMME_HANDBOOK);
   if (programmeHandbook) return describeProgrammeHandbookPage(file, html, courses, programmeHandbook);
-  const result = { canonical: urlFor(canonicalFile), noindex: file === '404.html' || redirectStub, jsonld: [], legacy: !!LEGACY_COPIES[file] };
+  const result = { canonical: urlFor(canonicalFile), noindex: file === '404.html' || file === 'my-progress.html' || redirectStub, jsonld: [], legacy: !!LEGACY_COPIES[file] };
   if (OVERRIDES[file]) {
     [result.title, result.description] = OVERRIDES[file];
     if (file !== 'index.html') result.title += ` | ${SITE}`;

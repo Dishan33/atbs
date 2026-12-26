@@ -520,6 +520,12 @@ body .unit-progress[data-session] .unit-progress-signin{display:none}
 .igk-resume--top .igk-resume-card{padding:var(--s3) var(--s4)}
 .igk-resume--top .igk-resume-page{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .igk-resume--top .igk-resume-link{margin-top:0}
+.igk-resume .igk-resume-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4);margin:var(--s1) 0 0}
+.igk-resume .igk-resume-links .igk-resume-link{gap:.3em;margin-top:0}
+.igk-resume .igk-resume-mine,.igk-resume .igk-resume-mp-link{display:inline-flex;align-items:center;min-height:var(--tap,44px);color:var(--primary);font-size:var(--fs-sm);font-weight:var(--w-strong);text-decoration:underline;text-underline-offset:3px}
+.igk-resume .igk-resume-mp-link{display:inline;min-height:0;padding:12px 0}
+.igk-resume .igk-resume-mine:hover,.igk-resume .igk-resume-mp-link:hover{color:var(--primary-hover)}
+.igk-resume .igk-resume-mp{margin-top:var(--s2)}
 @media(prefers-reduced-motion:reduce){.igk-resume,.igk-resume *{animation:none!important;transition:none!important}}
 @media print{.igk-resume{display:none!important}}
 /* Revision sheets: "Unit notes for this block" links (markup: scripts/build-site.mjs ensureRevisionUnitLinks), right after the
@@ -537,3 +543,14 @@ body nav.igk-rev-units p.igk-rev-units-course{border-top:1px solid var(--line);m
 body nav.igk-rev-units p.igk-rev-units-course a{font-size:.9375rem!important}
 @media(prefers-reduced-motion:reduce){body nav.igk-rev-units,body nav.igk-rev-units *{animation:none!important;transition:none!important}}
 @media print{body nav.igk-rev-units{display:none!important}}
+/* "My progress →" text entry (homepage hero: scripts/build-landing.mjs; unit-notes pages: scripts/build-site.mjs
+   ensureUnitProgress). A plain link plus one short line, in the page flow: no banner, no pop-up. */
+.igk-mp-entry{box-sizing:border-box;color:var(--text-2);font:400 var(--fs-sm,.875rem)/1.45 var(--font);margin:var(--s2,.5rem) 0 0;max-width:40rem;overflow-wrap:anywhere}
+.igk-mp-entry{line-height:1.6}
+/* Inline in a sentence (WCAG 2.5.8 inline exception); the vertical padding still widens the tap area without moving lines. */
+.igk-mp-entry a{color:var(--primary)!important;display:inline;font-weight:var(--w-strong,600);padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+.igk-mp-entry a:hover{color:var(--primary-hover)!important}
+.igk-mp-entry a:focus-visible{border-radius:2px;outline:3px solid var(--focus);outline-offset:2px}
+.hero-copy [data-resume-top]:not([hidden]) ~ .igk-mp-entry{display:none}
+body .unit-progress p.igk-mp-entry{margin:0;max-width:none}
+@media print{.igk-mp-entry{display:none!important}}
