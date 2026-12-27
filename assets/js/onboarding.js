@@ -9,7 +9,7 @@ meg:['MEG','MA English','/ma-english/','Year',[['year-1','Year 1',pre('MEG-','01
 };
 const PRAC={'MPCL-007':['Practical','/practical-work.html#mpcl007'],'MPCE-034':['Practical','/practical-work.html#mpce034'],'MPCE-035':['Internship','/practical-work.html#mpce035'],'MPCE-036':['Project','/practical-work.html#mpce036']};
 const FC={'MPC-001':37,'MPC-002':29,'MPC-003':56,'MPC-004':59,'MPC-005':72,'MPC-006':30,'MPCE-031':32,'MPCE-032':32,'MPCE-033':32,'MPCE-046':34};
-const BP_PP=new Set(pre('BPCC-','101 102 103 104')),BLKS=new Set(['MPC-001','MPC-002']),ELEC=new Set(pre('BPCE-','141 142 143 144'));
+const BP_PP=new Set(pre('BPCC-','101 102 103 104 105 106 107 108 109 110 111 112 113 114')),BLKS=new Set(['MPC-001','MPC-002']),ELEC=new Set(pre('BPCE-','141 142 143 144'));
 const CARDS={
 'MPC-001':['MPC 001 - Cognitive Psychology/Flashcards & Notes/MPC001_Flashcards.html','Cognitive Psychology: Meaning, History, Domains',
 'Define cognitive psychology. Outline its history from ancient philosophy to the modern neocognitive revolution. List the twelve principal domains.',
@@ -47,7 +47,7 @@ const resolve=(pid,sid)=>{
   return s[2].map(code=>{
     const pr=PRAC[code],hit=reg[code];
     const href=pr?pr[1]:(hit&&hit.path?(hit.path[0]==='/'?hit.path:'/'+hit.path):p[2]);
-    const chips=pr?['Practical']:[FC[code]&&`Flashcards · ${FC[code]}`,(FC[code]||BP_PP.has(code))&&'Past papers',BLKS.has(code)&&'Block library',(pid==='bapch'||pid==='meg')&&'Course outline',ELEC.has(code)&&'Elective'].filter(Boolean);
+    const chips=pr?['Practical']:[FC[code]&&`Flashcards · ${FC[code]}`,(FC[code]||BP_PP.has(code))&&'Past papers',BLKS.has(code)&&'Block library',pid==='bapch'&&(code==='BPCE-144'?'Handbook notes':'Unit notes'),pid==='meg'&&'Course outline',ELEC.has(code)&&'Elective'].filter(Boolean);
     return{code,name:pr?pr[0]:(hit&&hit.name?hit.name:''),href,chips};
   });
 };

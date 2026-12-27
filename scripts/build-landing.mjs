@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistrySync, pyqCourses, renderPyqLinks, teePlaceholder } from './discovery.mjs';
 import { landingResumeTopScript } from './resume-inline.mjs';
+import { notesSummary } from './programme-pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const LANDING_PATH = 'index.html';
@@ -43,8 +44,19 @@ export const loadMapcCourses = () => {
 
 // Structure-only programmes, linked from the picker. Course counts: data/site-stats.json programmeHubs.
 export const PROGRAMMES = [
-  { name: 'BA Psychology', code: 'BAPCH', statsKey: 'BAPCH', href: 'ba-psychology/' },
-  { name: 'MA English', code: 'MEG', statsKey: 'MAEG', href: 'ma-english/' },
+  { name: 'BA Psychology', code: 'BAPCH', statsKey: 'BAPCH', registryCode: 'BAPCH', href: 'ba-psychology/' },
+  { name: 'MA English', code: 'MEG', statsKey: 'MAEG', registryCode: 'MAEG', href: 'ma-english/' },
+];
+
+// Notes coverage of each structure-only programme (scripts/programme-pages.mjs notesSummary: courses whose
+// every unit has a notes page, plus handbook notes), so the catalogue badge only says "Notes" when every course has them.
+const programmeNotes = registry => Object.fromEntries(PROGRAMMES.map(p => [p.code, notesSummary(registry.programmes.find(r => r.code === p.registryCode))]));
+
+// First-screen links straight into a unit's notes page, where "Mark unit done" lives (unit-progress.js, injected
+// at build). [href, code, text]; scripts/build-site.mjs link checks fail the build if a page goes missing.
+const FIRST_UNITS = [
+  ['/MPC%20001%20-%20Cognitive%20Psychology/units/block-1-unit-1.html', 'MPC-001', 'MPC-001, Unit 1 notes'],
+  ['/ba-psychology/bpcc-101/block-1-unit-1.html', 'BPCC-101', 'BPCC-101, Unit 1 notes'],
 ];
 
 // One array for the visible FAQ and the FAQPage JSON-LD (scripts/seo.mjs). Answers are HTML;
@@ -143,15 +155,28 @@ export function renderLanding(s = loadStats()) {
         </li>`).join('\n');
   const catRow = (url, code, name) => `            <li><a class="cat-row" href="${url}"><span class="course-code">${code}</span><span class="cat-name">${name}</span>${arrow}</a></li>`;
   const electiveRows = electives.map(c => catRow(`/${href(c.href)}`, esc(c.code), esc(c.name))).join('\n');
-  const programmeRows = PROGRAMMES.map(p => catRow(`/${href(p.href)}`, esc(p.code), `${esc(p.name)}<span class="cat-badge">Outlines · ${num(s.hubs[p.statsKey].value)} courses</span>`)).join('\n');
+  const notes = programmeNotes(loadRegistrySync());
+  const programmeRows = PROGRAMMES.map(p => catRow(`/${href(p.href)}`, esc(p.code), `${esc(p.name)}<span class="cat-badge">${notes[p.code]?.covering ? 'Notes' : 'Outlines'} · ${num(s.hubs[p.statsKey].value)} courses</span>`)).join('\n');
   // Past-paper analysis now also exists for some structure-only courses (data/site-stats.json programmeHubs).
   const hubPyq = PROGRAMMES.filter(p => s.hubs[p.statsKey].pyqAnalysisPages).map(p => {
     const n = s.hubs[p.statsKey].pyqAnalysisPages.value;
     return `${num(n)} ${esc(p.code)} course${n === 1 ? '' : 's'}`;
   });
+  // Per programme: "All 18 BA Psychology courses have notes (unit notes; handbook notes for BPCE-144)" when every
+  // course has notes, else "<name> courses have outlines" (MEG outlines list blocks only: its guide lists no units).
+  const coverage = PROGRAMMES.map(p => {
+    const n = notes[p.code];
+    if (!n?.covering) return `${esc(p.name)} courses have outlines listing each course’s blocks, with a study planner.`;
+    const hb = n.handbookCodes.length ? `; handbook notes for ${n.handbookCodes.map(esc).join(' and ')}` : '';
+    return `All ${num(s.hubs[p.statsKey].value)} ${esc(p.name)} courses have notes (unit notes${hb}).`;
+  }).join(' ');
   const outlinesNote = hubPyq.length
-    ? `Outlines list each course’s blocks and units, with a study planner. Flashcards and sheets are MAPC only; past-paper analysis covers MAPC and ${hubPyq.join(' and ')}.`
-    : 'Outlines list each course’s blocks and units, with a study planner. Flashcards, sheets and past papers are MAPC only.';
+    ? `${coverage} Flashcards and sheets are MAPC only; past-paper analysis covers MAPC and ${hubPyq.join(' and ')}.`
+    : `${coverage} Flashcards, sheets and past papers are MAPC only.`;
+  const [firstUnit, ...moreUnits] = FIRST_UNITS;
+  const firstUnitHtml = `<p class="first-unit"><a class="first-unit-link" href="${firstUnit[0]}">New here? Start with ${esc(firstUnit[2])} <span aria-hidden="true">→</span></a>`
+    + `${moreUnits.map(([u, code, text]) => ` <a class="first-unit-alt" href="${u}">or ${esc(text)}</a>`).join('')}`
+    + ` <span class="first-unit-note">Tap “Mark unit done” there and it shows on My progress.</span></p>`;
   const stats = [
     [papers.value, 'verified past papers'], [s.flashcards.value, 'flashcards'], [s.revisionSheets.value, 'revision sheets'], [s.unitPages.value, 'unit pages'],
   ].map(([n, label]) => `            <li><strong>${num(n)}</strong><span>${label}</span></li>`).join('\n');
@@ -195,6 +220,8 @@ ${pills}
           <button type="button" class="btn-primary" data-onboarding-trigger>Build my study kit <span class="btn-arrow" aria-hidden="true">→</span></button>
           <a class="link" href="#courses">Browse all courses</a>
         </div>
+        <!-- Direct, crawlable link into a unit's notes page (FIRST_UNITS), where "Mark unit done" lives. -->
+        ${firstUnitHtml}
         <!-- My progress (/my-progress.html): one small, honest text entry. The Google sign-in entry (scripts/build-site.mjs) goes between the CTA row and this line. Hidden by CSS (landing.css) while the returning-visitor card at the top of the hero shows, since that card links to My progress itself. -->
         <p class="igk-mp-entry"><a href="/my-progress.html">My progress <span aria-hidden="true">→</span></a> <span class="igk-mp-entry-note">See your units done, bookmarks and where you left off. Sign in to keep them on every device.</span></p>
       </div>

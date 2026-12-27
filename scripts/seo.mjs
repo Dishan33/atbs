@@ -2,7 +2,7 @@
 // Titles and descriptions are derived only from the registry, the file path and
 // the page's own <h1>; hand-made top-level pages use the explicit overrides below.
 import { readFileSync } from 'node:fs';
-import { programmePages, programmePyqPages, programmePageMeta, pageUrl, SITE_NAME } from './programme-pages.mjs';
+import { programmePages, programmePyqPages, programmePageMeta, courseTitleKind, pageUrl, SITE_NAME } from './programme-pages.mjs';
 import { MAPC_HOME } from './build-registry.mjs';
 import { landingFaq, faqJsonLd, landingMeta } from './build-landing.mjs';
 
@@ -216,7 +216,7 @@ function describeProgrammePage(file, { programme, course }) {
   const items = [{ name: 'Home', item: `${ORIGIN}/` }, hub];
   if (course) items.push({ name: `${course.code}: ${course.title}`, item: canonical });
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) }];
-  if (course) jsonld.push({ '@context': 'https://schema.org', '@type': 'Course', name: `${course.code}: ${course.title}`, courseCode: course.code, numberOfCredits: course.credits, description: `Independent study aid for the IGNOU ${programme.code} course ${course.code} ${course.title}: official block structure, sources and a study planner. Not affiliated with IGNOU.`, url: canonical, provider: PROVIDER });
+  if (course) jsonld.push({ '@context': 'https://schema.org', '@type': 'Course', name: `${course.code}: ${course.title}`, courseCode: course.code, numberOfCredits: course.credits, description: `Independent study aid for the IGNOU ${programme.code} course ${course.code} ${course.title}: official block structure, ${{ 'outline and unit notes': 'unit notes, ', 'outline and handbook notes': 'handbook notes, ' }[courseTitleKind(programme, course)] ?? ''}sources and a study planner. Not affiliated with IGNOU.`, url: canonical, provider: PROVIDER });
   return { title, description, canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: !!course, courseCode: course?.code ?? programme.code };
 }
 

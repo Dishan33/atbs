@@ -187,7 +187,7 @@ export function hubIntroNote(programme) {
 // Courses whose every unit has a notes page (same test the course pages use to link units to notes), and
 // courses with no blocks whose handbook has a notes page. Ranges are per course type ("BPCC-101 to BPCC-114
 // and BPCE-141 to BPCE-143"). `lead` is "Unit notes for … (…) and <handbook> study notes for <code>".
-function notesSummary(programme) {
+export function notesSummary(programme) {
   const structured = programme.courses.filter(c => isStructureCourse(c) && c.blockList.length);
   const withNotes = structured.filter(c => unitNotesComplete(programme, c));
   const handbooks = programme.courses.filter(c => isStructureCourse(c) && c.handbook);
@@ -204,6 +204,8 @@ function notesSummary(programme) {
     handbooks: hb,
     lead: [units && `Unit notes for ${units} (${ranges})`, hb].filter(Boolean).join(' and '),
     covering: n + handbooks.length === programme.courses.length,
+    unitCourses: n,
+    handbookCodes: handbooks.map(c => c.code),
   };
 }
 
@@ -244,7 +246,7 @@ export function renderHubPage(programme, region) {
   if (programme.slug === 'bapch' && !bodyRegion.includes('class="igk-share')) {
     const share = shareLink({
       code: programme.code,
-      text: `IGNOU ${programme.shortName} – free course outlines, study planners and past papers`,
+      text: `IGNOU ${programme.shortName} – free ${notesSummary(programme)?.covering ? 'notes, ' : ''}course outlines, study planners and past papers`,
       url: `${SITE_ORIGIN}/${pageUrl(programme.homePage)}`,
     });
     bodyRegion = bodyRegion.replace(/(<p class="hero-links">[\s\S]*?<\/p>)/, `$1\n    ${share}`);
@@ -406,7 +408,7 @@ export function renderCoursePage(programme, course) {
   const shareHtml = programme.slug === 'bapch'
     ? shareLink({
         code: course.code,
-        text: `IGNOU ${course.code} ${course.title} – free course outline${course.pyq ? ', study planner and past papers' : ' and study planner'}`,
+        text: `IGNOU ${course.code} ${course.title} – free ${{ 'outline and unit notes': 'unit notes, course outline', 'outline and handbook notes': 'handbook notes, course outline' }[courseTitleKind(programme, course)] ?? 'course outline'}${course.pyq ? ', study planner and past papers' : ' and study planner'}`,
         url: `${SITE_ORIGIN}/${course.href}`,
       })
     : '';
@@ -460,6 +462,17 @@ export function programmePageMeta(programme, course) {
     title: `${pick}${suffix}`,
     description: fit(description, 160),
   };
+}
+
+// What a structure-only course page offers, for its share text and Course JSON-LD description (not its <title>:
+// "outline and unit notes" does not fit TITLE_MAX with any BAPCH course name, so scripts/seo.mjs would cut it):
+// "course outline" alone, or with the unit / handbook notes it links to (only when every unit has a notes page,
+// or the handbook notes exist).
+export function courseTitleKind(programme, course) {
+  if (programme.slug !== 'bapch') return 'course outline';
+  if (course.blockList.length && unitNotesComplete(programme, course)) return 'outline and unit notes';
+  if (!course.blockList.length && course.handbook) return 'outline and handbook notes';
+  return 'course outline';
 }
 
 // PYQ analysis pages of structure-only courses (written by scripts/build_pyq_analysis.py, not here): [file, programme, course].

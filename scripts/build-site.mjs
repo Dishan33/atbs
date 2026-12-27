@@ -240,7 +240,8 @@ const signInEntry = (after = '') => `<div class="igk-signin-entry" data-signin-e
   + `</div>${SIGNIN_ENTRY_INIT}`;
 // file -> [pattern, where]: the entry goes right after (or, for 'before', right before) the first match.
 const SIGNIN_ENTRY_TARGETS = {
-  'index.html': [/<div class="cta">[\s\S]*?<\/div>/, 'after'],
+  // After the CTA row and the "Start with … Unit 1 notes" line (scripts/build-landing.mjs), so that line stays in the first phone screen.
+  'index.html': [/<p class="first-unit">[\s\S]*?<\/p>/, 'after'],
   'mapc/index.html': [/<p class="hero-links">[\s\S]*?<\/p>/, 'after'],
   // Long intro on this hub: right under the <h1> so it sits in the first phone screen.
   'ba-psychology/index.html': [/<h1>BA \(Honours\) Psychology<\/h1>/, 'after'],
