@@ -375,6 +375,17 @@ body .site-header .site-account-menu [role="menuitem"] small{color:var(--text-3)
   body .site-header .site-account-button,body .site-header .site-account.is-signed-in .site-account-button{min-width:var(--tap);padding:0!important;width:var(--tap)}
   body .site-header .site-account-placeholder{width:var(--tap)}
 }
+/* Narrow phones: the bar needs about 321px at the sizes above, so below 380px the text items lose side padding
+   (their 44px tap height and min-width stay; doubled class outranks the 419px rule) and the gaps tighten; at 320–339px the side gutter and wordmark also
+   shrink. The account button stays a full 44 × 44 target inside the screen edge. */
+@media(max-width:379px){
+  body .site-header{gap:2px}
+  html body .site-header.site-header :is(.site-nav a.site-courses-link,.site-nav button.site-courses-toggle,.site-menu-toggle){padding:0 var(--s1)!important}
+}
+@media(max-width:339px){
+  body .site-header{padding-inline:12px}
+  body .site-header .logo{height:24px}
+}
 /* Search dialog controls: own styles so they work where the legacy button/input rules are off (landing). */
 body .site-search-dialog :is(.site-search-close,.site-search-input){background-color:var(--surface)!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-sm)!important;color:var(--text)!important;font-family:var(--font)!important;min-height:var(--tap)}
 body .site-search-dialog .site-search-close{cursor:pointer;padding:0 var(--s3)!important}
