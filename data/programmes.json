@@ -384,7 +384,7 @@
       "courseSources": ["programmePage", "programmeGuidePdf"],
       "courseSourceNote": "Block and unit titles are reproduced as eGyanKosh lists them (some use lower case or contain typos). Check ignou.ac.in for current rules and notices.",
       "page": {
-        "metaTitle": "IGNOU BA Psychology (BAPCH): unit notes and past papers",
+        "metaTitle": "IGNOU BA Psychology (BAPCH) Notes & Past Papers",
         "metaDescription": "IGNOU BAPCH BA (Honours) Psychology: the 14 core and 4 discipline-specific elective courses by semester, with official blocks, units and sources.",
         "eyebrow": "IGNOU BAPCH · School of Social Sciences",
         "headingHtml": "BA (Honours) Psychology",
@@ -453,7 +453,7 @@
       "courseSources": ["programmeGuidePdf", "programmePage"],
       "courseSourceNote": "Block titles are reproduced as the Programme Guide lists them; eGyanKosh titles for older courses can differ slightly in wording. Check ignou.ac.in for current rules and notices.",
       "page": {
-        "metaTitle": "IGNOU MA English (MEG): course list and block structure",
+        "metaTitle": "IGNOU MA English (MEG): course list and blocks",
         "metaDescription": "IGNOU MA English (MAEG): all 20 MEG courses by year, the compulsory MEG-05, official block titles from the Programme Guide and eGyanKosh links.",
         "eyebrow": "IGNOU MAEG · School of Humanities",
         "headingHtml": "MA English",

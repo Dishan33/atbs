@@ -1,7 +1,7 @@
 // SEO post-processing for every HTML page in the release (used by build-site.mjs).
 // Titles and descriptions are derived only from the registry, the file path and
 // the page's own <h1>; hand-made top-level pages use the explicit overrides below.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { programmePages, programmePyqPages, programmePageMeta, courseTitleKind, pageUrl, SITE_NAME } from './programme-pages.mjs';
 import { MAPC_HOME } from './build-registry.mjs';
 import { landingFaq, faqJsonLd, landingMeta } from './build-landing.mjs';
@@ -28,6 +28,17 @@ export const LEGAL_LINKS = [['/privacy.html', 'Privacy'], ['/terms.html', 'Terms
 // Programme links in the footer (common-chrome.js keeps the same list in its fallback footer).
 export const PROGRAMME_LINKS = [['/mapc/', 'MA Psychology (MAPC)'], ['/ba-psychology/', 'BA Psychology Honours (BAPCH)'], ['/ma-english/', 'MA English (MEG)']];
 export const SITE_FOOTER = `<footer class="site-footer" data-site-footer><p>igknow · ${FOOTER_DISCLAIMER}</p><nav class="site-programmes" aria-label="Programmes">${PROGRAMME_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav><nav class="site-legal" aria-label="Legal">${LEGAL_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></footer>`;
+// The site as an organisation (home page JSON-LD; WebSite.publisher points to it). Public facts only.
+const ORGANIZATION = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${ORIGIN}/#organization`,
+  name: SITE,
+  url: `${ORIGIN}/`,
+  logo: `${ORIGIN}/icon-512.png`,
+  description: 'igknow is a free, independent study aid for IGNOU psychology students: study notes, flashcards, revision sheets and past-paper analysis for MA Psychology (MAPC) and BA Psychology (BAPCH). Not affiliated with IGNOU.',
+  sameAs: ['https://github.com/Dishan33/atbs'],
+};
 const PROVIDER = { '@type': 'CollegeOrUniversity', name: 'Indira Gandhi National Open University (IGNOU)', sameAs: 'https://www.ignou.ac.in' };
 
 const OVERRIDES = {
@@ -39,7 +50,7 @@ const OVERRIDES = {
   'coursework.html': ['IGNOU MAPC coursework map: every block and unit', 'Map of the IGNOU MAPC coursework: every course, block and unit in the library, with links to the study material and the gaps that remain.'],
   'assignments.html': ['IGNOU MAPC assignment booklets and preparation', 'Find the official IGNOU MAPC assignment booklets for your course and session, and prepare answers from the prescribed reading.'],
   'practical-work.html': ['IGNOU MAPC practical, internship and project prep', 'Preparation pages for MAPC practicals, the organisational behaviour practicum, internship and project, with blank planning sheets.'],
-  'statistics-evidence.html': ['IGNOU MPC-006 Statistics: past-paper question evidence', 'Which MPC-006 Statistics in Psychology topics appear in past question papers, grouped by topic with the questions behind each count.'],
+  'statistics-evidence.html': ['IGNOU MPC-006 Statistics: PYQ evidence by topic', 'Which MPC-006 Statistics in Psychology topics appear in past question papers, grouped by topic with the questions behind each count.'],
   'statistics-worked.html': ['IGNOU MPC-006 Statistics: worked calculations', 'Step-by-step worked calculations for MPC-006 Statistics in Psychology: descriptive statistics, standard scores, correlation and regression.'],
   'positive-psychology.html': ['IGNOU MPCE-046: older link to the study desk', 'Older address for the IGNOU MPCE-046 Applied Positive Psychology study desk on igknow; it forwards to the course page.'],
   'privacy.html': ['Privacy policy', 'What igknow, the independent IGNOU study aid, collects, why, how long it is kept, and how to access, correct or erase your data under India\'s DPDP Act.'],
@@ -52,6 +63,25 @@ const OVERRIDES = {
   'coursework/templates/practical-record.html': ['IGNOU MAPC practical planning sheet (printable)', 'Printable template for planning and reflecting on MAPC practical work: aim, method, observations and reflection notes.'],
   'coursework/templates/project-plan.html': ['IGNOU MAPC project discussion sheet (printable)', 'Printable project discussion sheet for IGNOU MAPC learners to prepare topic, questions and notes for supervisor meetings.'],
 };
+
+// Low-value pages that stay live and linked for students but are marked "noindex, follow" and left out of
+// sitemap.xml, so crawling goes to the study pages: the MA English outlines (block lists only, no notes or past
+// papers), the blank printable planning sheets, and short block/unit PDF indexes and mind maps (under 150 words).
+const THIN_PAGES = new Set([
+  'MPCE 031 - Organisational Behaviour/MPCE031_Blocks.html',
+  'MPCE 032 - Human Resource Development/MPCE032_Blocks.html',
+  'MPCE 033 - Organisational Development/MPCE033_Blocks.html',
+  'MPC 001 - Cognitive Psychology/MPC001_Block_Library.html',
+  'MPC 002 - Life Span Psychology/MPC002_Block_Library.html',
+  'MPC 006 - Statistics in Psychology/MPC006_Unit_Index.html',
+  'MPC 004 - Social Psychology/MPC004_Mind_Map.html',
+  'MPC 005 - Research Methods/MPC005_Mind_Map.html',
+  'MPC 006 - Statistics in Psychology/MPC006_Mind_Map.html',
+]);
+export const isThinPage = file => file.startsWith('ma-english/') || file.startsWith('coursework/templates/') || THIN_PAGES.has(file);
+// The legal pages stay indexable and linked from every footer, but are not listed in the study sitemap.
+const SITEMAP_EXCLUDE = new Set(LEGAL_LINKS.map(([href]) => href.slice(1)));
+export const inSitemap = (file, meta) => !meta.noindex && !meta.thin && !meta.legacy && !SITEMAP_EXCLUDE.has(file);
 
 // Older copies kept at their legacy URLs; the canonical copy lives in the course folder.
 const LEGACY_COPIES = {
@@ -73,12 +103,13 @@ export const text = html => decode(html.replace(/<br\s*\/?>/gi, ' ').replace(/<[
 const fit = (s, max) => s.length <= max ? s : s.slice(0, max - 1).replace(/[\s,;:·—–-]+\S*$/, '') + '…';
 
 // ---------- titles ----------
-// Target length for <title> including the " | igknow" suffix. Unit pages keep more of the unit title
-// (their format is fixed and the unit title is the search term), up to UNIT_TITLE_MAX.
-export const TITLE_MAX = 65;
-export const UNIT_TITLE_MAX = 80;
+// Maximum <title> length including the " | igknow" suffix (about what Google shows before cutting a title).
+// Unit pages share the same limit: they drop the suffix, then "Notes", before the unit title is shortened.
+export const TITLE_MAX = 60;
+export const UNIT_TITLE_MAX = 60;
 const SUFFIX = ` | ${SITE}`;
 const TRAILING_STOP = /(?:[\s,;:·—–-]+|\s+(?:and|or|of|the|in|to|for|a|an|with|on|at|by|from|&))+$/i;
+const STOP_WORD = /^(?:and|or|of|the|in|to|for|a|an|with|on|at|by|from|&)$/i;
 // A name cut at its first natural break (colon, comma, dash, parenthesis), if that fits: "Personality: Theories and Assessment" -> "Personality".
 export function naturalBreak(name, max) {
   let best = '';
@@ -101,7 +132,10 @@ export function wordCut(name, max) {
 function pickTitle(candidates, max = TITLE_MAX) {
   const list = candidates.filter(Boolean);
   const hit = list.find(c => (c + SUFFIX).length <= max);
-  return (hit ?? list.at(-1)) + SUFFIX;
+  if (hit) return hit + SUFFIX;
+  // Last resort: the final candidate, without the suffix when that keeps it within `max`.
+  const last = list.at(-1);
+  return (last + SUFFIX).length <= max || last.length > max ? last + SUFFIX : last;
 }
 const uniq = a => [...new Set(a.filter(Boolean))];
 // Course names to try, longest first: registry title, then its registry short forms.
@@ -115,53 +149,57 @@ function withNames(course, make, max = TITLE_MAX, { cut = false } = {}) {
 
 // Titles per page type (scripts/seo.mjs is the only place titles are set; generators' <title>s are replaced).
 export const TITLES = {
-  // MAPC PYQ analysis: CODE, "Previous Year Question Papers" and "IGNOU" always survive; then "(PYQ)", then the course name.
-  mapcPyq: (course, programmeCode) => pickTitle([
-    ...withNames(course, n => `${course.code} Previous Year Question Papers (PYQ) – IGNOU ${n}`),
-    ...withNames(course, n => `${course.code} Previous Year Question Papers – IGNOU ${n}`),
-    `${course.code} Previous Year Question Papers (PYQ) – IGNOU ${programmeCode}`,
-    `${course.code} Previous Year Question Papers (PYQ) – IGNOU`,
-    `${course.code} Previous Year Question Papers – IGNOU`,
+  // PYQ analysis pages (MAPC *_PYQ_Analysis.html, BAPCH <code>-pyq.html): "IGNOU CODE Previous Year Papers (PYQ)",
+  // the exact search phrase; the course name follows only when it fits whole.
+  mapcPyq: course => pickTitle([
+    ...courseNames(course).map(n => `IGNOU ${course.code} Previous Year Papers (PYQ): ${n}`),
+    `IGNOU ${course.code} Previous Year Papers (PYQ)`,
   ]),
-  bapchPyq: (course, programmeCode) => pickTitle([
-    ...withNames(course, n => `${course.code} ${n} – IGNOU ${programmeCode} Past Papers`),
-    ...withNames(course, n => `${course.code} ${n} – IGNOU Past Papers`),
-    ...withNames(course, n => `${course.code} ${n} – IGNOU ${programmeCode} PYQs`),
-    ...withNames(course, n => `${course.code} ${n} – IGNOU PYQs`),
-    ...withNames(course, n => `IGNOU ${course.code} ${n} PYQ`),
-    `${course.code} Previous Year Question Papers – IGNOU ${programmeCode}`,
-    `${course.code} Previous Year Question Papers – IGNOU`,
+  bapchPyq: course => TITLES.mapcPyq(course),
+  answers: course => pickTitle([
+    ...withNames(course, n => `IGNOU ${course.code} PYQ Answer Bank: ${n}`),
+    `IGNOU ${course.code} PYQ Answer Bank`,
   ]),
-  answers: (course, programmeCode) => pickTitle([
-    ...withNames(course, n => `${course.code} PYQ Answer Bank – IGNOU ${n}`),
-    `${course.code} PYQ Answer Bank – IGNOU ${programmeCode}`,
-    `${course.code} PYQ Answer Bank – IGNOU`,
-  ]),
+  // MAPC course dashboards: "IGNOU CODE Notes & PYQs: <course>", then "IGNOU CODE Notes: <course>" (the course
+  // name is the stronger search term; the PYQ page has its own title), then the name cut at a natural break.
   dashboard: course => pickTitle([
-    ...courseNames(course).map(n => `IGNOU ${course.code} ${n}: Notes & Past Papers`),
-    ...courseNames(course).map(n => `IGNOU ${course.code} ${n}: Notes & PYQs`),
-    ...withNames(course, n => `IGNOU ${course.code} ${n}: Notes & Past Papers`),
-    `IGNOU ${course.code}: Notes & Past Papers`,
+    ...courseNames(course).map(n => `IGNOU ${course.code} Notes & PYQs: ${n}`),
+    ...courseNames(course).map(n => `IGNOU ${course.code} Notes: ${n}`),
+    ...withNames(course, n => `IGNOU ${course.code} Notes & PYQs: ${n}`),
+    `IGNOU ${course.code} Notes & Past Papers (PYQ)`,
   ]),
-  unit: (course, block, unit, unitTitle) => {
-    const head = `IGNOU ${course.code} Block ${block} Unit ${unit}: `;
-    const room = UNIT_TITLE_MAX - SUFFIX.length - head.length - ' Notes'.length;
-    const t = unitTitle.length <= room ? unitTitle : (naturalBreak(unitTitle, room) || wordCut(unitTitle, room));
-    const title = pickTitle([`${head}${t} Notes`], UNIT_TITLE_MAX);
-    if (!title.includes('…')) return title;
-    // Rather than cut the unit title, shorten the suffix (" | igknow", then " Notes") when that keeps the whole
-    // unit title within the limit; never push a title that was within TITLE_MAX over it.
-    const max = title.length <= TITLE_MAX ? TITLE_MAX : UNIT_TITLE_MAX;
-    return [`${head}${unitTitle} Notes${SUFFIX}`, `${head}${unitTitle} Notes`, `${head}${unitTitle}`].find(c => c.length <= max) ?? title;
+  // Unit notes pages. Courses that number units continuously (BAPCH, MPCE-046) drop "Block N" ("IGNOU BPCC-101
+  // Unit 3 Notes: …", what students search); courses that restart unit numbers in every block (MPC-001 … MPCE-033)
+  // keep it, since "Unit 1" alone would name four different units. Within TITLE_MAX the whole unit title is kept by
+  // dropping the " | igknow" suffix, then "Notes"; only then is it cut at a natural break, then on a word boundary.
+  // The code, block and unit numbers make every unit title unique.
+  unit: (course, block, unit, unitTitle, { continuous = false } = {}) => {
+    const head = continuous ? `IGNOU ${course.code} Unit ${unit}` : `IGNOU ${course.code} Block ${block} Unit ${unit}`;
+    const forms = [t => `${head} Notes: ${t}${SUFFIX}`, t => `${head} Notes: ${t}`, t => `${head}: ${t}`];
+    const room = make => UNIT_TITLE_MAX - make('').length;
+    // Word cut that keeps at least two words and never ends on a stop word or a split prefix ("non- parametric").
+    const cut = make => {
+      const words = [];
+      for (const w of unitTitle.split(/\s+/)) { if ([...words, w].join(' ').length + 1 > room(make)) break; words.push(w); }
+      while (words.length && (/-$/.test(words.at(-1)) || STOP_WORD.test(words.at(-1)))) words.pop();
+      return words.length >= 2 ? `${words.join(' ').replace(/[\s,;:·—–-]+$/, '')}…` : '';
+    };
+    // Of the cut forms, the one that keeps more of the unit title ("Notes" first on a tie).
+    const cuts = forms.slice(1).map(make => cut(make) && make(cut(make))).filter(Boolean).sort((a, b) => (b.length - b.indexOf(': ')) - (a.length - a.indexOf(': ')));
+    const candidates = [
+      ...forms.map(make => make(unitTitle)),
+      ...forms.map(make => naturalBreak(unitTitle, room(make)) && make(naturalBreak(unitTitle, room(make)))),
+      ...cuts,
+      `${head} Notes${SUFFIX}`,
+    ];
+    return candidates.find(c => c && c.length <= UNIT_TITLE_MAX) ?? `${head} Notes`;
   },
-  // Course page of a structure-only programme (BAPCH, MEG). The generator's title (scripts/programme-pages.mjs
-  // programmePageMeta: "IGNOU CODE Title: course outline | igknow") is kept unless it had to cut the course title
-  // with an ellipsis; then the first form that keeps the whole course title within TITLE_MAX is used.
+  // Course page of a structure-only programme (BAPCH, MEG): the title comes from scripts/programme-pages.mjs
+  // programmePageMeta ("IGNOU CODE Notes: Title" when the page links unit or handbook notes, else
+  // "IGNOU CODE Title: course outline"), already within TITLE_MAX.
   courseOutline: (course, generated) => {
-    if (!generated.includes('…')) return generated;
-    const name = course.title;
-    return [`IGNOU ${course.code}: ${name} course outline${SUFFIX}`, `IGNOU ${course.code}: ${name} course outline`, `IGNOU ${course.code}: ${name} outline`,
-      `IGNOU ${course.code}: ${name}`, `IGNOU ${course.code} ${name}`].find(c => c.length <= TITLE_MAX) ?? generated;
+    if (generated.length > TITLE_MAX) throw new Error(`SEO: ${course.code} course page title over ${TITLE_MAX} characters: ${generated}`);
+    return generated;
   },
   // "<tool>" pages of a course (flashcards, mind map, block library ...): "IGNOU CODE <tool>: <course>".
   tool: (course, tool, programmeCode) => pickTitle([
@@ -171,6 +209,8 @@ export const TITLES = {
   revision: (course, block, topic) => {
     const make = t => `IGNOU ${course.code} Block ${block} Revision Notes: ${t}`;
     const room = TITLE_MAX - SUFFIX.length - make('').length;
+    // The whole topic without the " | igknow" suffix beats a cut topic or none (as on unit pages).
+    if (topic && (make(topic) + SUFFIX).length > TITLE_MAX && make(topic).length <= TITLE_MAX) return make(topic);
     return pickTitle([
       // A word cut must keep at least two words of the topic; otherwise the course name says more.
       ...(topic ? [topic, naturalBreak(topic, room), wordCut(topic, room).split(' ').length >= 2 ? wordCut(topic, room) : ''].filter(Boolean).map(make) : []),
@@ -191,7 +231,15 @@ export function courseIndex(registry) {
   const pages = new Map(programmePages(registry).map(([file, programme, course]) => [file, { programme, course }]));
   // Past-paper analysis pages of structure-only courses (ba-psychology/<code>-pyq.html).
   for (const [file, programme, course] of programmePyqPages(registry)) pages.set(file, { programme, course, pyq: true });
-  return { byFolder, byCode, programmeOf, pages };
+  // Courses whose unit numbers never repeat across blocks (TITLES.unit drops "Block N" for them): BAPCH from the
+  // structure file's units, MAPC from the unit-notes files on disk (<folder>/units/block-B-unit-U.html).
+  const continuousUnits = new Set();
+  for (const c of byCode.values()) {
+    const units = c.blockList ? c.blockList.flatMap(b => (b.units || []).map(u => String(u.unit)))
+      : c.folder && existsSync(new URL(`../${c.folder}/units/`, import.meta.url)) ? readdirSync(new URL(`../${c.folder}/units/`, import.meta.url)).map(f => f.match(/^block-\d+-unit-(\d+)\.html$/)?.[1]).filter(Boolean) : [];
+    if (units.length && new Set(units).size === units.length) continuousUnits.add(c.code);
+  }
+  return { byFolder, byCode, programmeOf, pages, continuousUnits };
 }
 
 // A structure-only course's PYQ analysis page: title from the course, description from the page itself
@@ -203,7 +251,7 @@ function describeProgrammePyqPage(file, html, { programme, course }) {
   const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) }];
   const description = existingDescription(html);
   if (!description) throw new Error(`SEO: ${file} has no meta description`);
-  return { title: TITLES.bapchPyq(course, programme.code), description: fit(description, 160), canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: false, courseCode: course.code,
+  return { title: TITLES.bapchPyq(course), description: fit(description, 160), canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: false, courseCode: course.code,
     pageType: 'pyq', share: { code: course.code, text: `IGNOU ${course.code} previous year question papers, unit-wise, free` } };
 }
 
@@ -242,7 +290,7 @@ function describeProgrammeUnitPage(file, html, courses, m) {
       isPartOf: { '@type': 'Course', name: `${course.code}: ${course.title}`, courseCode: course.code, url: urlFor(course.href), provider: PROVIDER },
       publisher: { '@type': 'Organization', name: SITE, url: `${ORIGIN}/` } },
   ];
-  return { title: TITLES.unit(course, block, unit, h1), description, canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: false,
+  return { title: TITLES.unit(course, block, unit, h1, { continuous: courses.continuousUnits?.has(course.code) }), description, canonical, noindex: false, legacy: false, jsonld, siteName: SITE_NAME, isCourse: false,
     courseCode: course.code, pageType: 'unit', unit: { block, unit, title: h1 } };
 }
 
@@ -275,8 +323,15 @@ function existingDescription(html) {
   return tag ? decode(tag[0].match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i)?.[2] || '') : '';
 }
 
-// Returns { title, description, canonical, noindex, jsonld, course }.
+// Returns { title, description, canonical, noindex, thin, jsonld, course }. `thin` pages (isThinPage) get
+// "noindex, follow" and stay out of sitemap.xml; they keep their titles, descriptions and site-search entries.
 export function describe(file, html, courses) {
+  const meta = describePage(file, html, courses);
+  if (isThinPage(file)) meta.thin = true;
+  return meta;
+}
+
+function describePage(file, html, courses) {
   const h1 = text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '');
   const own = existingDescription(html);
   const base = file.split('/').pop();
@@ -294,7 +349,7 @@ export function describe(file, html, courses) {
     [result.title, result.description] = OVERRIDES[file];
     if (file !== 'index.html') result.title += ` | ${SITE}`;
     if (file === 'index.html' && GOOGLE_SITE_VERIFICATION) result.googleSiteVerification = GOOGLE_SITE_VERIFICATION;
-    if (file === 'index.html') result.jsonld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE, url: `${ORIGIN}/`, description: result.description });
+    if (file === 'index.html') result.jsonld.push(ORGANIZATION, { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${ORIGIN}/#website`, name: SITE, url: `${ORIGIN}/`, description: result.description, publisher: { '@id': ORGANIZATION['@id'] } });
     // Same question/answer array as the visible FAQ on the landing page.
     if (file === 'index.html') result.jsonld.push(faqJsonLd(landingFaq()));
     if (file === MAPC_HOME) result.jsonld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', item: `${ORIGIN}/` }, MAPC_CRUMB].map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })) });
@@ -324,7 +379,7 @@ export function describe(file, html, courses) {
     result.share = { code, text: `IGNOU ${code} ${name} – free unit notes and past papers` };
   } else if (unit) {
     tool = `Block ${unit[1]} Unit ${unit[2]}`;
-    result.title = TITLES.unit(course, unit[1], unit[2], h1);
+    result.title = TITLES.unit(course, unit[1], unit[2], h1, { continuous: courses.continuousUnits?.has(code) });
     desc = own || `${label}, Block ${unit[1]} Unit ${unit[2]}: ${h1}. Unit study page with links to the course material.`;
     crumb = `${tool}: ${h1}`;
     result.pageType = 'unit';
@@ -343,7 +398,7 @@ export function describe(file, html, courses) {
     desc = own || `Mind map of ${label}, connecting the course's blocks, units and key ideas for revision.`;
   } else if (/PYQ_Analysis/i.test(base)) {
     tool = 'Previous year question papers';
-    result.title = TITLES.mapcPyq(course, programmeCode);
+    result.title = TITLES.mapcPyq(course);
     // Paper count and session range as stated on the page itself (its lead), else the years in its <h1>.
     const lead = text(html).match(/from (\d+) official IGNOU term-end question papers, ((?:Jun|Dec)\w* \d{4}) to ((?:Jun|Dec)\w* \d{4})/);
     const years = h1.match(/\((\d{4})\s*[–-]\s*(\d{4})\)/);
@@ -353,7 +408,7 @@ export function describe(file, html, courses) {
     result.share = { code, text: `IGNOU ${code} previous year question papers, ${lead ? 'unit-wise' : 'topic-wise'}, free` };
   } else if (/PYQ_Answer/i.test(base)) {
     tool = 'PYQ Answer Bank';
-    result.title = TITLES.answers(course, programmeCode);
+    result.title = TITLES.answers(course);
     desc = `Answer bank for ${label} previous year questions, for practising how to structure exam answers.`;
     result.pageType = 'answers';
   } else if (/Block_Library|_Blocks\.html$/i.test(base)) {
@@ -412,7 +467,7 @@ export function applySeo(html, meta) {
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}">`,
-    meta.noindex ? '<meta name="robots" content="noindex">' : '',
+    meta.noindex ? '<meta name="robots" content="noindex">' : meta.thin ? '<meta name="robots" content="noindex, follow">' : '',
     meta.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(meta.googleSiteVerification)}">` : '',
     `<link rel="canonical" href="${meta.canonical}">`,
     `<meta property="og:type" content="website">`,

@@ -449,24 +449,39 @@ export function programmePageMeta(programme, course) {
   const what = programme.slug === 'meg' ? 'official block list' : course.blockList.length ? 'official blocks and units' : 'official course status';
   let description = `IGNOU ${course.code} ${course.title} (${programme.code}, ${where}): ${what}, eGyanKosh links and a ${course.credits * programme.hoursPerCredit}-hour study planner.`;
   if (description.length > 160) description = `IGNOU ${course.code} ${course.title} (${programme.code}): ${what}, eGyanKosh links and a study planner.`;
-  // "IGNOU CODE Title: course outline", at most 65 characters with the suffix: the title is shortened at a
-  // natural break, then on a word boundary, then dropped (the code and programme stay).
-  const suffix = ` | ${SITE_NAME}`;
-  const make = t => `IGNOU ${course.code} ${t}: course outline`;
-  const room = 65 - suffix.length - make('').length;
-  const cut = (s, max) => { let out = ''; for (const w of s.split(/\s+/)) { const next = out ? `${out} ${w}` : w; if (next.length + 1 > max) break; out = next; } out = out.replace(/(?:[\s,;:·—–-]+|\s+(?:and|or|of|the|in|to|for|a|an|with|on|at|by|from|&))+$/i, ''); return out ? `${out}…` : ''; };
-  const head = course.title.split(/:|,|;| [–—-] | \(/)[0].trim();
-  const pick = [course.title, head.length <= room ? head : '', cut(course.title, room)].filter(Boolean).map(make).find(t => (t + suffix).length <= 65)
-    ?? `IGNOU ${course.code}: ${programme.code} course outline`;
-  return {
-    title: `${pick}${suffix}`,
-    description: fit(description, 160),
-  };
+  return { title: courseTitle(programme, course), description: fit(description, 160) };
 }
 
-// What a structure-only course page offers, for its share text and Course JSON-LD description (not its <title>:
-// "outline and unit notes" does not fit TITLE_MAX with any BAPCH course name, so scripts/seo.mjs would cut it):
-// "course outline" alone, or with the unit / handbook notes it links to (only when every unit has a notes page,
+// Course page <title>, at most COURSE_TITLE_MAX characters with the " | igknow" suffix (scripts/seo.mjs TITLE_MAX).
+// A course page that links unit or handbook notes for the whole course (courseTitleKind) leads with what students
+// search: "IGNOU CODE Notes & PYQs: Title" (with past papers) or "IGNOU CODE Notes: Title"; when the course title
+// does not fit whole or cut at a natural break, the name is dropped ("IGNOU CODE Notes & PYQs"), never cut mid-phrase.
+// Other courses (MEG, BAPCH courses without notes): "IGNOU CODE Title: course outline", the title shortened at a
+// natural break, then on a word boundary, then dropped (the code and programme stay).
+export const COURSE_TITLE_MAX = 60;
+function courseTitle(programme, course) {
+  const suffix = ` | ${SITE_NAME}`;
+  const fits = t => (t + suffix).length <= COURSE_TITLE_MAX;
+  const head = course.title.split(/:|,|;| [–—-] | \(/)[0].trim();
+  const names = [...new Set([course.title, head])];
+  const kind = courseTitleKind(programme, course);
+  if (kind !== 'course outline') {
+    const pick = [
+      ...(course.pyq ? names.map(n => `IGNOU ${course.code} Notes & PYQs: ${n}`) : []),
+      ...names.map(n => `IGNOU ${course.code} Notes: ${n}`),
+    ].find(fits) ?? `IGNOU ${course.code} ${course.pyq ? 'Notes & PYQs' : kind === 'outline and handbook notes' ? 'Handbook Notes' : 'Unit Notes'}`;
+    return `${pick}${suffix}`;
+  }
+  const make = t => `IGNOU ${course.code} ${t}: course outline`;
+  const room = COURSE_TITLE_MAX - suffix.length - make('').length;
+  const cut = (s, max) => { let out = ''; for (const w of s.split(/\s+/)) { const next = out ? `${out} ${w}` : w; if (next.length + 1 > max) break; out = next; } out = out.replace(/(?:[\s,;:·—–-]+|\s+(?:and|or|of|the|in|to|for|a|an|with|on|at|by|from|&))+$/i, ''); return out ? `${out}…` : ''; };
+  const pick = [course.title, head.length <= room ? head : '', cut(course.title, room)].filter(Boolean).map(make).find(fits)
+    ?? `IGNOU ${course.code}: ${programme.code} course outline`;
+  return `${pick}${suffix}`;
+}
+
+// What a structure-only course page offers, for its <title> (courseTitle: "Notes" when it links notes), share text
+// and Course JSON-LD description: "course outline" alone, or with the unit / handbook notes it links to (only when every unit has a notes page,
 // or the handbook notes exist).
 export function courseTitleKind(programme, course) {
   if (programme.slug !== 'bapch') return 'course outline';

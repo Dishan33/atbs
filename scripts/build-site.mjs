@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadRegistry, staleOutputs, courseFolders, REGISTRY_PATH } from './build-registry.mjs';
-import { courseIndex, describe, applySeo, sitemap, urlFor, ORIGIN } from './seo.mjs';
+import { courseIndex, describe, applySeo, sitemap, urlFor, inSitemap, ORIGIN } from './seo.mjs';
 import { isSearchable, searchEntry } from './search-index.mjs';
 import { statsUpToDate, STATS_PATH } from './site-stats.mjs';
 import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs';
@@ -21,6 +21,8 @@ const assets = [
   'assignments.html', 'assignments.js', 'assignments-data.js', 'assignment-guide.css', 'coursework/assignment-sources.json', 'coursework/assignment-plans.json', 'positive-psychology.html', 'statistics-worked.html', 'index.html', 'mapc/index.html', 'coursework.html', 'practical-work.html', 'statistics-evidence.html', '404.html', 'privacy.html', 'terms.html', 'refunds.html', 'my-progress.html',
   'common-chrome.js',
   'course-registry.js',
+  // IndexNow key file, served at /<key>.txt so search engines can verify URL submissions from this host.
+  '19fb6eae9bc2e8d3866cdd05b2788296.txt',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest',
   'supabase-client.js', 'usage.js', 'share.js', 'feedback.js', 'account-sync.js', 'app-auth.js', 'study-progress.js', 'unit-progress.js',
   'positive-psychology.js', 'flashcard-format.js','course-dashboard.css', 'course-dashboard.js', 'course-panel.css', 'course-nav.js', 'coursework.js', 'coursework-data.js', 'coursework-print.js', 'coursework.css',
@@ -435,7 +437,8 @@ for (const file of files) {
       seen.set(id, file);
     }
     if (meta.description.length < 70 || meta.description.length > 160) throw new Error(`SEO: description length ${meta.description.length} on ${file}`);
-    if (!meta.noindex && !meta.legacy) indexable.push({ url: urlFor(file), file });
+    // sitemap.xml: indexable study pages only (not noindex, thin, legacy copies or the legal pages; scripts/seo.mjs inSitemap).
+    if (inSitemap(file, meta)) indexable.push({ url: urlFor(file), file });
     html = applySeo(html, meta);
     html = ensureAnalytics(html);
     if (isSearchable(file, meta)) searchIndex.push(searchEntry(file, html, meta, courses));

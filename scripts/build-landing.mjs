@@ -87,13 +87,18 @@ const shortSession = session => String(session).replace(/^(\w{3})\w*/, '$1');
 // Title and description (scripts/seo.mjs uses these for index.html). Counts from data/site-stats.json.
 // The mock's description reads "... unit pages and past-paper analysis ..." (161 characters); the build
 // allows at most 160, so "and" became a comma.
-// Every claim is scoped to the programme it is true for: flashcards and sheets are MAPC only,
-// past-paper analysis covers MAPC and BAPCH (programmeHubs.BAPCH.pyqAnalysisPages), MEG has outlines.
+// Every claim is scoped to the programme it is true for: unit notes pages, flashcards and sheets counted are MAPC
+// (stats.unitPages, flashcards, revisionSheets); "notes for all N BA Psychology courses" only while every BAPCH course
+// has unit or handbook notes (programmeNotes); past-paper analysis covers MAPC and BAPCH. At most 155 characters.
 export function landingMeta(s = loadStats()) {
+  const bapch = programmeNotes(loadRegistrySync()).BAPCH;
+  const description = `Free IGNOU notes: ${num(s.unitPages.value)} MA Psychology unit notes, ${num(s.flashcards.value)} flashcards, ${num(s.revisionSheets.value)} revision sheets`
+    + `${bapch?.covering ? `, notes for all ${num(s.hubs.BAPCH.value)} BA Psychology courses` : ''} and past-paper analysis.`;
+  if (description.length > 155) throw new Error(`landingMeta: description is ${description.length} characters (max 155): ${description}`);
   return {
-    // Past papers exist for MAPC and BAPCH, notes for MAPC (the description scopes each claim).
+    // Past papers exist for MAPC and BAPCH, notes for MAPC and BAPCH (the description scopes each claim).
     title: 'Free IGNOU previous year papers and revision notes | igknow',
-    description: `Free IGNOU revision: ${num(s.flashcards.value)} MA Psychology flashcards, ${num(s.revisionSheets.value)} revision sheets, past-paper analysis for MAPC and ${num(s.hubs.BAPCH.pyqAnalysisPages.value)} BAPCH courses, MA English outlines.`,
+    description,
   };
 }
 

@@ -1,5 +1,7 @@
 # IGNOU MAPC Study Library
 
+**Live site:** [igknow.com](https://igknow.com) — free IGNOU psychology study notes, flashcards, revision sheets and past-paper analysis (MAPC and BA Psychology / BAPCH). Independent study aid, not affiliated with IGNOU.
+
 A browser-based study library for MPC-001 through MPC-006, the MPCE-031/032/033 Industrial and Organisational Psychology theory courses, and the MPCE-046 Applied Positive Psychology elective. Ten course dashboards follow the MPC-003 layout. The source catalogue contains 41 prescribed blocks and 161 unit links.
 
 Start with `coursework.html`. See [the content audit](coursework/COURSEWORK_AUDIT.md) for coverage and remaining academic checks. This is a study aid, not evidence that degree requirements have been completed.
