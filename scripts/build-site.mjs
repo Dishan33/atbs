@@ -12,7 +12,7 @@ import { renderLanding, siteHeaderHtml, LANDING_PATH } from './build-landing.mjs
 import { normaliseScripts, SUPABASE_LIBRARY, VERCEL_ANALYTICS } from './page-scripts.mjs';
 import { renderTeeStrip, renderPostExamBlock, TEE_PLACEHOLDER_RE, buildDateIndia, injectShare } from './discovery.mjs';
 import { resolveLastmodDates } from './sitemap-lastmod.mjs';
-import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, CRAWLABLE_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex, ASSIGNMENTS_FILE, injectAssignmentGuideIndex, isMegCoursePage, injectMegCourseNav } from './crawlable.mjs';
+import { parseCatalogue, injectCourseworkIndex, FLASHCARD_LIST_PAGES, renderFlashcardList, injectFlashcardList, BAPCH_HUB_FILE, CRAWLABLE_JS_CLASS, bapchUnitIndex, injectBapchUnitIndex, ASSIGNMENTS_FILE, injectAssignmentGuideIndex, assignmentNextCourses, nextUnitHref, injectAssignmentNextSteps, isMegCoursePage, injectMegCourseNav } from './crawlable.mjs';
 import { injectBapchContinue } from './resume-inline.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -192,7 +192,8 @@ function ensureReaderPlaceholder(html, file) {
 //    final size, and a tiny inline script right after it applies the saved state (done, and whether
 //    a Google session is saved on this device) before first paint, so nothing moves when the
 //    deferred script takes over. Course keys match the progress store (study-progress.js and
-//    account-sync.js): m001…m006, mpce031…, bpcc101…; item keys are unit-block-N-unit-M.
+//    account-sync.js): m001…m006, mpce031…, bpcc101…; item keys are unit-block-N-unit-M. id="unit-progress" is the
+//    deep-link target used by assignments.html's next-step panel (…/block-N-unit-M.html#unit-progress).
 function unitProgressTarget(file, html) {
   const unit = file.match(/(?:^|\/)block-(\d+)-unit-(\d+)\.html$/);
   if (!unit || !/<body\b[^>]*\bclass\s*=\s*"[^"]*\bcourse-template\b/i.test(html)) return null;
@@ -213,7 +214,7 @@ function ensureUnitProgress(html, file, prefix) {
   if (!target) return html;
   const head = html.match(/<header\b[^>]*\bclass\s*=\s*"[^"]*\bct-head\b[^"]*"[^>]*>[\s\S]*?<\/header>/i);
   if (!head) throw new Error(`${file}: unit-notes page without <header class="ct-head"> for the unit progress control`);
-  const block = `<section class="unit-progress" data-unit-progress data-course="${target.course}" data-item="${target.item}" aria-label="Your progress on this unit">`
+  const block = `<section class="unit-progress" id="unit-progress" data-unit-progress data-course="${target.course}" data-item="${target.item}" aria-label="Your progress on this unit">`
     + '<div class="unit-progress-row"><button type="button" class="unit-progress-toggle" aria-pressed="false"><span class="unit-progress-check" aria-hidden="true">✓</span><span class="unit-progress-label">Mark unit done</span></button>'
     + '<p class="unit-progress-status" role="status" aria-live="polite">Saved on this device</p></div>'
     + '<div class="unit-progress-signin"><p>Sign in with Google to keep your progress on all your devices</p><button type="button" class="unit-progress-google">Sign in with Google</button></div>'
@@ -410,6 +411,19 @@ const assignmentGuides = (() => {
     return { href, title };
   });
 })();
+// assignments.html's "Next step" panel (scripts/crawlable.mjs): every course with booklets, linked to its unit notes.
+// Each unit link must be a unit-notes page in the release whose "Mark unit done" control uses the same progress key.
+const assignmentNext = (() => {
+  const data = JSON.parse(readFileSync(path.join(root, 'assignments-data.js'), 'utf8').split('window.ASSIGNMENTS = ')[1].trim().replace(/;$/, ''));
+  const list = assignmentNextCourses(courseworkCatalogue, data.items.map(item => item.code));
+  for (const course of list) for (const unit of course.units) {
+    const file = decodeURIComponent(nextUnitHref(course, unit));
+    if (!included.has(file)) throw new Error(`${ASSIGNMENTS_FILE}: next-step unit page ${file} is not in the release`);
+    const target = unitProgressTarget(file, readFileSync(path.join(root, file), 'utf8'));
+    if (!target || target.course !== course.key || target.item !== `unit-block-${unit[0]}-unit-${unit[1]}`) throw new Error(`${ASSIGNMENTS_FILE}: ${file} does not save progress as ${course.key}`);
+  }
+  return list;
+})();
 const seen = new Map();
 const indexable = [];
 const searchIndex = [];
@@ -452,6 +466,7 @@ for (const file of files) {
     // Also after the SEO and search extraction: descriptions and the search index stay as they were.
     if (file === 'coursework.html') html = injectCourseworkIndex(html, courseworkCatalogue);
     if (file === ASSIGNMENTS_FILE) html = injectAssignmentGuideIndex(html, assignmentGuides);
+    if (file === ASSIGNMENTS_FILE) html = injectAssignmentNextSteps(html, assignmentNext);
     if (isMegCoursePage(file, courses.pages)) html = injectMegCourseNav(html, file, courses.pages);
     if (flashcardList) html = injectFlashcardList(html, flashcardList, file);
     if (file === BAPCH_HUB_FILE) html = injectBapchUnitIndex(html, bapchUnits);

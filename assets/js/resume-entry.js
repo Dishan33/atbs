@@ -2,6 +2,8 @@
  * Read only: localStorage 'ignou-last-page' (common-chrome.js) and 'mapc-progress-local-v2' (unit-progress.js,
  * study-progress.js). Never writes storage, sends nothing, opens nothing.
  * Mount: [data-resume-entry] (index.html via scripts/build-landing.mjs, assignments.html). It ships hidden with the
+ * (on assignments.html, [data-resume-returning]: returning visitors only; its next-step panel, filled by assignments.js,
+ * explains "Mark unit done" to new visitors, so the mount ships empty and stays hidden for them)
  * new-visitor sentence inside, and an inline script unhides it before first paint, so new visitors see no shift.
  * coursework.html renders <main> from coursework.js, so here the entry is created after its intro (catalogue view only).
  * On / the entry stays hidden while the study-kit card (#igknow-study-kit-mount) is showing.
@@ -132,9 +134,10 @@
   let early = null;
   try { if (/\/coursework(?:\.html)?$/.test(location.pathname) && !document.querySelector('[data-resume-entry]')) early = courseworkMount(); } catch {}
 
-  let atTop = false;
+  let atTop = false, returning = false;
   const render = mount => {
     const last = lastPage(), done = doneUnits();
+    returning = !!(last || done.count);
     // On /, returning visitors see the entry at the top of the hero; the lower one then stays hidden.
     const top = document.querySelector('[data-resume-top]');
     atTop = !!(top && (last || done.count));
@@ -150,7 +153,7 @@
     // On /, the study-kit card already offers "Continue where you left off": stay hidden while it shows.
     const kit = document.getElementById(KIT);
     const sync = () => {
-      mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim());
+      mount.hidden = atTop || !!(kit && !kit.hidden && kit.innerHTML.trim()) || (mount.hasAttribute('data-resume-returning') && !returning);
       if (atTop && kit) kit.querySelectorAll('.ob-cn').forEach(n => n.remove());
     };
     sync();

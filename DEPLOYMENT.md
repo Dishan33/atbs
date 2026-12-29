@@ -45,4 +45,8 @@ select public.purge_old_usage_data();
 
 The function deletes only rows older than 12 months and returns `{ "events_deleted": <n>, "feedback_deleted": <n> }`. A missed month is harmless.
 
+## Daily active devices (private report)
+
+Baseline and burst-filtered DAU per IST day: `analytics_private.daily_active_devices` (migration `20261229090000_analytics_burst_filter.sql`). The query, the rule, and how to disable it or exempt a device are in `supabase/reports/README.md`.
+
 Deployment outcome is recorded in the latest dated entry in `memory.md` after verification.

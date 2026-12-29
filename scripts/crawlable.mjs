@@ -89,6 +89,52 @@ export function injectAssignmentGuideIndex(html, guides) {
   return html.replace(ASSIGNMENT_GUIDES_RE, () => `<!-- assignment-guides-index -->${renderAssignmentGuideIndex(guides)}<!-- /assignment-guides-index -->`);
 }
 
+// 1c. assignments.html: "Next step" panel inside the booklets section (<!-- assignment-next-steps --> … markers).
+//     One entry per course that has booklets (assignments-data.js), from the same catalogue as the coursework map
+//     (coursework-data.js): each links to the course's Unit 1 notes. The unit list (block, unit, title) ships as
+//     JSON in the panel so assignments.js can follow the course filter and, read only, the progress store
+//     (mapc-progress-local-v2, item keys unit-block-B-unit-U) to point at the first unit not yet marked done, and
+//     link to that unit's "Mark unit done" control (#unit-progress, scripts/build-site.mjs ensureUnitProgress).
+//     Progress keys follow the course code (MPC-001 → m001, MPCE-046 → mpce046); build-site.mjs checks every
+//     link against the unit page's own progress key.
+export const ASSIGNMENT_NEXT_RE = /<!-- assignment-next-steps -->[\s\S]*?<!-- \/assignment-next-steps -->/;
+export const progressKey = code => {
+  const m = String(code).match(/^(MPCE?)-(\d{3})$/);
+  if (!m) throw new Error(`no progress key for course ${code}`);
+  return `${m[1] === 'MPC' ? 'm' : 'mpce'}${m[2]}`;
+};
+
+// codes: course codes in assignments-data.js order. Returns [{ code, key, title, base, units: [[block, unit, title]] }].
+export function assignmentNextCourses(catalogue, codes) {
+  return [...new Set(codes)].map(code => {
+    const c = catalogue.courses.find(x => x.code === code);
+    if (!c) throw new Error(`${ASSIGNMENTS_FILE}: ${code} has booklets but no unit notes in coursework-data.js`);
+    if (!c.units.length) throw new Error(`${ASSIGNMENTS_FILE}: ${code} lists no units`);
+    return { code, key: progressKey(code), title: c.title, base: `${c.dashboard.slice(0, c.dashboard.lastIndexOf('/'))}/units/`, units: c.units.map(u => [u.block, u.unit, u.title]) };
+  });
+}
+export const nextUnitHref = (course, [block, unit]) => `${course.base}block-${block}-unit-${unit}.html`;
+
+export function renderAssignmentNextSteps(courses) {
+  if (!courses.length) throw new Error(`${ASSIGNMENTS_FILE}: no courses for the next-step panel`);
+  const json = JSON.stringify(courses).replace(/</g, '\\u003c');
+  const items = courses.map(c => {
+    const [block, unit, title] = c.units[0];
+    return `<li data-asg-next-course="${esc(c.code)}"><a href="${esc(nextUnitHref(c, c.units[0]))}" aria-label="${esc(`${c.code} Block ${block} Unit ${unit} notes: ${title}`)}"><span class="asg-next-code">${esc(c.code)}</span> <span class="asg-next-unit">Block ${block} Unit ${unit} notes</span></a></li>`;
+  }).join('');
+  return '<section class="asg-next" id="next-step" aria-labelledby="asg-next-title" data-asg-next>'
+    + '<h3 id="asg-next-title">Next step: your course’s unit notes</h3>'
+    + '<p class="asg-next-free">Each booklet below links to its course’s next unit notes. Every unit page has a “Mark unit done” button: saving progress is free and works on this device without an account.</p>'
+    + '<div class="asg-next-focus" data-asg-next-focus hidden></div>'
+    + `<details class="asg-next-all" data-asg-next-all><summary>Unit notes for all ${courses.length} courses</summary><ul class="asg-next-list" role="list">${items}</ul></details>`
+    + `<script type="application/json" data-asg-next-data>${json}</script></section>`;
+}
+
+export function injectAssignmentNextSteps(html, courses) {
+  if (!ASSIGNMENT_NEXT_RE.test(html)) throw new Error(`${ASSIGNMENTS_FILE}: missing the <!-- assignment-next-steps --> … <!-- /assignment-next-steps --> markers`);
+  return html.replace(ASSIGNMENT_NEXT_RE, () => `<!-- assignment-next-steps -->${renderAssignmentNextSteps(courses)}<!-- /assignment-next-steps -->`);
+}
+
 export const FLASHCARD_LIST_PAGES = new Set([
   'MPC 004 - Social Psychology/Flashcards & Notes/MPC004_Flashcards.html',
   'MPC 005 - Research Methods/Flashcards & Notes/MPC005_Flashcards.html',
