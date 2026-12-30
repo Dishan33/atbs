@@ -23,13 +23,13 @@
     try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || '{}') || {}; } catch { return {}; }
   }
   function writeLocalAll(all) {
-    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(all)); } catch {}
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(all)); return true; } catch { return false; }
   }
   const readLocal = course => ({ ...(readLocalAll()[course] || {}) });
   function writeLocal(course, itemKey, status, note) {
     const all = readLocalAll();
     (all[course] ||= {})[itemKey] = { status, note, updated_at: new Date().toISOString() };
-    writeLocalAll(all);
+    return writeLocalAll(all); // false when browser storage is unavailable: nothing was saved
   }
 
   // Returns { byKey, source } where source is 'account' (merged with the account) or 'device'.
@@ -194,8 +194,8 @@
       const sync = () => {
         byKey[key] = { status: select.value, note: note.value };
         paint(node, box, select.value);
-        writeLocal(course, key, select.value, note.value);
-        trackProgress(/answer/i.test(location.pathname) ? 'pyq_answers' : 'pyq', course);
+        // progress_save only for a save that really happened (as unit-progress.js does for save_success).
+        if (writeLocal(course, key, select.value, note.value)) trackProgress(/answer/i.test(location.pathname) ? 'pyq_answers' : 'pyq', course);
         renderProfile();
         pill.track(saveRemote().then(result => {
           source = result === 'account' ? 'account' : 'device';
@@ -267,8 +267,7 @@
     const sync = () => {
       const key = keyFor(currentIndex);
       byKey[key] = { status: select.value, note: note.value };
-      writeLocal(course, key, select.value, note.value);
-      trackProgress('flashcards', course);
+      if (writeLocal(course, key, select.value, note.value)) trackProgress('flashcards', course);
       pill.track(saveRemote().then(result => {
         showSource(result === 'account' ? 'account' : 'device');
         return result;

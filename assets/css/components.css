@@ -514,6 +514,54 @@ body section.unit-progress:target{border:2px solid var(--primary)}
 @media(max-width:400px){body .unit-progress :is(button.unit-progress-toggle,button.unit-progress-google){flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){body .unit-progress,body .unit-progress *{animation:none!important;transition:none!important}}
 @media print{body .unit-progress{display:none!important}}
+/* "Save your progress" on the landing page and course dashboards (markup: scripts/build-site.mjs ensureSavePrompt;
+   behaviour: save-prompt.js). Same look and the same specificity approach as "Mark unit done" above. Ships hidden; the
+   inline pre-paint script shows it and sets [data-session]. Status and count sit in one block with no gap, so an empty
+   live region takes no room. No animation. */
+body section.igk-save[hidden]{display:none!important}
+body section.igk-save{background:var(--surface)!important;background-color:var(--surface)!important;border:1px solid var(--line);border-radius:var(--r-md,14px);box-sizing:border-box;color:var(--text);display:grid;font-family:var(--font);gap:var(--space-3,.75rem);margin:var(--space-5,1.25rem) 0;max-width:36rem;min-width:0;overflow-wrap:anywhere;padding:var(--space-4,1rem)}
+body .igk-save h2.igk-save-h{color:var(--text)!important;font:var(--w-strong,650) 1.125rem/1.25 var(--font)!important;letter-spacing:-.01em;margin:0!important;padding:0;border:0}
+body .igk-save p{font-size:var(--fs-sm,.875rem)!important;line-height:var(--lh-sm,1.5);margin:0;max-width:none}
+body .igk-save p.igk-save-note{color:var(--text-2)!important;margin-top:calc(-1 * var(--space-2,.5rem))}
+body .igk-save-fields{display:grid;gap:var(--space-2,.5rem) var(--space-3,.75rem);grid-template-columns:minmax(0,1fr)}
+body .igk-save label.igk-save-field{display:grid;gap:2px;margin:0;min-width:0}
+body .igk-save span.igk-save-field-label{color:var(--text-2)!important;font:600 var(--fs-xs,.8125rem)/1.4 var(--font)!important}
+body .igk-save select{background:var(--bg)!important;background-color:var(--bg)!important;border:1px solid var(--line-strong)!important;border-radius:var(--r-sm,10px)!important;box-sizing:border-box;color:var(--text)!important;cursor:pointer;font:400 var(--fs-sm,.875rem)/1.3 var(--font)!important;margin:0;max-width:100%;min-height:var(--tap,44px);min-width:0;padding:0 var(--space-3,.75rem)!important;text-overflow:ellipsis;width:100%}
+body .igk-save select:disabled{background:var(--surface-2)!important;background-color:var(--surface-2)!important;color:var(--text-2)!important;cursor:not-allowed}
+body .igk-save select:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px!important}
+body .igk-save-row,body .igk-save-signin,body .igk-save p.igk-save-links{align-items:center;display:flex;flex-wrap:wrap;gap:var(--space-2,.5rem) var(--space-3,.75rem)}
+body .igk-save :is(button.igk-save-toggle,button.igk-save-undo,button.igk-save-google){align-items:center;border-radius:var(--r-sm,10px)!important;box-sizing:border-box;cursor:pointer;display:inline-flex;font:600 var(--fs-sm,.875rem)/1.2 var(--font)!important;gap:.4em;justify-content:center;margin:0;min-height:var(--tap,44px);min-width:var(--tap,44px);padding:0 var(--space-4,1rem)!important}
+body .igk-save :is(button.igk-save-toggle,button.igk-save-undo,button.igk-save-google) *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+body .igk-save :is(button.igk-save-toggle,button.igk-save-undo,button.igk-save-google):focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px!important}
+body .igk-save :is(button.igk-save-undo,button.igk-save-google)[hidden]{display:none!important}
+body button.igk-save-toggle{background:var(--primary)!important;background-color:var(--primary)!important;border:2px solid var(--primary)!important;color:var(--on-primary)!important;-webkit-text-fill-color:var(--on-primary)!important}
+body button.igk-save-toggle:hover{background:var(--primary-hover)!important;background-color:var(--primary-hover)!important;border-color:var(--primary-hover)!important;color:var(--on-primary)!important;-webkit-text-fill-color:var(--on-primary)!important}
+body button.igk-save-toggle:disabled,body button.igk-save-toggle:disabled:hover{background:var(--surface-2)!important;background-color:var(--surface-2)!important;border-color:var(--line-strong)!important;color:var(--text-2)!important;-webkit-text-fill-color:var(--text-2)!important;cursor:not-allowed}
+body .igk-save-check{display:none}
+body .igk-save[data-done] button.igk-save-toggle,body .igk-save[data-done] button.igk-save-toggle:hover{background:var(--success-soft)!important;background-color:var(--success-soft)!important;border-color:var(--success)!important;color:var(--success)!important;-webkit-text-fill-color:var(--success)!important}
+body .igk-save[data-done] .igk-save-check{display:inline}
+body :is(button.igk-save-undo,button.igk-save-google){background:var(--surface)!important;background-color:var(--surface)!important;border:1px solid var(--line-strong)!important;color:var(--primary)!important;-webkit-text-fill-color:var(--primary)!important}
+body :is(button.igk-save-undo,button.igk-save-google):hover{background:var(--primary-soft)!important;background-color:var(--primary-soft)!important;border-color:var(--primary)!important;color:var(--primary)!important;-webkit-text-fill-color:var(--primary)!important}
+body button.igk-save-google:disabled{cursor:progress;opacity:.75}
+body .igk-save-google svg{flex:none}
+body .igk-save-meta{display:grid}
+body .igk-save p.igk-save-status{color:var(--text)!important;font-weight:600}
+body .igk-save p.igk-save-count{color:var(--text-2)!important}
+body .igk-save p.igk-save-links{column-gap:var(--space-5,1.25rem);margin-top:calc(-1 * var(--space-2,.5rem))}
+body .igk-save p.igk-save-links a{align-items:center;color:var(--primary)!important;display:inline-flex;font-weight:var(--w-strong,600);gap:.3em;min-height:var(--tap,44px);text-decoration:underline;text-underline-offset:3px}
+body .igk-save p.igk-save-links a[hidden]{display:none!important}
+body .igk-save p.igk-save-links a:hover{color:var(--primary-hover)!important;text-decoration-thickness:2px}
+body .igk-save p.igk-save-links a:focus-visible{border-radius:2px;outline:3px solid var(--focus)!important;outline-offset:2px!important}
+body .igk-save-signin{border-top:1px solid var(--line);padding-top:var(--space-3,.75rem)}
+body .igk-save-signin p{color:var(--text-2)!important;flex:1 1 12rem;min-width:0}
+body .igk-save:is([data-session],[data-no-signin]) .igk-save-signin{display:none}
+/* Landing page: in the hero column, right after the programme choices (above the CTA row); its own My progress link
+   replaces the text entry further down while it shows. Course and unit side by side once there is room. */
+.hero-copy section.igk-save:not([hidden]) ~ .igk-mp-entry{display:none}
+@media(min-width:560px){body .igk-save--home .igk-save-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:400px){body .igk-save button.igk-save-toggle{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){body .igk-save,body .igk-save *{animation:none!important;transition:none!important}}
+@media print{body .igk-save{display:none!important}}
 /* "Continue where you left off" / "Track your progress" entry (assets/js/resume-entry.js) on /, coursework.html, assignments.html. Quiet, static, no motion. */
 .igk-resume[hidden]{display:none!important}
 .igk-resume{box-sizing:border-box;max-width:var(--measure-wide,800px);margin:var(--s5) 0;font-family:var(--font);color:var(--text);overflow-wrap:anywhere}

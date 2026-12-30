@@ -220,7 +220,9 @@
       const status = button.dataset.flashState;
       // setStatus saves on this device synchronously; the account sync finishes in the background.
       if (window.MapcFlashcardProgress?.setStatus) window.MapcFlashcardProgress.setStatus(status);
-      else if (code) { try { const data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); (data[code] ||= {})[fallbackKey()] = { status, note: '', updated_at: new Date().toISOString() }; store.setItem('mapc-progress-local-v2', JSON.stringify(data)); } catch {} if (window.igkTrack) window.igkTrack('progress_save', { tool: 'flashcards', programme: 'mapc', course: code }); try { dispatchEvent(new CustomEvent('igk:action', { detail: { type: 'progress_save', tool: 'flashcards', programme: 'mapc', course: code } })); } catch {} }
+      // Fallback without study-progress.js: the event is recorded only once the rating is really stored, and the
+      // card's existing note is kept (the same item can also be edited from a revision status note).
+      else if (code) { let saved = false; try { const data = JSON.parse(store.getItem('mapc-progress-local-v2') || '{}'); const key = fallbackKey(); const prev = data[code]?.[key]; (data[code] ||= {})[key] = { status, note: (prev && prev.note) || '', updated_at: new Date().toISOString() }; store.setItem('mapc-progress-local-v2', JSON.stringify(data)); saved = true; } catch {} if (saved) { if (window.igkTrack) window.igkTrack('progress_save', { tool: 'flashcards', programme: 'mapc', course: code }); try { dispatchEvent(new CustomEvent('igk:action', { detail: { type: 'progress_save', tool: 'flashcards', programme: 'mapc', course: code } })); } catch {} } }
       button.setAttribute('aria-pressed', 'true'); paintStats();
       setTimeout(() => button.setAttribute('aria-pressed', 'false'), 600);
     });
