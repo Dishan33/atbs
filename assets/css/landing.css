@@ -110,6 +110,8 @@ body.landing-page :is(.tee-strip,.post-exam-block){max-width:none;margin:0 max(v
 .row-arrow{color:var(--text-3);transition:transform var(--t-fast) var(--ease)}
 .landing-page .cat-row:hover .row-arrow{color:var(--primary);transform:translateX(3px)}
 .landing-page .catalogue .note{margin-top:var(--s3)}
+/* Browse free notes (#browse): the same ruled lists, straight under the section head */
+.catalogue--browse{margin-top:0}
 
 /* How it works: three editorial steps under hairline rules */
 .steps{display:grid;gap:var(--s5)}
@@ -171,6 +173,7 @@ body.landing-page .site-footer p{font-family:var(--font-serif);font-size:1rem!im
   .programme-pill-go{position:absolute;top:var(--s2);right:var(--s3)}
   .course-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .catalogue{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s7)}
+  .catalogue--browse{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6)}
   .pyq-panel{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:var(--s7);padding:var(--s8)}
   .pyq-art{max-width:400px;justify-self:end}
   .faq{display:grid;grid-template-columns:1fr 2fr;gap:var(--s7)}

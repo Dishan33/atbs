@@ -7,7 +7,7 @@
 // scripts/build-site.mjs refuses to build when index.html is stale, and
 // scripts/seo.mjs emits FAQPage JSON-LD from the same landingFaq() array that
 // renders the visible FAQ, so the two cannot drift apart.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -58,6 +58,45 @@ const FIRST_UNITS = [
   ['/MPC%20001%20-%20Cognitive%20Psychology/units/block-1-unit-1.html', 'MPC-001', 'MPC-001, Unit 1 notes'],
   ['/ba-psychology/bpcc-101/block-1-unit-1.html', 'BPCC-101', 'BPCC-101, Unit 1 notes'],
 ];
+
+// "Browse free notes and exam resources": one static block of plain links into study pages a level or two below
+// the hubs (BAPCH course note hubs, MAPC Unit 1 notes, past papers), so crawlers and students reach them from /.
+// Course names come from the registry; every target must exist (browseGroups throws otherwise, and
+// scripts/build-site.mjs link checks run over index.html too).
+const BROWSE_BAPCH = ['BPCC-101', 'BPCC-102', 'BPCC-103', 'BPCC-104', 'BPCC-105', 'BPCC-112'];
+const BROWSE_MAPC_UNITS = ['MPC-005', 'MPC-002', 'MPC-003'];
+const BROWSE_PYQ = ['BPCC-112', 'MPC-005'];
+function browseGroups(registry) {
+  const course = code => {
+    for (const p of registry.programmes) { const c = p.courses.find(x => x.code === code); if (c) return c; }
+    throw new Error(`browseGroups: ${code} is not in the registry`);
+  };
+  const page = file => {
+    if (!existsSync(path.join(root, file))) throw new Error(`browseGroups: ${file} does not exist`);
+    return `/${href(file)}`;
+  };
+  const pyq = pyqCourses(registry);
+  const pyqOf = code => pyq.find(c => c.code === code) ?? (() => { throw new Error(`browseGroups: no PYQ page for ${code}`); })();
+  const bapchHub = page('ba-psychology/index.html').replace(/index\.html$/, '');
+  if (!readFileSync(path.join(root, 'ba-psychology/index.html'), 'utf8').includes('id="pyq-by-course-h"')) throw new Error('browseGroups: ba-psychology/index.html has no #pyq-by-course-h');
+  const mpc5 = pyqOf('MPC-005');
+  return [
+    { id: 'browse-bapch', title: 'BA Psychology (BAPCH) notes', rows: [
+      ...BROWSE_BAPCH.map(code => { const c = course(code); return [page(c.href), code, `${c.title} notes`]; }),
+      [bapchHub, 'BAPCH', 'All BA Psychology courses'],
+    ] },
+    { id: 'browse-mapc', title: 'MA Psychology (MAPC) notes', rows: [
+      ...BROWSE_MAPC_UNITS.map(code => { const c = course(code); return [page(`${c.folder}/units/block-1-unit-1.html`), code, `${c.landingTitle ?? c.title}, Unit 1 notes`]; }),
+      [page('coursework.html'), 'MAPC', 'Coursework map: every unit’s notes'],
+    ] },
+    { id: 'browse-papers', title: 'Assignments and past papers', rows: [
+      [page('assignments.html'), 'MAPC', 'Assignment booklets and preparation'],
+      [`${bapchHub}#pyq-by-course-h`, 'BAPCH', 'Previous year papers by course'],
+      ...BROWSE_PYQ.map(code => { const c = pyqOf(code); return [page(c.pyq), code, `${c.title} previous year questions`]; }),
+      ...(mpc5.answers ? [[page(mpc5.answers), 'MPC-005', `${mpc5.title} PYQ answer bank`]] : []),
+    ] },
+  ];
+}
 
 // One array for the visible FAQ and the FAQPage JSON-LD (scripts/seo.mjs). Answers are HTML;
 // the JSON-LD gets their plain text.
@@ -161,6 +200,12 @@ export function renderLanding(s = loadStats()) {
   const catRow = (url, code, name) => `            <li><a class="cat-row" href="${url}"><span class="course-code">${code}</span><span class="cat-name">${name}</span>${arrow}</a></li>`;
   const electiveRows = electives.map(c => catRow(`/${href(c.href)}`, esc(c.code), esc(c.name))).join('\n');
   const notes = programmeNotes(loadRegistrySync());
+  const browse = browseGroups(loadRegistrySync()).map(g => `        <div class="cat-group">
+          <h3 class="cat-title" id="${g.id}">${esc(g.title)}</h3>
+          <ul class="cat-list" aria-labelledby="${g.id}">
+${g.rows.map(([url, code, name]) => catRow(url, esc(code), esc(name))).join('\n')}
+          </ul>
+        </div>`).join('\n');
   const programmeRows = PROGRAMMES.map(p => catRow(`/${href(p.href)}`, esc(p.code), `${esc(p.name)}<span class="cat-badge">${notes[p.code]?.covering ? 'Notes' : 'Outlines'} · ${num(s.hubs[p.statsKey].value)} courses</span>`)).join('\n');
   // Past-paper analysis now also exists for some structure-only courses (data/site-stats.json programmeHubs).
   const hubPyq = PROGRAMMES.filter(p => s.hubs[p.statsKey].pyqAnalysisPages).map(p => {
@@ -266,6 +311,19 @@ ${programmeRows}
           </ul>
           <p class="note">${outlinesNote}</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plain links into note and past-paper pages below the hubs (browseGroups): static, never collapsed. -->
+  <section class="section" id="browse" aria-labelledby="browse-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="browse-title">Browse free notes and exam resources</h2>
+        <p class="section-sub">Course notes, Unit 1 notes and previous year questions for BA and MA Psychology.</p>
+      </div>
+      <div class="catalogue catalogue--browse">
+${browse}
       </div>
     </div>
   </section>
