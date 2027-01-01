@@ -150,6 +150,13 @@ body.landing-page .site-footer{display:grid;gap:var(--s2);margin:0;padding-block
 body.landing-page .site-footer :is(.site-programmes,.site-legal){margin:0}
 body.landing-page .site-footer p{font-family:var(--font-serif);font-size:1rem!important}
 
+/* Small phones: a little less air above and between the programme choices, so the first-step entry under them
+   (scripts/build-site.mjs ensureSavePrompt) starts its notes link at the foot of a 320x568 screen. Pills stay 44px tall. */
+@media (max-width:400px){
+  .hero{padding-top:var(--s4)}
+  .landing-page .pick-label{margin-top:var(--s4)}
+  .landing-page .programme-pill{min-height:var(--tap,44px)}
+}
 /* Tablet */
 @media (min-width:720px){
   body.landing-page{--gutter:32px}

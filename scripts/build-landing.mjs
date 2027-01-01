@@ -270,9 +270,9 @@ ${pills}
           <button type="button" class="btn-primary" data-onboarding-trigger>Build my study kit <span class="btn-arrow" aria-hidden="true">→</span></button>
           <a class="link" href="#courses">Browse all courses</a>
         </div>
-        <!-- Direct, crawlable link into a unit's notes page (FIRST_UNITS), where "Mark unit done" lives. -->
+        <!-- Direct, crawlable link into a unit's notes page (FIRST_UNITS), where "Mark unit done" lives. Hidden by CSS (components.css) while the first-step entry after the programme choices shows, since that entry links to the same unit's notes; no-JS visitors and crawlers keep it. -->
         ${firstUnitHtml}
-        <!-- My progress (/my-progress.html): one small, honest text entry. The "Save your progress" section (scripts/build-site.mjs ensureSavePrompt, with the optional Google sign-in) goes right after the programme choices (.programme-pills), above the CTA row, and hides this line while it shows (components.css). Also hidden by CSS (landing.css) while the returning-visitor card at the top of the hero shows, since that card links to My progress itself. -->
+        <!-- My progress (/my-progress.html): one small, honest text entry. The first-step entry ("Open unit notes" + "Mark unit done"; scripts/build-site.mjs ensureSavePrompt, with its own My progress link and the optional Google sign-in) goes right after the programme choices (.programme-pills), above the CTA row, and hides this line while it shows (components.css). Also hidden by CSS (landing.css) while the returning-visitor card at the top of the hero shows, since that card links to My progress itself. -->
         <p class="igk-mp-entry"><a href="/my-progress.html">My progress <span aria-hidden="true">→</span></a> <span class="igk-mp-entry-note">See your units done, bookmarks and where you left off. Sign in to keep them on every device.</span></p>
       </div>
       <figure class="hero-art" aria-hidden="true"><span class="hero-dither"></span></figure>

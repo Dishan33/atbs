@@ -22,11 +22,13 @@
   // Names added to the events_name_check constraint by later migrations, one group per migration:
   //   supabase/migrations/20261220090000_events_save_feedback_names.sql
   //   supabase/migrations/20261224090000_events_signin_prompt_dismissed.sql
+  //   supabase/migrations/20270101090000_events_save_prompt_shown.sql
   // Each group is posted in its own request so that, until its migration is applied, a rejected insert
   // never takes established events (or another group's events) in the same batch down with it.
   const NEWER_NAME_GROUPS = [
     ['save_click', 'save_success', 'feedback_open', 'feedback_submit'],
     ['sign_in_prompt_dismissed'],
+    ['save_prompt_shown'],
   ];
   const NEWER_NAMES = new Set(NEWER_NAME_GROUPS.flat());
   const ALLOWED = new Set([
@@ -47,6 +49,7 @@
     'feedback_open',
     'feedback_submit',
     'sign_in_prompt_dismissed',
+    'save_prompt_shown',
   ]);
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const PROP_KEY_RE = /^[a-z0-9_]{1,32}$/i;

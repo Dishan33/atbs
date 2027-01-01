@@ -242,15 +242,16 @@ const signInEntry = (after = '') => `<div class="igk-signin-entry" data-signin-e
   + '<p class="igk-signin-entry-status" role="status" aria-live="polite"></p>'
   + `</div>${SIGNIN_ENTRY_INIT}`;
 // file -> [pattern, where]: the entry goes right after (or, for 'before', right before) the first match.
-// The landing page has none: its "Save your progress" section (ensureSavePrompt, below) carries the same
-// optional Google sign-in in that spot, so a second button is not stacked under it.
+// The landing page has none: its first-step entry (ensureSavePrompt, below) carries the same optional Google
+// sign-in in that spot, so a second button is not stacked under it.
 const SIGNIN_ENTRY_TARGETS = {
   'mapc/index.html': [/<p class="hero-links">[\s\S]*?<\/p>/, 'after'],
   // Long intro on this hub: right under the <h1> so it sits in the first phone screen.
   'ba-psychology/index.html': [/<h1>BA \(Honours\) Psychology<\/h1>/, 'after'],
   'ma-english/index.html': [/<p class="hero-links">[\s\S]*?<\/p>/, 'after'],
   'assignments.html': [/<h1>[\s\S]*?<\/h1>(?:<p class="intro">[\s\S]*?<\/p>)+/, 'after'],
-  'coursework.html': [/<main\b/, 'before', '#content > .intro + .intro'],
+  // coursework.html has none: its first-step entry (ensureSavePrompt) carries the same optional sign-in right
+  // under the page heading, so a second Google button is not stacked below it.
 };
 function ensureSignInEntry(html, file) {
   const target = SIGNIN_ENTRY_TARGETS[file];
@@ -262,23 +263,37 @@ function ensureSignInEntry(html, file) {
   return html.slice(0, at) + signInEntry(after) + html.slice(at);
 }
 
-// 4c. "Save your progress": a compact inline section where a student marks a real unit done without an
-//    account, on the landing page (any course with unit notes: MAPC and BAPCH, none pre-chosen for new
-//    visitors) and on course dashboards (that course's units). save-prompt.js wires it. The unit list is
-//    the same as /my-progress.html's (myProgressUnits): only unit-notes pages in this release that carry
-//    "Mark unit done", with the same course and item keys, so a save here is the save on the unit page.
-//    Like the sign-in entry it ships hidden and an inline script shows it before first paint (scripts and
-//    storage available), marking a Google session saved on this device so the optional sign-in row never
-//    flashes for signed-in visitors. Placed high on phones: on the landing page right after the three
-//    programme choices (.programme-pills), before the CTA row and the "Start with … Unit 1 notes" line, so
-//    more than its heading shows in the first 390x844 screen; on dashboards right after the course header. Course names come from the registry (as in course-registry.js).
+// 4c. First step into a unit's notes, with "Mark unit done" right beside it (the former "Save your progress"
+//    section, now one compact entry). Pages: the landing page, coursework.html, assignments.html and the MPC-002,
+//    MPC-004 and MPC-005 dashboards. save-prompt.js wires it. A direct link to a real unit's notes page comes first
+//    (MPC-001 Block 1 Unit 1 on the general pages, the course's own first unit on a dashboard); for a returning
+//    student the script switches it to the first unit not marked done yet in the course they were last studying.
+//    The "Mark unit done" control saves that same unit on this device without an account; nothing is ever marked
+//    without a click. "Choose another unit" (a native <details>) holds the course and unit lists. The unit list is
+//    the same as /my-progress.html's (myProgressUnits): only unit-notes pages in this release that carry "Mark unit
+//    done", with the same course and item keys, so a save here is the save on the unit page. Like the sign-in entry
+//    it ships hidden and an inline script shows it before first paint (scripts and storage available), marking a
+//    Google session saved on this device so the optional sign-in row never flashes for signed-in visitors.
+//    Placement keeps both actions in the first 390x844 screen: on the landing page right after the three programme
+//    choices (.programme-pills); on dashboards inside the course header, right after "Year 1 · 4 blocks · 16 units";
+//    on coursework.html (whose <main> is rendered by coursework.js) before <main>, moved by save-prompt.js to right
+//    after the page heading (data-save-after) and only then shown; on assignments.html after the intro.
+//    follow: a course <select> on the page whose value is a course code (MPC-004); the entry starts on, and moves
+//    to, the course chosen there. signin: false where the page already has the standalone sign-in entry.
+//    Course names come from the registry (as in course-registry.js).
+const DASHBOARD_FACTS = /<header\b[^>]*\bclass="ct-head"[^>]*>[\s\S]*?<p class="ct-facts">[\s\S]*?<\/p>/;
+const isMapcKey = key => !/^(?:bp|meg)/.test(key);
 const SAVE_PROMPT_PAGES = {
-  // Landing page: right after the three programme choices, before the CTA row and the "Start with" line.
-  'index.html': { surface: 'home', pattern: /<div class="programme-pills"[^>]*>[\s\S]*?<\/div>/ },
-  'MPC 002 - Life Span Psychology/MPC002_Dashboard.html': { surface: 'dashboard', course: 'm002', pattern: /<header\b[^>]*\bclass="ct-head"[^>]*>[\s\S]*?<\/header>/ },
-  'MPC 005 - Research Methods/MPC005_Dashboard.html': { surface: 'dashboard', course: 'm005', pattern: /<header\b[^>]*\bclass="ct-head"[^>]*>[\s\S]*?<\/header>/ },
+  'index.html': { surface: 'home', defaultCourse: 'm001', pattern: /<div class="programme-pills"[^>]*>[\s\S]*?<\/div>/ },
+  'coursework.html': { surface: 'coursework', defaultCourse: 'm001', only: isMapcKey, follow: '#course-picker', after: '#content > h1', pattern: /<main\b/, where: 'before' },
+  'assignments.html': { surface: 'assignments', defaultCourse: 'm001', only: isMapcKey, follow: '#assignment-course', signin: false, pattern: /<h1>[\s\S]*?<\/h1>(?:<p class="intro">[\s\S]*?<\/p>)+/ },
+  'MPC 002 - Life Span Psychology/MPC002_Dashboard.html': { surface: 'dashboard', course: 'm002', pattern: DASHBOARD_FACTS },
+  'MPC 004 - Social Psychology/MPC004_Dashboard.html': { surface: 'dashboard', course: 'm004', pattern: DASHBOARD_FACTS },
+  'MPC 005 - Research Methods/MPC005_Dashboard.html': { surface: 'dashboard', course: 'm005', pattern: DASHBOARD_FACTS },
 };
-const SAVE_PROMPT_INIT = '<script data-save-prompt-init>(function(s){try{if(window.self!==window.top)return;localStorage.getItem("mapc-progress-local-v2");if(/[?&]code=/.test(location.search))s.dataset.session="1";for(var i=0;i<localStorage.length;i++)if(/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i)||"")){s.dataset.session="1";break}s.hidden=false}catch(e){}})(document.currentScript.previousElementSibling)</script>';
+// Shows the section before first paint; a section that is moved into place by save-prompt.js (data-save-after)
+// stays hidden until then so it never paints in the wrong spot.
+const SAVE_PROMPT_INIT = '<script data-save-prompt-init>(function(s){try{if(window.self!==window.top)return;localStorage.getItem("mapc-progress-local-v2");if(/[?&]code=/.test(location.search))s.dataset.session="1";for(var i=0;i<localStorage.length;i++)if(/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i)||"")){s.dataset.session="1";break}if(!s.hasAttribute("data-save-after"))s.hidden=false}catch(e){}})(document.currentScript.previousElementSibling)</script>';
 let savePromptCourses = null;
 function savePromptData() {
   if (savePromptCourses) return savePromptCourses;
@@ -298,29 +313,41 @@ function savePromptData() {
   if (unregistered.length) throw new Error(`Save your progress: unit notes for courses not in ${REGISTRY_PATH}: ${unregistered.join(', ')}`);
   return (savePromptCourses = list);
 }
+// Same wording as save-prompt.js (unitOption, unitTitle), so the pre-paint HTML and the live entry match.
 const unitOptionText = ([bu, title]) => `Block ${bu.split('-')[0]} · ${title || `Unit ${bu.split('-')[1]}`}`;
+const unitItemKey = ([bu]) => `unit-block-${bu.split('-')[0]}-unit-${bu.split('-')[1]}`;
+const unitPageHref = (c, [bu]) => `${c.b}block-${bu.split('-')[0]}-unit-${bu.split('-')[1]}.html`;
 function savePromptHtml(page, list) {
   const one = page.course ? list.find(c => c.k === page.course) : null;
   if (page.course && !one) throw new Error(`Save your progress: no unit-notes pages for ${page.course}`);
+  const start = one || list.find(c => c.k === page.defaultCourse);
+  if (!start) throw new Error(`Save your progress: no unit-notes pages for the default course ${page.defaultCourse}`);
+  const first = start.u[0];
+  const title = `${one ? '' : `${start.c} · `}${unitOptionText(first)}`;
   const groups = [...new Set(list.map(c => c.p))];
-  const courseField = one ? '' : '<label class="igk-save-field"><span class="igk-save-field-label">Course</span><select data-save-course><option value="">Choose your course</option>'
-    + groups.map(g => `<optgroup label="${escAttr(g)}">${list.filter(c => c.p === g).map(c => `<option value="${escAttr(c.k)}">${escAttr(`${c.c} · ${c.n}`)}</option>`).join('')}</optgroup>`).join('')
+  const courseField = one ? '' : '<label class="igk-save-field"><span class="igk-save-field-label">Course</span><select data-save-course>'
+    + groups.map(g => `<optgroup label="${escAttr(g)}">${list.filter(c => c.p === g).map(c => `<option value="${escAttr(c.k)}"${c === start ? ' selected' : ''}>${escAttr(`${c.c} · ${c.n}`)}</option>`).join('')}</optgroup>`).join('')
     + '</select></label>';
-  const unitOptions = one
-    ? one.u.map(u => `<option value="unit-block-${u[0].split('-')[0]}-unit-${u[0].split('-')[1]}">${escAttr(unitOptionText(u))}</option>`).join('')
-    : '<option value="">Choose a course first</option>';
-  const note = one
-    ? `Finished a unit of ${escAttr(one.c)}? Mark it done here. It saves on this device. Free, no account needed.`
-    : 'Finished a unit? Mark it done here. It saves on this device. Free, no account needed.';
-  return `<section class="igk-save igk-save--${page.surface}" id="save-progress" data-save-prompt data-surface="${page.surface}" aria-labelledby="igk-save-h" hidden>`
-    + '<h2 class="igk-save-h" id="igk-save-h">Save your progress</h2>'
-    + `<p class="igk-save-note">${note}</p>`
-    + `<div class="igk-save-fields">${courseField}<label class="igk-save-field"><span class="igk-save-field-label">Unit</span><select data-save-unit${one ? '' : ' disabled'}>${unitOptions}</select></label></div>`
-    + '<div class="igk-save-row"><button type="button" class="igk-save-toggle" aria-pressed="false"><span class="igk-save-check" aria-hidden="true">✓</span><span class="igk-save-label">Mark unit done</span></button>'
+  const unitOptions = start.u.map(u => `<option value="${unitItemKey(u)}">${escAttr(unitOptionText(u))}</option>`).join('');
+  const attrs = [
+    page.defaultCourse && !one ? ` data-save-default="${escAttr(page.defaultCourse)}"` : '',
+    page.follow ? ` data-save-follow="${escAttr(page.follow)}"` : '',
+    page.after ? ` data-save-after="${escAttr(page.after)}"` : '',
+  ].join('');
+  const signin = page.signin === false ? ''
+    : `<div class="igk-save-signin"><button type="button" class="igk-save-google">${G_MARK}<span>Sign in with Google</span></button><p>Optional: keeps your progress on all your devices.</p></div>`;
+  return `<section class="igk-save igk-save--${page.surface}" id="save-progress" data-save-prompt data-surface="${page.surface}"${attrs} aria-labelledby="igk-save-h" hidden>`
+    + '<h2 class="igk-save-h" id="igk-save-h">Your first unit</h2>'
+    + '<div class="igk-save-row">'
+    + `<a class="igk-save-open" data-save-open href="${escAttr(unitPageHref(start, first))}"><span class="igk-save-open-k">Open unit notes <span aria-hidden="true">→</span></span><span class="igk-save-open-t" id="igk-save-t">${escAttr(title)}</span></a>`
+    + '<div class="igk-save-done"><button type="button" class="igk-save-toggle" aria-pressed="false" aria-describedby="igk-save-t"><span class="igk-save-check" aria-hidden="true">✓</span><span class="igk-save-label">Mark unit done</span></button>'
     + '<button type="button" class="igk-save-undo" hidden>Undo</button></div>'
-    + '<div class="igk-save-meta"><p class="igk-save-status" role="status" aria-live="polite"></p><p class="igk-save-count"></p></div>'
-    + '<p class="igk-save-links"><a data-save-open hidden>Open unit notes <span aria-hidden="true">→</span></a><a href="/my-progress.html">My progress <span aria-hidden="true">→</span></a></p>'
-    + `<div class="igk-save-signin"><button type="button" class="igk-save-google">${G_MARK}<span>Sign in with Google</span></button><p>Optional: keeps your progress on all your devices.</p></div>`
+    + '</div>'
+    + '<div class="igk-save-meta"><p class="igk-save-status" role="status" aria-live="polite"></p><p class="igk-save-count">Saves on this device. Free, no account needed.</p></div>'
+    + '<div class="igk-save-foot"><details class="igk-save-more"><summary>Choose another unit</summary>'
+    + `<div class="igk-save-fields">${courseField}<label class="igk-save-field"><span class="igk-save-field-label">Unit</span><select data-save-unit>${unitOptions}</select></label></div></details>`
+    + '<a class="igk-save-mp" href="/my-progress.html">My progress <span aria-hidden="true">→</span></a></div>'
+    + signin
     + `</section>${SAVE_PROMPT_INIT}`;
 }
 function ensureSavePrompt(html, file, prefix) {
@@ -329,8 +356,8 @@ function ensureSavePrompt(html, file, prefix) {
   const m = html.match(page.pattern);
   if (!m) throw new Error(`${file}: no spot for the "Save your progress" section (${page.pattern})`);
   const all = savePromptData();
-  const list = page.course ? all.filter(c => c.k === page.course) : all;
-  const at = m.index + m[0].length;
+  const list = page.course ? all.filter(c => c.k === page.course) : page.only ? all.filter(c => page.only(c.k)) : all;
+  const at = page.where === 'before' ? m.index : m.index + m[0].length;
   html = html.slice(0, at) + savePromptHtml(page, list) + html.slice(at);
   const json = JSON.stringify({ courses: list }).replace(/</g, '\\u003c');
   return html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script type="application/json" id="igk-save-data">${json}</script><script defer src="${prefix}save-prompt.js"></script></body>`);

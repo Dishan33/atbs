@@ -233,6 +233,32 @@
     const pad = () => document.documentElement.style.setProperty('--flash-bar-h', `${Math.ceil(tool.getBoundingClientRect().height)}px`);
     pad(); addEventListener('resize', pad);
     if ('ResizeObserver' in window) new ResizeObserver(pad).observe(tool);
+    // The body padding above only clears the END of the page. Mid-page, a control the student moves to (the card's
+    // status select and notes box, the card itself, a card opened in the "All cards" list) could sit under the fixed
+    // bar: browsers scroll a focused element into view only when it is outside the viewport, and the bar is inside it.
+    // html.has-flash-bar sets scroll-padding-bottom (components.css) for browsers that honour it on focus; this
+    // handler covers the rest and <details> opened near the bar. It never scrolls the element's top under the header.
+    document.documentElement.classList.add('has-flash-bar');
+    const clearOfBar = el => {
+      const bar = tool.getBoundingClientRect();
+      if (!bar.height || getComputedStyle(tool).visibility === 'hidden' || !el.isConnected) return;
+      const box = el.getBoundingClientRect();
+      const limit = bar.top - 12;
+      if (!box.height || box.bottom <= limit || box.top >= innerHeight) return;
+      const header = document.querySelector('.site-header');
+      const top = header && getComputedStyle(header).position === 'sticky' ? Math.max(0, header.getBoundingClientRect().bottom) + 8 : 8;
+      const by = Math.min(box.bottom - limit, box.top - top);
+      if (by > 0) window.scrollBy({ top: by, behavior: 'instant' });
+    };
+    document.addEventListener('focusin', event => { const el = event.target; if (el instanceof Element && !tool.contains(el)) requestAnimationFrame(() => clearOfBar(el)); });
+    document.addEventListener('toggle', event => { const el = event.target; if (el instanceof HTMLDetailsElement && el.open && !tool.contains(el)) requestAnimationFrame(() => clearOfBar(el)); }, true);
+    // Typing a card note on a phone: the on-screen keyboard leaves little room, and some browsers keep a fixed bar
+    // above the keyboard, over the notes box. Hide the bar (visibility only, so its measured height and the page
+    // padding stay put) while a text field outside it has focus on touch screens.
+    const TEXT_FIELD = 'textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=range]):not([type=color]):not([type=file]),[contenteditable=""],[contenteditable="true"]';
+    const coarse = window.matchMedia?.('(pointer: coarse)');
+    document.addEventListener('focusin', event => { const el = event.target; document.body.classList.toggle('flash-typing', !!(coarse?.matches && el instanceof Element && !tool.contains(el) && el.matches(TEXT_FIELD))); });
+    document.addEventListener('focusout', event => { if (!event.relatedTarget) document.body.classList.remove('flash-typing'); });
     paintStats();
     return true;
   }
