@@ -157,13 +157,16 @@ export function renderPostExamBlock(registry, scope, today = buildDateIndia(), i
 const SHARE_ICON = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 export const shareUrl = (url, medium) => `${String(url).split(/[?#]/)[0]}?ref=share&utm_source=share&utm_medium=${encodeURIComponent(medium)}`;
 export const whatsappHref = (text, url) => `https://wa.me/?text=${encodeURIComponent(`${text}: ${shareUrl(url, 'whatsapp')}`)}`;
-export function shareLink({ code, text, title, url }, extraClass = '') {
+// page: a short page-type tag (unit, flashcards, mind_map, …) that share.js sends with share_click; never personal.
+export function shareLink({ code, text, title, url, page }, extraClass = '') {
   const baseUrl = String(url).split(/[?#]/)[0];
-  return `<div class="igk-share${extraClass ? ` ${extraClass}` : ''}" data-share-url="${esc(baseUrl)}" data-share-text="${esc(text)}" data-share-title="${esc(title || text)}"><a class="igk-share-link" href="${esc(whatsappHref(text, baseUrl))}" target="_blank" rel="noopener noreferrer">${SHARE_ICON}<span>Share with your batch<span class="visually-hidden">${code ? ` (${esc(code)})` : ''} on WhatsApp</span></span>${NEW_TAB}</a></div>`;
+  return `<div class="igk-share${extraClass ? ` ${extraClass}` : ''}" data-share-url="${esc(baseUrl)}" data-share-text="${esc(text)}" data-share-title="${esc(title || text)}"${page ? ` data-share-page="${esc(page)}"` : ''}><a class="igk-share-link" href="${esc(whatsappHref(text, baseUrl))}" target="_blank" rel="noopener noreferrer">${SHARE_ICON}<span>Share with your batch<span class="visually-hidden">${code ? ` (${esc(code)})` : ''} on WhatsApp</span></span>${NEW_TAB}</a></div>`;
 }
 
 // Where the share link goes: course pages at the end of the course header; revision sheets under the
-// heading; PYQ pages at the end of the content, so the phone layout above the unit table is unchanged.
+// heading; PYQ pages, unit notes and the other revision pages (flashcards, mind maps, themes, answer banks;
+// share.place 'end') at the end of the content, so the first screen and the flashcard bar are unchanged.
+// One share control per page: a page that already has one is left alone.
 export function injectShare(html, meta) {
   if (!meta.share || html.includes('class="igk-share')) return html;
   const share = { ...meta.share, url: meta.canonical };
@@ -171,10 +174,10 @@ export function injectShare(html, meta) {
     const head = html.search(/<header\b[^>]*\bclass="ct-head"/);
     const end = head < 0 ? -1 : html.indexOf('</header>', head);
     if (end > 0) return html.slice(0, end) + shareLink(share) + html.slice(end);
-  } else if (meta.pageType === 'revision') {
+  } else if (meta.pageType === 'revision' && meta.share.place !== 'end') {
     const end = html.indexOf('</h1>');
     if (end > 0) return html.slice(0, end + 5) + shareLink(share) + html.slice(end + 5);
-  } else if (meta.pageType === 'pyq') {
+  } else if (meta.pageType === 'pyq' || meta.share.place === 'end') {
     const main = html.lastIndexOf('</main>');
     if (main > 0) return html.slice(0, main) + shareLink(share, 'igk-share-end') + html.slice(main);
     const footer = html.search(/<footer\b[^>]*\bdata-site-footer/);

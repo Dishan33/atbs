@@ -264,9 +264,10 @@ function ensureSignInEntry(html, file) {
 }
 
 // 4c. First step into a unit's notes, with "Mark unit done" right beside it (the former "Save your progress"
-//    section, now one compact entry). Pages: the landing page, coursework.html, assignments.html and the MPC-002,
-//    MPC-004 and MPC-005 dashboards. save-prompt.js wires it. A direct link to a real unit's notes page comes first
-//    (MPC-001 Block 1 Unit 1 on the general pages, the course's own first unit on a dashboard); for a returning
+//    section, now one compact entry). Pages: the landing page, coursework.html, assignments.html, and the
+//    single-course pages listed below (course dashboards, BAPCH course pages, past papers). save-prompt.js wires
+//    it. A direct link to a real unit's notes page comes first (MPC-001 Block 1 Unit 1 on the general pages, the
+//    course's own first unit on a single-course page); for a returning
 //    student the script switches it to the first unit not marked done yet in the course they were last studying.
 //    The "Mark unit done" control saves that same unit on this device without an account; nothing is ever marked
 //    without a click. "Choose another unit" (a native <details>) holds the course and unit lists. The unit list is
@@ -281,16 +282,34 @@ function ensureSignInEntry(html, file) {
 //    follow: a course <select> on the page whose value is a course code (MPC-004); the entry starts on, and moves
 //    to, the course chosen there. signin: false where the page already has the standalone sign-in entry.
 //    Course names come from the registry (as in course-registry.js).
+//    Single-course pages (savePromptCoursePage): every MAPC course dashboard, every BAPCH course page and every
+//    past-paper analysis page (MAPC <folder>/<CODE>_PYQ_Analysis.html, BAPCH ba-psychology/<code>-pyq.html) whose
+//    course has unit-notes pages. The course key is looked up by course code in savePromptData (the same keys as
+//    the unit pages' "Mark unit done"), never derived from the page, so a card can only save what a unit page
+//    saves. A course without unit-notes pages (BPCE-144, whose notes are one handbook page, and MEG) gets no card.
+//    Dashboards and course pages: inside the course header, after the facts line. Past papers: after the short
+//    lead paragraph, before the paper counts and tables (in the flow, never over them).
 const DASHBOARD_FACTS = /<header\b[^>]*\bclass="ct-head"[^>]*>[\s\S]*?<p class="ct-facts">[\s\S]*?<\/p>/;
+const PYQ_LEAD = /<p class="lead pq-lead-phone">[\s\S]*?<\/p>/;
 const isMapcKey = key => !/^(?:bp|meg)/.test(key);
 const SAVE_PROMPT_PAGES = {
   'index.html': { surface: 'home', defaultCourse: 'm001', pattern: /<div class="programme-pills"[^>]*>[\s\S]*?<\/div>/ },
   'coursework.html': { surface: 'coursework', defaultCourse: 'm001', only: isMapcKey, follow: '#course-picker', after: '#content > h1', pattern: /<main\b/, where: 'before' },
   'assignments.html': { surface: 'assignments', defaultCourse: 'm001', only: isMapcKey, follow: '#assignment-course', signin: false, pattern: /<h1>[\s\S]*?<\/h1>(?:<p class="intro">[\s\S]*?<\/p>)+/ },
-  'MPC 002 - Life Span Psychology/MPC002_Dashboard.html': { surface: 'dashboard', course: 'm002', pattern: DASHBOARD_FACTS },
-  'MPC 004 - Social Psychology/MPC004_Dashboard.html': { surface: 'dashboard', course: 'm004', pattern: DASHBOARD_FACTS },
-  'MPC 005 - Research Methods/MPC005_Dashboard.html': { surface: 'dashboard', course: 'm005', pattern: DASHBOARD_FACTS },
 };
+const savePromptSkipped = [];
+function savePromptCoursePage(file, meta) {
+  const code = meta.courseCode || courses.byFolder.get(file.split('/')[0])?.code;
+  const programmePage = courses.pages?.get(file);
+  let page = null;
+  if (meta.pageType === 'dashboard' && !meta.legacy) page = { surface: 'dashboard', pattern: DASHBOARD_FACTS };
+  else if (programmePage?.course && !programmePage.pyq && meta.isCourse) page = { surface: 'course_page', pattern: DASHBOARD_FACTS };
+  else if (meta.pageType === 'pyq' && !meta.legacy) page = { surface: 'past_papers', pattern: PYQ_LEAD };
+  if (!page || !code) return null;
+  const course = savePromptData().find(c => c.c === code);
+  if (!course) { savePromptSkipped.push({ file, code }); return null; }
+  return { ...page, course: course.k };
+}
 // Shows the section before first paint; a section that is moved into place by save-prompt.js (data-save-after)
 // stays hidden until then so it never paints in the wrong spot.
 const SAVE_PROMPT_INIT = '<script data-save-prompt-init>(function(s){try{if(window.self!==window.top)return;localStorage.getItem("mapc-progress-local-v2");if(/[?&]code=/.test(location.search))s.dataset.session="1";for(var i=0;i<localStorage.length;i++)if(/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i)||"")){s.dataset.session="1";break}if(!s.hasAttribute("data-save-after"))s.hidden=false}catch(e){}})(document.currentScript.previousElementSibling)</script>';
@@ -350,8 +369,9 @@ function savePromptHtml(page, list) {
     + signin
     + `</section>${SAVE_PROMPT_INIT}`;
 }
-function ensureSavePrompt(html, file, prefix) {
-  const page = SAVE_PROMPT_PAGES[file];
+const savePromptPages = [];
+function ensureSavePrompt(html, file, prefix, meta) {
+  const page = SAVE_PROMPT_PAGES[file] || savePromptCoursePage(file, meta);
   if (!page || html.includes('data-save-prompt')) return html;
   const m = html.match(page.pattern);
   if (!m) throw new Error(`${file}: no spot for the "Save your progress" section (${page.pattern})`);
@@ -359,6 +379,7 @@ function ensureSavePrompt(html, file, prefix) {
   const list = page.course ? all.filter(c => c.k === page.course) : page.only ? all.filter(c => page.only(c.k)) : all;
   const at = page.where === 'before' ? m.index : m.index + m[0].length;
   html = html.slice(0, at) + savePromptHtml(page, list) + html.slice(at);
+  savePromptPages.push({ file, surface: page.surface, course: page.course || null });
   const json = JSON.stringify({ courses: list }).replace(/</g, '\\u003c');
   return html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script type="application/json" id="igk-save-data">${json}</script><script defer src="${prefix}save-prompt.js"></script></body>`);
 }
@@ -426,6 +447,37 @@ function ensureRevisionUnitLinks(html, file) {
   let at = h1End + 5;
   if (html.startsWith('<div class="igk-share', at)) at = html.indexOf('</div>', at) + 6;
   return html.slice(0, at) + nav + html.slice(at);
+}
+
+// 6b. "Share with your batch" (scripts/discovery.mjs injectShare, share.js) on unit-notes pages (MAPC and BAPCH,
+//    and the BPCE-144 handbook notes) and on the revision pages besides the block sheets, which already have one:
+//    flashcards, themes/timeline (or methods atlas), mind maps, the statistical-tests comparison and PYQ answer
+//    banks. These go at the end of the content (place 'end'): the first screen, the "Mark unit done" control and
+//    the fixed flashcard bar are untouched, and the body padding that clears that bar also clears the button.
+//    Share text is built from facts on the page (course code, block/unit numbers, the unit's own heading).
+//    Pages that already carry a share control (dashboards, course pages, sheets, past papers) keep theirs and
+//    only gain the page tag. Older copies share their canonical URL (meta.canonical), as every share does.
+const SHARE_TOOLS = [
+  [/Flashcards/i, 'flashcards', code => `IGNOU ${code} revision flashcards – free`],
+  [/Themes_and_Timeline/i, 'themes', (code, title) => `IGNOU ${code} ${title.match(/Themes and Timeline|Themes and Theories|Methods Atlas/)?.[0] ?? 'themes'} – free revision notes`],
+  [/Mind_Map/i, 'mind_map', code => `IGNOU ${code} mind map – free revision notes`],
+  [/Statistical_Tests_Comparison/i, 'revision', code => `IGNOU ${code} statistical tests compared – free revision sheet`],
+  [/PYQ_Answer/i, 'answers', code => `IGNOU ${code} previous year question answer bank – free`],
+];
+const SHARE_PAGE_TAGS = { dashboard: 'dashboard', revision: 'revision', pyq: 'past_papers' };
+function shareMeta(file, meta) {
+  if (meta.share) return { ...meta, share: { page: SHARE_PAGE_TAGS[meta.pageType], ...meta.share } };
+  const code = meta.courseCode || courses.byFolder.get(file.split('/')[0])?.code;
+  if (!code) return meta;
+  if (meta.pageType === 'unit' && meta.unit) {
+    const { block, unit, title } = meta.unit;
+    return { ...meta, share: { code, page: 'unit', place: 'end', text: `IGNOU ${code} Block ${block} Unit ${unit} notes${title ? `: ${title}` : ''} – free` } };
+  }
+  if (meta.pageType === 'handbook') return { ...meta, share: { code, page: 'unit', place: 'end', text: `IGNOU ${code} handbook notes – free` } };
+  const base = path.posix.basename(file);
+  const tool = SHARE_TOOLS.find(([re]) => re.test(base));
+  if (!tool) return meta;
+  return { ...meta, share: { code, page: tool[1], place: 'end', text: tool[2](code, meta.title) } };
 }
 
 // 7. /my-progress.html lists the units marked done as links to their notes. Only unit-notes pages that are in
@@ -562,7 +614,7 @@ for (const file of files) {
     html = ensureStaticHeader(html, file);
     html = ensureUnitProgress(html, file, prefix);
     html = ensureSignInEntry(html, file);
-    html = ensureSavePrompt(html, file, prefix);
+    html = ensureSavePrompt(html, file, prefix, meta);
     html = ensureFeedbackLink(html, file);
     html = ensureMyProgressUnits(html, file);
     // Also after the SEO and search extraction: descriptions and the search index stay as they were.
@@ -577,7 +629,9 @@ for (const file of files) {
     // Build-date dependent and share blocks (scripts/discovery.mjs): the upcoming TEE strip replaces its
     // placeholder, or from postExamFrom (when no exams remain for the scope) the post-exam block replaces it.
     html = html.replace(TEE_PLACEHOLDER_RE, (_, scope) => renderTeeStrip(registry, scope, BUILD_DATE) || renderPostExamBlock(registry, scope, BUILD_DATE));
-    html = injectShare(html, meta);
+    html = injectShare(html, shareMeta(file, meta));
+    // Structure-only programme pages carry their share control in the generated source: tag it here too.
+    if (courses.pages?.has(file)) html = html.replace(/<div class="igk-share"(?![^>]*\bdata-share-page=)/, `$& data-share-page="${courses.pages.get(file).course ? 'course_page' : 'hub'}"`);
     html = ensureRevisionUnitLinks(html, file);
     if (html.includes('class="igk-share') && !html.includes('share.js')) {
       html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, `<script defer src="${prefix}share.js"></script></body>`);
@@ -728,6 +782,12 @@ const searchJson = JSON.stringify(searchIndex);
 if (searchJson.length > 300_000) throw new Error(`search-index.json is ${searchJson.length} bytes (limit 300000)`);
 await writeFile(path.join(output, 'search-index.json'), searchJson);
 console.log(`Search index: ${searchIndex.length} pages, ${(searchJson.length / 1024).toFixed(1)} KB raw.`);
+{
+  const bySurface = {};
+  for (const p of savePromptPages) bySurface[p.surface] = (bySurface[p.surface] || 0) + 1;
+  console.log(`First-step card: ${savePromptPages.length} pages (${Object.entries(bySurface).map(([k, n]) => `${n} ${k}`).join(', ')}).${savePromptSkipped.length ? ` Skipped, no unit-notes pages: ${Object.entries(Object.groupBy(savePromptSkipped, s => s.code.replace(/-\d+$/, '')))
+    .map(([group, list]) => (list.length > 2 ? `${list.length} ${group} pages` : list.map(s => s.file).join(', '))).join('; ')}.` : ''}`);
+}
 if (sourceDupes.length) console.warn(`Skipped ${sourceDupes.length} iCloud duplicate source file(s): ${sourceDupes.join(', ')}`);
 await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 const release = {
